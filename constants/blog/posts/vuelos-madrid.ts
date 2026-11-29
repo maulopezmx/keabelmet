@@ -1,0 +1,75 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { V } from "../fuentes-vuelos"
+
+export const vuelosMadrid: BlogPost = {
+	id: "vuelos-madrid",
+	category: "planea",
+	date: "2026-11-28",
+	cover: "/images/blog/tiburon-ballena-desde-arriba-manchas-baja-california-sur.webp",
+	experiences: ["tiburon-ballena", "tour-espiritu-santo", "safari-la-ventana"],
+	related: ["vuelos-barcelona", "vuelos-ciudad-de-mexico", "llegar-la-paz-desde-europa"],
+	sources: fuentes(V.wikiMEX, V.wikiCUN, V.wikiLAP, V.wikiSJD, V.osrm, V.husos),
+	es: {
+		slug: "vuelos-de-madrid-a-la-paz-y-los-cabos",
+		title: "Vuelos de Madrid a La Paz y Los Cabos",
+		metaTitle: "Vuelos de Madrid a La Paz y Los Cabos: por Ciudad de México o Cancún",
+		description: "No hay vuelo directo de Madrid a Baja California Sur. Iberia y Aeroméxico vuelan directo a Ciudad de México, con conexión a La Paz; Air Europa, Iberojet y World2Fly vuelan a Cancún.",
+		excerpt: "Iberia o Aeroméxico a Ciudad de México y de ahí a La Paz, o tres aerolíneas a Cancún. Cuál conviene.",
+		coverAlt: "Tiburón ballena visto desde arriba, con sus manchas, en Baja California Sur",
+		answer: "No hay vuelo directo de **Madrid (MAD)** a La Paz ni a Los Cabos. La opción más práctica es volar directo a **Ciudad de México** con **Iberia o Aeroméxico** [^1] y conectar a **La Paz** con Aeroméxico o Volaris [^3]. También puedes volar a **Cancún** con **Air Europa, Iberojet o World2Fly** [^2] y seguir a **Los Cabos** con Viva (o Volaris desde el 1 de diciembre de 2026) [^2].",
+		blocks: [
+			{ type: "p", text: "Desde Madrid hay cinco aerolíneas con vuelo directo a México: unos 9,070 km en línea recta hasta Ciudad de México y unos 7,960 km hasta Cancún." },
+			{ type: "h2", text: "Rutas desde Madrid" },
+			{ type: "table", head: ["Ruta", "Aerolíneas"], rows: [
+				["Madrid → Ciudad de México", "Aeroméxico, Iberia [^1]"],
+				["Ciudad de México → La Paz", "Aeroméxico, Aeroméxico Connect, Volaris [^3]"],
+				["Ciudad de México → Los Cabos", "Aeroméxico, Aeroméxico Connect, Viva, Volaris [^4]"],
+				["Madrid → Cancún", "Air Europa, Iberojet, World2Fly [^2]"],
+				["Cancún → Los Cabos", "Viva; Volaris desde el 1 de diciembre de 2026 [^2]"],
+			] },
+			{ type: "p", text: "Si compras Madrid–Ciudad de México–La Paz con Aeroméxico en un solo boleto, el equipaje va documentado hasta La Paz. Si combinas aerolíneas en boletos separados, deja un margen amplio entre vuelos: en Ciudad de México pasas migración y aduana antes del vuelo nacional." },
+			{ type: "h2", text: "De Los Cabos a La Paz" },
+			{ type: "p", text: "Si llegas a Los Cabos, La Paz está a unos **194 km**, cerca de 2 h 40 min en auto [^5]. Para españoles no se necesita visa como turista: revisa los [requisitos para entrar a México](/blog/mexico-entry-requirements-europe-us)." },
+			{ type: "h2", text: "Diferencia de horario" },
+			{ type: "p", text: "Baja California Sur está en UTC−7 todo el año [^6]: va **8 horas atrás** de la España peninsular en invierno y **9 horas atrás** en verano. Para planear fechas, lee [cuándo viajar a La Paz desde Europa](/blog/when-to-visit-la-paz-christmas-easter-or-summer)." },
+		],
+		faq: [
+			{ q: "¿Hay vuelos directos de Madrid a La Paz o Los Cabos?", a: "No. Se vuela directo a Ciudad de México o Cancún y se conecta [^1] [^2]." },
+			{ q: "¿Qué aerolíneas vuelan de Madrid a Ciudad de México?", a: "Aeroméxico e Iberia [^1]." },
+			{ q: "¿Cómo llego de Madrid a La Paz?", a: "A Ciudad de México con Iberia o Aeroméxico [^1] y de ahí a La Paz con Aeroméxico o Volaris [^3]." },
+			{ q: "¿Qué diferencia de horario hay entre España y La Paz?", a: "8 horas en invierno y 9 en verano (España peninsular) [^6]." },
+		],
+	},
+	en: {
+		slug: "flights-from-madrid-to-la-paz-and-los-cabos",
+		title: "Flights from Madrid to La Paz and Los Cabos",
+		metaTitle: "Madrid to La Paz & Los Cabos flights: via Mexico City or Cancún",
+		description: "There's no nonstop from Madrid to Baja California Sur. Iberia and Aeroméxico fly nonstop to Mexico City, with connections to La Paz; Air Europa, Iberojet and World2Fly fly to Cancún.",
+		excerpt: "Iberia or Aeroméxico to Mexico City and on to La Paz, or three airlines to Cancún. Which one fits.",
+		coverAlt: "Whale shark seen from above, showing its spots, in Baja California Sur",
+		answer: "There's no nonstop from **Madrid (MAD)** to La Paz or Los Cabos. The easiest option is a nonstop to **Mexico City** on **Iberia or Aeroméxico** [^1], connecting to **La Paz** on Aeroméxico or Volaris [^3]. You can also fly to **Cancún** on **Air Europa, Iberojet or World2Fly** [^2] and continue to **Los Cabos** on Viva (or Volaris from December 1, 2026) [^2].",
+		blocks: [
+			{ type: "p", text: "Five airlines fly nonstop from Madrid to Mexico: about 9,070 km in a straight line to Mexico City and about 7,960 km to Cancún." },
+			{ type: "h2", text: "Routes from Madrid" },
+			{ type: "table", head: ["Route", "Airlines"], rows: [
+				["Madrid → Mexico City", "Aeroméxico, Iberia [^1]"],
+				["Mexico City → La Paz", "Aeroméxico, Aeroméxico Connect, Volaris [^3]"],
+				["Mexico City → Los Cabos", "Aeroméxico, Aeroméxico Connect, Viva, Volaris [^4]"],
+				["Madrid → Cancún", "Air Europa, Iberojet, World2Fly [^2]"],
+				["Cancún → Los Cabos", "Viva; Volaris from December 1, 2026 [^2]"],
+			] },
+			{ type: "p", text: "If you book Madrid–Mexico City–La Paz on one Aeroméxico ticket, your bags are checked through to La Paz. If you mix airlines on separate tickets, leave plenty of time between flights: in Mexico City you clear immigration and customs before the domestic leg." },
+			{ type: "h2", text: "From Los Cabos to La Paz" },
+			{ type: "p", text: "If you land in Los Cabos, La Paz is about **194 km** away, roughly 2 h 40 min by car [^5]. Spanish citizens don't need a tourist visa: check the [Mexico entry requirements](/blog/mexico-entry-requirements-europe-us)." },
+			{ type: "h2", text: "Time difference" },
+			{ type: "p", text: "Baja California Sur is on UTC−7 all year [^6]: it's **8 hours behind** mainland Spain in winter and **9 hours behind** in summer. To pick dates, read [when to visit La Paz from Europe](/blog/when-to-visit-la-paz-christmas-easter-or-summer)." },
+		],
+		faq: [
+			{ q: "Are there nonstop flights from Madrid to La Paz or Los Cabos?", a: "No. Fly nonstop to Mexico City or Cancún and connect [^1] [^2]." },
+			{ q: "Which airlines fly Madrid–Mexico City?", a: "Aeroméxico and Iberia [^1]." },
+			{ q: "How do I get from Madrid to La Paz?", a: "Iberia or Aeroméxico to Mexico City [^1], then Aeroméxico or Volaris to La Paz [^3]." },
+			{ q: "What's the time difference between Spain and La Paz?", a: "8 hours in winter and 9 in summer (mainland Spain) [^6]." },
+		],
+	},
+}

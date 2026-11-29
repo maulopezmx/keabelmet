@@ -177,3 +177,46 @@ Preguntas que el Radar de IA del panel mostró sin respuesta de Keabelmet. Artí
 Variaciones de las preguntas ("¿qué tours hay…?", "¿cuánto cuesta…?", "cuando no hay viento"…) van como FAQ en los artículos del lote, no como páginas casi iguales (evitar contenido duplicado).
 
 Además, en 9 artículos existentes se agregó la pregunta exacta "¿con qué empresa…?" en sus preguntas frecuentes (es/en).
+
+## Lote 9 · Vuelos por aeropuerto de origen (2026-11-28)
+
+Un artículo por aeropuerto (o ciudad, cuando tiene varios) para quien busca "vuelos de X a Los Cabos / La Paz". Rutas consultadas el 28 de noviembre de 2026 en las páginas de ruta de Southwest y en las tablas de rutas de Wikipedia de cada aeropuerto (fuentes en `constants/blog/fuentes-vuelos.ts`). Cada artículo lleva datos propios de su origen (aerolíneas, tiempo de vuelo, conexión por Ciudad de México, diferencia de horario) para no ser páginas casi iguales. Las ciudades de temporada con poca demanda (BWI, IAD, CLT, DTW, IND, MCI, BNA, STL) van agrupadas en la guía general.
+
+**Revisar cada temporada:** las rutas cambian (por ejemplo, Volaris Cancún–Los Cabos empieza el 1 de diciembre de 2026 y Aeroméxico Milán–Ciudad de México el 28 de marzo de 2027).
+
+| Estado | Origen | Artículo |
+|---|---|---|
+| ✅ | Guía general EE. UU. (todas las ciudades, horarios por región) | vuelos-estados-unidos-los-cabos |
+| ✅ | Los Ángeles (único directo de EE. UU. a La Paz) | vuelos-los-angeles |
+| ✅ | San Diego (incluye CBX a Tijuana) | vuelos-san-diego |
+| ✅ | Orange County (SNA) | vuelos-orange-county |
+| ✅ | San Francisco (SFO) | vuelos-san-francisco |
+| ✅ | San José, California (SJC) | vuelos-san-jose-california |
+| ✅ | Oakland (OAK) | vuelos-oakland |
+| ✅ | Sacramento (SMF) | vuelos-sacramento |
+| ✅ | Phoenix (PHX) | vuelos-phoenix |
+| ✅ | Las Vegas (LAS) | vuelos-las-vegas |
+| ✅ | Seattle (SEA) | vuelos-seattle |
+| ✅ | Salt Lake City (SLC) | vuelos-salt-lake-city |
+| ✅ | Denver (DEN) | vuelos-denver |
+| ✅ | Dallas/Fort Worth (DFW) | vuelos-dallas |
+| ✅ | Houston (IAH y Hobby) | vuelos-houston |
+| ✅ | Austin (AUS) | vuelos-austin |
+| ✅ | Chicago (O'Hare y Midway) | vuelos-chicago |
+| ✅ | Minneapolis–St. Paul (MSP) | vuelos-minneapolis |
+| ✅ | Atlanta (ATL) | vuelos-atlanta |
+| ✅ | Nueva York (JFK y Newark) | vuelos-nueva-york |
+| ✅ | Frankfurt (Condor, único directo de Europa) | vuelos-frankfurt |
+| ✅ | Múnich | vuelos-munich |
+| ✅ | Zúrich | vuelos-zurich |
+| ✅ | Madrid | vuelos-madrid |
+| ✅ | Barcelona | vuelos-barcelona |
+| ✅ | Roma | vuelos-roma |
+| ✅ | Milán (y Verona) | vuelos-milan |
+| ✅ | Londres (y Manchester, Birmingham) | vuelos-londres |
+| ✅ | París | vuelos-paris |
+| ✅ | Ámsterdam | vuelos-amsterdam |
+| ✅ | Cancún → Baja California Sur | vuelos-cancun-baja-california-sur |
+| ✅ | Ciudad de México (AICM, AIFA, Toluca) | vuelos-ciudad-de-mexico |
+| ⏳ | Versiones en alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona) | siguiente fase |
+| ⏳ | Canadá (Vancouver, Calgary, Toronto, Montreal) | pendiente |
