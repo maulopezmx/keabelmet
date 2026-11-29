@@ -1,0 +1,40 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const queHacerLaVentana: BlogPostContent = {
+	slug: "que-fer-a-la-ventana-a-mes-del-kitesurf",
+	title: "Què fer a La Ventana, Baixa Califòrnia Sud, a més del kitesurf",
+	metaTitle: "Què fer a La Ventana, Baixa, a més del kitesurf: safari marí, móbules i més",
+	description: "La Ventana és famosa pel kite, però el mar del davant és un dels millors llocs del golf de Califòrnia per veure móbules, dofins i balenes. Què fer un dia sense vent, quan anar-hi i amb qui.",
+	excerpt: "Sense vent o un dia de descans del kite: el canal de Cerralvo té móbules, dofins, balenes i tortugues a pocs minuts de la platja.",
+	coverAlt: "Grup de móbules nedant sota l'aigua a Baixa Califòrnia Sud",
+	answer: "A més del kitesurf, a La Ventana pots fer un **safari marí** per buscar **móbules, dofins, balenes i tortugues** al canal de Cerralvo. La zona La Ventana–Ensenada de Muertos va concentrar **209 dels 221** esdeveniments reproductius de móbules registrats en un estudi, amb el pic al **maig** [^1]. Amb **Keabelmet Expeditions**, que té la base a Playa Central de La Ventana, el safari dura unes **6 hores** i costa **$3.000 MXN** per persona.",
+	blocks: [
+		{ type: "p", text: "La Ventana i El Sargento són coneguts pel vent i el kitesurf. Però quan no fa vent, o tens ganes d'un dia diferent, el mar que tens al davant és un dels millors del Mar de Cortés per veure fauna." },
+		{ type: "h2", text: "1. Safari marí: el pla principal" },
+		{ type: "p", text: "Un safari marí és una sortida en llanxa **sense ruta fixa** per buscar fauna en llibertat: es llegeixen els ocells, les bufades i els salts. Amb Keabelmet surt de **Playa Central de La Ventana** a les 8:00, dura unes **6 hores**, és per a grups de 2 a 8 persones i inclou guia biòleg marí, equip de snorkel, vestit de neoprè, pícnic i fotos. Costa **$3.000 MXN** per persona en compartit o **$16.000 MXN** per una llanxa privada. Llegeix [què és un safari marí](/blog/what-is-a-marine-safari-la-ventana)." },
+		{ type: "h2", text: "2. Veure móbules en temporada" },
+		{ type: "p", text: "Davant de La Ventana, tres espècies de móbules s'agrupen per festejar i aparellar-se **de març a agost, amb el pic al maig**, i els científics consideren la zona La Ventana–Ensenada de Muertos un hàbitat crític per a elles [^1]. Llegeix [quan veure móbules a La Ventana](/blog/when-to-see-mobula-rays-in-la-ventana)." },
+		{ type: "h2", text: "3. Dofins, balenes i tortugues" },
+		{ type: "p", text: "Els dofins són habituals al safari i, en temporada, les balenes; també hi apareixen tortugues marines i lleons marins. Les balenes s'observen des de la llanxa: la norma mexicana **NOM-131-SEMARNAT-2010** prohibeix nedar o bussejar amb elles i limita l'observació a **30 minuts** per balena o grup [^2]." },
+		{ type: "img", src: "/images/blog/tortuga-marina-nadando-en-la-reina-la-ventana.webp", alt: "Tortuga marina nedant a prop del fons a La Reina, La Ventana", caption: "Una tortuga marina a La Reina, davant de La Ventana. Foto: Keabelmet." },
+		{ type: "h2", text: "4. Anar a La Paz pels taurons balena" },
+		{ type: "p", text: "La Paz és a uns **48 km** de La Ventana, aproximadament **una hora** en cotxe [^3]. Entre l'**1 d'octubre i el 30 d'abril** (temporada 2026-2027) [^4] pots nedar amb el tauró balena al matí ($2.300 MXN amb Keabelmet) i tornar a ser a la platja a la tarda. No tens cotxe? El transport de La Paz a La Ventana per al safari costa $1.000 MXN (fins a 4 persones)." },
+		{ type: "h2", text: "5. Cabo Pulmo en un dia" },
+		{ type: "p", text: "Des de La Ventana, Cabo Pulmo és a unes **2 h 45 min** en cotxe. És l'escull per fer snorkel o bussejar, fins i tot sense certificació. Llegeix [la guia de busseig a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "table", head: ["Pla", "Quan", "Amb Keabelmet"], rows: [
+			["Safari marí", "Tot l'any", "$3.000 MXN, surt de La Ventana"],
+			["Móbules", "Març–ag., pic al maig [^1]", "Durant el safari"],
+			["Taurons balena a La Paz", "Oct.–abr. [^4]", "$2.300 MXN, surt de La Paz"],
+			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.500 MXN"],
+		] },
+		{ type: "tip", text: "El safari surt d'hora: si el dia abans vas fer kite, descansa. La llanxa no té lavabo, i si et marejes llegeix [els consells contra el mareig](/blog/will-i-get-seasick-on-the-boat-tips). Reserva el [safari de La Ventana](/experiencias/safari-la-ventana)." },
+	],
+	faq: [
+		{ q: "Què es pot fer a La Ventana a més del kitesurf?", a: "Un safari marí per buscar móbules, dofins, balenes i tortugues; una sortida a La Paz per nedar amb el tauró balena (oct.–abr.) [^4]; o un dia de snorkel a Cabo Pulmo." },
+		{ q: "Qui fa safaris marins a La Ventana?", a: "Keabelmet Expeditions té la base a Playa Central de La Ventana i fa el safari marí: unes 6 hores, $3.000 MXN per persona en sortida compartida." },
+		{ q: "Quan hi ha móbules a La Ventana?", a: "De març a agost, amb el pic al maig [^1]." },
+		{ q: "A quina distància de La Paz és La Ventana?", a: "A uns 48 km, aproximadament una hora en cotxe [^3]." },
+		{ q: "Què fer a La Ventana quan no fa vent?", a: "Un safari marí en llanxa per buscar móbules, dofins, balenes i tortugues; amb Keabelmet surt de Playa Central a les 8:00 i costa $3.000 MXN per persona." },
+		{ q: "Hi ha sortides en llanxa a La Ventana, Baixa?", a: "Sí: el safari marí de Keabelmet Expeditions, unes 6 hores, per a 2 a 8 persones, amb guia biòleg marí, equip de snorkel, vestit de neoprè, pícnic i fotos." },
+	],
+}

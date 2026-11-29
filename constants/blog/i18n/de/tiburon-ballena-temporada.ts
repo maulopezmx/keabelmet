@@ -1,0 +1,41 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tiburonBallenaTemporada: BlogPostContent = {
+	slug: "wann-mit-walhaien-in-la-paz-schwimmen",
+	title: "Wann man in La Paz mit Walhaien schwimmen kann: Saison, Monate und was die Wissenschaft sagt",
+	metaTitle: "Walhai-Saison in La Paz, Mexiko: die beste Reisezeit (2026-2027)",
+	description: "Die offizielle Saison zum Schwimmen mit Walhaien in La Paz läuft vom 1. Oktober bis 30. April. Warum sie kommen, wie viele es sind und was ein Jahr besser macht als ein anderes, belegt durch wissenschaftliche Studien.",
+	excerpt: "Oktober bis April ist das offizielle Zeitfenster, aber die Wissenschaft zeigt: Wassertemperatur und Ereignisse wie El Niño entscheiden, wie viele Haie jedes Jahr kommen.",
+	coverAlt: "Drohnenaufnahme eines Walhais in der Bucht von La Paz",
+	answer: "Die offizielle Saison zum Schwimmen mit Walhaien in La Paz läuft vom **1. Oktober bis 30. April** (Saison 2026-2027) [^4]. Jungtiere sammeln sich jedes Jahr zwischen Oktober und Mai in der Bucht, und ihre Zahl schwankt von Jahr zu Jahr mit Wassertemperatur, Produktivität des Ozeans und Ereignissen wie El Niño und La Niña [^1].",
+	blocks: [
+		{ type: "p", text: "Wenn du eine Reise nach Baja California Sur planst und davon träumst, neben dem größten Fisch der Welt zu schwimmen, ist die entscheidende Frage: **wann**. Die gute Nachricht: La Paz ist einer der wenigen Orte der Welt, an den Walhaie Jahr für Jahr zurückkehren, nur wenige Minuten vom Malecón entfernt." },
+		{ type: "h2", text: "Die offizielle Saison: Oktober bis April" },
+		{ type: "p", text: "Das Schwimmen mit Walhaien in der Bucht von La Paz wird von der mexikanischen Umweltbehörde (Semarnat) geregelt, die jedes Jahr eine Bekanntmachung mit den Saisondaten veröffentlicht. Für 2026-2027 läuft die Saison vom **1. Oktober 2026 bis 30. April 2027** [^4]. Außerhalb dieser Daten ist die Aktivität nicht erlaubt, auch wenn ein Hai in der Nähe ist." },
+		{ type: "p", text: "Die Wissenschaft bestätigt diesen Kalender: Eine Foto-Identifikationsstudie über 15 Jahre ergab, dass sich junge Walhaie **jedes Jahr zwischen Oktober und Mai** in der Bucht von La Paz sammeln [^1]." },
+		{ type: "img", src: "/images/blog/tiburon-ballena-nadando-vista-aerea-baja-california-sur.webp", alt: "Luftaufnahme eines Walhais, der nahe der Oberfläche schwimmt", caption: "Ein Walhai schwimmt nahe der Oberfläche in Baja California Sur. Foto: Keabelmet." },
+		{ type: "h2", text: "Wie viele Walhaie gibt es in La Paz?" },
+		{ type: "p", text: "Mehr, als man denkt. Zwischen Oktober 2015 und März 2018 erfassten Forschende **73 bis 129 verschiedene Haie pro Saison**, insgesamt 1.662 Einzelsichtungen, die meisten davon Männchen [^2]. Jeder Walhai hat ein einzigartiges Fleckenmuster, wie einen Fingerabdruck, an dem ihn die Wissenschaft erkennt." },
+		{ type: "fact", text: "In der Bucht von La Paz wurden nur **Jungtiere** gefunden, die meisten davon klein. Und sie sind nicht nur auf der Durchreise: Viele kehren Jahr für Jahr in die Bucht zurück, was die Wissenschaft Ortstreue nennt [^3]." },
+		{ type: "h2", text: "Warum sind manche Jahre besser als andere?" },
+		{ type: "p", text: "Jetzt wird es spannend. Eine 2026 veröffentlichte Studie wertete 15 Jahre Daten aus und fand heraus, dass die Zahl der Walhaie in La Paz vor allem von der **Wassertemperatur**, dem **Chlorophyll** (ein Indikator für die Menge an Nahrung) und dem **Ozeanischen Niño-Index** abhängt [^1]. Wärmeres Wasser begünstigt ihr Vorkommen, und sowohl El Niño als auch La Niña stören die Ansammlungen [^1]." },
+		{ type: "p", text: "Deshalb sind manche Saisons spektakulär und andere ruhig. Im Januar 2025 zählte das offizielle Monitoring zum Beispiel sehr wenige Haie, und die Semarnat setzte das Schwimmen vorübergehend aus [^5]. Für die Saison 2026-2027 verlangt die offizielle Bekanntmachung **mindestens sechs Haie** im zugelassenen Gebiet; bei fünf oder weniger fahren die Boote nicht raus [^4]." },
+		{ type: "tip", text: "Wenn deine Reise flexibel ist, buche das Schwimmen mit Walhaien gleich zu Beginn deines Aufenthalts. Falls die Bedingungen an einem Tag nicht passen, hast du dann noch Spielraum für einen zweiten Versuch." },
+		{ type: "h2", text: "Welche Abfahrtszeit ist die beste?" },
+		{ type: "p", text: "Bei Keabelmet gibt es in der Saison drei Abfahrten: 8:00, 11:00 und 13:00 Uhr. Die Ausfahrt um 8:00 Uhr ist die längste (etwa 3 Stunden), weil wir als Erste nach den Haien suchen; die anderen dauern etwa 2 Stunden und finden sie meist schon geortet vor. Keine Uhrzeit ist besser als eine andere, jede fühlt sich anders an. Wenn du kannst, empfehlen wir den Morgen." },
+		{ type: "table", head: ["Monat", "Kann man schwimmen?", "Hinweise"], rows: [
+			["Mai – September", "Nein", "Außerhalb der offiziellen Saison"],
+			["Oktober – November", "Ja", "Saisonbeginn; hängt davon ab, wie viele Haie ankommen"],
+			["Dezember – Februar", "Ja", "Mitten in der Saison"],
+			["März – April", "Ja", "Ende der offiziellen Saison (endet am 30. April)"],
+		] },
+		{ type: "h2", text: "Fazit" },
+		{ type: "p", text: "Komm zwischen **Oktober und April**, buche bei einem zugelassenen Anbieter und denk daran, dass es Wildtiere sind: Die Natur entscheidet, wie viele kommen. Die Regeln der Begegnung findest du in [wie man verantwortungsvoll mit Walhaien schwimmt](/blog/whale-shark-swimming-rules-in-la-paz)." },
+	],
+	faq: [
+		{ q: "Was ist der beste Monat, um Walhaie in La Paz zu sehen?", a: "Die offizielle Saison läuft von Oktober bis April, und Jungtiere sammeln sich zwischen Oktober und Mai in der Bucht [^1]. Kein Monat ist garantiert: Die Zahl der Haie ändert sich jedes Jahr mit der Wassertemperatur und Ereignissen wie El Niño [^1]." },
+		{ q: "Kann man im Sommer mit Walhaien schwimmen?", a: "Nein. Außerhalb der offiziellen Saison (1. Oktober – 30. April) ist die Aktivität in der Bucht von La Paz nicht erlaubt [^4]." },
+		{ q: "Was passiert, wenn nicht genug Haie da sind?", a: "Die Behörden setzen die Ausfahrten aus. Für 2026-2027 sind mindestens sechs Haie im zugelassenen Gebiet nötig [^4]. Das ist schon im Januar 2025 passiert [^5]." },
+		{ q: "Sind die Walhaie in La Paz ausgewachsen?", a: "Nein. In der Bucht von La Paz wurden nur Jungtiere gefunden, meist kleine, und sie kehren Jahr für Jahr zurück [^3]." },
+	],
+}

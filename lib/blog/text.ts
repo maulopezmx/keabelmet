@@ -1,9 +1,9 @@
 import { plainText } from "./index"
-import type { BlogLocale, BlogPost } from "./types"
+import type { BlogPost } from "./types"
 
 const SITE = "https://www.keabelmet.com"
 
-export function blogPostUrl(post: BlogPost, lang: BlogLocale): string {
+export function blogPostUrl(post: BlogPost, lang: "es" | "en"): string {
 	return lang === "es" ? `${SITE}/blog/${post.es.slug}` : `${SITE}/en/blog/${post.en.slug}`
 }
 
@@ -11,7 +11,7 @@ export function blogPostUrl(post: BlogPost, lang: BlogLocale): string {
  * Artículo completo en texto plano para ingestión por LLMs (llms-full.txt).
  * Las citas [^n] se conservan como [n] para que el lector pueda ubicar la fuente.
  */
-export function blogPostToText(post: BlogPost, lang: BlogLocale): string[] {
+export function blogPostToText(post: BlogPost, lang: "es" | "en"): string[] {
 	const c = post[lang]
 	const txt = (s: string) => plainText(s.replace(/\[\^(\d+)\]/g, " [$1]"))
 	const out: string[] = []

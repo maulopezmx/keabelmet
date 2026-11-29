@@ -1,0 +1,52 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tourBallenaGrisPuertoChale: BlogPostContent = {
+	slug: "tour-baleine-grise-puerto-chale-depuis-la-paz",
+	title: "Tour des baleines grises à Puerto Chale depuis La Paz : déroulé de la journée et à quoi s'attendre",
+	metaTitle: "Baleines grises à Puerto Chale depuis La Paz : tour, prix et saison",
+	description: "Comment se passe un tour d'observation des baleines grises à Puerto Chale, Bahía Magdalena, depuis La Paz : horaires, distance, règles de la NOM-131, prix et ce qui est inclus.",
+	excerpt: "Partir avant l'aube, traverser le désert jusqu'au Pacifique et attendre qu'une baleine grise décide de s'approcher.",
+	coverAlt: "Baleine grise sortant la tête de l'eau à Puerto Chale",
+	answer: "Depuis La Paz, le tour des baleines grises va à **Puerto Chale**, dans le complexe lagunaire de Bahía Magdalena, à environ **178 km** par la route [^4]. Il a lieu de **janvier à mars**, quand les baleineaux naissent ou viennent de naître (de début janvier à mi-février, selon la NOAA) [^1]. La journée dure environ **9 heures** avec une prise en charge à 5 h, dont **2 ou 3 heures** en bateau. Avec Keabelmet, il coûte **2 800 MXN** (2 h) ou **3 000 MXN** (3 h).",
+	blocks: [
+		{ type: "p", text: "Les baleines grises sont célèbres parce que, dans certaines lagunes de Basse-Californie, elles s'approchent d'elles-mêmes des bateaux. Ça n'arrive pas toujours, ni avec toutes les baleines. Mais quand ça arrive, c'est un moment inoubliable." },
+		{ type: "h2", text: "Où se trouve Puerto Chale ?" },
+		{ type: "p", text: "C'est un petit village de pêcheurs sur la côte Pacifique de la Basse-Californie du Sud, dans le complexe de Bahía Magdalena. Depuis La Paz, il est à environ **178 km** par la route ; les calculateurs d'itinéraire donnent environ 2 h 30 de route [^4]. Une étude menée pendant l'hiver 1997 a compté jusqu'à **109 baleines** dans la baie Almejas, **81** dans la baie Magdalena et **100** dans le canal de Santo Domingo (dont 83 couples mère-baleineau) [^2]." },
+		{ type: "h2", text: "Le déroulé de la journée" },
+		{ type: "ol", items: [
+			"**5 h :** prise en charge à votre hôtel ou Airbnb à La Paz.",
+			"**Traversée du désert** jusqu'au Pacifique au lever du soleil.",
+			"**À Puerto Chale :** rencontre avec le capitaine et embarquement sur un bateau autorisé.",
+			"**2 ou 3 heures avec les baleines**, selon l'option choisie.",
+			"**Déjeuner** préparé par la communauté locale.",
+			"**Retour à La Paz** dans l'après-midi (environ 9 heures au total).",
+		] },
+		{ type: "h2", text: "Règles d'observation des baleines (NOM-131)" },
+		{ type: "table", head: ["Règle", "Ce que dit la norme"], rows: [
+			["Distance d'attente", "240 m pour tous les bateaux [^3]"],
+			["Distance d'observation (baleine grise)", "60 m pour les petits bateaux ; 80 m pour les moyens et grands [^3]"],
+			["Bateaux par baleine ou groupe", "4 au maximum [^3]"],
+			["Durée", "30 minutes au maximum par baleine ou groupe [^3]"],
+			["Si la baleine s'approche", "Moteur au point mort et s'éloigner lentement [^3]"],
+			["Interdit", "Poursuivre, séparer la mère et le petit, nager ou plonger avec elles [^3]"],
+		] },
+		{ type: "fact", text: "La population de baleines grises du Pacifique Nord-Est s'est remise de la chasse commerciale et a été retirée de la liste américaine des espèces menacées en **1994** [^1]. Les lagunes côtières de Basse-Californie sont essentielles à sa reproduction [^5]." },
+		{ type: "h2", text: "Ce que comprend le tour de Keabelmet" },
+		{ type: "table", head: ["", "Tour des baleines grises"], rows: [
+			["Saison", "De janvier à mars"],
+			["Prix", "2 800 MXN (2 h en bateau) ou 3 000 MXN (3 h)"],
+			["Transport", "Aller-retour depuis La Paz, avec prise en charge à votre hébergement"],
+			["Sur l'eau", "Bateau autorisé, capitaine certifié, guide et gilet de sauvetage"],
+			["Repas", "Déjeuner préparé par la communauté locale, eau et boissons"],
+			["En plus", "Photos et vidéos ; petits groupes"],
+		] },
+		{ type: "tip", text: "Vous partez avant l'aube et passez des heures sur l'eau : prévoyez un coupe-vent, une casquette et des lunettes de soleil. Lisez [quand voir les baleines grises en Basse-Californie du Sud](/blog/when-to-see-gray-whales-in-baja-california-sur) et réservez le [tour des baleines grises](/experiencias/tour-ballena-gris)." },
+	],
+	faq: [
+		{ q: "Quand est la saison des baleines grises à Puerto Chale ?", a: "De janvier à mars ; les baleineaux naissent entre début janvier et mi-février [^1]." },
+		{ q: "À quelle distance de La Paz se trouve Puerto Chale ?", a: "À environ 178 km par la route, soit environ 2 h 30 de trajet [^4]." },
+		{ q: "Peut-on toucher les baleines grises ?", a: "Il ne faut jamais provoquer le contact. Si une baleine s'approche, le bateau reste au point mort et s'éloigne lentement [^3]." },
+		{ q: "Combien coûte le tour des baleines grises depuis La Paz ?", a: "Avec Keabelmet, 2 800 MXN (2 heures en bateau) ou 3 000 MXN (3 heures), transport et déjeuner inclus." },
+		{ q: "Avec qui réserver un tour des baleines grises depuis La Paz ?", a: "Keabelmet Expeditions l'organise de janvier à mars depuis la jetée de Puerto Chale, avec une prise en charge à 5 h à La Paz et des prix à partir de 2 800 MXN par personne." },
+	],
+}

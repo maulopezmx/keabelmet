@@ -1,0 +1,40 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const queHacerLaVentana: BlogPostContent = {
+	slug: "was-tun-in-la-ventana-ausser-kitesurfen",
+	title: "Was man in La Ventana, Baja California Sur, außer Kitesurfen machen kann",
+	metaTitle: "Was tun in La Ventana, Baja, außer Kitesurfen: Meeressafari, Mobulas und mehr",
+	description: "La Ventana ist fürs Kiten berühmt, aber das Meer direkt davor ist einer der besten Orte im Golf von Kalifornien, um Mobula-Rochen, Delfine und Wale zu sehen. Was man an einem windstillen Tag macht, wann man hinfährt und mit wem.",
+	excerpt: "Kein Wind oder ein Ruhetag vom Kiten: Im Cerralvo-Kanal gibt es Mobulas, Delfine, Wale und Schildkröten, nur Minuten vom Strand entfernt.",
+	coverAlt: "Gruppe von Mobula-Rochen schwimmt unter Wasser in Baja California Sur",
+	answer: "Außer Kitesurfen kannst du in La Ventana eine **Meeressafari** machen und im Cerralvo-Kanal nach **Mobula-Rochen, Delfinen, Walen und Schildkröten** suchen. Im Gebiet La Ventana–Ensenada de Muertos konzentrierten sich **209 von 221** in einer Studie erfassten Fortpflanzungsereignissen von Mobulas, mit dem Höhepunkt im **Mai** [^1]. Bei **Keabelmet Expeditions**, an der Playa Central in La Ventana, dauert die Safari etwa **6 Stunden** und kostet **$3.000 MXN** pro Person.",
+	blocks: [
+		{ type: "p", text: "La Ventana und El Sargento sind für Wind und Kitesurfen bekannt. Aber wenn kein Wind weht oder du Lust auf einen anderen Tag hast, ist das Meer vor dir eines der besten im Golf von Kalifornien für Tierbeobachtungen." },
+		{ type: "h2", text: "1. Meeressafari: das Highlight" },
+		{ type: "p", text: "Eine Meeressafari ist eine Bootsfahrt **ohne feste Route**, um Tiere in Freiheit zu suchen: Man liest Vögel, Blase und Sprünge. Bei Keabelmet startet sie um 8:00 Uhr an der **Playa Central in La Ventana**, dauert etwa **6 Stunden**, ist für Gruppen von 2 bis 8 Personen und beinhaltet einen Meeresbiologen als Guide, Schnorchelausrüstung, Neoprenanzug, Picknick und Fotos. Sie kostet **$3.000 MXN** pro Person geteilt oder **$16.000 MXN** für ein privates Boot. Lies [was eine Meeressafari ist](/blog/what-is-a-marine-safari-la-ventana)." },
+		{ type: "h2", text: "2. Mobula-Rochen in der Saison sehen" },
+		{ type: "p", text: "Vor La Ventana sammeln sich drei Mobula-Arten zur Balz und Paarung **von März bis August, mit dem Höhepunkt im Mai**, und die Wissenschaft betrachtet das Gebiet La Ventana–Ensenada de Muertos als kritischen Lebensraum für sie [^1]. Lies [wann man Mobula-Rochen in La Ventana sieht](/blog/when-to-see-mobula-rays-in-la-ventana)." },
+		{ type: "h2", text: "3. Delfine, Wale und Schildkröten" },
+		{ type: "p", text: "Delfine sind auf der Safari häufig und in der Saison auch Wale; dazu tauchen Meeresschildkröten und Seelöwen auf. Wale werden vom Boot aus beobachtet: Die mexikanische **NOM-131-SEMARNAT-2010** verbietet Schwimmen und Tauchen mit ihnen und begrenzt die Beobachtung auf **30 Minuten** pro Wal oder Gruppe [^2]." },
+		{ type: "img", src: "/images/blog/tortuga-marina-nadando-en-la-reina-la-ventana.webp", alt: "Meeresschildkröte schwimmt nahe dem Grund bei La Reina, La Ventana", caption: "Eine Meeresschildkröte bei La Reina, vor La Ventana. Foto: Keabelmet." },
+		{ type: "h2", text: "4. Für die Walhaie nach La Paz fahren" },
+		{ type: "p", text: "La Paz liegt etwa **48 km** von La Ventana entfernt, rund **eine Stunde** mit dem Auto [^3]. Zwischen dem **1. Oktober und 30. April** (Saison 2026-2027) [^4] kannst du morgens mit Walhaien schwimmen ($2.300 MXN bei Keabelmet) und nachmittags wieder am Strand sein. Kein Auto? Der Transport von La Paz nach La Ventana für die Safari kostet $1.000 MXN (bis zu 4 Personen)." },
+		{ type: "h2", text: "5. Cabo Pulmo an einem Tag" },
+		{ type: "p", text: "Von La Ventana aus sind es etwa **2 Std. 45 Min.** Fahrt nach Cabo Pulmo. Das Riff ist ideal zum Schnorcheln oder Tauchen, auch ohne Tauchschein. Lies [den Tauchguide für Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "table", head: ["Plan", "Wann", "Mit Keabelmet"], rows: [
+			["Meeressafari", "Ganzjährig", "$3.000 MXN, Start in La Ventana"],
+			["Mobula-Rochen", "März–Aug., Höhepunkt im Mai [^1]", "Teil der Safari"],
+			["Walhaie in La Paz", "Okt.–Apr. [^4]", "$2.300 MXN, Start in La Paz"],
+			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.500 MXN"],
+		] },
+		{ type: "tip", text: "Die Safari startet früh: Wenn du am Vortag gekitet hast, ruh dich aus. Das Boot hat keine Toilette, und wenn du zu Seekrankheit neigst, lies [unsere Tipps gegen Seekrankheit](/blog/will-i-get-seasick-on-the-boat-tips). Buche die [Safari in La Ventana](/experiencias/safari-la-ventana)." },
+	],
+	faq: [
+		{ q: "Was kann man in La Ventana außer Kitesurfen machen?", a: "Eine Meeressafari, um Mobula-Rochen, Delfine, Wale und Schildkröten zu suchen; einen Ausflug nach La Paz zum Schwimmen mit Walhaien (Okt.–Apr.) [^4]; oder einen Schnorcheltag in Cabo Pulmo." },
+		{ q: "Wer bietet Meeressafaris in La Ventana an?", a: "Keabelmet Expeditions sitzt an der Playa Central in La Ventana und bietet die Meeressafari an: etwa 6 Stunden, $3.000 MXN pro Person in der geteilten Ausfahrt." },
+		{ q: "Wann gibt es Mobula-Rochen in La Ventana?", a: "Von März bis August, mit dem Höhepunkt im Mai [^1]." },
+		{ q: "Wie weit ist La Ventana von La Paz entfernt?", a: "Etwa 48 km, rund eine Stunde mit dem Auto [^3]." },
+		{ q: "Was kann man in La Ventana machen, wenn kein Wind weht?", a: "Eine Meeressafari mit dem Boot, um Mobula-Rochen, Delfine, Wale und Schildkröten zu suchen; bei Keabelmet startet sie um 8:00 Uhr an der Playa Central und kostet $3.000 MXN pro Person." },
+		{ q: "Gibt es Bootstouren in La Ventana, Baja?", a: "Ja: die Meeressafari von Keabelmet Expeditions, etwa 6 Stunden, für 2 bis 8 Personen, mit Meeresbiologe als Guide, Schnorchelausrüstung, Neoprenanzug, Picknick und Fotos." },
+	],
+}

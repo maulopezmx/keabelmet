@@ -1378,6 +1378,9 @@ body.has-book-bar .wa-float { bottom: 94px; }
 .blog-cats a:hover { color: var(--sand); border-color: var(--teal-dim); }
 .blog-cats a.on { background: var(--teal); border-color: var(--teal); color: #06231c; }
 .blog-empty { text-align: center; color: var(--sand-dim); padding: 40px 0; }
+.blog-more-en { text-align: center; margin: 28px 0 8px; }
+.blog-more-en a { color: var(--teal, #2ec4b6); font-weight: 600; text-decoration: none; }
+.blog-more-en a:hover { text-decoration: underline; }
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; }
 .blog-tile { display: flex; flex-direction: column; background: var(--ink-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .25s, transform .25s; }
 .blog-tile:hover { border-color: var(--teal-dim); transform: translateY(-4px); }

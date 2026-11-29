@@ -1,0 +1,41 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tiburonBallenaTemporada: BlogPostContent = {
+	slug: "quando-nuotare-con-lo-squalo-balena-a-la-paz",
+	title: "Quando nuotare con lo squalo balena a La Paz: stagione, mesi e cosa dice la scienza",
+	metaTitle: "Stagione dello squalo balena a La Paz, Messico: quando andare (2026-2027)",
+	description: "La stagione ufficiale per nuotare con lo squalo balena a La Paz va dal 1° ottobre al 30 aprile. Perché arrivano, quanti sono e cosa rende un anno migliore di un altro, con il supporto di studi scientifici.",
+	excerpt: "Da ottobre ad aprile è la finestra ufficiale, ma la scienza mostra che la temperatura dell'acqua ed eventi come El Niño decidono quanti squali arrivano ogni anno.",
+	coverAlt: "Vista dal drone di uno squalo balena che nuota nella baia di La Paz",
+	answer: "La stagione ufficiale per nuotare con lo squalo balena a La Paz va dal **1° ottobre al 30 aprile** (stagione 2026-2027) [^4]. I giovani si radunano ogni anno nella baia tra ottobre e maggio, e il loro numero cambia da un anno all'altro con la temperatura dell'acqua, la produttività dell'oceano ed eventi come El Niño e La Niña [^1].",
+	blocks: [
+		{ type: "p", text: "Se stai organizzando un viaggio in Baja California Sur sognando di nuotare accanto al pesce più grande del pianeta, la domanda chiave è **quando**. La buona notizia: La Paz è uno dei pochi posti al mondo dove gli squali balena tornano anno dopo anno, a pochi minuti dal malecón." },
+		{ type: "h2", text: "La stagione ufficiale: da ottobre ad aprile" },
+		{ type: "p", text: "Il nuoto con lo squalo balena nella baia di La Paz è regolato dall'agenzia ambientale messicana (Semarnat), che ogni anno pubblica un avviso con le date della stagione. Per il 2026-2027 la stagione va dal **1° ottobre 2026 al 30 aprile 2027** [^4]. Fuori da queste date l'attività non è permessa, anche se c'è uno squalo nei paraggi." },
+		{ type: "p", text: "La scienza conferma questo calendario: uno studio di foto-identificazione di 15 anni ha rilevato che i giovani squali balena si radunano **ogni anno tra ottobre e maggio** nella baia di La Paz [^1]." },
+		{ type: "img", src: "/images/blog/tiburon-ballena-nadando-vista-aerea-baja-california-sur.webp", alt: "Vista aerea di uno squalo balena che nuota vicino alla superficie", caption: "Uno squalo balena nuota vicino alla superficie in Baja California Sur. Foto: Keabelmet." },
+		{ type: "h2", text: "Quanti squali balena ci sono a La Paz?" },
+		{ type: "p", text: "Più di quanto pensi. Tra ottobre 2015 e marzo 2018 i ricercatori hanno registrato **da 73 a 129 squali diversi a stagione**, 1.662 avvistamenti individuali in totale, per lo più di maschi [^2]. Ogni squalo balena ha un disegno di macchie unico, come un'impronta digitale, ed è così che gli scienziati li distinguono." },
+		{ type: "fact", text: "Nella baia di La Paz sono stati trovati solo **giovani**, per lo più piccoli. E non sono di passaggio: molti tornano nella baia anno dopo anno, ciò che gli scienziati chiamano fedeltà al sito [^3]." },
+		{ type: "h2", text: "Perché alcuni anni sono migliori di altri?" },
+		{ type: "p", text: "Ecco la parte interessante. Uno studio pubblicato nel 2026 ha analizzato 15 anni di dati e ha scoperto che l'abbondanza di squali balena a La Paz dipende soprattutto dalla **temperatura dell'acqua**, dalla **clorofilla** (un indicatore di quanto cibo c'è) e dall'**Indice Oceanico del Niño** [^1]. L'acqua più calda favorisce la loro presenza, e sia El Niño sia La Niña disturbano le aggregazioni [^1]." },
+		{ type: "p", text: "Per questo alcune stagioni sono spettacolari e altre più tranquille. A gennaio 2025, per esempio, il monitoraggio ufficiale ha contato pochissimi squali e la Semarnat ha sospeso temporaneamente il nuoto [^5]. Per la stagione 2026-2027 l'avviso ufficiale richiede **almeno sei squali** nella zona autorizzata; con cinque o meno, le barche non escono [^4]." },
+		{ type: "tip", text: "Se il tuo viaggio è flessibile, prenota il nuoto con lo squalo balena all'inizio del soggiorno. Così, se un giorno le condizioni non sono giuste, avrai ancora margine per riprovare." },
+		{ type: "h2", text: "Qual è l'orario di partenza migliore?" },
+		{ type: "p", text: "Da Keabelmet facciamo tre partenze durante la stagione: 8:00, 11:00 e 13:00. L'uscita delle 8:00 è la più lunga (circa 3 ore) perché siamo i primi a cercare gli squali; le altre durano circa 2 ore e di solito li trovano già localizzati. Nessun orario è migliore di un altro, ognuno ha un'atmosfera diversa. Se puoi, ti consigliamo la mattina." },
+		{ type: "table", head: ["Mese", "Si può nuotare?", "Note"], rows: [
+			["Maggio – settembre", "No", "Fuori dalla stagione ufficiale"],
+			["Ottobre – novembre", "Sì", "Inizio stagione; dipende da quanti squali arrivano"],
+			["Dicembre – febbraio", "Sì", "Il cuore della stagione"],
+			["Marzo – aprile", "Sì", "Fine della stagione ufficiale (chiude il 30 aprile)"],
+		] },
+		{ type: "h2", text: "In sintesi" },
+		{ type: "p", text: "Vieni tra **ottobre e aprile**, prenota con un operatore autorizzato e tieni presente che sono animali selvatici: è la natura a decidere quanti ce ne saranno. Per conoscere le regole dell'incontro, leggi [come nuotare con lo squalo balena in modo responsabile](/blog/whale-shark-swimming-rules-in-la-paz)." },
+	],
+	faq: [
+		{ q: "Qual è il mese migliore per vedere lo squalo balena a La Paz?", a: "La stagione ufficiale va da ottobre ad aprile, e i giovani si radunano nella baia tra ottobre e maggio [^1]. Nessun mese è garantito: il numero di squali cambia ogni anno con la temperatura dell'acqua ed eventi come El Niño [^1]." },
+		{ q: "Si può nuotare con lo squalo balena d'estate?", a: "No. Fuori dalla stagione ufficiale (1° ottobre – 30 aprile) l'attività non è permessa nella baia di La Paz [^4]." },
+		{ q: "Cosa succede se non ci sono abbastanza squali?", a: "Le autorità sospendono le uscite. Per il 2026-2027 servono almeno sei squali nella zona autorizzata [^4]. È già successo a gennaio 2025 [^5]." },
+		{ q: "Gli squali balena di La Paz sono adulti?", a: "No. Nella baia di La Paz sono stati trovati solo giovani, per lo più piccoli, che tornano anno dopo anno [^3]." },
+	],
+}

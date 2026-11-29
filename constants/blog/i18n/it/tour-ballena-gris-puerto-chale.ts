@@ -1,0 +1,52 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tourBallenaGrisPuertoChale: BlogPostContent = {
+	slug: "tour-balena-grigia-puerto-chale-da-la-paz",
+	title: "Tour delle balene grigie a Puerto Chale da La Paz: com'è la giornata e cosa aspettarsi",
+	metaTitle: "Balene grigie a Puerto Chale da La Paz: tour, prezzo e stagione",
+	description: "Com'è un tour di avvistamento delle balene grigie a Puerto Chale, Bahía Magdalena, da La Paz: orari, distanza, regole della NOM-131, prezzo e cosa include.",
+	excerpt: "Partire prima dell'alba, attraversare il deserto fino al Pacifico e aspettare che una balena grigia decida di avvicinarsi.",
+	coverAlt: "Balena grigia che alza la testa fuori dall'acqua a Puerto Chale",
+	answer: "Da La Paz il tour delle balene grigie va a **Puerto Chale**, nel complesso lagunare di Bahía Magdalena, a circa **178 km** su strada [^4]. Si svolge **da gennaio a marzo**, quando i piccoli nascono o sono appena nati (da inizio gennaio a metà febbraio, secondo la NOAA) [^1]. La giornata dura circa **9 ore** con ritiro alle 5:00, e si passano **2 o 3 ore** in barca. Con Keabelmet costa **$2.800 MXN** (2 h) o **$3.000 MXN** (3 h).",
+	blocks: [
+		{ type: "p", text: "Le balene grigie sono famose perché, in alcune lagune della Baja California, si avvicinano alle barche di loro iniziativa. Non succede sempre, né con tutte le balene. Ma quando succede, è un momento che non si dimentica." },
+		{ type: "h2", text: "Dove si trova Puerto Chale?" },
+		{ type: "p", text: "È un piccolo villaggio di pescatori sulla costa del Pacifico della Baja California Sur, nel complesso di Bahía Magdalena. Da La Paz si trova a circa **178 km** su strada; i calcolatori di percorso stimano circa 2 ore e mezza di guida [^4]. Uno studio dell'inverno 1997 ha contato fino a **109 balene** nella baia Almejas, **81** nella baia Magdalena e **100** nel canale di Santo Domingo (83 delle quali coppie madre-piccolo) [^2]." },
+		{ type: "h2", text: "Com'è la giornata" },
+		{ type: "ol", items: [
+			"**5:00:** ritiro nel tuo hotel o Airbnb a La Paz.",
+			"**Attraversata del deserto** fino al Pacifico all'alba.",
+			"**A Puerto Chale:** incontro con il capitano e imbarco su una barca autorizzata.",
+			"**2 o 3 ore con le balene**, secondo l'opzione scelta.",
+			"**Pranzo** preparato dalla comunità locale.",
+			"**Rientro a La Paz** nel pomeriggio (circa 9 ore in tutto).",
+		] },
+		{ type: "h2", text: "Regole per l'avvistamento delle balene (NOM-131)" },
+		{ type: "table", head: ["Regola", "Cosa dice la norma"], rows: [
+			["Distanza di attesa", "240 m per tutte le barche [^3]"],
+			["Distanza di osservazione (balena grigia)", "60 m per le barche piccole; 80 m per quelle medie e grandi [^3]"],
+			["Barche per balena o gruppo", "Massimo 4 [^3]"],
+			["Tempo", "Massimo 30 minuti per balena o gruppo [^3]"],
+			["Se la balena si avvicina", "Motore in folle e allontanarsi lentamente [^3]"],
+			["Vietato", "Inseguirle, separare madre e piccolo, nuotare o immergersi con loro [^3]"],
+		] },
+		{ type: "fact", text: "La popolazione di balena grigia del Pacifico nord-orientale si è ripresa dalla caccia commerciale ed è stata tolta dalla lista statunitense delle specie in pericolo nel **1994** [^1]. Le lagune costiere della Baja California sono fondamentali per la sua riproduzione [^5]." },
+		{ type: "h2", text: "Cosa include il tour di Keabelmet" },
+		{ type: "table", head: ["", "Tour delle balene grigie"], rows: [
+			["Stagione", "Da gennaio a marzo"],
+			["Prezzo", "$2.800 MXN (2 h in barca) o $3.000 MXN (3 h)"],
+			["Trasporto", "Andata e ritorno da La Paz, con ritiro nel tuo alloggio"],
+			["In acqua", "Barca autorizzata, capitano certificato, guida e giubbotto di salvataggio"],
+			["Cibo", "Pranzo preparato dalla comunità locale, acqua e bevande"],
+			["Extra", "Foto e video; piccoli gruppi"],
+		] },
+		{ type: "tip", text: "Si parte prima dell'alba e si passano ore in acqua: porta una giacca antivento, un cappellino e gli occhiali da sole. Leggi [quando vedere le balene grigie in Baja California Sur](/blog/when-to-see-gray-whales-in-baja-california-sur) e prenota il [tour delle balene grigie](/experiencias/tour-ballena-gris)." },
+	],
+	faq: [
+		{ q: "Quando è la stagione delle balene grigie a Puerto Chale?", a: "Da gennaio a marzo; i piccoli nascono tra inizio gennaio e metà febbraio [^1]." },
+		{ q: "Quanto dista Puerto Chale da La Paz?", a: "Circa 178 km su strada, più o meno 2 ore e mezza di guida [^4]." },
+		{ q: "Si possono toccare le balene grigie?", a: "Il contatto non va mai provocato. Se una balena si avvicina, la barca resta in folle e si allontana lentamente [^3]." },
+		{ q: "Quanto costa il tour delle balene grigie da La Paz?", a: "Con Keabelmet, $2.800 MXN (2 ore in barca) o $3.000 MXN (3 ore), con trasporto e pranzo inclusi." },
+		{ q: "Con chi prenotare un tour delle balene grigie da La Paz?", a: "Keabelmet Expeditions lo organizza da gennaio a marzo dal molo di Puerto Chale, con ritiro alle 5:00 a La Paz e prezzi da $2.800 MXN a persona." },
+	],
+}

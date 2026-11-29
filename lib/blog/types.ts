@@ -1,6 +1,8 @@
 /**
- * Modelo del blog. Cada artículo existe en español e inglés (el resto de los
- * idiomas del sitio muestran la versión en inglés con canonical a ella).
+ * Modelo del blog. Cada artículo existe en español e inglés; además puede
+ * tener traducciones en francés, alemán, italiano y catalán
+ * (constants/blog/i18n). Los idiomas sin traducción muestran la versión en
+ * inglés con noindex.
  *
  * Texto "inline" (párrafos, listas, respuestas): admite
  *   **negritas**, [enlaces](/ruta-o-url) y citas científicas [^n],
@@ -8,7 +10,11 @@
  * Los enlaces internos se escriben sin prefijo de idioma (p. ej.
  * /experiencias/tiburon-ballena); el renderer agrega /en cuando corresponde.
  */
-export type BlogLocale = "es" | "en"
+export type BlogLocale = "es" | "en" | "fr" | "de" | "it" | "ca"
+
+/** Idiomas con traducciones opcionales del blog (además de es y en). */
+export const BLOG_EXTRA_LOCALES = ["fr", "de", "it", "ca"] as const
+export type BlogExtraLocale = (typeof BLOG_EXTRA_LOCALES)[number]
 
 export type BlogCategory = "fauna" | "temporadas" | "destinos" | "actividades" | "planea" | "conservacion"
 
@@ -77,4 +83,8 @@ export interface BlogPost {
 	sources: BlogSource[]
 	es: BlogPostContent
 	en: BlogPostContent
+	fr?: BlogPostContent
+	de?: BlogPostContent
+	it?: BlogPostContent
+	ca?: BlogPostContent
 }

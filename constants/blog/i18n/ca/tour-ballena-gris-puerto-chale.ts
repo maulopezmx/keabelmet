@@ -1,0 +1,52 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tourBallenaGrisPuertoChale: BlogPostContent = {
+	slug: "tour-balena-grisa-puerto-chale-des-de-la-paz",
+	title: "Tour de balena grisa a Puerto Chale des de La Paz: com és el dia i què esperar",
+	metaTitle: "Balena grisa a Puerto Chale des de La Paz: tour, preu i temporada",
+	description: "Com és un tour d'observació de balena grisa a Puerto Chale, Bahía Magdalena, des de La Paz: horaris, distància, regles de la NOM-131, preu i què inclou.",
+	excerpt: "Sortir abans de l'alba, travessar el desert fins al Pacífic i esperar que una balena grisa decideixi acostar-se.",
+	coverAlt: "Balena grisa traient el cap de l'aigua a Puerto Chale",
+	answer: "Des de La Paz, el tour de balena grisa va a **Puerto Chale**, al complex lagunar de Bahía Magdalena, a uns **178 km** per carretera [^4]. Es fa **de gener a març**, quan les cries neixen o són acabades de néixer (de principis de gener a mitjan febrer, segons la NOAA) [^1]. El dia dura unes **9 hores** amb recollida a les 5:00, i es passen **2 o 3 hores** a la llanxa. Amb Keabelmet costa **$2.800 MXN** (2 h) o **$3.000 MXN** (3 h).",
+	blocks: [
+		{ type: "p", text: "Les balenes grises són famoses perquè, en algunes llacunes de Baixa Califòrnia, s'acosten soles a les llanxes. No passa sempre, ni amb totes les balenes. Però quan passa, és un moment que no s'oblida mai." },
+		{ type: "h2", text: "On és Puerto Chale?" },
+		{ type: "p", text: "És un petit poble de pescadors a la costa del Pacífic de Baixa Califòrnia Sud, dins del complex de Bahía Magdalena. Des de La Paz hi ha uns **178 km** per carretera; els planificadors de rutes calculen unes 2,5 hores de cotxe [^4]. Un estudi de l'hivern de 1997 va comptar fins a **109 balenes** a la badia Almejas, **81** a la badia Magdalena i **100** al canal de Santo Domingo (83 d'elles, parelles de mare i cria) [^2]." },
+		{ type: "h2", text: "Com és el dia" },
+		{ type: "ol", items: [
+			"**5:00:** recollida al teu hotel o Airbnb de La Paz.",
+			"**Travessia del desert** fins al Pacífic mentre surt el sol.",
+			"**A Puerto Chale:** coneixes el capità i embarques en una llanxa autoritzada.",
+			"**2 o 3 hores amb les balenes**, segons l'opció que triïs.",
+			"**Dinar** preparat per la comunitat local.",
+			"**Tornada a La Paz** a la tarda (unes 9 hores en total).",
+		] },
+		{ type: "h2", text: "Regles d'observació de balenes (NOM-131)" },
+		{ type: "table", head: ["Regla", "Què diu la norma"], rows: [
+			["Distància d'espera", "240 m per a totes les embarcacions [^3]"],
+			["Distància d'observació (balena grisa)", "60 m per a embarcacions petites; 80 m per a les mitjanes i grans [^3]"],
+			["Embarcacions per balena o grup", "Màxim 4 [^3]"],
+			["Temps", "Màxim 30 minuts per balena o grup [^3]"],
+			["Si la balena s'acosta", "Motor en punt mort i allunyar-se a poc a poc [^3]"],
+			["Prohibit", "Perseguir-les, separar la mare i la cria, nedar o bussejar amb elles [^3]"],
+		] },
+		{ type: "fact", text: "La població de balena grisa del Pacífic nord-oriental es va recuperar de la caça comercial i es va treure de la llista d'espècies amenaçades dels Estats Units el **1994** [^1]. Les llacunes costaneres de Baixa Califòrnia són clau per a la seva reproducció [^5]." },
+		{ type: "h2", text: "Què inclou el tour de Keabelmet" },
+		{ type: "table", head: ["", "Tour de balena grisa"], rows: [
+			["Temporada", "De gener a març"],
+			["Preu", "$2.800 MXN (2 h a la llanxa) o $3.000 MXN (3 h)"],
+			["Transport", "Anada i tornada des de La Paz, amb recollida al teu allotjament"],
+			["A l'aigua", "Llanxa autoritzada, capità certificat, guia i armilla salvavides"],
+			["Menjar", "Dinar preparat per la comunitat local, aigua i begudes"],
+			["Extres", "Fotos i vídeos; grups petits"],
+		] },
+		{ type: "tip", text: "Surts abans de l'alba i passes hores a l'aigua: porta un tallavents, una gorra i ulleres de sol. Llegeix [quan veure balenes grises a Baixa Califòrnia Sud](/blog/when-to-see-gray-whales-in-baja-california-sur) i reserva el [tour de balena grisa](/experiencias/tour-ballena-gris)." },
+	],
+	faq: [
+		{ q: "Quan és la temporada de balena grisa a Puerto Chale?", a: "De gener a març; les cries neixen entre principis de gener i mitjan febrer [^1]." },
+		{ q: "A quina distància de La Paz és Puerto Chale?", a: "A uns 178 km per carretera, unes 2,5 hores de cotxe [^4]." },
+		{ q: "Es poden tocar les balenes grises?", a: "No s'ha de provocar mai el contacte. Si una balena s'acosta, la llanxa es queda en punt mort i s'allunya a poc a poc [^3]." },
+		{ q: "Quant costa el tour de balena grisa des de La Paz?", a: "Amb Keabelmet, $2.800 MXN (2 hores a la llanxa) o $3.000 MXN (3 hores), amb transport i dinar inclosos." },
+		{ q: "Amb qui reservar un tour de balena grisa des de La Paz?", a: "Keabelmet Expeditions el fa de gener a març des del moll de Puerto Chale, amb recollida a les 5:00 a La Paz i preus des de $2.800 MXN per persona." },
+	],
+}

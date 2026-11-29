@@ -28,7 +28,7 @@ export default function BlogAnimation({ name, lang }: { name: BlogAnimationName;
 }
 
 function Surgencia({ lang }: { lang: BlogLocale }) {
-	const t = labels.surgencia[lang]
+	const t = labels.surgencia[lang === "es" ? "es" : "en"]
 	const surface = [0, 1, 2, 3, 4, 5]
 	const rising = [0, 1, 2, 3, 4, 5, 6, 7]
 	const plankton = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -83,7 +83,7 @@ function Surgencia({ lang }: { lang: BlogLocale }) {
 }
 
 function Bola({ lang }: { lang: BlogLocale }) {
-	const t = labels.bola[lang]
+	const t = labels.bola[lang === "es" ? "es" : "en"]
 	// Posiciones de las sardinas dentro de un círculo (determinísticas).
 	const fish: { x: number; y: number; top: boolean }[] = []
 	for (let r = 0; r < 4; r++) {
@@ -123,7 +123,7 @@ function Bola({ lang }: { lang: BlogLocale }) {
 }
 
 function Cadena({ lang }: { lang: BlogLocale }) {
-	const t = labels.cadena[lang]
+	const t = labels.cadena[lang === "es" ? "es" : "en"]
 	const xs = [64, 192, 320, 448, 576]
 	const colors = ["#f2c14e", "#28c2a0", "#7fc8e8", "#d9e6ea", "#ff6b4a"]
 	return (
