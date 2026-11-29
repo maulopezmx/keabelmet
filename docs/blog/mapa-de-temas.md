@@ -218,7 +218,7 @@ Un artículo por aeropuerto (o ciudad, cuando tiene varios) para quien busca "vu
 | ✅ | Ámsterdam | vuelos-amsterdam |
 | ✅ | Cancún → Baja California Sur | vuelos-cancun-baja-california-sur |
 | ✅ | Ciudad de México (AICM, AIFA, Toluca) | vuelos-ciudad-de-mexico |
-| ⏳ | Versiones en alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona) | siguiente fase |
+| ✅ | Versiones en alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona) | constants/blog/i18n |
 | ⏳ | Canadá (Vancouver, Calgary, Toronto, Montreal) | pendiente |
 
 ## Lote 10 · Spring break y Semana Santa (2026-11-29)
@@ -233,3 +233,5 @@ Para quien viene a Los Cabos de fiesta en marzo–abril (universidades, escuelas
 | ✅ | Spring break en familia: planes por edad | spring-break-familias |
 | ✅ | Semana Santa y Pascua 2027 en La Paz | semana-santa-la-paz |
 | ⏳ | Actualizar fechas de Semana Santa y temporadas para 2028 | enero 2028 |
+
+**Lote 9 en idiomas (2026-11-29):** traducidos al idioma de cada ciudad los artículos de vuelos de Europa: alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona).
