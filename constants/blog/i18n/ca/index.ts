@@ -11,6 +11,7 @@ import { tiburonBallenaTemporada } from "./tiburon-ballena-temporada"
 import { tourBallenaGrisPuertoChale } from "./tour-ballena-gris-puerto-chale"
 import { tourEspirituSantoGuia } from "./tour-espiritu-santo-guia"
 import { tourTiburonBallenaLaPaz } from "./tour-tiburon-ballena-la-paz"
+import { vuelosBarcelona } from "./vuelos-barcelona"
 
 /** Generado con `npx tsx scripts/blog-i18n.mts index`. */
 export const ca: Record<string, BlogPostContent> = {
@@ -26,4 +27,5 @@ export const ca: Record<string, BlogPostContent> = {
 	"tour-ballena-gris-puerto-chale": tourBallenaGrisPuertoChale,
 	"tour-espiritu-santo-guia": tourEspirituSantoGuia,
 	"tour-tiburon-ballena-la-paz": tourTiburonBallenaLaPaz,
+	"vuelos-barcelona": vuelosBarcelona,
 }
