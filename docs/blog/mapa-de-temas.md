@@ -220,3 +220,16 @@ Un artículo por aeropuerto (o ciudad, cuando tiene varios) para quien busca "vu
 | ✅ | Ciudad de México (AICM, AIFA, Toluca) | vuelos-ciudad-de-mexico |
 | ⏳ | Versiones en alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona) | siguiente fase |
 | ⏳ | Canadá (Vancouver, Calgary, Toronto, Montreal) | pendiente |
+
+## Lote 10 · Spring break y Semana Santa (2026-11-29)
+
+Para quien viene a Los Cabos de fiesta en marzo–abril (universidades, escuelas, empresas, familias, amigos): mostrar que a 160 km está La Paz y que en esas fechas coinciden tiburón ballena (hasta el 30 de abril), ballena gris (enero–marzo), móbulas (marzo–agosto) y lobos marinos. Fuentes compartidas en `constants/blog/fuentes-temporada.ts`. Semana Santa 2027: 21 al 28 de marzo.
+
+| Estado | Pregunta | Artículo |
+|---|---|---|
+| ✅ | Qué hacer en Cabo en spring break además de la fiesta | spring-break-la-paz |
+| ✅ | Excursión de un día de Cabo San Lucas a La Paz (horarios) | cabo-a-la-paz-en-un-dia |
+| ✅ | Spring break en grupo: universidades, escuelas, empresas | spring-break-grupos |
+| ✅ | Spring break en familia: planes por edad | spring-break-familias |
+| ✅ | Semana Santa y Pascua 2027 en La Paz | semana-santa-la-paz |
+| ⏳ | Actualizar fechas de Semana Santa y temporadas para 2028 | enero 2028 |

@@ -130,6 +130,11 @@ import { vuelosParis } from "./posts/vuelos-paris"
 import { vuelosAmsterdam } from "./posts/vuelos-amsterdam"
 import { vuelosCancunBajaCaliforniaSur } from "./posts/vuelos-cancun-baja-california-sur"
 import { vuelosCiudadDeMexico } from "./posts/vuelos-ciudad-de-mexico"
+import { springBreakLaPaz } from "./posts/spring-break-la-paz"
+import { caboALaPazEnUnDia } from "./posts/cabo-a-la-paz-en-un-dia"
+import { springBreakGrupos } from "./posts/spring-break-grupos"
+import { springBreakFamilias } from "./posts/spring-break-familias"
+import { semanaSantaLaPaz } from "./posts/semana-santa-la-paz"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -266,6 +271,11 @@ const basePosts: BlogPost[] = [
 	vuelosAmsterdam,
 	vuelosCancunBajaCaliforniaSur,
 	vuelosCiudadDeMexico,
+	springBreakLaPaz,
+	caboALaPazEnUnDia,
+	springBreakGrupos,
+	springBreakFamilias,
+	semanaSantaLaPaz,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
