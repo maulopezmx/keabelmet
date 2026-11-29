@@ -219,7 +219,7 @@ Un artículo por aeropuerto (o ciudad, cuando tiene varios) para quien busca "vu
 | ✅ | Cancún → Baja California Sur | vuelos-cancun-baja-california-sur |
 | ✅ | Ciudad de México (AICM, AIFA, Toluca) | vuelos-ciudad-de-mexico |
 | ✅ | Versiones en alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona) | constants/blog/i18n |
-| ⏳ | Canadá (Vancouver, Calgary, Toronto, Montreal) | pendiente |
+| ✅ | Canadá: guía general (10 ciudades, horario por provincia) + Vancouver, Calgary y Edmonton, Toronto, Montreal y Ottawa; Montreal y la guía también en francés | vuelos-canada-los-cabos, vuelos-vancouver, vuelos-calgary, vuelos-toronto, vuelos-montreal |
 
 ## Lote 10 · Spring break y Semana Santa (2026-11-29)
 
