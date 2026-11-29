@@ -83,8 +83,8 @@ nav.links a:hover { opacity: 1; color: var(--teal); }
   transition: border-color .2s ease; white-space: nowrap;
 }
 .switcher-btn:hover, .switcher.open .switcher-btn { border-color: var(--teal); color: var(--teal); }
-.switcher-btn svg { width: 9px; height: 9px; transition: transform .2s ease; }
-.switcher.open .switcher-btn svg { transform: rotate(180deg); }
+.switcher-btn > svg { width: 9px; height: 9px; transition: transform .2s ease; }
+.switcher.open .switcher-btn > svg { transform: rotate(180deg); }
 .switcher-menu {
   position: absolute; top: calc(100% + 10px); right: 0; background: var(--ink-2);
   border: 1px solid var(--line); border-radius: 16px; padding: 8px; min-width: 210px;
