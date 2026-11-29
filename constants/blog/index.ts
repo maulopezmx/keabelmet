@@ -98,6 +98,38 @@ import { paquetesToursLaPaz } from "./posts/paquetes-tours-la-paz"
 import { excursionesDesdeLaPaz } from "./posts/excursiones-desde-la-paz"
 import { snorkelEnLaPaz } from "./posts/snorkel-en-la-paz"
 import { toursBiologoMarinoLaPaz } from "./posts/tours-biologo-marino-la-paz"
+import { vuelosEstadosUnidosLosCabos } from "./posts/vuelos-estados-unidos-los-cabos"
+import { vuelosLosAngeles } from "./posts/vuelos-los-angeles"
+import { vuelosSanDiego } from "./posts/vuelos-san-diego"
+import { vuelosOrangeCounty } from "./posts/vuelos-orange-county"
+import { vuelosSanFrancisco } from "./posts/vuelos-san-francisco"
+import { vuelosSanJoseCalifornia } from "./posts/vuelos-san-jose-california"
+import { vuelosOakland } from "./posts/vuelos-oakland"
+import { vuelosSacramento } from "./posts/vuelos-sacramento"
+import { vuelosPhoenix } from "./posts/vuelos-phoenix"
+import { vuelosLasVegas } from "./posts/vuelos-las-vegas"
+import { vuelosSeattle } from "./posts/vuelos-seattle"
+import { vuelosSaltLakeCity } from "./posts/vuelos-salt-lake-city"
+import { vuelosDenver } from "./posts/vuelos-denver"
+import { vuelosDallas } from "./posts/vuelos-dallas"
+import { vuelosHouston } from "./posts/vuelos-houston"
+import { vuelosAustin } from "./posts/vuelos-austin"
+import { vuelosChicago } from "./posts/vuelos-chicago"
+import { vuelosMinneapolis } from "./posts/vuelos-minneapolis"
+import { vuelosAtlanta } from "./posts/vuelos-atlanta"
+import { vuelosNuevaYork } from "./posts/vuelos-nueva-york"
+import { vuelosFrankfurt } from "./posts/vuelos-frankfurt"
+import { vuelosMunich } from "./posts/vuelos-munich"
+import { vuelosZurich } from "./posts/vuelos-zurich"
+import { vuelosMadrid } from "./posts/vuelos-madrid"
+import { vuelosBarcelona } from "./posts/vuelos-barcelona"
+import { vuelosRoma } from "./posts/vuelos-roma"
+import { vuelosMilan } from "./posts/vuelos-milan"
+import { vuelosLondres } from "./posts/vuelos-londres"
+import { vuelosParis } from "./posts/vuelos-paris"
+import { vuelosAmsterdam } from "./posts/vuelos-amsterdam"
+import { vuelosCancunBajaCaliforniaSur } from "./posts/vuelos-cancun-baja-california-sur"
+import { vuelosCiudadDeMexico } from "./posts/vuelos-ciudad-de-mexico"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -202,6 +234,38 @@ const basePosts: BlogPost[] = [
 	excursionesDesdeLaPaz,
 	snorkelEnLaPaz,
 	toursBiologoMarinoLaPaz,
+	vuelosEstadosUnidosLosCabos,
+	vuelosLosAngeles,
+	vuelosSanDiego,
+	vuelosOrangeCounty,
+	vuelosSanFrancisco,
+	vuelosSanJoseCalifornia,
+	vuelosOakland,
+	vuelosSacramento,
+	vuelosPhoenix,
+	vuelosLasVegas,
+	vuelosSeattle,
+	vuelosSaltLakeCity,
+	vuelosDenver,
+	vuelosDallas,
+	vuelosHouston,
+	vuelosAustin,
+	vuelosChicago,
+	vuelosMinneapolis,
+	vuelosAtlanta,
+	vuelosNuevaYork,
+	vuelosFrankfurt,
+	vuelosMunich,
+	vuelosZurich,
+	vuelosMadrid,
+	vuelosBarcelona,
+	vuelosRoma,
+	vuelosMilan,
+	vuelosLondres,
+	vuelosParis,
+	vuelosAmsterdam,
+	vuelosCancunBajaCaliforniaSur,
+	vuelosCiudadDeMexico,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */

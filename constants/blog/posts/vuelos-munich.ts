@@ -1,0 +1,75 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { V } from "../fuentes-vuelos"
+
+export const vuelosMunich: BlogPost = {
+	id: "vuelos-munich",
+	category: "planea",
+	date: "2026-11-28",
+	cover: "/images/blog/cachalote-en-la-superficie-safari-la-ventana.webp",
+	experiences: ["safari-la-ventana", "tiburon-ballena", "tour-espiritu-santo"],
+	related: ["vuelos-frankfurt", "vuelos-zurich", "llegar-la-paz-desde-europa"],
+	sources: fuentes(V.wikiMEX, V.wikiLAP, V.wikiSJD, V.visitLosCabosFRA, V.cbpEsta, V.osrm, V.husos),
+	es: {
+		slug: "vuelos-de-munich-a-la-paz-y-los-cabos",
+		title: "Vuelos de Múnich a La Paz y Los Cabos",
+		metaTitle: "Vuelos de Múnich a La Paz y Los Cabos: Lufthansa por Ciudad de México",
+		description: "Lufthansa vuela directo de Múnich a Ciudad de México, y de ahí Aeroméxico y Volaris vuelan a La Paz. En invierno, otra opción es el directo de Condor desde Frankfurt a Los Cabos.",
+		excerpt: "Lufthansa Múnich–Ciudad de México y conexión a La Paz, o Frankfurt–Los Cabos con Condor en temporada.",
+		coverAlt: "Cachalote en la superficie durante el safari de La Ventana",
+		answer: "Desde **Múnich (MUC)**, **Lufthansa** vuela directo a **Ciudad de México** [^1], donde conectas a **La Paz** con **Aeroméxico o Volaris** [^2] o a **Los Cabos** [^3]. De **noviembre a abril** tienes otra opción: llegar a Frankfurt y tomar el directo de **Condor a Los Cabos**, dos veces por semana [^4].",
+		blocks: [
+			{ type: "p", text: "Múnich está a unos 9,850 km en línea recta de Ciudad de México. Una escala en la capital mexicana te deja en La Paz el mismo día si eliges bien los horarios." },
+			{ type: "h2", text: "Rutas desde Múnich" },
+			{ type: "table", head: ["Ruta", "Aerolíneas"], rows: [
+				["Múnich → Ciudad de México", "Lufthansa [^1]"],
+				["Ciudad de México → La Paz", "Aeroméxico, Aeroméxico Connect, Volaris [^2]"],
+				["Ciudad de México → Los Cabos", "Aeroméxico, Aeroméxico Connect, Viva, Volaris [^3]"],
+				["Frankfurt → Los Cabos (directo, nov–abr)", "Condor [^4]"],
+			] },
+			{ type: "p", text: "Si te conviene más salir de Frankfurt, lee la guía del [vuelo directo Frankfurt–Los Cabos](/blog/flights-from-frankfurt-to-los-cabos-and-la-paz)." },
+			{ type: "h2", text: "¿Y por Estados Unidos?" },
+			{ type: "p", text: "Si eliges una conexión en una ciudad de EE. UU., aunque no salgas del aeropuerto necesitas **ESTA** (o visa), también en tránsito [^5]. La ruta por Ciudad de México no lo requiere." },
+			{ type: "h2", text: "De Los Cabos a La Paz" },
+			{ type: "p", text: "Si aterrizas en Los Cabos, La Paz está a unos **194 km**, cerca de 2 h 40 min en auto [^6]." },
+			{ type: "h2", text: "Diferencia de horario" },
+			{ type: "p", text: "Baja California Sur está en UTC−7 todo el año [^7]: va **8 horas atrás** de Alemania en invierno y **9 horas atrás** en el verano europeo." },
+		],
+		faq: [
+			{ q: "¿Hay vuelos directos de Múnich a México?", a: "Sí: Lufthansa vuela de Múnich a Ciudad de México [^1]." },
+			{ q: "¿Cómo llego de Múnich a La Paz?", a: "Con Lufthansa a Ciudad de México [^1] y de ahí a La Paz con Aeroméxico o Volaris [^2]." },
+			{ q: "¿Necesito ESTA si conecto en Estados Unidos?", a: "Sí, también en tránsito [^5]." },
+		],
+	},
+	en: {
+		slug: "flights-from-munich-to-la-paz-and-los-cabos",
+		title: "Flights from Munich to La Paz and Los Cabos",
+		metaTitle: "Munich to La Paz & Los Cabos flights: Lufthansa via Mexico City",
+		description: "Lufthansa flies nonstop from Munich to Mexico City, and Aeroméxico and Volaris fly on to La Paz. In winter, Condor's Frankfurt–Los Cabos nonstop is another option.",
+		excerpt: "Lufthansa Munich–Mexico City with a connection to La Paz, or Condor Frankfurt–Los Cabos in season.",
+		coverAlt: "Sperm whale at the surface on the La Ventana safari",
+		answer: "From **Munich (MUC)**, **Lufthansa** flies nonstop to **Mexico City** [^1], where you connect to **La Paz** on **Aeroméxico or Volaris** [^2] or to **Los Cabos** [^3]. From **November to April** there's another option: get to Frankfurt and take **Condor's nonstop to Los Cabos**, twice a week [^4].",
+		blocks: [
+			{ type: "p", text: "Munich is about 9,850 km in a straight line from Mexico City. One stop in the Mexican capital can get you to La Paz the same day if you pick the right times." },
+			{ type: "h2", text: "Routes from Munich" },
+			{ type: "table", head: ["Route", "Airlines"], rows: [
+				["Munich → Mexico City", "Lufthansa [^1]"],
+				["Mexico City → La Paz", "Aeroméxico, Aeroméxico Connect, Volaris [^2]"],
+				["Mexico City → Los Cabos", "Aeroméxico, Aeroméxico Connect, Viva, Volaris [^3]"],
+				["Frankfurt → Los Cabos (nonstop, Nov–Apr)", "Condor [^4]"],
+			] },
+			{ type: "p", text: "If leaving from Frankfurt suits you better, read the guide to the [Frankfurt–Los Cabos nonstop](/blog/flights-from-frankfurt-to-los-cabos-and-la-paz)." },
+			{ type: "h2", text: "What about via the US?" },
+			{ type: "p", text: "If you connect in a US city, you need an **ESTA** (or a visa) even if you never leave the airport [^5]. The Mexico City route doesn't require it." },
+			{ type: "h2", text: "From Los Cabos to La Paz" },
+			{ type: "p", text: "If you land in Los Cabos, La Paz is about **194 km** away, roughly 2 h 40 min by car [^6]." },
+			{ type: "h2", text: "Time difference" },
+			{ type: "p", text: "Baja California Sur is on UTC−7 all year [^7]: it's **8 hours behind** Germany in winter and **9 hours behind** in the European summer." },
+		],
+		faq: [
+			{ q: "Are there nonstop flights from Munich to Mexico?", a: "Yes: Lufthansa flies Munich–Mexico City [^1]." },
+			{ q: "How do I get from Munich to La Paz?", a: "Lufthansa to Mexico City [^1], then Aeroméxico or Volaris to La Paz [^2]." },
+			{ q: "Do I need an ESTA if I connect in the US?", a: "Yes, even in transit [^5]." },
+		],
+	},
+}
