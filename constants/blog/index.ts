@@ -135,6 +135,11 @@ import { caboALaPazEnUnDia } from "./posts/cabo-a-la-paz-en-un-dia"
 import { springBreakGrupos } from "./posts/spring-break-grupos"
 import { springBreakFamilias } from "./posts/spring-break-familias"
 import { semanaSantaLaPaz } from "./posts/semana-santa-la-paz"
+import { vuelosCanadaLosCabos } from "./posts/vuelos-canada-los-cabos"
+import { vuelosVancouver } from "./posts/vuelos-vancouver"
+import { vuelosCalgary } from "./posts/vuelos-calgary"
+import { vuelosToronto } from "./posts/vuelos-toronto"
+import { vuelosMontreal } from "./posts/vuelos-montreal"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -276,6 +281,11 @@ const basePosts: BlogPost[] = [
 	springBreakGrupos,
 	springBreakFamilias,
 	semanaSantaLaPaz,
+	vuelosCanadaLosCabos,
+	vuelosVancouver,
+	vuelosCalgary,
+	vuelosToronto,
+	vuelosMontreal,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
