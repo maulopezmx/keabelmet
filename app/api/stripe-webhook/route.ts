@@ -11,7 +11,7 @@ import { recordPaymentIntent } from "@/lib/bookings"
 import { rideAddonMxn, rideRoute } from "@/lib/ride-addon"
 import { optionLabel } from "@/lib/bookable-activities"
 
-const RIDE_WORD: Record<string, string> = { es: "transporte", en: "transport", fr: "transfert", zh: "接送", ca: "transport" }
+const RIDE_WORD: Record<string, string> = { es: "transporte", en: "transport", fr: "transfert", zh: "接送", ca: "transport", de: "Transport", it: "trasporto" }
 
 export const runtime = "nodejs"
 

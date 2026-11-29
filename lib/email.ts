@@ -26,6 +26,8 @@ const rideLinePrefix: Record<string, string> = {
 	fr: "Transfert aller-retour",
 	zh: "往返接送",
 	ca: "Transport d'anada i tornada",
+	de: "Hin- und Rücktransport",
+	it: "Trasporto andata e ritorno",
 }
 function rideLine(slug: string | undefined, locale: string): string {
 	return `${rideLinePrefix[locale] ?? rideLinePrefix.es} ${rideRoute(slug ?? "", locale)}`
@@ -107,6 +109,28 @@ const t: Record<string, {
 		cancel: "T'has equivocat o necessites canviar la data? Escriu-nos per WhatsApp i ho resolem.",
 		footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud",
 		includesTitle: "Què inclou la teva experiència", follow: "Segueix-nos", addCalendar: "Afegir a Google Calendar",
+	},
+	de: {
+		subject: "Deine Buchung bei Keabelmet ist bestätigt",
+		hello: "Hallo", confirmed: "Buchung bestätigt!",
+		intro: "Danke, dass du bei uns gebucht hast. Bewahre diese E-Mail auf: Wir stimmen das Datum je nach Verfügbarkeit per WhatsApp mit dir ab.",
+		folio: "Buchungsnummer", tour: "Expedition", date: "Gewünschtes Datum", people: "Personen", total: "Bezahlt insgesamt",
+		requested: "angefragt", note: "Das Datum ist eine Anfrage; wir bestätigen es je nach Verfügbarkeit.",
+		wa: "Per WhatsApp bestätigen", voucher: "Meinen Voucher ansehen",
+		cancel: "Vertippt oder musst du das Datum ändern? Schreib uns per WhatsApp und wir regeln das.",
+		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
+		includesTitle: "Was dein Erlebnis beinhaltet", follow: "Folge uns", addCalendar: "Zu Google Kalender hinzufügen",
+	},
+	it: {
+		subject: "La tua prenotazione con Keabelmet è confermata",
+		hello: "Ciao", confirmed: "Prenotazione confermata!",
+		intro: "Grazie per aver prenotato con noi. Conserva questa e-mail: coordineremo la data su WhatsApp in base alla disponibilità.",
+		folio: "Codice di prenotazione", tour: "Spedizione", date: "Data richiesta", people: "Persone", total: "Totale pagato",
+		requested: "richiesta", note: "La data è una richiesta; la confermiamo in base alla disponibilità.",
+		wa: "Conferma su WhatsApp", voucher: "Vedi il mio voucher",
+		cancel: "Hai sbagliato o devi cambiare la data? Scrivici su WhatsApp e lo risolviamo.",
+		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
+		includesTitle: "Cosa include la tua esperienza", follow: "Seguici", addCalendar: "Aggiungi a Google Calendar",
 	},
 }
 
@@ -406,6 +430,8 @@ const depositT: Record<string, {
 	fr: { subjectFull: "Bienvenue ! Votre réservation Keabelmet est confirmée", introFull: "Votre aventure en Basse-Californie est confirmée et payée. Conservez cet e-mail avec le résumé de vos activités.", paidFull: "Payé", subject: "Bienvenue ! Votre réservation Keabelmet est enregistrée", hello: "Bienvenue", intro: "Votre aventure en Basse-Californie est réservée. Conservez cet e-mail avec le résumé de vos activités.", folio: "Référence de réservation", activities: "Vos activités", people: "personnes", subtotal: "Sous-total", discount: "Remise forfait", total: "Total", paid: "Acompte payé (20%)", remaining: "Solde à régler", payRest: "Vous pouvez régler le solde en espèces, virement ou carte le jour de vos tours.", calNote: "Nous avons joint un fichier (.ics) avec toutes vos activités pour les ajouter à votre agenda.", follow: "Suivez-nous", footer: "Keabelmet Expeditions · La Paz, Basse-Californie du Sud" },
 	zh: { subjectFull: "欢迎！您的 Keabelmet 预订已确认", introFull: "您的下加州之旅已确认并付清。请保存此邮件及活动摘要。", paidFull: "已付", subject: "欢迎！您的 Keabelmet 预订已保留", hello: "欢迎", intro: "您的下加州之旅已保留。请保存此邮件及活动摘要。", folio: "预订编号", activities: "您的活动", people: "人", subtotal: "小计", discount: "套餐折扣", total: "总计", paid: "已付定金（20%）", remaining: "待付余额", payRest: "余额可在行程当天以现金、转账或刷卡支付。", calNote: "我们附上了一个文件（.ics），包含您的所有活动，可添加到日历。", follow: "关注我们", footer: "Keabelmet Expeditions · 拉巴斯，南下加利福尼亚" },
 	ca: { subjectFull: "Benvingut/da! La teva reserva a Keabelmet està confirmada", introFull: "La teva aventura a la Baixa ja està confirmada i pagada. Guarda aquest correu amb el resum de les teves activitats.", paidFull: "Pagat", subject: "Benvingut/da! La teva reserva a Keabelmet està apartada", hello: "Benvingut/da", intro: "La teva aventura a la Baixa ja està apartada. Guarda aquest correu amb el resum de les teves activitats.", folio: "Foli de reserva", activities: "Les teves activitats", people: "persones", subtotal: "Subtotal", discount: "Descompte de paquet", total: "Total", paid: "Bestreta pagada (20%)", remaining: "Pendent de liquidar", payRest: "El pendent el pots pagar en efectiu, transferència o targeta el dia dels teus tours.", calNote: "Adjuntem un fitxer (.ics) amb totes les teves activitats per afegir-les al calendari.", follow: "Segueix-nos", footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud" },
+	de: { subjectFull: "Willkommen! Deine Buchung bei Keabelmet ist bestätigt", introFull: "Dein Abenteuer in der Baja ist bestätigt und bezahlt. Bewahre diese E-Mail mit der Übersicht deiner Aktivitäten auf.", paidFull: "Bezahlt", subject: "Willkommen! Deine Buchung bei Keabelmet ist reserviert", hello: "Willkommen", intro: "Dein Abenteuer in der Baja ist reserviert. Bewahre diese E-Mail mit der Übersicht deiner Aktivitäten auf.", folio: "Buchungsnummer", activities: "Deine Aktivitäten", people: "Personen", subtotal: "Zwischensumme", discount: "Paketrabatt", total: "Gesamt", paid: "Bezahlte Anzahlung (20 %)", remaining: "Offener Restbetrag", payRest: "Den Restbetrag kannst du am Tag deiner Touren bar, per Überweisung oder mit Karte zahlen.", calNote: "Im Anhang findest du eine Datei (.ics) mit all deinen Aktivitäten für deinen Kalender.", follow: "Folge uns", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
+	it: { subjectFull: "Benvenuto! La tua prenotazione con Keabelmet è confermata", introFull: "La tua avventura in Baja è confermata e pagata. Conserva questa e-mail con il riepilogo delle tue attività.", paidFull: "Pagato", subject: "Benvenuto! La tua prenotazione con Keabelmet è bloccata", hello: "Benvenuto", intro: "La tua avventura in Baja è prenotata. Conserva questa e-mail con il riepilogo delle tue attività.", folio: "Codice di prenotazione", activities: "Le tue attività", people: "persone", subtotal: "Subtotale", discount: "Sconto pacchetto", total: "Totale", paid: "Acconto pagato (20%)", remaining: "Saldo da pagare", payRest: "Puoi pagare il saldo in contanti, con bonifico o con carta il giorno dei tuoi tour.", calNote: "In allegato trovi un file (.ics) con tutte le tue attività da aggiungere al calendario.", follow: "Seguici", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
 }
 
 function buildDepositIcs(d: DepositEmailData): string {
@@ -566,6 +592,8 @@ const dealT: Record<string, {
 	fr: { subject: "Bienvenue ! Votre réservation Keabelmet est enregistrée", hello: "Bienvenue", intro: "Votre aventure en Basse-Californie est réservée. Conservez cet e-mail avec le résumé de votre réservation.", folio: "Référence", breakdown: "Détail", total: "Total du groupe", paid: "Acompte payé", remaining: "Solde à régler", includes: "Inclus", excludes: "Non inclus", payRest: "Vous pouvez régler le solde en espèces, virement ou carte le jour de vos tours.", calNote: "Nous avons joint un fichier (.ics) avec vos dates.", follow: "Suivez-nous", footer: "Keabelmet Expeditions · La Paz, Basse-Californie du Sud" },
 	zh: { subject: "欢迎！您的 Keabelmet 预订已保留", hello: "欢迎", intro: "您的下加州之旅已保留。请保存此邮件及预订摘要。", folio: "预订编号", breakdown: "明细", total: "团队总计", paid: "已付定金", remaining: "待付余额", includes: "包含", excludes: "不包含", payRest: "余额可在行程当天以现金、转账或刷卡支付。", calNote: "我们附上了一个文件（.ics），包含您的日期。", follow: "关注我们", footer: "Keabelmet Expeditions · 拉巴斯，南下加利福尼亚" },
 	ca: { subject: "Benvingut/da! La teva reserva a Keabelmet està apartada", hello: "Benvingut/da", intro: "La teva aventura a la Baixa ja està apartada. Guarda aquest correu amb el resum de la teva reserva.", folio: "Foli", breakdown: "Desglossament", total: "Total del grup", paid: "Bestreta pagada", remaining: "Pendent de liquidar", includes: "Inclou", excludes: "No inclou", payRest: "El pendent el pots pagar en efectiu, transferència o targeta el dia dels teus tours.", calNote: "Adjuntem un fitxer (.ics) amb les teves dates.", follow: "Segueix-nos", footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud" },
+	de: { subject: "Willkommen! Deine Buchung bei Keabelmet ist reserviert", hello: "Willkommen", intro: "Dein Abenteuer in der Baja ist reserviert. Bewahre diese E-Mail mit der Übersicht deiner Buchung auf.", folio: "Buchungsnummer", breakdown: "Aufstellung", total: "Gesamtpreis der Gruppe", paid: "Bezahlte Anzahlung", remaining: "Offener Restbetrag", includes: "Inklusive", excludes: "Nicht inklusive", payRest: "Den Restbetrag kannst du am Tag deiner Touren bar, per Überweisung oder mit Karte zahlen.", calNote: "Im Anhang findest du eine Datei (.ics) mit deinen Terminen für deinen Kalender.", follow: "Folge uns", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
+	it: { subject: "Benvenuto! La tua prenotazione con Keabelmet è bloccata", hello: "Benvenuto", intro: "La tua avventura in Baja è prenotata. Conserva questa e-mail con il riepilogo della tua prenotazione.", folio: "Codice di prenotazione", breakdown: "Dettaglio", total: "Totale del gruppo", paid: "Acconto pagato", remaining: "Saldo da pagare", includes: "Incluso", excludes: "Non incluso", payRest: "Puoi pagare il saldo in contanti, con bonifico o con carta il giorno dei tuoi tour.", calNote: "In allegato trovi un file (.ics) con le tue date da aggiungere al calendario.", follow: "Seguici", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
 }
 
 function dealIcsLines(text?: string): string[] {

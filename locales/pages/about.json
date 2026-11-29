@@ -106,5 +106,59 @@
         "text": "小型探险团带来更好的体验"
       }
     ]
+  },
+  "de": {
+    "title": "Über uns",
+    "subtitle": "Experten für Meeresexpeditionen in Baja California Sur",
+    "historyTitle": "Unsere Geschichte",
+    "historyP1": "Keabelmet Expeditions bietet Meeressafaris und Taucherlebnisse in La Ventana, La Paz, der Bahía Magdalena und an weiteren Orten im Golf von Kalifornien.",
+    "historyP2": "Wir sind in kleinen Gruppen unterwegs, geführt von Biologen und Naturkundlern, auf der Suche nach echten Begegnungen mit Walen, Orcas, Mobulas, Delfinen, Seelöwen und mehr – immer mit Respekt vor dem Meer.",
+    "historyP3": "Jedes Erlebnis passt sich an dich an: Ob du allein, als Paar, mit Freunden, mit der Familie oder mit Kindern reist, wir gestalten die ideale Ausfahrt für dich. Wir bieten Schnorcheln, Tauchen, Erkundungen auf offener See und Erklärungen zum Verhalten der Tiere, inklusive Fotos und Video deines Erlebnisses.",
+    "historyP4": "Mehr als eine Tour: eine persönliche, sichere und lehrreiche Expedition, um das Meer von Baja California Sur zu erleben.",
+    "values": [
+      {
+        "title": "Leidenschaft für die Natur",
+        "text": "Wir lieben, was wir tun, und schützen das Meeresökosystem"
+      },
+      {
+        "title": "Sicherheit zuerst",
+        "text": "Zertifizierte Ausrüstung und erfahrene Guides"
+      },
+      {
+        "title": "Ortskenntnis",
+        "text": "Wir kennen jeden Winkel von Baja California Sur"
+      },
+      {
+        "title": "Kleine Gruppen",
+        "text": "Persönliche Expeditionen für bessere Erlebnisse"
+      }
+    ]
+  },
+  "it": {
+    "title": "Chi siamo",
+    "subtitle": "Esperti di spedizioni marine in Baja California Sur",
+    "historyTitle": "La nostra storia",
+    "historyP1": "Keabelmet Expeditions offre safari marini ed esperienze di immersione a La Ventana, La Paz, Bahía Magdalena e in altri luoghi del Golfo di California.",
+    "historyP2": "Lavoriamo in piccoli gruppi guidati da biologi e naturalisti per cercare incontri autentici con balene, orche, mobule, delfini, leoni marini e altro, sempre nel rispetto dell'oceano.",
+    "historyP3": "Ogni esperienza si adatta a te: che tu viaggi da solo, in coppia, con amici, in famiglia o con bambini, progettiamo l'uscita ideale per te. Offriamo snorkeling, immersioni, esplorazione in mare aperto e interpretazione del comportamento animale, con foto e video della tua esperienza.",
+    "historyP4": "Più che un tour, una spedizione intima, sicura ed educativa per vivere l'oceano della Baja California Sur.",
+    "values": [
+      {
+        "title": "Passione per la natura",
+        "text": "Amiamo ciò che facciamo e proteggiamo l'ecosistema marino"
+      },
+      {
+        "title": "La sicurezza prima di tutto",
+        "text": "Attrezzatura certificata e guide esperte"
+      },
+      {
+        "title": "Conoscenza del posto",
+        "text": "Conosciamo ogni angolo della Baja California Sur"
+      },
+      {
+        "title": "Piccoli gruppi",
+        "text": "Spedizioni intime per esperienze migliori"
+      }
+    ]
   }
 }

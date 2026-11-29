@@ -71,6 +71,30 @@ const navLabels: Record<Locale, { items: { label: string; path: string; teal?: b
     book: "Reservar",
     cart: "Munta la teva reserva",
   },
+  de: {
+    items: [
+      { label: "Expeditionen", path: "/#expediciones" },
+      { label: "Welche Tour?", path: "/que-hacer-en-la-paz", teal: true },
+      { label: "Kalender", path: "/#calendario", teal: true },
+      { label: "Galerie", path: "/#instagram" },
+      { label: "Tauchschein", path: "/experiencias/certificacion-open-water", teal: true },
+      { label: "Blog", path: "/blog" },
+    ],
+    book: "Buchen",
+    cart: "Buchung zusammenstellen",
+  },
+  it: {
+    items: [
+      { label: "Spedizioni", path: "/#expediciones" },
+      { label: "Quale tour?", path: "/que-hacer-en-la-paz", teal: true },
+      { label: "Calendario", path: "/#calendario", teal: true },
+      { label: "Galleria", path: "/#instagram" },
+      { label: "Brevetto sub", path: "/experiencias/certificacion-open-water", teal: true },
+      { label: "Blog", path: "/blog" },
+    ],
+    book: "Prenota",
+    cart: "Componi la tua prenotazione",
+  },
 }
 
 function localizeHref(path: string, locale: Locale): string {

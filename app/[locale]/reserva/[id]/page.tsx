@@ -15,6 +15,8 @@ const notFoundCopy: Record<string, { title: string; body: string; home: string }
 	en: { title: "We couldn't find that reservation", body: "The link may be incorrect or the payment isn't complete yet.", home: "Back to home" },
 	fr: { title: "Réservation introuvable", body: "Le lien est peut-être incorrect ou le paiement n'est pas encore terminé.", home: "Retour à l'accueil" },
 	zh: { title: "找不到该预订", body: "链接可能有误,或付款尚未完成。", home: "返回首页" },
+	de: { title: "Buchung nicht gefunden", body: "Der Link ist vielleicht falsch oder die Zahlung ist noch nicht abgeschlossen.", home: "Zur Startseite" },
+	it: { title: "Non troviamo questa prenotazione", body: "Il link potrebbe essere errato oppure il pagamento non è ancora completato.", home: "Torna alla home" },
 }
 
 export default async function ReservaPage({ params }: { params: Promise<{ locale: string; id: string }> }) {

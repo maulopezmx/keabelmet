@@ -132,8 +132,54 @@ const ca: CalendarDict = {
   },
 }
 
-/** ES, EN, FR y ZH nativos. */
-const dicts: Partial<Record<Locale, CalendarDict>> & { es: CalendarDict } = { es, en, fr, zh, ca }
+const de: CalendarDict = {
+  kicker: "Saisonkalender",
+  title: "Die beste Zeit für jede Expedition",
+  sub: "Das Meer hat seinen eigenen Rhythmus. Wähle deinen Reisemonat und entdecke, welche Begegnungen dich erwarten.",
+  months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+  season: "Saison",
+  peak: "Hochsaison",
+  off: "Nebensaison",
+  hint: "Wische, um die Monate zu sehen →",
+  peakSuffix: " (Hochsaison)",
+  seasonSuffix: " (Saison)",
+  rows: {
+    "la-ventana": { name: "Ocean Safari La Ventana", note: "Mobula-Rochen" },
+    "bahia-magdalena": { name: "Safari Bahía Magdalena", note: "Sardine Run" },
+    "ballena-gris": { name: "Grauwale · Puerto Chale", note: "Mütter und Kälber" },
+    "tiburon-ballena": { name: "Walhai", note: "Schnorcheln" },
+    "espiritu-santo": { name: "Schnorcheltour Insel Espíritu Santo", note: "Seelöwen" },
+    "cabo-pulmo": { name: "Tauchen Cabo Pulmo", note: "Lebendiges Riff" },
+    "espiritu-santo-buceo": { name: "Tauchen Espíritu Santo", note: "Seelöwen · Wracks" },
+    "scuba-discovery": { name: "Schnuppertauchen vom Strand", note: "Anfänger" },
+  },
+}
+
+const it: CalendarDict = {
+  kicker: "Calendario delle stagioni",
+  title: "Il periodo migliore per ogni spedizione",
+  sub: "Il mare ha i suoi tempi. Scegli il mese del tuo viaggio e scopri quali incontri ti aspettano.",
+  months: ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+  season: "Stagione",
+  peak: "Alta stagione",
+  off: "Fuori stagione",
+  hint: "Scorri per vedere i mesi →",
+  peakSuffix: " (alta stagione)",
+  seasonSuffix: " (stagione)",
+  rows: {
+    "la-ventana": { name: "Ocean Safari La Ventana", note: "Mante mobula" },
+    "bahia-magdalena": { name: "Safari Bahía Magdalena", note: "Sardine Run" },
+    "ballena-gris": { name: "Balena grigia · Puerto Chale", note: "Madri e piccoli" },
+    "tiburon-ballena": { name: "Squalo balena", note: "Snorkeling" },
+    "espiritu-santo": { name: "Tour di snorkeling all'Isola Espíritu Santo", note: "Leoni marini" },
+    "cabo-pulmo": { name: "Immersioni a Cabo Pulmo", note: "Reef vivo" },
+    "espiritu-santo-buceo": { name: "Immersioni a Espíritu Santo", note: "Leoni marini · Relitti" },
+    "scuba-discovery": { name: "Battesimo subacqueo dalla spiaggia", note: "Principianti" },
+  },
+}
+
+/** ES, EN, FR, ZH, CA, DE e IT nativos. */
+const dicts: Partial<Record<Locale, CalendarDict>> & { es: CalendarDict } = { es, en, fr, zh, ca, de, it }
 
 const ALL_YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 

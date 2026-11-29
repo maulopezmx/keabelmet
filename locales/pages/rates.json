@@ -130,5 +130,71 @@
         ]
       }
     }
+  },
+  "de": {
+    "title": "Preise",
+    "subtitle": "Transparente Preise für unvergessliche Erlebnisse",
+    "mostPopular": "Am beliebtesten",
+    "currency": "USD",
+    "bookNow": "Jetzt buchen",
+    "packages": {
+      "safariBahiaMagdalena": {
+        "title": "Safari Bahía Magdalena",
+        "duration": "Ganzer Tag",
+        "includes": [
+          "Transport ab La Paz",
+          "Schnorchelausrüstung",
+          "Zertifizierter Guide",
+          "Mittagessen und Getränke",
+          "Fotos der Tour",
+          "Unfallversicherung"
+        ]
+      },
+      "safariLaVentana": {
+        "title": "Ocean Safari La Ventana",
+        "duration": "Halber Tag",
+        "includes": [
+          "Transport ab La Paz",
+          "Schnorchelausrüstung",
+          "Erfahrener Guide",
+          "Getränke und Snacks",
+          "Professionelles Fotoshooting",
+          "Unfallversicherung"
+        ]
+      }
+    }
+  },
+  "it": {
+    "title": "Prezzi",
+    "subtitle": "Prezzi trasparenti per esperienze indimenticabili",
+    "mostPopular": "Il più richiesto",
+    "currency": "USD",
+    "bookNow": "Prenota ora",
+    "packages": {
+      "safariBahiaMagdalena": {
+        "title": "Safari Bahía Magdalena",
+        "duration": "Giornata intera",
+        "includes": [
+          "Trasporto da La Paz",
+          "Attrezzatura da snorkeling",
+          "Guida certificata",
+          "Pranzo e bevande",
+          "Foto del tour",
+          "Assicurazione contro gli infortuni"
+        ]
+      },
+      "safariLaVentana": {
+        "title": "Ocean Safari La Ventana",
+        "duration": "Mezza giornata",
+        "includes": [
+          "Trasporto da La Paz",
+          "Attrezzatura da snorkeling",
+          "Guida esperta",
+          "Bevande e snack",
+          "Servizio fotografico professionale",
+          "Assicurazione contro gli infortuni"
+        ]
+      }
+    }
   }
 }

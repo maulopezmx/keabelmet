@@ -26,5 +26,19 @@
     "perPerson": "每人",
     "book": "预订",
     "reviews": "条评价"
+  },
+  "de": {
+    "title": "Erlebnisse",
+    "subtitle": "Entdecke unsere einzigartigen Meeresabenteuer",
+    "perPerson": "Pro Person",
+    "book": "Buchen",
+    "reviews": "Bewertungen"
+  },
+  "it": {
+    "title": "Esperienze",
+    "subtitle": "Scopri le nostre avventure marine uniche",
+    "perPerson": "A persona",
+    "book": "Prenota",
+    "reviews": "recensioni"
   }
 }

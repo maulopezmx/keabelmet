@@ -19,6 +19,8 @@ const homeLabel: Record<Locale, string> = {
   fr: "Accueil",
   zh: "首页",
   ca: "Inici",
+  de: "Startseite",
+  it: "Home",
 }
 
 function localizeHref(path: string, locale: Locale): string {

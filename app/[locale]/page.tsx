@@ -63,6 +63,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     fr: { kicker: "Votre prochaine aventure", title: "Prêt à vivre la mer de Cortés ?", text: "Petits groupes, guides biologistes marins et rencontres réelles avec la faune. Choisissez votre expédition et réservez.", cta: "Voir les expéditions", wa: "Écrivez-nous sur WhatsApp" },
     zh: { kicker: "你的下一场冒险", title: "准备好探索科尔特斯海了吗？", text: "小团队、海洋生物学家向导，以及与海洋生物的真实相遇。选择你的探险并预留名额。", cta: "查看探险项目", wa: "通过 WhatsApp 联系我们" },
     ca: { kicker: "La teva propera aventura", title: "A punt per viure el Mar de Cortés?", text: "Grups petits, guies biòlegs i trobades reals amb la vida marina. Tria la teva expedició i reserva el teu lloc.", cta: "Veure expedicions", wa: "Escriu-nos per WhatsApp" },
+    de: { kicker: "Dein nächstes Abenteuer", title: "Bereit für den Golf von Kalifornien?", text: "Kleine Gruppen, Meeresbiologen als Guides und echte Begegnungen mit Meerestieren. Wähle deine Expedition und sichere dir deinen Platz.", cta: "Expeditionen ansehen", wa: "Schreib uns per WhatsApp" },
+    it: { kicker: "La tua prossima avventura", title: "Pronto a vivere il Mare di Cortez?", text: "Piccoli gruppi, guide biologi marini e incontri veri con la fauna marina. Scegli la tua spedizione e prenota il tuo posto.", cta: "Vedi le spedizioni", wa: "Scrivici su WhatsApp" },
   }
   const hc = homeCta[locale] ?? homeCta.es
 
@@ -75,8 +77,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return pkgDef.slugs.reduce((sum, slug) => sum + (fromBySlug.get(slug) ?? 0) - (pkgDef.perPersonOffMxn?.[slug] ?? 0), 0)
   }
   const comboCards = [
-    { id: "temporada", image: "/images/paquetes/lobo-marino-bola-de-sardinas-sardine-run.webp", featured: false, alt: { es: "Lobo marino nadando junto a una bola de sardinas en el Sardine Run", en: "Sea lion swimming by a sardine bait ball during the Sardine Run", fr: "Otarie nageant près d'une boule de sardines pendant le Sardine Run", zh: "沙丁鱼大迁徙中在沙丁鱼球旁游动的海狮", ca: "Lleó marí nedant al costat d'una bola de sardines durant el Sardine Run" } as Record<string, string> },
-    { id: "gran-temporada", image: "/images/paquetes/marlin-rayado-sardine-run-bahia-magdalena.webp", featured: true, alt: { es: "Marlín rayado cazando en el Sardine Run de Bahía Magdalena", en: "Striped marlin hunting during the Sardine Run in Magdalena Bay", fr: "Marlin rayé chassant pendant le Sardine Run dans la baie Magdalena", zh: "马格达莱纳湾沙丁鱼大迁徙中捕猎的条纹四鳍旗鱼", ca: "Marlí ratllat caçant durant el Sardine Run a la badia Magdalena" } as Record<string, string> },
+    { id: "temporada", image: "/images/paquetes/lobo-marino-bola-de-sardinas-sardine-run.webp", featured: false, alt: { es: "Lobo marino nadando junto a una bola de sardinas en el Sardine Run", en: "Sea lion swimming by a sardine bait ball during the Sardine Run", fr: "Otarie nageant près d'une boule de sardines pendant le Sardine Run", zh: "沙丁鱼大迁徙中在沙丁鱼球旁游动的海狮", ca: "Lleó marí nedant al costat d'una bola de sardines durant el Sardine Run", de: "Seelöwe schwimmt beim Sardine Run neben einem Sardinenschwarm", it: "Leone marino che nuota accanto a una palla di sardine durante il Sardine Run" } as Record<string, string> },
+    { id: "gran-temporada", image: "/images/paquetes/marlin-rayado-sardine-run-bahia-magdalena.webp", featured: true, alt: { es: "Marlín rayado cazando en el Sardine Run de Bahía Magdalena", en: "Striped marlin hunting during the Sardine Run in Magdalena Bay", fr: "Marlin rayé chassant pendant le Sardine Run dans la baie Magdalena", zh: "马格达莱纳湾沙丁鱼大迁徙中捕猎的条纹四鳍旗鱼", ca: "Marlí ratllat caçant durant el Sardine Run a la badia Magdalena", de: "Gestreifter Marlin jagt beim Sardine Run in der Bahía Magdalena", it: "Marlin striato a caccia durante il Sardine Run a Bahía Magdalena" } as Record<string, string> },
   ]
   type ComboItem = { name: string; badge: string; days: string; activities: string[] }
   const packagesT: Record<string, { kicker: string; title: string; sub: string; perPerson: string; priceLabel: string; note: string; cta: string; items: Record<string, ComboItem>; customBadge: string; customTitle: string; customText: string; customCta: string }> = {
@@ -125,14 +127,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       },
       customBadge: "Viatges tot inclòs", customTitle: "Expedicions de diversos dies", customText: "Busques el viatge complet? Con Gorra Expeditions, la nostra pàgina germana, organitza expedicions tot inclòs a Baixa Califòrnia Sud: transport, allotjament, menjars i experiències. Uneix-te a un grup petit amb altres viatgers o et muntem un viatge privat per al teu grup.", customCta: "Veure viatges a Con Gorra",
     },
+    de: {
+      kicker: "Saison · Nov. – Dez.", title: "Kombinieren und die Saison erleben", sub: "Nur im November und Dezember fallen der Sardine Run in der Bahía Magdalena und die Walhaie von La Paz zusammen. Erlebe beides auf derselben Reise.",
+      perPerson: "pro Person", priceLabel: "Paketpreis", note: "Gilt, wenn du die Aktivitäten zusammen buchst.", cta: "Paket buchen",
+      items: {
+        temporada: { name: "Saisonpaket", badge: "Nov. – Dez.", days: "2 Tage", activities: ["Sardine Run in der Bahía Magdalena (Transport ab La Paz inklusive)", "Schwimmen mit Walhaien"] },
+        "gran-temporada": { name: "Großes Saisonpaket", badge: "Das vollständigste", days: "3 Tage", activities: ["Sardine Run in der Bahía Magdalena (Transport ab La Paz inklusive)", "Meeressafari in La Ventana", "Schwimmen mit Walhaien"] },
+      },
+      customBadge: "All-inclusive-Reisen", customTitle: "Mehrtägige Expeditionen", customText: "Du suchst die komplette Reise? Con Gorra Expeditions, unser Schwesterunternehmen, organisiert All-inclusive-Expeditionen in Baja California Sur: Transport, Unterkunft, Verpflegung und Erlebnisse. Schließ dich einer kleinen Gruppe mit anderen Reisenden an oder wir stellen eine private Reise für deine Gruppe zusammen.", customCta: "Reisen bei Con Gorra ansehen",
+    },
+    it: {
+      kicker: "Stagione · nov – dic", title: "Combina e vivi la stagione", sub: "Solo a novembre e dicembre il Sardine Run di Bahía Magdalena e lo squalo balena di La Paz coincidono. Vivili entrambi nello stesso viaggio.",
+      perPerson: "a persona", priceLabel: "Prezzo del pacchetto", note: "Si applica prenotando le attività insieme.", cta: "Prenota il pacchetto",
+      items: {
+        temporada: { name: "Pacchetto Stagione", badge: "Nov – dic", days: "2 giorni", activities: ["Sardine Run a Bahía Magdalena (trasporto da La Paz incluso)", "Nuoto con lo squalo balena"] },
+        "gran-temporada": { name: "Gran Stagione", badge: "Il più completo", days: "3 giorni", activities: ["Sardine Run a Bahía Magdalena (trasporto da La Paz incluso)", "Safari marino a La Ventana", "Nuoto con lo squalo balena"] },
+      },
+      customBadge: "Viaggi all inclusive", customTitle: "Spedizioni di più giorni", customText: "Cerchi il viaggio completo? Con Gorra Expeditions, la nostra società sorella, organizza spedizioni all inclusive in Baja California Sur: trasporto, alloggio, pasti ed esperienze. Unisciti a un piccolo gruppo con altri viaggiatori, oppure organizziamo un viaggio privato per il tuo gruppo.", customCta: "Vedi i viaggi di Con Gorra",
+    },
   }
   const pk = packagesT[locale] ?? packagesT.es
 
   const regionBadge: Record<string, Record<string, string>> = {
-    "/experiencias/safari-la-ventana": { es: "Nuestro favorito", en: "Our favorite", fr: "Notre préféré", zh: "我们的最爱" },
-    "/experiencias/safari-bahia-magdalena": { es: "El más aventurero", en: "The most adventurous", fr: "Le plus aventureux", zh: "最刺激" },
-    "/experiencias/buceo-cabo-pulmo": { es: "El mejor buceo", en: "Best diving", fr: "La meilleure plongée", zh: "最佳潜水" },
-    "/experiencias/tour-espiritu-santo": { es: "El más reconocido", en: "Most iconic", fr: "Le plus emblématique", zh: "最知名" },
+    "/experiencias/safari-la-ventana": { es: "Nuestro favorito", en: "Our favorite", fr: "Notre préféré", zh: "我们的最爱", ca: "El nostre preferit", de: "Unser Favorit", it: "Il nostro preferito" },
+    "/experiencias/safari-bahia-magdalena": { es: "El más aventurero", en: "The most adventurous", fr: "Le plus aventureux", zh: "最刺激", ca: "El més aventurer", de: "Das abenteuerlichste", it: "Il più avventuroso" },
+    "/experiencias/buceo-cabo-pulmo": { es: "El mejor buceo", en: "Best diving", fr: "La meilleure plongée", zh: "最佳潜水", ca: "El millor busseig", de: "Das beste Tauchen", it: "Le migliori immersioni" },
+    "/experiencias/tour-espiritu-santo": { es: "El más reconocido", en: "Most iconic", fr: "Le plus emblématique", zh: "最知名", ca: "El més reconegut", de: "Das bekannteste", it: "Il più famoso" },
   }
 
   return (
@@ -296,7 +316,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           })}
           <div className="pkg-card pkg-photo pkg-custom">
             <div className="pkg-bg" aria-hidden="true">
-              <Image src="/espiritu-santo-aerea.jpg" alt={({ es: "Vista aérea de Isla Espíritu Santo", en: "Aerial view of Espíritu Santo Island", fr: "Vue aérienne de l'île Espíritu Santo", zh: "圣灵岛航拍", ca: "Vista aèria de l'illa Espíritu Santo" } as Record<string, string>)[locale] ?? "Vista aérea de Isla Espíritu Santo"} fill sizes="(max-width: 860px) 100vw, 420px" style={{ objectFit: "cover" }} />
+              <Image src="/espiritu-santo-aerea.jpg" alt={({ es: "Vista aérea de Isla Espíritu Santo", en: "Aerial view of Espíritu Santo Island", fr: "Vue aérienne de l'île Espíritu Santo", zh: "圣灵岛航拍", ca: "Vista aèria de l'illa Espíritu Santo", de: "Luftaufnahme der Insel Espíritu Santo", it: "Vista aerea dell'Isola Espíritu Santo" } as Record<string, string>)[locale] ?? "Vista aérea de Isla Espíritu Santo"} fill sizes="(max-width: 860px) 100vw, 420px" style={{ objectFit: "cover" }} />
             </div>
             <div className="pkg-body">
               <span className="pkg-badge">{pk.customBadge}</span>

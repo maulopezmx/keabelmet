@@ -28,7 +28,7 @@ export function formatMxn(amount: number): string {
 	return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(amount)
 }
 
-const DATE_LOCALES: Record<string, string> = { es: "es-MX", en: "en-US", fr: "fr-FR", zh: "zh-CN" }
+const DATE_LOCALES: Record<string, string> = { es: "es-MX", en: "en-US", fr: "fr-FR", zh: "zh-CN", ca: "ca-ES", de: "de-DE", it: "it-IT" }
 
 /** Fecha ISO (yyyy-mm-dd) a texto largo localizado, sin desfase de zona horaria. */
 export function formatDate(dateISO: string, locale: string): string {
@@ -46,6 +46,8 @@ const WA_LABELS: Record<string, WaLabels> = {
 	en: { confirm: "Hi! I just booked and paid. Here are my details:", change: "Hi! I need to change or cancel my reservation:" },
 	fr: { confirm: "Bonjour! Je viens de réserver et payer. Voici mes informations:", change: "Bonjour! Je dois modifier ou annuler ma réservation:" },
 	zh: { confirm: "你好!我刚刚预订并付款。以下是我的信息:", change: "你好!我需要更改或取消我的预订:" },
+	de: { confirm: "Hallo! Ich habe gerade gebucht und bezahlt. Hier sind meine Daten:", change: "Hallo! Ich muss meine Buchung ändern oder stornieren:" },
+	it: { confirm: "Ciao! Ho appena prenotato e pagato. Ecco i miei dati:", change: "Ciao! Devo modificare o annullare la mia prenotazione:" },
 }
 
 function reservationLines(r: { folio: string; expeditionName: string; cardName: string; dateISO: string; people: number; totalMxn: number; locale: string }): string {
@@ -56,6 +58,8 @@ function reservationLines(r: { folio: string; expeditionName: string; cardName: 
 		en: { folio: "Ref", tour: "Tour", fecha: "Date", personas: "People", total: "Total paid" },
 		fr: { folio: "Réf", tour: "Tour", fecha: "Date", personas: "Personnes", total: "Total payé" },
 		zh: { folio: "编号", tour: "行程", fecha: "日期", personas: "人数", total: "已付总额" },
+		de: { folio: "Buchungsnr.", tour: "Tour", fecha: "Datum", personas: "Personen", total: "Bezahlt insgesamt" },
+		it: { folio: "Codice", tour: "Tour", fecha: "Data", personas: "Persone", total: "Totale pagato" },
 	}
 	const t = labels[L] ?? labels.es
 	return [

@@ -24,7 +24,7 @@ const EXPERIENCES: Record<string, { key: PageSeoKey; touristType: string[] }> = 
 	"certificacion-open-water": { key: "openWater", touristType: ["Scuba diving", "Diving course"] },
 }
 
-const homeLabel: Record<Locale, string> = { es: "Inicio", en: "Home", fr: "Accueil", zh: "首页", ca: "Inici" }
+const homeLabel: Record<Locale, string> = { es: "Inicio", en: "Home", fr: "Accueil", zh: "首页", ca: "Inici", de: "Startseite", it: "Home" }
 
 const abs = (src: string) => (src.startsWith("http") ? src : `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`)
 

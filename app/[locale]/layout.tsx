@@ -25,6 +25,8 @@ const localeToLang: Record<Locale, string> = {
   fr: "fr",
   zh: "zh-CN",
   ca: "ca",
+  de: "de",
+  it: "it",
 }
 
 const homeMeta: Record<Locale, { title: string; description: string; ogTitle: string; ogDescription: string }> = {
@@ -57,6 +59,18 @@ const homeMeta: Record<Locale, { title: string; description: string; ogTitle: st
     description: "Viu aventures marines a Baixa Califòrnia Sud. Safaris marins, submarinisme a Cabo Pulmo, snorkel amb lleons marins, albirament de balenes i molt més.",
     ogTitle: "Keabelmet Expeditions",
     ogDescription: "Expedicions marines a La Paz, Baixa Califòrnia Sud. Neda amb lleons marins, albira balenes i explora el Mar de Cortés.",
+  },
+  de: {
+    title: "Keabelmet Expeditions | Ökotourismus und Meeressafari in La Paz, BCS",
+    description: "Erlebe Meeresabenteuer in Baja California Sur. Meeressafaris, Tauchen in Cabo Pulmo, Schnorcheln mit Seelöwen, Walbeobachtung und mehr.",
+    ogTitle: "Keabelmet Expeditions",
+    ogDescription: "Meeresexpeditionen in La Paz, Baja California Sur. Schwimm mit Seelöwen, beobachte Wale und entdecke den Golf von Kalifornien.",
+  },
+  it: {
+    title: "Keabelmet Expeditions | Ecoturismo e safari marino a La Paz, BCS",
+    description: "Vivi avventure marine in Baja California Sur. Safari marini, immersioni a Cabo Pulmo, snorkeling con i leoni marini, avvistamento di balene e altro.",
+    ogTitle: "Keabelmet Expeditions",
+    ogDescription: "Spedizioni marine a La Paz, Baja California Sur. Nuota con i leoni marini, osserva le balene ed esplora il Mare di Cortez.",
   },
 }
 
@@ -156,6 +170,8 @@ const localeToInLanguage: Record<Locale, string> = {
   fr: "fr-FR",
   zh: "zh-CN",
   ca: "ca-ES",
+  de: "de-DE",
+  it: "it-IT",
 }
 
 export default async function LocaleLayout({

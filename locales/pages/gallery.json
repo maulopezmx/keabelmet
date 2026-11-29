@@ -58,5 +58,35 @@
       "grayWhale": "灰鲸在船边探出头来",
       "landscape": "Baja 风景"
     }
+  },
+  "de": {
+    "title": "Galerie",
+    "subtitle": "Momente von unseren Expeditionen",
+    "images": {
+      "seaLions": "Seelöwen",
+      "whaleBreaching": "Springender Wal",
+      "surfer": "Surfer",
+      "stripedMarlin": "Gestreifter Marlin",
+      "mantaRay": "Schwimmender Mobula-Rochen",
+      "kayak": "Kajakfahren am Strand",
+      "snorkeling": "Schnorcheln am Riff",
+      "grayWhale": "Grauwal beim Spyhopping neben dem Boot",
+      "landscape": "Landschaft der Baja"
+    }
+  },
+  "it": {
+    "title": "Galleria",
+    "subtitle": "Momenti catturati durante le nostre spedizioni",
+    "images": {
+      "seaLions": "Leoni marini",
+      "whaleBreaching": "Balena che salta",
+      "surfer": "Surfista",
+      "stripedMarlin": "Marlin striato",
+      "mantaRay": "Manta mobula che nuota",
+      "kayak": "Kayak in spiaggia",
+      "snorkeling": "Snorkeling sul reef",
+      "grayWhale": "Balena grigia che fa spyhopping accanto alla barca",
+      "landscape": "Paesaggio della Baja"
+    }
   }
 }

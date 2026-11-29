@@ -15,6 +15,8 @@ const ALL_YEAR: Record<string, string> = {
 	en: "All year",
 	fr: "Toute l'année",
 	zh: "全年",
+	de: "Ganzjährig",
+	it: "Tutto l'anno",
 }
 
 export const SEASONS: Record<string, SeasonInfo> = {
@@ -27,17 +29,17 @@ export const SEASONS: Record<string, SeasonInfo> = {
 	"tiburon-ballena": {
 		months: [10, 11, 12, 1, 2, 3, 4],
 		maxPeople: 8,
-		label: { es: "Octubre – abril", en: "October – April", fr: "Octobre – avril", zh: "10月至4月" },
+		label: { es: "Octubre – abril", en: "October – April", fr: "Octobre – avril", zh: "10月至4月", de: "Oktober – April", it: "Ottobre – aprile" },
 	},
 	"tour-ballena-gris": {
 		months: [1, 2, 3],
 		maxPeople: 8,
-		label: { es: "Enero – marzo", en: "January – March", fr: "Janvier – mars", zh: "1月至3月" },
+		label: { es: "Enero – marzo", en: "January – March", fr: "Janvier – mars", zh: "1月至3月", de: "Januar – März", it: "Gennaio – marzo" },
 	},
 	"safari-bahia-magdalena": {
 		months: [11, 12],
 		maxPeople: 8,
-		label: { es: "Noviembre – diciembre", en: "November – December", fr: "Novembre – décembre", zh: "11月至12月" },
+		label: { es: "Noviembre – diciembre", en: "November – December", fr: "Novembre – décembre", zh: "11月至12月", de: "November – Dezember", it: "Novembre – dicembre" },
 	},
 }
 

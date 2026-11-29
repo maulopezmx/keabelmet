@@ -110,10 +110,32 @@ const copy: Record<string, UI> = {
 		errName: "Escriu el teu nom.", errEmail: "Correu no vàlid.", errPhone: "Telèfon no vàlid.", errGeneric: "No hem pogut iniciar el pagament. Torna-ho a provar o escriu-nos per WhatsApp.",
 		dueToday: "Total a pagar avui", payBtnFull: "Pagar ara", payFull: "Pagar", okTitleFull: "La teva reserva està confirmada!", okTextFull: "T'hem enviat un correu de benvinguda amb el resum i el calendari de la teva reserva.", paidFull: "Pagat",
 	},
+	de: {
+		heading: "Deine Buchung", breakdown: "Aufstellung", total: "Gesamtpreis der Gruppe", deposit: "Heute fällige Anzahlung", remaining: "Restbetrag (am Tag deiner Touren)",
+		payNote: "Den Restbetrag zahlst du am Tag deiner Touren bar, per Überweisung oder mit Karte.",
+		includes: "Inklusive", excludes: "Nicht inklusive",
+		name: "Vollständiger Name", email: "E-Mail", phone: "Telefon / WhatsApp", namePh: "Dein Name", phonePh: "+49 …",
+		payBtn: "Jetzt reservieren", processing: "Wird bearbeitet…", secure: "Sichere Zahlung über Stripe", back: "← Zurück", pay: "Anzahlung bezahlen",
+		okTitle: "Deine Buchung ist reserviert!", okText: "Wir haben dir eine Willkommens-E-Mail mit der Übersicht, dem Kalender und dem offenen Restbetrag geschickt.",
+		emailSent: "Schau in dein Postfach (auch in den Spam-Ordner).",
+		errName: "Gib deinen Namen ein.", errEmail: "Ungültige E-Mail.", errPhone: "Ungültige Telefonnummer.", errGeneric: "Wir konnten die Zahlung nicht starten. Versuch es noch einmal oder schreib uns per WhatsApp.",
+		dueToday: "Heute zu zahlen", payBtnFull: "Jetzt bezahlen", payFull: "Bezahlen", okTitleFull: "Deine Buchung ist bestätigt!", okTextFull: "Wir haben dir eine Willkommens-E-Mail mit der Übersicht und dem Kalender deiner Buchung geschickt.", paidFull: "Bezahlt",
+	},
+	it: {
+		heading: "La tua prenotazione", breakdown: "Dettaglio", total: "Totale del gruppo", deposit: "Acconto da pagare oggi", remaining: "Saldo (il giorno dei tour)",
+		payNote: "Il saldo lo paghi in contanti, con bonifico o con carta il giorno dei tuoi tour.",
+		includes: "Incluso", excludes: "Non incluso",
+		name: "Nome e cognome", email: "E-mail", phone: "Telefono / WhatsApp", namePh: "Il tuo nome", phonePh: "+39 …",
+		payBtn: "Prenota ora", processing: "Elaborazione…", secure: "Pagamento sicuro elaborato da Stripe", back: "← Indietro", pay: "Paga l'acconto",
+		okTitle: "La tua prenotazione è bloccata!", okText: "Ti abbiamo inviato un'e-mail di benvenuto con il riepilogo, il calendario e il saldo da pagare.",
+		emailSent: "Controlla la tua e-mail (anche lo spam).",
+		errName: "Inserisci il tuo nome.", errEmail: "E-mail non valida.", errPhone: "Telefono non valido.", errGeneric: "Non siamo riusciti ad avviare il pagamento. Riprova o scrivici su WhatsApp.",
+		dueToday: "Totale da pagare oggi", payBtnFull: "Paga ora", payFull: "Paga", okTitleFull: "La tua prenotazione è confermata!", okTextFull: "Ti abbiamo inviato un'e-mail di benvenuto con il riepilogo e il calendario della tua prenotazione.", paidFull: "Pagato",
+	},
 }
 
 function stripeLocale(locale: string): StripeElementLocale {
-	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh") return locale
+	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh" || locale === "de" || locale === "it") return locale
 	return "auto"
 }
 

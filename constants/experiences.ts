@@ -57,6 +57,8 @@ export const experiences: Experience[] = [
 			fr: { title: "Certification PADI Open Water", description: "Devenez plongeur certifié à La Paz. eLearning + 2 plongées en plage et 2 en bateau. Licence internationale à vie.", durationLabel: "eLearning + 4 plongées", capacityLabel: "Dès 1 personne", highlights: ["eLearning PADI inclus", "2 plongées en plage", "2 plongées en bateau", "Licence internationale"], badge: "Certification · PADI" },
 			zh: { title: "PADI 开放水域认证", description: "在拉巴斯成为持证潜水员。eLearning + 2次海滩潜水和2次船潜。终身国际执照。", durationLabel: "eLearning + 4次潜水", capacityLabel: "一人成行", highlights: ["含 PADI eLearning", "2次海滩潜水", "2次船潜", "国际执照"], badge: "认证 · PADI" },
 			ca: { title: "Certificació PADI Open Water", description: "Converteix-te en submarinista certificat a La Paz. eLearning + 2 immersions a platja i 2 en vaixell. Llicència internacional de per vida.", durationLabel: "eLearning + 4 immersions", capacityLabel: "Des d'1 persona", highlights: ["eLearning PADI inclòs", "2 immersions a platja", "2 immersions en vaixell", "Llicència internacional"], badge: "Certificació · PADI" },
+			de: { title: "PADI Open Water Tauchschein", description: "Werde in La Paz zertifizierter Taucher. eLearning + 2 Tauchgänge vom Strand und 2 vom Boot. Lebenslang gültiger internationaler Tauchschein.", durationLabel: "eLearning + 4 Tauchgänge", capacityLabel: "Ab 1 Person", highlights: ["PADI-eLearning inklusive","2 Tauchgänge vom Strand","2 Tauchgänge vom Boot","Internationaler Tauchschein"], badge: "Tauchschein · PADI" },
+			it: { title: "Brevetto PADI Open Water", description: "Diventa subacqueo brevettato a La Paz. eLearning + 2 immersioni da riva e 2 dalla barca. Licenza internazionale valida a vita.", durationLabel: "eLearning + 4 immersioni", capacityLabel: "Da 1 persona", highlights: ["eLearning PADI incluso","2 immersioni da riva","2 immersioni dalla barca","Licenza internazionale"], badge: "Brevetto · PADI" },
 		},
 	},
 	{
@@ -123,6 +125,8 @@ export const experiences: Experience[] = [
 				highlights: ["Carrera de sardines", "Marlins", "Lleons marins", "Dinar inclòs"],
 				badge: "Bahía Magdalena · Nov-Des",
 			},
+			de: { title: "Safari Bahía Magdalena", description: "Tausende Sardinen, Marline, die in voller Geschwindigkeit jagen, fressende Wale. Ein Naturschauspiel, das nur zwei Monate im Jahr dauert.", durationLabel: "Ganzer Tag", capacityLabel: "2–6 Personen", highlights: ["Sardine Run","Marline","Seelöwen","Transport ab La Paz inklusive"], badge: "Bahía Magdalena · Nov.–Dez." },
+			it: { title: "Safari Bahía Magdalena", description: "Migliaia di sardine, marlin che cacciano a tutta velocità, balene che si nutrono. Un fenomeno che dura solo due mesi all'anno.", durationLabel: "Giornata intera", capacityLabel: "2-6 persone", highlights: ["Sardine Run","Marlin","Leoni marini","Trasporto da La Paz incluso"], badge: "Bahía Magdalena · nov-dic" },
 		},
 	},
 	{
@@ -194,6 +198,8 @@ export const experiences: Experience[] = [
 				highlights: ["Móbules", "Abril–Juny", "Guia expert", "Fotos i vídeos"],
 				badge: "La Ventana · Illa Cerralvo",
 			},
+			de: { title: "Ocean Safari La Ventana", description: "Eine Safari ohne Drehbuch. Mit Meeresbiologen als Guides fahren wir hinaus auf der Suche nach dem Unerwarteten, 40 Minuten von La Paz entfernt.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Mobula-Rochen","April–Juni","Erfahrener Guide","Fotos und Videos"], badge: "La Ventana · Insel Cerralvo" },
+			it: { title: "Ocean Safari La Ventana", description: "Un safari senza copione. Con biologi marini come guide navighiamo alla ricerca dell'inaspettato, a 40 minuti da La Paz.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Mante mobula","Aprile–giugno","Guida esperta","Foto e video"], badge: "La Ventana · Isola Cerralvo" },
 		},
 	},
 	{
@@ -265,6 +271,8 @@ export const experiences: Experience[] = [
 				highlights: ["Mares i cries", "Gen–Març", "Comunitat local", "Dinar"],
 				badge: "Puerto Chale",
 			},
+			de: { title: "Grauwale · Puerto Chale", description: "Nahe Begegnung mit Grauwalen, Müttern und Kälbern. Jan.–März.", durationLabel: "Ganzer Tag", capacityLabel: "Bis zu 8 Personen", highlights: ["Mütter und Kälber","Jan.–März","Örtliche Gemeinschaft","Mittagessen"], badge: "Puerto Chale" },
+			it: { title: "Balena grigia · Puerto Chale", description: "Incontro ravvicinato con le balene grigie, madri e piccoli. Gen–mar.", durationLabel: "Giornata intera", capacityLabel: "Fino a 8 persone", highlights: ["Madri e piccoli","Gen–mar","Comunità locale","Pranzo"], badge: "Puerto Chale" },
 		},
 	},
 	{
@@ -329,6 +337,8 @@ export const experiences: Experience[] = [
 				highlights: ["Tauró balena", "Snorkel", "Nov–Març", "Equip inclòs"],
 				badge: "La Paz",
 			},
+			de: { title: "Walhai", description: "Schwimm mit dem größten Fisch der Welt. Nov.–März.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Walhai","Schnorcheln","Nov.–März","Ausrüstung inklusive"], badge: "La Paz" },
+			it: { title: "Squalo balena", description: "Nuota con il pesce più grande del mondo. Nov–mar.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Squalo balena","Snorkeling","Nov–mar","Attrezzatura inclusa"], badge: "La Paz" },
 		},
 	},
 	{
@@ -390,6 +400,8 @@ export const experiences: Experience[] = [
 				highlights: ["Lleons marins", "Platges verges", "Snorkel", "Pícnic"],
 				badge: "Illa Espíritu Santo · Patrimoni UNESCO",
 			},
+			de: { title: "Schnorcheltour Insel Espíritu Santo", description: "Unberührte Strände, kristallklares Wasser und eine der größten Seelöwenkolonien im Golf von Kalifornien.", durationLabel: "Ganzer Tag", capacityLabel: "2–10 Personen", highlights: ["Seelöwen","Unberührte Strände","Schnorcheln","Picknick"], badge: "Insel Espíritu Santo · UNESCO-Welterbe" },
+			it: { title: "Tour di snorkeling all'Isola Espíritu Santo", description: "Spiagge incontaminate, acque cristalline e una delle colonie di leoni marini più grandi del Golfo di California.", durationLabel: "Giornata intera", capacityLabel: "2-10 persone", highlights: ["Leoni marini","Spiagge incontaminate","Snorkeling","Picnic"], badge: "Isola Espíritu Santo · Patrimonio UNESCO" },
 		},
 	},
 	{
@@ -456,6 +468,8 @@ export const experiences: Experience[] = [
 				highlights: ["Parc Nacional", "Discovery $3.800", "2 immersions", "Tot l'any"],
 				badge: "Cabo Pulmo · Parc Nacional",
 			},
+			de: { title: "Tauchen Cabo Pulmo", description: "25.000 Jahre Korallen, Bullenhaie, riesige Fischschwärme. Eines der erfolgreichsten Meeresschutzgebiete der Welt.", durationLabel: "Ganzer Tag", capacityLabel: "2–6 Personen", highlights: ["Nationalpark","Discovery $3.800","2 Tauchgänge","Ganzjährig"], badge: "Cabo Pulmo · Nationalpark" },
+			it: { title: "Immersioni a Cabo Pulmo", description: "25.000 anni di corallo, squali leuca, enormi banchi di pesci. Una delle riserve marine di maggior successo al mondo.", durationLabel: "Giornata intera", capacityLabel: "2-6 persone", highlights: ["Parco Nazionale","Discovery $3.800","2 immersioni","Tutto l'anno"], badge: "Cabo Pulmo · Parco Nazionale" },
 		},
 	},
 	{
@@ -518,6 +532,8 @@ export const experiences: Experience[] = [
 				highlights: ["Lleons marins", "Vaixells enfonsats", "Discovery $4.200", "2 immersions"],
 				badge: "Arxipèlag Espíritu Santo",
 			},
+			de: { title: "Tauchen Insel Espíritu Santo", description: "Tauchen mit Seelöwen und an Wracks im Archipel. 7–8 Stunden.", durationLabel: "Ganzer Tag (7–8 Std.)", capacityLabel: "2–6 Personen", highlights: ["Seelöwen","Wracks","Discovery $4.200","2 Tauchgänge"], badge: "Archipel Espíritu Santo" },
+			it: { title: "Immersioni all'Isola Espíritu Santo", description: "Immersioni con i leoni marini e sui relitti dell'arcipelago. 7-8 ore.", durationLabel: "Giornata intera (7-8 h)", capacityLabel: "2-6 persone", highlights: ["Leoni marini","Relitti","Discovery $4.200","2 immersioni"], badge: "Arcipelago di Espíritu Santo" },
 		},
 	},
 	{
@@ -590,6 +606,8 @@ export const experiences: Experience[] = [
 				highlights: ["Sense experiència prèvia", "Màx. 6m de profunditat", "Per a principiants", "Equip inclòs"],
 				badge: "Nou",
 			},
+			de: { title: "Schnuppertauchen vom Strand", description: "Dein erster Atemzug unter Wasser, ohne Vorkenntnisse. Max. 6 m Tiefe.", durationLabel: "Halber Tag", capacityLabel: "1–6 Personen", highlights: ["Keine Erfahrung nötig","Max. 6 m Tiefe","Ideal für Anfänger","Ausrüstung inklusive"], badge: "Neu" },
+			it: { title: "Battesimo subacqueo dalla spiaggia", description: "Il tuo primo respiro sott'acqua, senza esperienza. Massimo 6 m di profondità.", durationLabel: "Mezza giornata", capacityLabel: "1-6 persone", highlights: ["Nessuna esperienza","Max 6 m di profondità","Per principianti","Attrezzatura inclusa"], badge: "Novità" },
 		},
 	},
 ];

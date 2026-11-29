@@ -1,4 +1,4 @@
-export const locales = ["es", "en", "fr", "zh", "ca"] as const
+export const locales = ["es", "en", "fr", "zh", "ca", "de", "it"] as const
 export type Locale = (typeof locales)[number]
 export const defaultLocale: Locale = "es"
 
@@ -8,6 +8,9 @@ const dictionaries: Record<Locale, () => Promise<Record<string, unknown>>> = {
   fr: () => import("@/locales/fr.json").then((m) => m.default),
   zh: () => import("@/locales/zh.json").then((m) => m.default),
   ca: () => import("@/locales/ca.json").then((m) => m.default),
+  // de/it: este diccionario general no se usa en ninguna página (getDictionary no tiene llamadas); usan el inglés.
+  de: () => import("@/locales/en.json").then((m) => m.default),
+  it: () => import("@/locales/en.json").then((m) => m.default),
 }
 
 export async function getDictionary(locale: Locale) {

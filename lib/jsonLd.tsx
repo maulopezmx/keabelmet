@@ -47,7 +47,7 @@ interface TouristTripInput {
 }
 
 export function touristTripSchema(t: TouristTripInput, locale: Locale = "es") {
-  const inLanguage = locale === "zh" ? "zh-CN" : locale === "es" ? "es-MX" : locale === "en" ? "en-US" : "fr-FR"
+  const inLanguage = ({ es: "es-MX", en: "en-US", fr: "fr-FR", zh: "zh-CN", ca: "ca-ES", de: "de-DE", it: "it-IT" } as Record<string, string>)[locale] ?? "es-MX"
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
