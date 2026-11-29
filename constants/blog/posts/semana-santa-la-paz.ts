@@ -1,0 +1,85 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { T } from "../fuentes-temporada"
+
+export const semanaSantaLaPaz: BlogPost = {
+	id: "semana-santa-la-paz",
+	category: "planea",
+	date: "2026-11-29",
+	cover: "/images/blog/ballena-de-bryde-en-superficie-baja-california-sur.webp",
+	experiences: ["tiburon-ballena", "tour-espiritu-santo", "tour-ballena-gris"],
+	related: ["spring-break-la-paz", "spring-break-familias", "vuelos-ciudad-de-mexico"],
+	sources: fuentes(T.tiburonTemporada, T.noaaGris, T.palacios2023, T.conanpIslotes, T.smnLaPaz, T.oisstLaPaz, T.nom171, T.osrmCabo),
+	es: {
+		slug: "semana-santa-y-pascua-2027-en-la-paz",
+		title: "Semana Santa y Pascua 2027 en La Paz: qué ver en el mar",
+		metaTitle: "Semana Santa 2027 en La Paz y Los Cabos: tiburón ballena y más",
+		description: "Semana Santa 2027 cae del 21 al 28 de marzo: en La Paz coinciden el tiburón ballena, el final de la ballena gris y el inicio de las móbulas, con 29 °C y casi sin lluvia. Qué hacer, cuándo reservar y cómo llegar desde Cabo o la Ciudad de México.",
+		excerpt: "En 2027 la Semana Santa cae en marzo, y eso es buena noticia: coinciden tres temporadas de fauna. Qué hacer en el mar de La Paz.",
+		coverAlt: "Ballena de Bryde en la superficie en Baja California Sur",
+		answer: "En 2027, **Semana Santa** va del **21 al 28 de marzo** (Domingo de Pascua el 28) y la semana de **Pascua** termina el 4 de abril. En esas fechas, en La Paz coinciden el **tiburón ballena** (temporada hasta el 30 de abril) [^1], las **últimas semanas de ballena gris** (enero a marzo) [^2] y el **inicio de las móbulas** (marzo a agosto) [^3]. El clima es seco, con máximas de **29 °C en marzo** [^5].",
+		blocks: [
+			{ type: "p", text: "Que la Semana Santa caiga en marzo es buena noticia para quien viene al mar: en abril ya no hay ballena gris, y a partir de mayo se acaba la temporada de tiburón ballena. En 2027 alcanzas casi todo en un mismo viaje." },
+			{ type: "h2", text: "Qué hay en el mar en Semana Santa 2027" },
+			{ type: "table", head: ["Fauna", "Temporada", "Tour"], rows: [
+				["Tiburón ballena", "1 de octubre al 30 de abril [^1]", "[Nado con tiburón ballena](/experiencias/tiburon-ballena), $2,300 MXN"],
+				["Ballena gris", "Enero a marzo [^2]", "[Puerto Chale](/experiencias/tour-ballena-gris), desde $2,800 MXN"],
+				["Móbulas", "Marzo a agosto, pico en mayo [^3]", "[Safari en La Ventana](/experiencias/safari-la-ventana), $3,000 MXN"],
+				["Lobos marinos", "Se nada con ellos salvo del 1 de junio al 31 de agosto [^4]", "[Isla Espíritu Santo](/experiencias/tour-espiritu-santo), $1,800 MXN"],
+			] },
+			{ type: "h2", text: "Clima y agua" },
+			{ type: "p", text: "Marzo en La Paz tiene máximas de unos **29 °C**, mínimas de unos **14 °C** y menos de 1 mm de lluvia [^5]. El agua ronda los **20.8 °C** [^6]: los tours incluyen el equipo de snorkel, pero conviene neopreno largo." },
+			{ type: "h2", text: "Reserva con anticipación" },
+			{ type: "p", text: "Semana Santa es de las fechas con más demanda del año, y el nado con tiburón ballena tiene cupo limitado: cada guía lleva máximo 5 nadadores [^7]. Además, la Semarnat puede suspender el nado si hay menos de seis ejemplares en la bahía [^1]. Reserva con tiempo y deja un día libre. Lee [qué tours reservar con anticipación](/blog/booking-tours-in-la-paz-in-advance-or-last-minute)." },
+			{ type: "h2", text: "Cómo llegar" },
+			{ type: "ul", items: [
+				"**Desde Los Cabos:** unos 160 km de Cabo San Lucas, cerca de 2 h 15 min [^8]. Si estás de vacaciones en Cabo, mira [la excursión de un día](/blog/day-trip-from-cabo-san-lucas-to-la-paz).",
+				"**Desde la Ciudad de México:** hay vuelos directos a La Paz desde el AICM y el AIFA: [vuelos de Ciudad de México a La Paz](/blog/flights-from-mexico-city-to-la-paz-and-los-cabos).",
+				"**Desde el extranjero:** revisa las guías por ciudad, como [los vuelos de EE. UU.](/blog/nonstop-flights-from-the-us-to-los-cabos-and-la-paz).",
+			] },
+			{ type: "tip", text: "¿Viajan en familia? Lee [spring break en familia](/blog/family-spring-break-los-cabos-la-paz), con planes por edad." },
+		],
+		faq: [
+			{ q: "¿Cuándo es Semana Santa 2027?", a: "Del Domingo de Ramos, 21 de marzo, al Domingo de Pascua, 28 de marzo de 2027." },
+			{ q: "¿Hay tiburón ballena en Semana Santa?", a: "Sí. La temporada va del 1 de octubre al 30 de abril [^1]." },
+			{ q: "¿Todavía hay ballena gris en Semana Santa 2027?", a: "Sí, es el final de su temporada, que va de enero a marzo [^2]." },
+			{ q: "¿Qué clima hace en La Paz en Semana Santa?", a: "Seco y cálido: máximas de unos 29 °C en marzo y casi sin lluvia [^5]." },
+		],
+	},
+	en: {
+		slug: "easter-holy-week-2027-in-la-paz-mexico",
+		title: "Easter and Holy Week 2027 in La Paz, Mexico: what to see in the sea",
+		metaTitle: "Easter 2027 in La Paz and Los Cabos: whale sharks and more",
+		description: "Holy Week 2027 runs March 21–28: in La Paz it overlaps whale shark season, the end of gray whale season and the start of the mobula rays, with 29 °C highs and almost no rain. What to do, when to book and how to get there.",
+		excerpt: "In 2027 Easter falls in March, and that's good news: three wildlife seasons overlap. What to do on the sea in La Paz.",
+		coverAlt: "Bryde's whale at the surface in Baja California Sur",
+		answer: "In 2027, **Holy Week** runs **March 21 to 28** (Easter Sunday on the 28th), and Easter week ends April 4. On those dates La Paz has **whale sharks** (season until April 30) [^1], the **last weeks of gray whale season** (January to March) [^2] and the **start of mobula ray season** (March to August) [^3]. The weather is dry, with highs of **29 °C (84 °F) in March** [^5].",
+		blocks: [
+			{ type: "p", text: "Easter falling in March is good news if you're coming for the sea: by April the gray whales are gone, and from May the whale shark season is over. In 2027 you can catch almost everything on one trip." },
+			{ type: "h2", text: "What's in the sea over Easter 2027" },
+			{ type: "table", head: ["Wildlife", "Season", "Tour"], rows: [
+				["Whale sharks", "October 1 to April 30 [^1]", "[Whale shark swim](/experiencias/tiburon-ballena), $2,300 MXN"],
+				["Gray whales", "January to March [^2]", "[Puerto Chale](/experiencias/tour-ballena-gris), from $2,800 MXN"],
+				["Mobula rays", "March to August, peaking in May [^3]", "[La Ventana safari](/experiencias/safari-la-ventana), $3,000 MXN"],
+				["Sea lions", "Swimming allowed except June 1 to August 31 [^4]", "[Espíritu Santo Island](/experiencias/tour-espiritu-santo), $1,800 MXN"],
+			] },
+			{ type: "h2", text: "Weather and water" },
+			{ type: "p", text: "March in La Paz has highs around **29 °C (84 °F)**, lows around **14 °C (57 °F)** and under 1 mm of rain [^5]. The water is about **20.8 °C (69 °F)** [^6]: tours include snorkel gear, but a full wetsuit is a good idea." },
+			{ type: "h2", text: "Book ahead" },
+			{ type: "p", text: "Holy Week is one of the busiest times of the year, and whale shark swimming has limited spots: each guide takes at most 5 swimmers [^7]. Semarnat can also suspend swimming if there are fewer than six sharks in the bay [^1]. Book early and keep a spare day. Read [which tours to book ahead](/blog/booking-tours-in-la-paz-in-advance-or-last-minute)." },
+			{ type: "h2", text: "Getting there" },
+			{ type: "ul", items: [
+				"**From Los Cabos:** about 160 km (100 miles) from Cabo San Lucas, roughly 2 h 15 min [^8]. If you're vacationing in Cabo, see [the day trip](/blog/day-trip-from-cabo-san-lucas-to-la-paz).",
+				"**From Mexico City:** there are nonstops to La Paz from MEX and AIFA: [Mexico City to La Paz flights](/blog/flights-from-mexico-city-to-la-paz-and-los-cabos).",
+				"**From abroad:** check the city guides, like [US flights](/blog/nonstop-flights-from-the-us-to-los-cabos-and-la-paz).",
+			] },
+			{ type: "tip", text: "Traveling as a family? Read [family spring break](/blog/family-spring-break-los-cabos-la-paz), with plans by age." },
+		],
+		faq: [
+			{ q: "When is Holy Week 2027?", a: "From Palm Sunday, March 21, to Easter Sunday, March 28, 2027." },
+			{ q: "Are there whale sharks over Easter?", a: "Yes. The season runs October 1 to April 30 [^1]." },
+			{ q: "Are there still gray whales over Easter 2027?", a: "Yes, it's the end of their season, which runs January to March [^2]." },
+			{ q: "What's the weather in La Paz over Easter?", a: "Dry and warm: highs around 29 °C (84 °F) in March and almost no rain [^5]." },
+		],
+	},
+}
