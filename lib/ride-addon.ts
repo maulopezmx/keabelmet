@@ -15,7 +15,7 @@ export const RIDE_ADDONS: Record<string, RideAddon> = {
 	"safari-la-ventana": {
 		mode: "booking",
 		mxn: 1000,
-		route: { es: "La Paz ⇄ La Ventana", en: "La Paz ⇄ La Ventana", fr: "La Paz ⇄ La Ventana", zh: "拉巴斯 ⇄ 拉文塔纳", ca: "La Paz ⇄ La Ventana" },
+		route: { es: "La Paz ⇄ La Ventana", en: "La Paz ⇄ La Ventana", fr: "La Paz ⇄ La Ventana", zh: "拉巴斯 ⇄ 拉文塔纳", ca: "La Paz ⇄ La Ventana", de: "La Paz ⇄ La Ventana", it: "La Paz ⇄ La Ventana" },
 	},
 }
 
@@ -26,6 +26,8 @@ export const RIDE_NOT_INCLUDED: Record<string, string> = {
 	fr: "Transport NON inclus · ajoute-le si tu n'as pas de voiture",
 	zh: "不含交通 · 如果没有车请加选",
 	ca: "Transport NO inclòs · afegeix-lo si no tens cotxe",
+	de: "Transport NICHT inklusive · buch ihn dazu, wenn du kein Auto hast",
+	it: "Trasporto NON incluso · aggiungilo se non hai l'auto",
 }
 
 export function rideAddonAvailable(slug: string): boolean {
@@ -53,6 +55,8 @@ export function rideUnitLabel(slug: string, locale: string): string {
 		fr: ["par réservation", "par personne"],
 		zh: ["每次预订", "每人"],
 		ca: ["per reserva", "per persona"],
+		de: ["pro Buchung", "pro Person"],
+		it: ["a prenotazione", "a persona"],
 	}
 	return (t[locale] ?? t.es)[per ? 1 : 0]
 }

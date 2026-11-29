@@ -29,13 +29,13 @@ export const PACKAGES: ActivityPackage[] = [
 		id: "semana-baja",
 		off: 0.15,
 		slugs: ["tiburon-ballena", "tour-espiritu-santo", "safari-la-ventana"],
-		name: { es: "Semana Baja", en: "Baja Week", fr: "Semaine Baja", zh: "下加州一周", ca: "Setmana Baixa" },
+		name: { es: "Semana Baja", en: "Baja Week", fr: "Semaine Baja", zh: "下加州一周", ca: "Setmana Baixa", de: "Baja-Woche", it: "Settimana Baja" },
 	},
 	{
 		id: "duo-la-paz",
 		off: 0.1,
 		slugs: ["tiburon-ballena", "tour-espiritu-santo"],
-		name: { es: "Dúo La Paz", en: "La Paz Duo", fr: "Duo La Paz", zh: "拉巴斯双人组合", ca: "Duo La Paz" },
+		name: { es: "Dúo La Paz", en: "La Paz Duo", fr: "Duo La Paz", zh: "拉巴斯双人组合", ca: "Duo La Paz", de: "La-Paz-Duo", it: "Duo La Paz" },
 	},
 	{
 		// Gran Temporada nov–dic: Sardine Run a precio normal y $500 menos por persona en
@@ -45,7 +45,7 @@ export const PACKAGES: ActivityPackage[] = [
 		off: 0,
 		perPersonOffMxn: { "safari-la-ventana": 500, "tiburon-ballena": 500 },
 		slugs: ["safari-bahia-magdalena", "safari-la-ventana", "tiburon-ballena"],
-		name: { es: "Gran Temporada", en: "Grand Season Combo", fr: "Grande Saison", zh: "季节大套餐", ca: "Gran Temporada" },
+		name: { es: "Gran Temporada", en: "Grand Season Combo", fr: "Grande Saison", zh: "季节大套餐", ca: "Gran Temporada", de: "Großes Saisonpaket", it: "Gran Stagione" },
 	},
 	{
 		// Temporada nov–dic: Sardine Run a precio normal y $500 menos por persona en el tiburón ballena.
@@ -54,7 +54,7 @@ export const PACKAGES: ActivityPackage[] = [
 		off: 0,
 		perPersonOffMxn: { "tiburon-ballena": 500 },
 		slugs: ["safari-bahia-magdalena", "tiburon-ballena"],
-		name: { es: "Paquete Temporada", en: "Season Combo", fr: "Combo Saison", zh: "季节套餐", ca: "Paquet Temporada" },
+		name: { es: "Paquete Temporada", en: "Season Combo", fr: "Combo Saison", zh: "季节套餐", ca: "Paquet Temporada", de: "Saisonpaket", it: "Pacchetto Stagione" },
 	},
 ]
 

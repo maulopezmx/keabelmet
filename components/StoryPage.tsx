@@ -34,12 +34,12 @@ const faunaIcons: Record<FaunaIcon, ReactNode> = {
   ),
 }
 
-const payLabel: Record<string, string> = { es: "Pagar ahora", en: "Pay now", fr: "Payer maintenant", zh: "立即支付" }
+const payLabel: Record<string, string> = { es: "Pagar ahora", en: "Pay now", fr: "Payer maintenant", zh: "立即支付", ca: "Paga ara", de: "Jetzt bezahlen", it: "Paga ora" }
 // Foto destacada para el modal de pago (si no, se usa la del hero).
 const modalImageBySlug: Record<string, string> = {
   "safari-la-ventana": "/images/especies/orcalaventana.jpeg",
 }
-const waAskLabel: Record<string, string> = { es: "¿Dudas? Escríbenos", en: "Questions? Message us", fr: "Des questions ? Écrivez-nous", zh: "有疑问?联系我们" }
+const waAskLabel: Record<string, string> = { es: "¿Dudas? Escríbenos", en: "Questions? Message us", fr: "Des questions ? Écrivez-nous", zh: "有疑问?联系我们", ca: "Dubtes? Escriu-nos", de: "Fragen? Schreib uns", it: "Domande? Scrivici" }
 
 /** Imagen o video real; si no hay `src`, muestra un placeholder intencional
  *  con ícono y la descripción del shot ideal (guía para el fotógrafo). */
@@ -169,6 +169,8 @@ const crumbLabels: Record<string, [string, string]> = {
   fr: ["Accueil", "Expéditions"],
   zh: ["首页", "探险项目"],
   ca: ["Inici", "Expedicions"],
+  de: ["Startseite", "Expeditionen"],
+  it: ["Home", "Spedizioni"],
 }
 
 export default function StoryPage({ data, locale = defaultLocale, slug }: { data: StoryPageData; locale?: Locale; slug: string }) {
@@ -193,6 +195,8 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
     fr: { title: "Prêt à le vivre ?", text: "Places limitées et petits groupes. Réservez dès aujourd'hui.", cta: "Réserver", wa: "Demander sur WhatsApp" },
     zh: { title: "准备好体验了吗？", text: "名额有限，小团队出行。今天就预留您的位置。", cta: "立即预订", wa: "通过 WhatsApp 询问" },
     ca: { title: "A punt per viure-ho?", text: "Places limitades i grups petits. Reserva el teu lloc avui.", cta: "Reservar ara", wa: "Preguntar per WhatsApp" },
+    de: { title: "Bereit, es zu erleben?", text: "Begrenzte Plätze und kleine Gruppen. Sichere dir heute deinen Platz.", cta: "Jetzt buchen", wa: "Per WhatsApp fragen" },
+    it: { title: "Pronto a viverlo?", text: "Posti limitati e piccoli gruppi. Prenota oggi il tuo posto.", cta: "Prenota ora", wa: "Chiedi su WhatsApp" },
   }
   const mc = midCta[locale] ?? midCta.es
 

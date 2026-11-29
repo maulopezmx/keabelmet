@@ -9,6 +9,8 @@ const L: Record<string, { from: string; cta: string }> = {
 	fr: { from: "À partir de", cta: "Réserver" },
 	zh: { from: "起价", cta: "立即预订" },
 	ca: { from: "Des de", cta: "Reservar ara" },
+	de: { from: "Ab", cta: "Jetzt buchen" },
+	it: { from: "Da", cta: "Prenota ora" },
 }
 
 /**

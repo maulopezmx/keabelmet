@@ -842,6 +842,8 @@ export function getExpeditionPage(slug: string, locale: Locale): ExpeditionPageD
 		fr: expeditionPagesFr,
 		zh: expeditionPagesZh,
 		ca: expeditionPages,
+		de: expeditionPagesEn,
+		it: expeditionPagesEn,
 	}
 	return byLocale[locale]?.[slug] ?? expeditionPagesEn[slug] ?? expeditionPages[slug]
 }

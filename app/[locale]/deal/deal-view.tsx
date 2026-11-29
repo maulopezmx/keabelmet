@@ -8,6 +8,8 @@ const invalidCopy: Record<string, { title: string; text: string }> = {
 	fr: { title: "Lien non valide", text: "Ce lien de réservation n'est pas valide ou a expiré. Écrivez-nous sur WhatsApp et nous vous en enverrons un nouveau." },
 	zh: { title: "链接无效", text: "此预订链接无效或已过期。请通过 WhatsApp 联系我们，我们会发给您新的链接。" },
 	ca: { title: "Enllaç no vàlid", text: "Aquest enllaç de reserva no és vàlid o ha caducat. Escriu-nos per WhatsApp i te'n enviarem un de nou." },
+	de: { title: "Ungültiger Link", text: "Dieser Buchungslink ist ungültig oder abgelaufen. Schreib uns per WhatsApp und wir schicken dir einen neuen." },
+	it: { title: "Link non valido", text: "Questo link di prenotazione non è valido o è scaduto. Scrivici su WhatsApp e te ne invieremo uno nuovo." },
 }
 
 /**

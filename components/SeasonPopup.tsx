@@ -120,6 +120,38 @@ const copy: Record<Locale, Copy> = {
 		combo: "🎁 Paquet Temporada: les dues experiències per {price} per persona.",
 		withCombo: "amb el paquet",
 	},
+	de: {
+		badge: "Die Saison ist eröffnet",
+		title: "Sardine Run + Walhai",
+		text: "Die Walhai-Saison in La Paz hat gerade begonnen und der Sardine Run ist auf seinem Höhepunkt. Ein paar Wochen lang kannst du beides auf derselben Reise erleben.",
+		both: "Beides buchen",
+		wa: "Per WhatsApp fragen",
+		waMsg: "Hallo! Ich habe auf eurer Website den Sardine Run und die Walhaie gesehen. Ich möchte beides buchen. Welche Termine habt ihr frei?",
+		see: "Ansehen",
+		from: "ab",
+		per: "Person",
+		close: "Schließen",
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Walhai" },
+		hooks: { "safari-bahia-magdalena": "Marline jagen Sardinen in der Bahía Magdalena", "tiburon-ballena": "Schwimm mit dem größten Fisch der Welt" },
+		combo: "🎁 Saisonpaket: beide Erlebnisse für {price} pro Person.",
+		withCombo: "im Paket",
+	},
+	it: {
+		badge: "La stagione è aperta",
+		title: "Sardine Run + Squalo balena",
+		text: "La stagione dello squalo balena a La Paz è appena iniziata e il Sardine Run è al suo meglio. Per qualche settimana puoi vivere entrambe le esperienze nello stesso viaggio.",
+		both: "Prenota entrambi",
+		wa: "Chiedi su WhatsApp",
+		waMsg: "Ciao! Ho visto sul vostro sito il Sardine Run e lo squalo balena. Vorrei prenotarli entrambi: che date avete disponibili?",
+		see: "Vedi",
+		from: "da",
+		per: "persona",
+		close: "Chiudi",
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Squalo balena" },
+		hooks: { "safari-bahia-magdalena": "Marlin a caccia di sardine a Bahía Magdalena", "tiburon-ballena": "Nuota con il pesce più grande del mondo" },
+		combo: "🎁 Pacchetto Stagione: le due esperienze a {price} a persona.",
+		withCombo: "con il pacchetto",
+	},
 }
 
 /** Encuadre de cada foto en la tarjeta (que se vea el marlín y no solo las sardinas). */
@@ -130,6 +162,8 @@ const RIDE_INCLUDED: Record<string, string> = {
 	fr: "Transport depuis La Paz inclus",
 	zh: "含拉巴斯往返交通",
 	ca: "Transport des de La Paz inclòs",
+	de: "Transport ab La Paz inklusive",
+	it: "Trasporto da La Paz incluso",
 }
 
 const IMAGE_POS: Record<string, string> ={ "safari-bahia-magdalena": "30% 65%", "tiburon-ballena": "center" }

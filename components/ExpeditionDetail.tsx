@@ -10,8 +10,8 @@ export function wa(text: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
-const payLabel: Record<string, string> = { es: "Pagar ahora", en: "Pay now", fr: "Payer maintenant", zh: "立即支付" }
-const waAskLabel: Record<string, string> = { es: "¿Dudas? Escríbenos", en: "Questions? Message us", fr: "Des questions ? Écrivez-nous", zh: "有疑问?联系我们" }
+const payLabel: Record<string, string> = { es: "Pagar ahora", en: "Pay now", fr: "Payer maintenant", zh: "立即支付", ca: "Paga ara", de: "Jetzt bezahlen", it: "Paga ora" }
+const waAskLabel: Record<string, string> = { es: "¿Dudas? Escríbenos", en: "Questions? Message us", fr: "Des questions ? Écrivez-nous", zh: "有疑问?联系我们", ca: "Dubtes? Escriu-nos", de: "Fragen? Schreib uns", it: "Domande? Scrivici" }
 
 export interface QuickFact {
   value: string
@@ -159,6 +159,24 @@ const ui: Record<Locale, UiDict> = {
     book: "Reservar",
     bookNow: "Reserva ara",
     viewOthers: "Veure altres expedicions",
+  },
+  de: {
+    home: "Startseite",
+    expeditions: "Expeditionen",
+    bookAdventure: "Buche dein Abenteuer",
+    viewItinerary: "Ablauf ansehen",
+    book: "Buchen",
+    bookNow: "Jetzt buchen",
+    viewOthers: "Weitere Expeditionen ansehen",
+  },
+  it: {
+    home: "Home",
+    expeditions: "Spedizioni",
+    bookAdventure: "Prenota la tua avventura",
+    viewItinerary: "Vedi l'itinerario",
+    book: "Prenota",
+    bookNow: "Prenota ora",
+    viewOthers: "Vedi altre spedizioni",
   },
 }
 

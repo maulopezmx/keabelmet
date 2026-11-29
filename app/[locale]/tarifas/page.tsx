@@ -17,6 +17,8 @@ const ui: Record<Locale, { from: string; perPerson: string; season: string; deta
   fr: { from: "À partir de", perPerson: "par personne", season: "Saison", details: "Voir l'expérience", build: "Composez votre réservation", buildText: "Plusieurs activités ? Choisissez-les et payez en ligne ; dès 3, réservez le tout avec seulement 20 %." },
   zh: { from: "起价", perPerson: "每人", season: "季节", details: "查看行程", build: "定制预订", buildText: "想参加多个行程？选择活动并在线支付；预订3项或以上只需先付20%。" },
   ca: { from: "Des de", perPerson: "per persona", season: "Temporada", details: "Veure l'experiència", build: "Munta la teva reserva", buildText: "Vols fer-ne diverses? Tria les teves activitats i paga en línia; amb 3 o més aparta-ho tot amb només el 20%." },
+  de: { from: "Ab", perPerson: "pro Person", season: "Saison", details: "Zum Erlebnis", build: "Buchung zusammenstellen", buildText: "Du möchtest mehrere machen? Wähle deine Aktivitäten und bezahle online; ab 3 reservierst du alles mit nur 20 %." },
+  it: { from: "Da", perPerson: "a persona", season: "Stagione", details: "Vedi l'esperienza", build: "Componi la tua prenotazione", buildText: "Vuoi farne più di una? Scegli le tue attività e paga online; con 3 o più prenoti tutto con solo il 20%." },
 }
 
 export default async function Tarifas({ params }: { params: Promise<{ locale: string }> }) {

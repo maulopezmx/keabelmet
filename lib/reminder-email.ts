@@ -11,7 +11,7 @@ import { SITE_URL, FROM, OWNER_EMAIL, heroUrl, type OwnerNotifyData } from "@/li
  */
 
 function dayLabel(n: number, locale: string): string {
-	const words: Record<string, [string, string]> = { es: ["día", "días"], en: ["day", "days"], fr: ["jour", "jours"], zh: ["天", "天"], ca: ["dia", "dies"] }
+	const words: Record<string, [string, string]> = { es: ["día", "días"], en: ["day", "days"], fr: ["jour", "jours"], zh: ["天", "天"], ca: ["dia", "dies"], de: ["Tag", "Tagen"], it: ["giorno", "giorni"] }
 	const [s, p] = words[locale] ?? words.es
 	return `${n} ${n === 1 ? s : p}`
 }
@@ -22,6 +22,8 @@ const remT: Record<string, { subject: (dl: string) => string; heading: (dl: stri
 	fr: { subject: (dl) => `🌊 Votre aventure Keabelmet est dans ${dl}`, heading: (dl) => `Plus que ${dl} !`, hello: "Bonjour", intro: "Votre expédition approche. Un petit rappel avec l'essentiel.", bringTitle: "Quoi apporter", tour: "Expédition", date: "Date", people: "Personnes", wa: "Coordonner sur WhatsApp", voucher: "Voir mon voucher", footer: "Keabelmet Expeditions · La Paz, Basse-Californie du Sud" },
 	zh: { subject: (dl) => `🌊 您的 Keabelmet 探险将在 ${dl}后开始`, heading: (dl) => `还有 ${dl}!`, hello: "你好", intro: "您的探险即将开始。这里是重点提醒。", bringTitle: "需要携带", tour: "探险项目", date: "日期", people: "人数", wa: "通过 WhatsApp 协调", voucher: "查看我的凭证", footer: "Keabelmet Expeditions · 拉巴斯,南下加利福尼亚" },
 	ca: { subject: (dl) => `🌊 La teva aventura Keabelmet és d'aquí a ${dl}`, heading: (dl) => `Falten ${dl}!`, hello: "Hola", intro: "Ja gairebé és la teva expedició. Aquí un recordatori amb l'essencial.", bringTitle: "Què portar", tour: "Expedició", date: "Data", people: "Persones", wa: "Coordinar per WhatsApp", voucher: "Veure el meu voucher", footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud" },
+	de: { subject: (dl) => `🌊 Dein Keabelmet-Abenteuer beginnt in ${dl}`, heading: (dl) => `Es geht in ${dl} los!`, hello: "Hallo", intro: "Deine Expedition steht kurz bevor. Hier eine Erinnerung mit dem Wichtigsten.", bringTitle: "Was du mitbringen solltest", tour: "Expedition", date: "Datum", people: "Personen", wa: "Per WhatsApp abstimmen", voucher: "Meinen Voucher ansehen", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
+	it: { subject: (dl) => `🌊 La tua avventura Keabelmet è tra ${dl}`, heading: (dl) => `Ancora ${dl}!`, hello: "Ciao", intro: "La tua spedizione è quasi arrivata. Ecco un promemoria con l'essenziale.", bringTitle: "Cosa portare", tour: "Spedizione", date: "Data", people: "Persone", wa: "Coordina su WhatsApp", voucher: "Vedi il mio voucher", footer: "Keabelmet Expeditions · La Paz, Baja California Sur" },
 }
 
 export async function sendClientReminder(d: OwnerNotifyData, daysBefore: number): Promise<{ ok: boolean; id?: string; error?: string }> {

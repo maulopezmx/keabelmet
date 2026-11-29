@@ -10,6 +10,8 @@ const allLabel: Record<string, string> = {
   en: "See all reviews on Google",
   fr: "Voir tous les avis sur Google",
   zh: "在 Google 查看全部评价",
+  de: "Alle Bewertungen auf Google ansehen",
+  it: "Vedi tutte le recensioni su Google",
 }
 
 export default function TestiCarousel({ items, locale = "es" }: { items: Item[]; locale?: string }) {

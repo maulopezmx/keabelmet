@@ -17,7 +17,7 @@ import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_IN
 import Voucher from "@/components/Voucher"
 
 function stripeLocale(locale: string): StripeElementLocale {
-	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh") return locale
+	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh" || locale === "de" || locale === "it") return locale
 	return "auto"
 }
 
@@ -89,6 +89,24 @@ const copy: Record<string, UI> = {
 		errDate: "Tria una data.", errPast: "Tria una data futura.", errSeason: "Aquesta data és fora de temporada.", errName: "Escriu el teu nom.", errEmail: "Correu no vàlid.", errPhone: "Telèfon no vàlid.", errGeneric: "No hem pogut iniciar el pagament. Torna-ho a provar o escriu-nos per WhatsApp.",
 		namePh: "El teu nom", phonePh: "+34 …",
 		rideQuestion: "Necessites transport {route}?", rideNote: "Transport d'anada i tornada · +{price} MXN {unit}", rideLine: "Transport {route}",
+	},
+	de: {
+		detailsTitle: "Details deiner Buchung", date: "Wunschdatum", people: "Personen", name: "Vollständiger Name", email: "E-Mail", phone: "Telefon / WhatsApp",
+		season: "Saison", continue: "Weiter zur Zahlung", perPerson: "pro Person", perBoat: "pro Boot", total: "Gesamt",
+		cancelNote: "Kostenlose Stornierung bis 24 Std. vor Abfahrt.", back: "Angaben ändern", editDetails: "← Angaben ändern", secure: "Sichere Zahlung über Stripe", pay: "Bezahlen", processing: "Wird bearbeitet…",
+		preparing: "Deine Zahlung wird vorbereitet…", close: "Schließen", viewVoucher: "Meinen Voucher ansehen", includes: "Inklusive",
+		errDate: "Wähle ein Datum.", errPast: "Wähle ein Datum in der Zukunft.", errSeason: "Dieses Datum liegt außerhalb der Saison.", errName: "Gib deinen Namen ein.", errEmail: "Ungültige E-Mail.", errPhone: "Ungültige Telefonnummer.", errGeneric: "Wir konnten die Zahlung nicht starten. Versuch es noch einmal oder schreib uns per WhatsApp.",
+		namePh: "Dein Name", phonePh: "+49 …",
+		rideQuestion: "Brauchst du Transport {route}?", rideNote: "Hin- und Rücktransport · +{price} MXN {unit}", rideLine: "Transport {route}",
+	},
+	it: {
+		detailsTitle: "Dettagli della tua prenotazione", date: "Data preferita", people: "Persone", name: "Nome e cognome", email: "E-mail", phone: "Telefono / WhatsApp",
+		season: "Stagione", continue: "Continua al pagamento", perPerson: "a persona", perBoat: "a barca", total: "Totale",
+		cancelNote: "Cancellazione con rimborso fino a 24 ore prima della partenza.", back: "Modifica i dati", editDetails: "← Modifica i dati", secure: "Pagamento sicuro elaborato da Stripe", pay: "Paga", processing: "Elaborazione…",
+		preparing: "Stiamo preparando il pagamento…", close: "Chiudi", viewVoucher: "Vedi il mio voucher", includes: "Cosa include",
+		errDate: "Scegli una data.", errPast: "Scegli una data futura.", errSeason: "Questa data è fuori stagione.", errName: "Inserisci il tuo nome.", errEmail: "E-mail non valida.", errPhone: "Telefono non valido.", errGeneric: "Non siamo riusciti ad avviare il pagamento. Riprova o scrivici su WhatsApp.",
+		namePh: "Il tuo nome", phonePh: "+39 …",
+		rideQuestion: "Ti serve il trasporto {route}?", rideNote: "Trasporto andata e ritorno · +{price} MXN {unit}", rideLine: "Trasporto {route}",
 	},
 }
 

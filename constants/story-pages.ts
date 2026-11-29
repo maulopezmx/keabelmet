@@ -4,6 +4,8 @@ import { storyPagesEn } from "./story-pages.en"
 import { storyPagesFr } from "./story-pages.fr"
 import { storyPagesZh } from "./story-pages.zh"
 import { storyPagesCa } from "./story-pages.ca"
+import { storyPagesDe } from "./story-pages.de"
+import { storyPagesIt } from "./story-pages.it"
 
 /**
  * Contenido narrativo (es) de las páginas de expedición, versión larga de
@@ -2157,6 +2159,8 @@ export function getStoryPage(slug: string, locale: Locale): StoryPageData | unde
 		fr: { ...storyPages, ...storyPagesFr },
 		zh: { ...storyPages, ...storyPagesZh },
 		ca: { ...storyPages, ...storyPagesCa },
+		de: { ...storyPages, ...storyPagesDe },
+		it: { ...storyPages, ...storyPagesIt },
 	}
 	return byLocale[locale]?.[slug]
 }

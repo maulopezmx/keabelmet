@@ -20,6 +20,8 @@ const localeLabels: Record<Locale, { label: string; name: string; flag: ReactNod
   fr: { label: "FR", name: "Français", flag: "\u{1F1EB}\u{1F1F7}" },
   zh: { label: "ZH", name: "中文", flag: "\u{1F1E8}\u{1F1F3}" },
   ca: { label: "CA", name: "Català", flag: senyera },
+  de: { label: "DE", name: "Deutsch", flag: "\u{1F1E9}\u{1F1EA}" },
+  it: { label: "IT", name: "Italiano", flag: "\u{1F1EE}\u{1F1F9}" },
 }
 
 export default function LanguageSelector({ locale }: { locale: Locale }) {

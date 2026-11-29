@@ -250,5 +250,129 @@
     "ctaTitle": "准备好开始您的冒险了吗？",
     "ctaDescription": "立即预订，确保您在我们独家探险中的名额。",
     "ctaButton": "立即预订"
+  },
+  "de": {
+    "contactCards": {
+      "tourTitle": "Ich möchte mehr über eine Tour wissen",
+      "tourSubtitle": "Wähle die Aktivität, die dich interessiert",
+      "quizTitle": "Hilf mir bei der Wahl",
+      "quizSubtitle": "Beantworte ein paar Fragen und wir empfehlen dir das beste Erlebnis",
+      "tours": [
+        {
+          "name": "Schnorcheltour Insel Espíritu Santo",
+          "href": "/experiencias/tour-espiritu-santo"
+        },
+        {
+          "name": "Walbeobachtung",
+          "href": "/experiencias/tour-ballena-gris"
+        },
+        {
+          "name": "Walhai",
+          "href": "/experiencias/tiburon-ballena"
+        },
+        {
+          "name": "Tauchen in Cabo Pulmo",
+          "href": "/experiencias/buceo-cabo-pulmo"
+        },
+        {
+          "name": "Tauchen in La Paz",
+          "href": "/experiencias/buceo-la-paz"
+        },
+        {
+          "name": "Safari Bahía Magdalena",
+          "href": "/experiencias/safari-bahia-magdalena"
+        },
+        {
+          "name": "Ocean Safari La Ventana",
+          "href": "/experiencias/safari-la-ventana"
+        }
+      ]
+    },
+    "title": "Kontakt",
+    "subtitle": "Wir helfen dir gern bei der Planung deines Abenteuers",
+    "formTitle": "Schreib uns eine Nachricht",
+    "labelName": "Name",
+    "labelEmail": "E-Mail",
+    "labelPhone": "Telefon",
+    "labelMessage": "Nachricht",
+    "placeholderName": "Dein Name",
+    "placeholderEmail": "du@email.com",
+    "placeholderPhone": "+52 123 456 7890",
+    "placeholderMessage": "Erzähl uns von deiner idealen Expedition...",
+    "submitButton": "Nachricht senden",
+    "contactInfoTitle": "Kontaktdaten",
+    "contactEmail": "E-Mail",
+    "contactEmailValue": "contacto@keabelmet.com",
+    "contactPhone": "Telefon",
+    "contactPhoneValue": "+52 442 205 6214",
+    "contactLocation": "Standort",
+    "contactLocationValue": "La Ventana, Baja California Sur, Mexiko, PLZ 23232",
+    "contactSchedule": "Öffnungszeiten",
+    "contactScheduleValue": "Montag bis Sonntag: 7:00–19:00 Uhr",
+    "ctaTitle": "Bereit für dein Abenteuer?",
+    "ctaDescription": "Buche jetzt und sichere dir deinen Platz auf unseren exklusiven Expeditionen.",
+    "ctaButton": "Jetzt buchen"
+  },
+  "it": {
+    "contactCards": {
+      "tourTitle": "Voglio sapere di più su un tour",
+      "tourSubtitle": "Seleziona l'attività che ti interessa",
+      "quizTitle": "Aiutami a scegliere",
+      "quizSubtitle": "Rispondi a qualche domanda e ti consigliamo l'esperienza migliore",
+      "tours": [
+        {
+          "name": "Tour di snorkeling all'Isola Espíritu Santo",
+          "href": "/experiencias/tour-espiritu-santo"
+        },
+        {
+          "name": "Avvistamento di balene",
+          "href": "/experiencias/tour-ballena-gris"
+        },
+        {
+          "name": "Squalo balena",
+          "href": "/experiencias/tiburon-ballena"
+        },
+        {
+          "name": "Immersioni a Cabo Pulmo",
+          "href": "/experiencias/buceo-cabo-pulmo"
+        },
+        {
+          "name": "Immersioni a La Paz",
+          "href": "/experiencias/buceo-la-paz"
+        },
+        {
+          "name": "Safari Bahía Magdalena",
+          "href": "/experiencias/safari-bahia-magdalena"
+        },
+        {
+          "name": "Ocean Safari La Ventana",
+          "href": "/experiencias/safari-la-ventana"
+        }
+      ]
+    },
+    "title": "Contatti",
+    "subtitle": "Siamo qui per aiutarti a organizzare la tua avventura",
+    "formTitle": "Scrivici un messaggio",
+    "labelName": "Nome",
+    "labelEmail": "E-mail",
+    "labelPhone": "Telefono",
+    "labelMessage": "Messaggio",
+    "placeholderName": "Il tuo nome",
+    "placeholderEmail": "tu@email.com",
+    "placeholderPhone": "+52 123 456 7890",
+    "placeholderMessage": "Raccontaci la tua spedizione ideale...",
+    "submitButton": "Invia messaggio",
+    "contactInfoTitle": "Informazioni di contatto",
+    "contactEmail": "E-mail",
+    "contactEmailValue": "contacto@keabelmet.com",
+    "contactPhone": "Telefono",
+    "contactPhoneValue": "+52 442 205 6214",
+    "contactLocation": "Dove siamo",
+    "contactLocationValue": "La Ventana, Baja California Sur, Messico, CAP 23232",
+    "contactSchedule": "Orari",
+    "contactScheduleValue": "Da lunedì a domenica: 7:00 - 19:00",
+    "ctaTitle": "Pronto per la tua avventura?",
+    "ctaDescription": "Prenota ora e assicurati il tuo posto nelle nostre spedizioni esclusive.",
+    "ctaButton": "Prenota ora"
   }
 }
