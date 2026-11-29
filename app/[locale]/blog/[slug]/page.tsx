@@ -8,6 +8,9 @@ import {
 	getAllPosts,
 	findPostBySlug,
 	contentLocale,
+	postLang,
+	postContent,
+	postUrls,
 	categoryLabel,
 	categoryPath,
 	postPath,
@@ -38,19 +41,48 @@ const ui: Record<BlogLocale, Record<string, string>> = {
 		sources: "Scientific sources", sourcesNote: "The wildlife, season and geography facts in this article come from these publications. The [n] citations in the text link here.",
 		related: "Keep reading", back: "Back to the blog",
 	},
+	fr: {
+		home: "Accueil", blog: "Blog", answer: "Réponse rapide", tip: "Conseil de guide", fact: "Fait scientifique", chartData: "Voir les données du graphique", chartOpen: "↔ Faites défiler ou ouvrez-le en grand",
+		by: "Par l’équipe Keabelmet · guides biologistes marins à La Paz", min: "min de lecture", updated: "Mis à jour",
+		live: "Vivez-le avec Keabelmet", from: "dès", see: "Voir l’expédition", faq: "Questions fréquentes",
+		sources: "Sources scientifiques", sourcesNote: "Les données sur la faune, les saisons et la géographie de cet article proviennent de ces publications. Les citations [n] du texte renvoient ici.",
+		related: "Poursuivez votre lecture", back: "Retour au blog",
+	},
+	de: {
+		home: "Startseite", blog: "Blog", answer: "Kurze Antwort", tip: "Tipp vom Guide", fact: "Wissenschaftlicher Fakt", chartData: "Daten der Grafik ansehen", chartOpen: "↔ Wische oder öffne sie in voller Größe",
+		by: "Vom Keabelmet-Team · Meeresbiologen und Guides in La Paz", min: "Min. Lesezeit", updated: "Aktualisiert",
+		live: "Erlebe es mit Keabelmet", from: "ab", see: "Expedition ansehen", faq: "Häufige Fragen",
+		sources: "Wissenschaftliche Quellen", sourcesNote: "Die Angaben zu Tieren, Saisons und Geografie in diesem Artikel stammen aus diesen Veröffentlichungen. Die Verweise [n] im Text führen hierher.",
+		related: "Weiterlesen", back: "Zurück zum Blog",
+	},
+	it: {
+		home: "Home", blog: "Blog", answer: "Risposta rapida", tip: "Consiglio della guida", fact: "Dato scientifico", chartData: "Vedi i dati del grafico", chartOpen: "↔ Scorri o aprilo a grandezza intera",
+		by: "Dal team Keabelmet · guide biologi marini a La Paz", min: "min di lettura", updated: "Aggiornato",
+		live: "Vivilo con Keabelmet", from: "da", see: "Vedi la spedizione", faq: "Domande frequenti",
+		sources: "Fonti scientifiche", sourcesNote: "I dati su fauna, stagioni e geografia di questo articolo provengono da queste pubblicazioni. Le citazioni [n] nel testo rimandano qui.",
+		related: "Continua a leggere", back: "Torna al blog",
+	},
+	ca: {
+		home: "Inici", blog: "Blog", answer: "Resposta ràpida", tip: "Consell de guia", fact: "Dada científica", chartData: "Veure les dades del gràfic", chartOpen: "↔ Llisca o obre’l a mida completa",
+		by: "Per l’equip de Keabelmet · guies biòlegs marins a La Paz", min: "min de lectura", updated: "Actualitzat",
+		live: "Viu-ho amb Keabelmet", from: "des de", see: "Veure l’expedició", faq: "Preguntes freqüents",
+		sources: "Fonts científiques", sourcesNote: "Les dades sobre fauna, temporades i geografia d’aquest article provenen d’aquestes publicacions. Les cites [n] del text enllacen aquí.",
+		related: "Continua llegint", back: "Tornar al blog",
+	},
 }
 
-const inLanguage: Record<BlogLocale, string> = { es: "es-MX", en: "en-US" }
+const inLanguage: Record<BlogLocale, string> = { es: "es-MX", en: "en-US", fr: "fr-FR", de: "de-DE", it: "it-IT", ca: "ca-ES" }
+const ogLocale: Record<BlogLocale, string> = { es: "es_MX", en: "en_US", fr: "fr_FR", de: "de_DE", it: "it_IT", ca: "ca_ES" }
 
 function formatDate(iso: string, lang: BlogLocale): string {
 	const [y, m, d] = iso.split("-").map(Number)
-	return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === "es" ? "es-MX" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+	return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(inLanguage[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 }
 
 export async function generateStaticParams() {
 	const params: { locale: string; slug: string }[] = []
 	for (const post of getAllPosts()) {
-		for (const locale of locales) params.push({ locale, slug: post[contentLocale(locale)].slug })
+		for (const locale of locales) params.push({ locale, slug: postContent(post, locale).slug })
 	}
 	return params
 }
@@ -61,32 +93,32 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 	const found = findPostBySlug(slug)
 	if (!found) return {}
 	const { post } = found
-	const lang = contentLocale(locale)
-	const c = post[lang]
-	const esUrl = `${SITE_URL}/blog/${post.es.slug}`
-	const enUrl = `${SITE_URL}/en/blog/${post.en.slug}`
-	const canonical = lang === "es" ? esUrl : enUrl
+	const lang = postLang(post, locale)
+	const c = postContent(post, locale)
+	const urls = postUrls(post, SITE_URL)
+	const canonical = urls[lang]!
+	const languages: Record<string, string> = { ...urls, "x-default": urls.es! }
 	const title = c.metaTitle ?? c.title
 	return {
 		// Si con el sufijo " | Keabelmet" pasaría de ~60 caracteres, Google lo cortaría:
 		// en ese caso el título va solo.
 		title: title.length + 12 > 62 ? { absolute: title } : title,
 		description: metaDescription(c.description),
-		alternates: { canonical, languages: { es: esUrl, en: enUrl, "x-default": esUrl } },
+		alternates: { canonical, languages },
 		openGraph: {
 			type: "article",
 			title,
 			description: metaDescription(c.description),
 			url: canonical,
 			siteName: "Keabelmet Expeditions",
-			locale: lang === "es" ? "es_MX" : "en_US",
+			locale: ogLocale[lang],
 			publishedTime: post.date,
 			modifiedTime: post.updated ?? post.date,
 			images: [{ url: post.cover, alt: c.coverAlt }],
 		},
 		twitter: { card: "summary_large_image", title, description: metaDescription(c.description), images: [post.cover] },
-		// fr/zh/ca muestran la versión en inglés: que Google indexe solo es/en.
-		robots: locale === "es" || locale === "en" ? undefined : { index: false, follow: true },
+		// Si el artículo no está traducido a este idioma se muestra en inglés: que Google no lo indexe ahí.
+		robots: lang === contentLocale(locale) ? undefined : { index: false, follow: true },
 	}
 }
 
@@ -170,15 +202,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 	const found = findPostBySlug(slug)
 	if (!found) notFound()
 	const { post } = found
-	const lang = contentLocale(locale)
-	// Si llegan con el slug del otro idioma (p. ej. al cambiar de idioma), redirigimos.
-	if (post[lang].slug !== slug) permanentRedirect(postPath(post, locale))
+	const lang = postLang(post, locale)
+	const c = postContent(post, locale)
+	// Si llegan con el slug de otro idioma (p. ej. al cambiar de idioma), redirigimos.
+	if (c.slug !== slug) permanentRedirect(postPath(post, locale))
 
-	const c = post[lang]
 	const t = ui[lang]
-	const url = lang === "es" ? `${SITE_URL}/blog/${post.es.slug}` : `${SITE_URL}/en/blog/${post.en.slug}`
+	const url = postUrls(post, SITE_URL)[lang]!
 	const exps = post.experiences.map((s) => experiences.find((e) => e.slug === s)).filter((e): e is NonNullable<typeof e> => !!e)
-	const related = relatedPosts(post, 3)
+	const related = relatedPosts(post, 3, locale)
 	const minutes = readMinutes(c)
 
 	const jsonLd = [
@@ -214,8 +246,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 			"@context": "https://schema.org",
 			"@type": "BreadcrumbList",
 			itemListElement: [
-				{ "@type": "ListItem", position: 1, name: t.home, item: lang === "es" ? `${SITE_URL}/` : `${SITE_URL}/en` },
-				{ "@type": "ListItem", position: 2, name: t.blog, item: lang === "es" ? `${SITE_URL}/blog` : `${SITE_URL}/en/blog` },
+				{ "@type": "ListItem", position: 1, name: t.home, item: `${SITE_URL}${localizeHref("/", lang)}` },
+				{ "@type": "ListItem", position: 2, name: t.blog, item: `${SITE_URL}${localizeHref("/blog", lang)}` },
 				{ "@type": "ListItem", position: 3, name: c.title, item: url },
 			],
 		},
@@ -302,9 +334,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 							<div className="ba-related-grid">
 								{related.map((p) => (
 									<Link key={p.id} href={postPath(p, locale)} className="ba-related-card">
-										<div className="ba-related-img"><Image src={p.cover} alt={p[lang].coverAlt} fill sizes="(max-width: 640px) 100vw, 260px" style={{ objectFit: "cover" }} /></div>
+										<div className="ba-related-img"><Image src={p.cover} alt={postContent(p, locale).coverAlt} fill sizes="(max-width: 640px) 100vw, 260px" style={{ objectFit: "cover" }} /></div>
 										<span className="ba-related-cat">{categoryLabel(p.category, lang)}</span>
-										<strong>{p[lang].title}</strong>
+										<strong>{postContent(p, locale).title}</strong>
 									</Link>
 								))}
 							</div>

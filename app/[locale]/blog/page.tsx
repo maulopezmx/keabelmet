@@ -7,8 +7,12 @@ import { SITE_URL } from "@/lib/seo"
 import BlogSearch from "@/components/blog/BlogSearch"
 import { blogCopy } from "@/lib/blog/copy"
 import {
-	getAllPosts,
 	contentLocale,
+	postContent,
+	listedPosts,
+	blogIndexLangs,
+	isExtraLocale,
+	localePrefix,
 	categoryLabel,
 	categoryPath,
 	postPath,
@@ -25,14 +29,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 	const locale: Locale = isValidLocale(loc) ? loc : defaultLocale
 	const lang = contentLocale(locale)
 	const c = blogCopy[lang]
-	const esUrl = `${SITE_URL}/blog`
-	const enUrl = `${SITE_URL}/en/blog`
+	const url = (l: string) => `${SITE_URL}${localePrefix(l as Locale)}/blog`
+	// Idiomas con portada propia: es, en y los que ya tienen artículos traducidos.
+	const langs = blogIndexLangs()
+	const languages: Record<string, string> = Object.fromEntries(langs.map((l) => [l, url(l)]))
+	languages["x-default"] = url("es")
+	const own = langs.includes(lang) && lang === locale
 	return {
 		title: c.metaTitle,
 		description: c.metaDesc,
-		alternates: { canonical: lang === "es" ? esUrl : enUrl, languages: { es: esUrl, en: enUrl, "x-default": esUrl } },
-		openGraph: { title: c.metaTitle, description: c.metaDesc, url: lang === "es" ? esUrl : enUrl, siteName: "Keabelmet Expeditions", type: "website", images: [{ url: "/images/especies/delfinsaltando.jpeg" }] },
-		robots: locale === "es" || locale === "en" ? undefined : { index: false, follow: true },
+		alternates: { canonical: own ? url(lang) : url("en"), languages },
+		openGraph: { title: c.metaTitle, description: c.metaDesc, url: own ? url(lang) : url("en"), siteName: "Keabelmet Expeditions", type: "website", images: [{ url: "/images/especies/delfinsaltando.jpeg" }] },
+		robots: own ? undefined : { index: false, follow: true },
 	}
 }
 
@@ -51,7 +59,7 @@ export default async function BlogIndex({
 	// Los enlaces viejos ?cat=… ahora tienen su propia página de tema.
 	if (cat && BLOG_CATEGORIES.some((x) => x.key === cat)) permanentRedirect(categoryPath(cat as BlogCategory, locale))
 
-	const posts = getAllPosts()
+	const posts = listedPosts(locale)
 	const count = (k: BlogCategory) => posts.filter((p) => p.category === k).length
 
 	return (
@@ -86,7 +94,7 @@ export default async function BlogIndex({
 					<h2 className="blog-section-title">{c.latest}</h2>
 					<div className="blog-grid">
 						{posts.map((p) => {
-							const pc = p[lang]
+							const pc = postContent(p, locale)
 							return (
 								<Link key={p.id} href={postPath(p, locale)} className="blog-tile">
 									<div className="blog-tile-img">
@@ -101,6 +109,9 @@ export default async function BlogIndex({
 							)
 						})}
 					</div>
+					{isExtraLocale(locale) && c.moreEn && (
+						<p className="blog-more-en"><Link href="/en/blog" hrefLang="en">{c.moreEn} →</Link></p>
+					)}
 				</BlogSearch>
 			</div>
 		</main>

@@ -1,3 +1,5 @@
+import { BLOG_EXTRA_LOCALES } from "@/lib/blog/types"
+import { blogTranslations } from "./i18n"
 import type { BlogPost } from "@/lib/blog/types"
 import { tiburonBallenaTemporada } from "./posts/tiburon-ballena-temporada"
 import { tiburonBallenaReglas } from "./posts/tiburon-ballena-reglas"
@@ -102,7 +104,7 @@ import { toursBiologoMarinoLaPaz } from "./posts/tours-biologo-marino-la-paz"
  * ./posts y se registra aquí. Los datos científicos llevan cita a su fuente.
  * Mapa completo de temas (publicados y pendientes): docs/blog/mapa-de-temas.md
  */
-export const blogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
 	tiburonBallenaTemporada,
 	tiburonBallenaReglas,
 	tiburonBallenaPeligroso,
@@ -201,3 +203,13 @@ export const blogPosts: BlogPost[] = [
 	snorkelEnLaPaz,
 	toursBiologoMarinoLaPaz,
 ]
+
+/** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
+export const blogPosts: BlogPost[] = basePosts.map((p) => {
+	const out: BlogPost = { ...p }
+	for (const lang of BLOG_EXTRA_LOCALES) {
+		const c = blogTranslations[lang][p.id]
+		if (c) out[lang] = c
+	}
+	return out
+})

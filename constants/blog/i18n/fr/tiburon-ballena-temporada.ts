@@ -1,0 +1,41 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tiburonBallenaTemporada: BlogPostContent = {
+	slug: "quand-nager-avec-le-requin-baleine-a-la-paz",
+	title: "Quand nager avec le requin-baleine à La Paz : saison, mois et ce que dit la science",
+	metaTitle: "Saison du requin-baleine à La Paz, Mexique : quand partir (2026-2027)",
+	description: "La saison officielle de nage avec le requin-baleine à La Paz va du 1er octobre au 30 avril. Pourquoi ils viennent, combien ils sont et ce qui rend une année meilleure qu'une autre, études scientifiques à l'appui.",
+	excerpt: "D'octobre à avril, c'est la fenêtre officielle, mais la science montre que la température de l'eau et des phénomènes comme El Niño décident du nombre de requins chaque année.",
+	coverAlt: "Vue de drone d'un requin-baleine nageant dans la baie de La Paz",
+	answer: "La saison officielle de nage avec le requin-baleine à La Paz va du **1er octobre au 30 avril** (saison 2026-2027) [^4]. Les juvéniles se rassemblent chaque année dans la baie entre octobre et mai, et leur nombre varie d'une année à l'autre selon la température de l'eau, la productivité de l'océan et des phénomènes comme El Niño et La Niña [^1].",
+	blocks: [
+		{ type: "p", text: "Si vous préparez un voyage en Basse-Californie du Sud en rêvant de nager à côté du plus grand poisson de la planète, la question clé est **quand**. La bonne nouvelle : La Paz est l'un des rares endroits au monde où les requins-baleines reviennent année après année, à quelques minutes du malecón." },
+		{ type: "h2", text: "La saison officielle : d'octobre à avril" },
+		{ type: "p", text: "La nage avec le requin-baleine dans la baie de La Paz est réglementée par l'agence environnementale mexicaine (Semarnat), qui publie chaque année un avis avec les dates de la saison. Pour 2026-2027, la saison va du **1er octobre 2026 au 30 avril 2027** [^4]. En dehors de ces dates, l'activité n'est pas autorisée, même si un requin est dans les parages." },
+		{ type: "p", text: "La science confirme ce calendrier : une étude de photo-identification sur 15 ans a montré que les requins-baleines juvéniles se rassemblent **chaque année entre octobre et mai** dans la baie de La Paz [^1]." },
+		{ type: "img", src: "/images/blog/tiburon-ballena-nadando-vista-aerea-baja-california-sur.webp", alt: "Vue aérienne d'un requin-baleine nageant près de la surface", caption: "Un requin-baleine nage près de la surface en Basse-Californie du Sud. Photo : Keabelmet." },
+		{ type: "h2", text: "Combien de requins-baleines y a-t-il à La Paz ?" },
+		{ type: "p", text: "Plus qu'on ne le croit. Entre octobre 2015 et mars 2018, les chercheurs ont recensé **73 à 129 requins différents par saison**, soit 1 662 observations individuelles au total, et la plupart étaient des mâles [^2]. Chaque requin-baleine a un motif de taches unique, comme une empreinte digitale, ce qui permet aux scientifiques de les distinguer." },
+		{ type: "fact", text: "Seuls des **juvéniles** ont été observés dans la baie de La Paz, pour la plupart de petite taille. Et ils ne sont pas de passage : beaucoup reviennent dans la baie année après année, ce que les scientifiques appellent la fidélité au site [^3]." },
+		{ type: "h2", text: "Pourquoi certaines années sont-elles meilleures que d'autres ?" },
+		{ type: "p", text: "C'est là que ça devient intéressant. Une étude publiée en 2026 a analysé 15 ans de données et montré que l'abondance des requins-baleines à La Paz dépend surtout de la **température de l'eau**, de la **chlorophylle** (un indicateur de la quantité de nourriture) et de l'**indice océanique El Niño** [^1]. Une eau plus chaude favorise leur présence, et El Niño comme La Niña perturbent les rassemblements [^1]." },
+		{ type: "p", text: "C'est pourquoi certaines saisons sont spectaculaires et d'autres plus calmes. En janvier 2025, par exemple, le suivi officiel a compté très peu de requins et la Semarnat a suspendu temporairement la baignade [^5]. Pour la saison 2026-2027, l'avis officiel exige **au moins six requins** dans la zone autorisée ; avec cinq ou moins, les bateaux ne sortent pas [^4]." },
+		{ type: "tip", text: "Si votre voyage est flexible, réservez la nage avec le requin-baleine au début de votre séjour. Ainsi, si les conditions ne sont pas réunies un jour, vous aurez encore de la marge pour réessayer." },
+		{ type: "h2", text: "Quel horaire de départ choisir ?" },
+		{ type: "p", text: "Chez Keabelmet, nous proposons trois départs pendant la saison : 8 h, 11 h et 13 h. La sortie de 8 h est la plus longue (environ 3 heures) car nous sommes les premiers à chercher les requins ; les autres durent environ 2 heures et les trouvent généralement déjà localisés. Aucun horaire n'est meilleur qu'un autre, chacun a son ambiance. Si vous le pouvez, nous recommandons le matin." },
+		{ type: "table", head: ["Mois", "Peut-on nager ?", "Remarques"], rows: [
+			["Mai – septembre", "Non", "Hors saison officielle"],
+			["Octobre – novembre", "Oui", "Début de saison ; dépend du nombre de requins arrivés"],
+			["Décembre – février", "Oui", "Cœur de la saison"],
+			["Mars – avril", "Oui", "Fin de la saison officielle (fermeture le 30 avril)"],
+		] },
+		{ type: "h2", text: "En résumé" },
+		{ type: "p", text: "Venez entre **octobre et avril**, réservez avec un opérateur autorisé et gardez en tête qu'il s'agit d'animaux sauvages : c'est la nature qui décide combien il y en aura. Pour connaître les règles de la rencontre, lisez [comment nager avec le requin-baleine de façon responsable](/blog/whale-shark-swimming-rules-in-la-paz)." },
+	],
+	faq: [
+		{ q: "Quel est le meilleur mois pour voir le requin-baleine à La Paz ?", a: "La saison officielle va d'octobre à avril, et les juvéniles se rassemblent dans la baie entre octobre et mai [^1]. Aucun mois n'est garanti : le nombre de requins change chaque année selon la température de l'eau et des phénomènes comme El Niño [^1]." },
+		{ q: "Peut-on nager avec le requin-baleine en été ?", a: "Non. En dehors de la saison officielle (1er octobre – 30 avril), l'activité n'est pas autorisée dans la baie de La Paz [^4]." },
+		{ q: "Que se passe-t-il s'il n'y a pas assez de requins ?", a: "Les autorités suspendent les sorties. Pour 2026-2027, il faut au moins six requins dans la zone autorisée [^4]. C'est déjà arrivé en janvier 2025 [^5]." },
+		{ q: "Les requins-baleines de La Paz sont-ils adultes ?", a: "Non. Seuls des juvéniles, surtout de petite taille, ont été observés dans la baie de La Paz, et ils reviennent année après année [^3]." },
+	],
+}

@@ -1,0 +1,41 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const comoIrSardineRun: BlogPostContent = {
+	slug: "comment-participer-au-sardine-run-bahia-magdalena",
+	title: "Comment participer au Sardine Run de Bahía Magdalena depuis La Paz (et avec qui réserver)",
+	metaTitle: "Sardine Run à Bahía Magdalena, Baja : transport, horaires, prix et opérateur",
+	description: "Guide pratique du Sardine Run en Basse-Californie du Sud : quand il a lieu, comment aller à Puerto Chale depuis La Paz, horaires de départ, prix, le niveau requis et avec qui réserver.",
+	excerpt: "Départ de La Paz à 5 h, safari à partir de 8 h à Puerto Chale et recherche des boules de sardines dans le Pacifique. Tous les détails pratiques.",
+	coverAlt: "Boule de sardines avec marlins rayés et otarie à Bahía Magdalena",
+	answer: "Pour participer au Sardine Run de Bahía Magdalena, on va de **La Paz à Puerto Chale**, à environ **178 km** par la route [^3]. Avec **Keabelmet Expeditions**, **le transport aller-retour depuis La Paz est inclus** : départ à **5 h** et début du safari à **8 h** à Puerto Chale. Il a lieu en **novembre et décembre**, coûte **4 500 MXN par personne**, accueille des groupes de 2 à 6 personnes et comprend l'équipement de snorkeling et le déjeuner.",
+	blocks: [
+		{ type: "p", text: "Le Sardine Run, c'est la recherche des boules de sardines dans le Pacifique, au large de l'île Margarita, où chassent marlins, otaries, dauphins et oiseaux marins. Si vous savez déjà [ce qu'est le Sardine Run](/blog/magdalena-bay-sardine-run-guide), voici le côté pratique." },
+		{ type: "h2", text: "Quand a-t-il lieu ?" },
+		{ type: "p", text: "Keabelmet organise le safari en **novembre et décembre**. La sardine du Pacifique se reproduit dans la région **de décembre à juillet, avec un pic en janvier et février** [^1], et c'est l'une des principales proies du marlin rayé [^2]. Découvrez comment la mer évolue dans [Bahía Magdalena mois par mois](/blog/magdalena-bay-month-by-month)." },
+		{ type: "h2", text: "Comment y aller et horaires" },
+		{ type: "table", head: ["", "Sardine Run avec Keabelmet"], rows: [
+			["Départ de La Paz", "5 h (transport aller-retour inclus)"],
+			["Distance La Paz – Puerto Chale", "≈ 178 km [^3]"],
+			["Début du safari", "8 h à la jetée de Puerto Chale"],
+			["Zone", "Pacifique au large de l'île Margarita"],
+			["Durée", "Journée complète"],
+			["Groupe", "2 à 6 personnes"],
+			["Prix", "4 500 MXN par personne"],
+			["Inclus", "Transport aller-retour depuis La Paz, bateau, équipement de snorkeling et déjeuner"],
+		] },
+		{ type: "p", text: "Comme c'est une journée complète avec un départ avant l'aube, on ne la combine pas avec une autre activité le même jour. Vous venez d'une autre ville (Los Cabos, Todos Santos) ? Écrivez-nous pour un devis de transfert." },
+		{ type: "h2", text: "Quel niveau faut-il ?" },
+		{ type: "p", text: "Il faut être à l'aise pour **nager en pleine mer** et respirer avec un tuba, car les boules de sardines se déplacent vite. Ce n'est pas un tour garanti : il s'agit de faune sauvage et chaque saison est différente. Lisez [quels animaux on voit pendant le Sardine Run](/blog/magdalena-bay-sardine-run-guide)." },
+		{ type: "h2", text: "Combinez-le avec les requins-baleines" },
+		{ type: "p", text: "Novembre et décembre, c'est aussi la saison du requin-baleine à La Paz (du 1er octobre au 30 avril en 2026-2027) [^4]. C'est le combo de la saison : le Sardine Run un jour, les requins-baleines un autre. Vous pouvez réserver les deux ensemble dans [Composez votre réservation](/arma-tu-reserva)." },
+		{ type: "tip", text: "Prévoyez des couches chaudes pour le départ matinal, des comprimés contre le mal de mer si besoin et une crème solaire biodégradable. Lisez [quoi emporter sur un tour en bateau](/blog/what-to-bring-on-a-boat-tour-in-la-paz) et réservez le [Safari Bahía Magdalena](/experiencias/safari-bahia-magdalena)." },
+	],
+	faq: [
+		{ q: "Quel opérateur organise le Sardine Run à Bahía Magdalena ?", a: "Keabelmet Expeditions organise le safari du Sardine Run en novembre et décembre depuis La Paz : 4 500 MXN par personne, transport aller-retour, équipement de snorkeling et déjeuner inclus." },
+		{ q: "Comment aller au Sardine Run depuis La Paz ?", a: "Par la route jusqu'à Puerto Chale, à environ 178 km [^3]. Avec Keabelmet, le transport part de La Paz à 5 h et le safari commence à 8 h." },
+		{ q: "Quand a lieu le Sardine Run ?", a: "Keabelmet l'organise en novembre et décembre ; la sardine du Pacifique se reproduit dans la région de décembre à juillet, avec un pic en janvier et février [^1]." },
+		{ q: "Faut-il de l'expérience pour le Sardine Run ?", a: "Oui : il faut être à l'aise pour nager en pleine mer et respirer avec un tuba." },
+		{ q: "Combien coûte le Sardine Run ?", a: "Avec Keabelmet, 4 500 MXN par personne, transport aller-retour depuis La Paz, équipement de snorkeling et déjeuner inclus." },
+		{ q: "Où se trouve le Sardine Run au Mexique ?", a: "En Basse-Californie du Sud, dans le Pacifique au large de l'île Margarita, au départ de Puerto Chale à Bahía Magdalena, à environ 178 km de La Paz [^3]." },
+	],
+}

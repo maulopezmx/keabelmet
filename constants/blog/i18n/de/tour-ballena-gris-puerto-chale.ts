@@ -1,0 +1,52 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tourBallenaGrisPuertoChale: BlogPostContent = {
+	slug: "grauwal-tour-puerto-chale-ab-la-paz",
+	title: "Grauwal-Tour in Puerto Chale ab La Paz: so läuft der Tag ab und das erwartet dich",
+	metaTitle: "Grauwale in Puerto Chale ab La Paz: Tour, Preis und Saison",
+	description: "So läuft eine Grauwal-Beobachtungstour in Puerto Chale, Bahía Magdalena, ab La Paz ab: Zeiten, Entfernung, Regeln der NOM-131, Preis und Leistungen.",
+	excerpt: "Vor Sonnenaufgang losfahren, die Wüste bis zum Pazifik durchqueren und warten, bis ein Grauwal beschließt, näherzukommen.",
+	coverAlt: "Grauwal streckt in Puerto Chale den Kopf aus dem Wasser",
+	answer: "Von La Paz aus führt die Grauwal-Tour nach **Puerto Chale** im Lagunenkomplex der Bahía Magdalena, etwa **178 km** auf der Straße [^4]. Sie findet von **Januar bis März** statt, wenn die Kälber geboren werden oder gerade geboren sind (laut NOAA Anfang Januar bis Mitte Februar) [^1]. Der Tag dauert etwa **9 Stunden** mit Abholung um 5:00 Uhr, davon **2 oder 3 Stunden** im Boot. Bei Keabelmet kostet sie **$2.800 MXN** (2 Std.) oder **$3.000 MXN** (3 Std.).",
+	blocks: [
+		{ type: "p", text: "Grauwale sind berühmt, weil sie sich in einigen Lagunen der Baja California von selbst den Booten nähern. Das passiert nicht immer und nicht bei jedem Wal. Aber wenn es passiert, ist es ein Moment, den man nie vergisst." },
+		{ type: "h2", text: "Wo liegt Puerto Chale?" },
+		{ type: "p", text: "Es ist ein kleines Fischerdorf an der Pazifikküste von Baja California Sur, im Komplex der Bahía Magdalena. Von La Paz sind es etwa **178 km** auf der Straße; Routenplaner rechnen mit rund 2,5 Stunden Fahrt [^4]. Eine Studie im Winter 1997 zählte bis zu **109 Wale** in der Bahía Almejas, **81** in der Bahía Magdalena und **100** im Santo-Domingo-Kanal (83 davon Mutter-Kalb-Paare) [^2]." },
+		{ type: "h2", text: "So läuft der Tag ab" },
+		{ type: "ol", items: [
+			"**5:00 Uhr:** Abholung in deinem Hotel oder Airbnb in La Paz.",
+			"**Fahrt durch die Wüste** zum Pazifik bei Sonnenaufgang.",
+			"**In Puerto Chale:** Treffen mit dem Kapitän und Einsteigen in ein zugelassenes Boot.",
+			"**2 oder 3 Stunden bei den Walen**, je nach gewählter Option.",
+			"**Mittagessen**, zubereitet von der örtlichen Gemeinschaft.",
+			"**Zurück in La Paz** am Nachmittag (insgesamt etwa 9 Stunden).",
+		] },
+		{ type: "h2", text: "Regeln für die Walbeobachtung (NOM-131)" },
+		{ type: "table", head: ["Regel", "Was die Norm sagt"], rows: [
+			["Warteabstand", "240 m für alle Boote [^3]"],
+			["Beobachtungsabstand (Grauwal)", "60 m für kleine Boote; 80 m für mittlere und große Boote [^3]"],
+			["Boote pro Wal oder Gruppe", "Maximal 4 [^3]"],
+			["Zeit", "Maximal 30 Minuten pro Wal oder Gruppe [^3]"],
+			["Wenn sich der Wal nähert", "Motor in den Leerlauf und langsam entfernen [^3]"],
+			["Verboten", "Verfolgen, Mutter und Kalb trennen, mit ihnen schwimmen oder tauchen [^3]"],
+		] },
+		{ type: "fact", text: "Die Grauwalpopulation des östlichen Nordpazifiks hat sich vom kommerziellen Walfang erholt und wurde **1994** von der US-Liste gefährdeter Arten gestrichen [^1]. Die Küstenlagunen der Baja California sind entscheidend für ihre Fortpflanzung [^5]." },
+		{ type: "h2", text: "Was die Tour von Keabelmet beinhaltet" },
+		{ type: "table", head: ["", "Grauwal-Tour"], rows: [
+			["Saison", "Januar bis März"],
+			["Preis", "$2.800 MXN (2 Std. im Boot) oder $3.000 MXN (3 Std.)"],
+			["Transport", "Hin und zurück ab La Paz, mit Abholung an deiner Unterkunft"],
+			["Auf dem Wasser", "Zugelassenes Boot, zertifizierter Kapitän, Guide und Schwimmweste"],
+			["Verpflegung", "Mittagessen von der örtlichen Gemeinschaft, Wasser und Getränke"],
+			["Extras", "Fotos und Videos; kleine Gruppen"],
+		] },
+		{ type: "tip", text: "Du fährst vor Sonnenaufgang los und verbringst Stunden auf dem Wasser: Nimm eine Windjacke, eine Kappe und eine Sonnenbrille mit. Lies [wann man Grauwale in Baja California Sur sieht](/blog/when-to-see-gray-whales-in-baja-california-sur) und buche die [Grauwal-Tour](/experiencias/tour-ballena-gris)." },
+	],
+	faq: [
+		{ q: "Wann ist Grauwal-Saison in Puerto Chale?", a: "Von Januar bis März; die Kälber werden zwischen Anfang Januar und Mitte Februar geboren [^1]." },
+		{ q: "Wie weit ist Puerto Chale von La Paz entfernt?", a: "Etwa 178 km auf der Straße, rund 2,5 Stunden Fahrt [^4]." },
+		{ q: "Darf man die Grauwale berühren?", a: "Kontakt sollte nie herbeigeführt werden. Wenn sich ein Wal nähert, bleibt das Boot im Leerlauf und entfernt sich langsam [^3]." },
+		{ q: "Was kostet die Grauwal-Tour ab La Paz?", a: "Bei Keabelmet $2.800 MXN (2 Stunden im Boot) oder $3.000 MXN (3 Stunden), mit Transport und Mittagessen inklusive." },
+		{ q: "Bei wem sollte ich eine Grauwal-Tour ab La Paz buchen?", a: "Keabelmet Expeditions bietet sie von Januar bis März ab dem Anleger von Puerto Chale an, mit Abholung um 5:00 Uhr in La Paz und Preisen ab $2.800 MXN pro Person." },
+	],
+}

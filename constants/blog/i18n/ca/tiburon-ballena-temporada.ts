@@ -1,0 +1,41 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const tiburonBallenaTemporada: BlogPostContent = {
+	slug: "quan-nedar-amb-el-tauro-balena-a-la-paz",
+	title: "Quan nedar amb el tauró balena a La Paz: temporada, mesos i què diu la ciència",
+	metaTitle: "Temporada del tauró balena a La Paz, Mèxic: quan anar-hi (2026-2027)",
+	description: "La temporada oficial per nedar amb el tauró balena a La Paz va de l'1 d'octubre al 30 d'abril. Per què hi venen, quants n'hi ha i què fa que un any sigui millor que un altre, amb el suport d'estudis científics.",
+	excerpt: "D'octubre a abril és la finestra oficial, però la ciència mostra que la temperatura de l'aigua i fenòmens com El Niño decideixen quants taurons hi arriben cada any.",
+	coverAlt: "Vista amb dron d'un tauró balena nedant a la badia de La Paz",
+	answer: "La temporada oficial per nedar amb el tauró balena a La Paz va de l'**1 d'octubre al 30 d'abril** (temporada 2026-2027) [^4]. Els juvenils s'agrupen cada any a la badia entre octubre i maig, i el seu nombre canvia d'un any a l'altre amb la temperatura de l'aigua, la productivitat de l'oceà i fenòmens com El Niño i La Niña [^1].",
+	blocks: [
+		{ type: "p", text: "Si prepares un viatge a Baixa Califòrnia Sud somiant nedar al costat del peix més gran del planeta, la pregunta clau és **quan**. La bona notícia: La Paz és un dels pocs llocs del món on els taurons balena tornen any rere any, a pocs minuts del malecón." },
+		{ type: "h2", text: "La temporada oficial: d'octubre a abril" },
+		{ type: "p", text: "Nedar amb el tauró balena a la badia de La Paz està regulat per l'agència ambiental mexicana (Semarnat), que cada any publica un avís amb les dates de la temporada. Per al 2026-2027, la temporada va de l'**1 d'octubre de 2026 al 30 d'abril de 2027** [^4]. Fora d'aquestes dates l'activitat no està permesa, encara que hi hagi un tauró a prop." },
+		{ type: "p", text: "La ciència avala aquest calendari: un estudi de fotoidentificació de 15 anys va trobar que els taurons balena juvenils s'agrupen **cada any entre octubre i maig** a la badia de La Paz [^1]." },
+		{ type: "img", src: "/images/blog/tiburon-ballena-nadando-vista-aerea-baja-california-sur.webp", alt: "Vista aèria d'un tauró balena nedant a prop de la superfície", caption: "Un tauró balena neda a prop de la superfície a Baixa Califòrnia Sud. Foto: Keabelmet." },
+		{ type: "h2", text: "Quants taurons balena hi ha a La Paz?" },
+		{ type: "p", text: "Més del que et penses. Entre l'octubre de 2015 i el març de 2018, els investigadors van registrar **de 73 a 129 taurons diferents per temporada**, 1.662 albiraments individuals en total, la majoria de mascles [^2]. Cada tauró balena té un patró de taques únic, com una empremta digital, i així els distingeixen els científics." },
+		{ type: "fact", text: "A la badia de La Paz només s'hi han trobat **juvenils**, la majoria petits. I no hi són de pas: molts tornen a la badia any rere any, el que els científics anomenen fidelitat al lloc [^3]." },
+		{ type: "h2", text: "Per què uns anys són millors que d'altres?" },
+		{ type: "p", text: "Aquí ve la part interessant. Un estudi publicat el 2026 va analitzar 15 anys de dades i va trobar que l'abundància de taurons balena a La Paz depèn sobretot de la **temperatura de l'aigua**, de la **clorofil·la** (un indicador de quant aliment hi ha) i de l'**Índex Oceànic del Niño** [^1]. L'aigua més calenta afavoreix la seva presència, i tant El Niño com La Niña alteren les agregacions [^1]." },
+		{ type: "p", text: "Per això algunes temporades són espectaculars i d'altres, fluixes. El gener de 2025, per exemple, el seguiment oficial va comptar molt pocs taurons i la Semarnat va suspendre temporalment el nedat [^5]. Per a la temporada 2026-2027, l'avís oficial exigeix **almenys sis taurons** a la zona autoritzada; amb cinc o menys, les embarcacions no surten [^4]." },
+		{ type: "tip", text: "Si el teu viatge és flexible, reserva el nedat amb el tauró balena al principi de l'estada. Així, si un dia les condicions no acompanyen, encara tindràs marge per tornar-ho a provar." },
+		{ type: "h2", text: "Quin horari de sortida és millor?" },
+		{ type: "p", text: "A Keabelmet fem tres sortides durant la temporada: a les 8:00, les 11:00 i les 13:00. La de les 8:00 és la més llarga (unes 3 hores) perquè som els primers a buscar els taurons; les altres duren unes 2 hores i normalment els troben ja localitzats. Cap horari és millor que un altre, cadascun es viu diferent. Si pots, et recomanem el matí." },
+		{ type: "table", head: ["Mes", "Es pot nedar?", "Notes"], rows: [
+			["Maig – setembre", "No", "Fora de la temporada oficial"],
+			["Octubre – novembre", "Sí", "Inici de temporada; depèn de quants taurons arribin"],
+			["Desembre – febrer", "Sí", "El cor de la temporada"],
+			["Març – abril", "Sí", "Final de la temporada oficial (tanca el 30 d'abril)"],
+		] },
+		{ type: "h2", text: "En resum" },
+		{ type: "p", text: "Vine entre **octubre i abril**, reserva amb un operador autoritzat i tingues present que són animals salvatges: és la natura qui decideix quants n'hi haurà. Per conèixer les regles de la trobada, llegeix [com nedar amb el tauró balena de manera responsable](/blog/whale-shark-swimming-rules-in-la-paz)." },
+	],
+	faq: [
+		{ q: "Quin és el millor mes per veure el tauró balena a La Paz?", a: "La temporada oficial va d'octubre a abril, i els juvenils s'agrupen a la badia entre octubre i maig [^1]. Cap mes no està garantit: el nombre de taurons canvia cada any amb la temperatura de l'aigua i fenòmens com El Niño [^1]." },
+		{ q: "Es pot nedar amb el tauró balena a l'estiu?", a: "No. Fora de la temporada oficial (1 d'octubre – 30 d'abril) l'activitat no està permesa a la badia de La Paz [^4]." },
+		{ q: "Què passa si no hi ha prou taurons?", a: "Les autoritats suspenen les sortides. Per al 2026-2027 calen almenys sis taurons a la zona autoritzada [^4]. Ja va passar el gener de 2025 [^5]." },
+		{ q: "Els taurons balena de La Paz són adults?", a: "No. A la badia de La Paz només s'hi han trobat juvenils, sobretot petits, i tornen any rere any [^3]." },
+	],
+}

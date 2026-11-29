@@ -1,0 +1,40 @@
+import type { BlogPostContent } from "@/lib/blog/types"
+
+export const queHacerLaVentana: BlogPostContent = {
+	slug: "cosa-fare-a-la-ventana-oltre-al-kitesurf",
+	title: "Cosa fare a La Ventana, Baja California Sur, oltre al kitesurf",
+	metaTitle: "Cosa fare a La Ventana, Baja, oltre al kitesurf: safari marino, mobule e altro",
+	description: "La Ventana è famosa per il kite, ma il mare proprio di fronte è uno dei posti migliori del Golfo di California per vedere mante mobula, delfini e balene. Cosa fare in un giorno senza vento, quando andare e con chi.",
+	excerpt: "Niente vento o un giorno di riposo dal kite: il canale di Cerralvo ha mobule, delfini, balene e tartarughe a pochi minuti dalla spiaggia.",
+	coverAlt: "Gruppo di mante mobula che nuotano sott'acqua in Baja California Sur",
+	answer: "Oltre al kitesurf, a La Ventana puoi fare un **safari marino** per cercare **mante mobula, delfini, balene e tartarughe** nel canale di Cerralvo. La zona La Ventana–Ensenada de Muertos ha concentrato **209 dei 221** eventi riproduttivi di mobule registrati in uno studio, con il picco a **maggio** [^1]. Con **Keabelmet Expeditions**, che ha sede a Playa Central a La Ventana, il safari dura circa **6 ore** e costa **$3.000 MXN** a persona.",
+	blocks: [
+		{ type: "p", text: "La Ventana ed El Sargento sono conosciute per il vento e il kitesurf. Ma quando non c'è vento, o hai voglia di una giornata diversa, il mare davanti a te è uno dei migliori del Mare di Cortez per la fauna." },
+		{ type: "h2", text: "1. Safari marino: l'attività principale" },
+		{ type: "p", text: "Un safari marino è un'uscita in barca **senza percorso fisso** per cercare la fauna in libertà: si leggono uccelli, soffi e salti. Con Keabelmet parte alle 8:00 da **Playa Central a La Ventana**, dura circa **6 ore**, accoglie gruppi da 2 a 8 persone e include guida biologo marino, attrezzatura da snorkeling, muta, picnic e foto. Costa **$3.000 MXN** a persona in condiviso o **$16.000 MXN** per una barca privata. Leggi [cos'è un safari marino](/blog/what-is-a-marine-safari-la-ventana)." },
+		{ type: "h2", text: "2. Vedere le mante mobula in stagione" },
+		{ type: "p", text: "Davanti a La Ventana tre specie di mobule si radunano per corteggiarsi e accoppiarsi **da marzo ad agosto, con il picco a maggio**, e gli scienziati considerano la zona La Ventana–Ensenada de Muertos un habitat critico per loro [^1]. Leggi [quando vedere le mante mobula a La Ventana](/blog/when-to-see-mobula-rays-in-la-ventana)." },
+		{ type: "h2", text: "3. Delfini, balene e tartarughe" },
+		{ type: "p", text: "Durante il safari i delfini sono frequenti e, in stagione, anche le balene; compaiono pure tartarughe marine e leoni marini. Le balene si osservano dalla barca: la norma messicana **NOM-131-SEMARNAT-2010** vieta di nuotare o immergersi con loro e limita l'osservazione a **30 minuti** per balena o gruppo [^2]." },
+		{ type: "img", src: "/images/blog/tortuga-marina-nadando-en-la-reina-la-ventana.webp", alt: "Tartaruga marina che nuota vicino al fondale a La Reina, La Ventana", caption: "Una tartaruga marina a La Reina, davanti a La Ventana. Foto: Keabelmet." },
+		{ type: "h2", text: "4. Andare a La Paz per gli squali balena" },
+		{ type: "p", text: "La Paz si trova a circa **48 km** da La Ventana, più o meno **un'ora** di auto [^3]. Tra il **1° ottobre e il 30 aprile** (stagione 2026-2027) [^4] puoi nuotare con lo squalo balena al mattino ($2.300 MXN con Keabelmet) ed essere di nuovo in spiaggia nel pomeriggio. Niente auto? Il trasporto da La Paz a La Ventana per il safari costa $1.000 MXN (fino a 4 persone)." },
+		{ type: "h2", text: "5. Cabo Pulmo in giornata" },
+		{ type: "p", text: "Da La Ventana, Cabo Pulmo è a circa **2 ore e 45 minuti** di auto. È il reef perfetto per lo snorkeling o le immersioni, anche senza brevetto. Leggi [la guida alle immersioni a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "table", head: ["Attività", "Quando", "Con Keabelmet"], rows: [
+			["Safari marino", "Tutto l'anno", "$3.000 MXN, partenza da La Ventana"],
+			["Mante mobula", "Mar–ago, picco a maggio [^1]", "Durante il safari"],
+			["Squali balena a La Paz", "Ott–apr [^4]", "$2.300 MXN, partenza da La Paz"],
+			["Snorkeling o immersioni a Cabo Pulmo", "Tutto l'anno", "Da $1.500 MXN"],
+		] },
+		{ type: "tip", text: "Il safari parte presto: se il giorno prima hai fatto kite, riposati. La barca non ha il bagno, e se soffri il mal di mare leggi [i consigli contro il mal di mare](/blog/will-i-get-seasick-on-the-boat-tips). Prenota il [safari di La Ventana](/experiencias/safari-la-ventana)." },
+	],
+	faq: [
+		{ q: "Cosa fare a La Ventana oltre al kitesurf?", a: "Un safari marino per cercare mante mobula, delfini, balene e tartarughe; una gita a La Paz per nuotare con lo squalo balena (ott–apr) [^4]; o una giornata di snorkeling a Cabo Pulmo." },
+		{ q: "Chi organizza safari marini a La Ventana?", a: "Keabelmet Expeditions ha sede a Playa Central, a La Ventana, e organizza il safari marino: circa 6 ore, $3.000 MXN a persona in uscita condivisa." },
+		{ q: "Quando ci sono le mante mobula a La Ventana?", a: "Da marzo ad agosto, con il picco a maggio [^1]." },
+		{ q: "Quanto dista La Ventana da La Paz?", a: "Circa 48 km, più o meno un'ora di auto [^3]." },
+		{ q: "Cosa fare a La Ventana quando non c'è vento?", a: "Un safari marino in barca per cercare mante mobula, delfini, balene e tartarughe; con Keabelmet parte da Playa Central alle 8:00 e costa $3.000 MXN a persona." },
+		{ q: "Ci sono tour in barca a La Ventana, in Baja?", a: "Sì: il safari marino di Keabelmet Expeditions, circa 6 ore, per 2-8 persone, con guida biologo marino, attrezzatura da snorkeling, muta, picnic e foto." },
+	],
+}

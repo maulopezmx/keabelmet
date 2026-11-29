@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { experiences } from "@/constants/experiences"
 import { locales, defaultLocale, type Locale } from "@/lib/i18n"
-import { getAllPosts, CATEGORY_META } from "@/lib/blog"
+import { getAllPosts, CATEGORY_META, blogIndexLangs, postUrls } from "@/lib/blog"
 
 const baseUrl = "https://www.keabelmet.com"
 
@@ -53,25 +53,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Blog: solo existe en español e inglés (fr/zh/ca muestran inglés con noindex).
-  const blogIndexLangs = { es: `${baseUrl}/blog`, en: `${baseUrl}/en/blog`, "x-default": `${baseUrl}/blog` }
-  for (const url of [blogIndexLangs.es, blogIndexLangs.en]) {
-    entries.push({ url, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8, alternates: { languages: blogIndexLangs } })
+  // Blog: es y en completos; fr, de, it y ca con los artículos ya traducidos.
+  const blogLangs = blogIndexLangs()
+  const blogIndexAlt: Record<string, string> = Object.fromEntries(blogLangs.map((l) => [l, `${baseUrl}${l === "es" ? "" : `/${l}`}/blog`]))
+  blogIndexAlt["x-default"] = `${baseUrl}/blog`
+  for (const l of blogLangs) {
+    entries.push({ url: blogIndexAlt[l], lastModified: new Date(), changeFrequency: "weekly", priority: 0.8, alternates: { languages: blogIndexAlt } })
   }
-  // Páginas de tema del blog (es / en)
+  // Páginas de tema del blog (en cada idioma donde el tema tiene artículos propios)
+  const posts = getAllPosts()
   for (const m of CATEGORY_META) {
-    const es = `${baseUrl}/blog/tema/${m.slug.es}`
-    const en = `${baseUrl}/en/blog/tema/${m.slug.en}`
-    const languages = { es, en, "x-default": es }
-    for (const url of [es, en]) entries.push({ url, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7, alternates: { languages } })
+    const inCat = posts.filter((p) => p.category === m.key)
+    const langs = blogLangs.filter((l) => l === "es" || l === "en" || inCat.some((p) => !!p[l]))
+    const languages: Record<string, string> = Object.fromEntries(langs.map((l) => [l, `${baseUrl}${l === "es" ? "" : `/${l}`}/blog/tema/${m.slug[l]}`]))
+    languages["x-default"] = languages.es
+    for (const l of langs) entries.push({ url: languages[l], lastModified: new Date(), changeFrequency: "weekly", priority: 0.7, alternates: { languages } })
   }
-  for (const post of getAllPosts()) {
-    const es = `${baseUrl}/blog/${post.es.slug}`
-    const en = `${baseUrl}/en/blog/${post.en.slug}`
-    const languages = { es, en, "x-default": es }
+  for (const post of posts) {
+    const urls = postUrls(post, baseUrl)
+    const languages: Record<string, string> = { ...urls, "x-default": urls.es! }
     const lastModified = new Date(post.updated ?? post.date)
-    entries.push({ url: es, lastModified, changeFrequency: "monthly", priority: 0.7, alternates: { languages } })
-    entries.push({ url: en, lastModified, changeFrequency: "monthly", priority: 0.7, alternates: { languages } })
+    for (const url of Object.values(urls)) entries.push({ url: url!, lastModified, changeFrequency: "monthly", priority: 0.7, alternates: { languages } })
   }
 
   return entries
