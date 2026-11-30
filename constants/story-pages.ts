@@ -946,7 +946,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				title: "Información importante",
 				items: [
 					{ label: "Duración", value: "De 2 a 3 horas, según el turno." },
-					{ label: "Horarios", value: "Tres turnos: de 8:00 a 11:00 a. m. (check-in a las 7:00), de 11:00 a. m. a 1:00 p. m. (check-in a las 10:00) y a la 1:00 p. m. (check-in a las 12:00). El turno se confirma un día antes." },
+					{ label: "Horarios", value: "Tres turnos: de 8:00 a 11:00 a. m. (check-in a las 7:00), de 11:00 a. m. a 1:00 p. m. (check-in a las 10:00) y de 1:00 a 3:00 p. m. (check-in a las 12:00). El turno se confirma un día antes." },
 					{ label: "Temporada", value: "De octubre a abril." },
 					{ label: "Niños", value: "Pueden venir niños, siempre que sepan nadar. Menores de 3 años, gratis; de 3 a 6 años, mitad de precio. Los bebés, solo en lancha privada." },
 					{ label: "Punto de encuentro", value: "Muelle Fiscal de La Paz." },
@@ -1471,6 +1471,7 @@ export const storyPages: Record<string, StoryPageData> = {
 						desc: "Ballenas grises, lobos marinos y mar abierto en 6 horas. La que más recomendamos a familias y grupos de amigos.",
 						items: [
 							"Lancha privada para tu grupo",
+							"Transporte redondo desde La Paz",
 							"Experiencia de 6 horas",
 							"Ballenas grises en Puerto Chale",
 							"Snorkel con lobos marinos en Isla Margarita",

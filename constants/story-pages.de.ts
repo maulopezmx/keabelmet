@@ -840,7 +840,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				title: "Wichtige Informationen",
 				items: [
 					{ label: "Dauer", value: "2 bis 3 Stunden, je nach Zeitfenster." },
-					{ label: "Zeiten", value: "Drei Zeitfenster: 8:00 bis 11:00 Uhr (Check-in um 7:00), 11:00 bis 13:00 Uhr (Check-in um 10:00) und 13:00 Uhr (Check-in um 12:00). Dein Zeitfenster wird am Vortag bestätigt." },
+					{ label: "Zeiten", value: "Drei Zeitfenster: 8:00 bis 11:00 Uhr (Check-in um 7:00), 11:00 bis 13:00 Uhr (Check-in um 10:00) und 13:00 bis 15:00 Uhr (Check-in um 12:00). Dein Zeitfenster wird am Vortag bestätigt." },
 					{ label: "Saison", value: "Von Oktober bis April." },
 					{ label: "Kinder", value: "Kinder sind willkommen, wenn sie schwimmen können. Unter 3 Jahren kostenlos; 3 bis 6 Jahre halber Preis. Babys nur im privaten Boot." },
 					{ label: "Treffpunkt", value: "Muelle Fiscal von La Paz." },
@@ -1365,6 +1365,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 						desc: "Grauwale, Seelöwen und offenes Meer in 6 Stunden. Unsere Empfehlung für Familien und Freundesgruppen.",
 						items: [
 							"Privates Boot für deine Gruppe",
+							"Hin- und Rücktransport ab La Paz",
 							"Erlebnis von 6 Stunden",
 							"Grauwale in Puerto Chale",
 							"Schnorcheln mit Seelöwen an der Isla Margarita",

@@ -841,7 +841,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				title: "Important information",
 				items: [
 					{ label: "Duration", value: "2 to 3 hours, depending on the time slot." },
-					{ label: "Schedule", value: "Three time slots: 8:00 to 11:00 AM (check-in at 7:00), 11:00 AM to 1:00 PM (check-in at 10:00) and 1:00 PM (check-in at 12:00). Your slot is confirmed the day before." },
+					{ label: "Schedule", value: "Three time slots: 8:00 to 11:00 AM (check-in at 7:00), 11:00 AM to 1:00 PM (check-in at 10:00) and 1:00 to 3:00 PM (check-in at 12:00). Your slot is confirmed the day before." },
 					{ label: "Season", value: "From October to April." },
 					{ label: "Kids", value: "Kids are welcome as long as they can swim. Under 3: free; ages 3 to 6: half price. Babies only on a private boat." },
 					{ label: "Meeting point", value: "Muelle Fiscal (La Paz pier)." },
@@ -1366,6 +1366,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 						desc: "Gray whales, sea lions and open ocean in 6 hours. The one we recommend most to families and groups of friends.",
 						items: [
 							"Private boat for your group",
+							"Round-trip transport from La Paz",
 							"6-hour experience",
 							"Gray whales in Puerto Chale",
 							"Snorkeling with sea lions at Isla Margarita",

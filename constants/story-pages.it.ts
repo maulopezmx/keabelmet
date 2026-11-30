@@ -840,7 +840,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				title: "Informazioni importanti",
 				items: [
 					{ label: "Durata", value: "Da 2 a 3 ore, a seconda del turno." },
-					{ label: "Orari", value: "Tre turni: dalle 8:00 alle 11:00 (check-in alle 7:00), dalle 11:00 alle 13:00 (check-in alle 10:00) e alle 13:00 (check-in alle 12:00). Il turno si conferma il giorno prima." },
+					{ label: "Orari", value: "Tre turni: dalle 8:00 alle 11:00 (check-in alle 7:00), dalle 11:00 alle 13:00 (check-in alle 10:00) e dalle 13:00 alle 15:00 (check-in alle 12:00). Il turno si conferma il giorno prima." },
 					{ label: "Stagione", value: "Da ottobre ad aprile." },
 					{ label: "Bambini", value: "I bambini sono benvenuti se sanno nuotare. Sotto i 3 anni: gratis; da 3 a 6 anni: metà prezzo. I neonati, solo in barca privata." },
 					{ label: "Punto d'incontro", value: "Muelle Fiscal di La Paz." },
@@ -1365,6 +1365,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 						desc: "Balene grigie, leoni marini e mare aperto in 6 ore. Quella che consigliamo di più a famiglie e gruppi di amici.",
 						items: [
 							"Barca privata per il tuo gruppo",
+							"Trasporto andata e ritorno da La Paz",
 							"Esperienza di 6 ore",
 							"Balene grigie a Puerto Chale",
 							"Snorkeling con i leoni marini all'Isla Margarita",

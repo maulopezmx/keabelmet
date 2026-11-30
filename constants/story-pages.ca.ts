@@ -583,7 +583,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				title: "Informació important",
 				items: [
 					{ label: "Durada", value: "De 2 a 3 hores, segons el torn." },
-					{ label: "Horaris", value: "Tres torns: de 8:00 a 11:00 h (check-in a les 7:00), d'11:00 a 13:00 h (check-in a les 10:00) i a les 13:00 h (check-in a les 12:00). El torn es confirma el dia abans." },
+					{ label: "Horaris", value: "Tres torns: de 8:00 a 11:00 h (check-in a les 7:00), d'11:00 a 13:00 h (check-in a les 10:00) i de 13:00 a 15:00 h (check-in a les 12:00). El torn es confirma el dia abans." },
 					{ label: "Temporada", value: "D'octubre a abril." },
 					{ label: "Nens", value: "Els nens hi poden venir sempre que sàpiguen nedar. Menors de 3 anys: gratis; de 3 a 6 anys: meitat de preu. Els nadons, només en llanxa privada." },
 					{ label: "Punt de trobada", value: "Muelle Fiscal de La Paz." },
@@ -1574,6 +1574,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 						desc: "Balenes grises, lleons marins i mar obert en 6 hores. La que més recomanem a famílies i grups d'amics.",
 						items: [
 							"Llanxa privada per al teu grup",
+							"Transport d'anada i tornada des de La Paz",
 							"Experiència de 6 hores",
 							"Balenes grises a Puerto Chale",
 							"Snorkel amb lleons marins a Isla Margarita",

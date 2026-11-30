@@ -841,7 +841,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				title: "Informations importantes",
 				items: [
 					{ label: "Durée", value: "De 2 à 3 heures, selon le créneau." },
-					{ label: "Horaires", value: "Trois créneaux : de 8h00 à 11h00 (enregistrement à 7h00), de 11h00 à 13h00 (enregistrement à 10h00) et à 13h00 (enregistrement à 12h00). Votre créneau est confirmé la veille." },
+					{ label: "Horaires", value: "Trois créneaux : de 8h00 à 11h00 (enregistrement à 7h00), de 11h00 à 13h00 (enregistrement à 10h00) et de 13h00 à 15h00 (enregistrement à 12h00). Votre créneau est confirmé la veille." },
 					{ label: "Saison", value: "D'octobre à avril." },
 					{ label: "Enfants", value: "Les enfants sont les bienvenus s'ils savent nager. Moins de 3 ans : gratuit ; de 3 à 6 ans : demi-tarif. Les bébés, uniquement en bateau privé." },
 					{ label: "Point de rendez-vous", value: "Muelle Fiscal de La Paz." },
@@ -1366,6 +1366,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 						desc: "Baleines grises, otaries et pleine mer en 6 heures. Celle que nous recommandons le plus aux familles et aux groupes d'amis.",
 						items: [
 							"Bateau privé pour votre groupe",
+							"Transport aller-retour depuis La Paz",
 							"Expérience de 6 heures",
 							"Baleines grises à Puerto Chale",
 							"Snorkeling avec les otaries à l'île Margarita",
