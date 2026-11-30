@@ -8,8 +8,13 @@ import { SITE_URL } from "@/lib/seo"
 import { rideAddonAvailable, rideAddonMxn, rideRoute } from "@/lib/ride-addon"
 import type { Locale } from "@/lib/i18n"
 
-/** Igual que el carrito (lib/deposit.ts): anticipo solo con 3 o más actividades. */
+/**
+ * En WhatsApp el anticipo se permite (solo si el cliente lo pide) con 3 o más
+ * actividades o con más de 3 personas. El carrito de la web sigue con su regla
+ * de 3 o más actividades (lib/deposit.ts).
+ */
 const DEPOSIT_MIN_ACTIVITIES = 3
+const DEPOSIT_MIN_PEOPLE = 4
 
 /**
  * Catálogo y cotizaciones del bot. Todo precio sale de las tarjetas de precio
@@ -162,7 +167,9 @@ export interface QuoteItemInput {
  */
 export const KIDS_FREE_MAX_AGE = 2
 export const KIDS_HALF_MAX_AGE = 6
-const KIDS_PRICING = new Set(["tiburon-ballena", "safari-bahia-magdalena", "safari-la-ventana", "tour-ballena-gris", "tour-espiritu-santo"])
+const KIDS_PRICING = new Set(["tiburon-ballena", "tour-ballena-gris", "tour-espiritu-santo"])
+/** Con niños solo se va en privado (en compartido no se aceptan menores). */
+const KIDS_PRIVATE_ONLY = new Set(["safari-la-ventana", "safari-bahia-magdalena"])
 
 function kidsBreakdown(slug: string, people: number, ages: number[] | undefined): { free: number; half: number; note?: string } {
 	const kids = (ages ?? []).filter((a) => Number.isFinite(a) && a >= 0 && a <= KIDS_HALF_MAX_AGE).slice(0, Math.max(0, people - 1))
@@ -244,7 +251,9 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 		const kids = opt.perBoat ? { free: 0, half: 0 } : kidsBreakdown(opt.slug, people, it.edadesNinos)
 		const fullPayers = people - kids.free - kids.half
 		const gross = opt.perBoat ? opt.amountMxn : opt.amountMxn * fullPayers + Math.round(opt.amountMxn / 2) * kids.half
-		if (!opt.perBoat && !KIDS_PRICING.has(opt.slug) && (it.edadesNinos ?? []).some((a) => a < 7))
+		if (!opt.perBoat && KIDS_PRIVATE_ONLY.has(opt.slug) && (it.edadesNinos ?? []).length)
+			warnings.push(`${opt.activity}: con niños solo se puede en salida privada, no en compartido.`)
+		else if (!opt.perBoat && !KIDS_PRICING.has(opt.slug) && (it.edadesNinos ?? []).some((a) => a < 7))
 			warnings.push(`${opt.activity}: no hay tarifa de niños y tiene edad mínima; revisa el catálogo o pásalo al equipo.`)
 		lines.push({
 			optionId: opt.id,
@@ -310,9 +319,10 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 
 	const totalMxn = lines.reduce((s, l) => s + l.netMxn, 0)
 	const discountMxn = lines.reduce((s, l) => s + l.discountMxn, 0)
-	// Igual que el carrito: el anticipo solo se ofrece con 3 o más actividades; si no, se paga completo.
+	// Anticipo: con 3 o más actividades o con más de 3 personas; si no, se paga completo.
 	const activityCount = lines.filter((l) => !l.extra).length
-	const depositAllowed = activityCount >= DEPOSIT_MIN_ACTIVITIES
+	const maxPeople = Math.max(0, ...lines.filter((l) => !l.extra).map((l) => l.people))
+	const depositAllowed = activityCount >= DEPOSIT_MIN_ACTIVITIES || maxPeople >= DEPOSIT_MIN_PEOPLE
 	const depositMxn = depositAllowed ? Math.round(totalMxn * DEAL_DEPOSIT_RATE) : totalMxn
 	// Logística: actividades de día completo no se combinan con otra el mismo día.
 	const byDate = new Map<string, QuoteLine[]>()
@@ -347,15 +357,15 @@ export function quoteSummary(q: Quote): string {
 		...rows,
 		`Total: ${mxn(q.totalMxn)}${q.discountMxn ? ` (ahorro ${mxn(q.discountMxn)})` : ""}`,
 		q.depositAllowed
-			? `Forma de pago: el total en el link, o apartar con anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% (${mxn(q.depositMxn)}) y el resto el día de la actividad (${mxn(q.remainingMxn)}), porque son ${q.activityCount} actividades.`
-			: `Forma de pago: el total (${mxn(q.totalMxn)}) en el link. El anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% solo aplica con ${DEPOSIT_MIN_ACTIVITIES} o más actividades.`,
+			? `Forma de pago: el total en el link, o apartar con anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% (${mxn(q.depositMxn)}) y el resto el día de la actividad (${mxn(q.remainingMxn)}). Ofrece el pago completo; el anticipo solo si el cliente lo pide.`
+			: `Forma de pago: el total (${mxn(q.totalMxn)}) en el link. El anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% solo aplica con ${DEPOSIT_MIN_ACTIVITIES} o más actividades o con más de ${DEPOSIT_MIN_PEOPLE - 1} personas.`,
 		...q.warnings.map((w) => `Aviso: ${w}`),
 	].join("\n")
 }
 
 /**
  * Deal firmado (página /deal) con los montos del catálogo: pago completo, o
- * anticipo del 20 % si son 3 o más actividades y el cliente lo prefiere. Vence
+ * anticipo del 20 % si son 3 o más actividades o más de 3 personas y el cliente lo pide. Vence
  * en 7 días. Devuelve la ruta completa; el bot la guarda tras un link corto.
  */
 export function createDepositDeal(q: Quote, customerName: string, locale: Locale = "es", payFull = true): { path: string; totals: ReturnType<typeof computeDealTotals> } {

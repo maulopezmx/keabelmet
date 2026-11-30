@@ -13,8 +13,13 @@ const MAX_DATES = 7
  * el equipo tiene que revisar si junta el grupo: el bot no confirma ni cobra.
  * (Las demás actividades salen siempre que el clima lo permita.)
  */
-export const SHORT_NOTICE: Record<string, { minPeople: number; days: number }> = {
+export const SHORT_NOTICE: Record<string, { minPeople: number; days: number; say?: string }> = {
 	"safari-bahia-magdalena": { minPeople: 4, days: 2 },
+	"buceo-la-paz": {
+		minPeople: 3,
+		days: 2,
+		say: "dile con calma que es posible que nosotros no podamos salir con tan poca gente, pero que lo podemos acomodar con otro operador de confianza, seguramente a otro precio, y que el equipo le confirma",
+	},
 }
 
 /** Si la fecha es de último minuto y el grupo no llega al mínimo, devuelve el aviso; si no, null. */
@@ -25,7 +30,7 @@ export async function shortNoticeIssue(slug: string, date: string, people: numbe
 	const [a] = await availabilityFor(slug, [date])
 	const total = (a?.bookedPeople ?? 0) + people
 	if (total >= rule.minPeople) return null
-	return `ÚLTIMO MINUTO: faltan menos de ${rule.days} días y la salida necesita mínimo ${rule.minPeople} personas (con este grupo serían ${total}). No confirmes ni mandes link de pago: dile al cliente que lo revisas con el equipo y usa pasar_a_humano.`
+	return `ÚLTIMO MINUTO: faltan menos de ${rule.days} días y la salida necesita mínimo ${rule.minPeople} personas (con este grupo serían ${total}). No confirmes ni mandes link de pago: ${rule.say ?? "dile al cliente que lo revisas con el equipo"} y usa pasar_a_humano.`
 }
 
 export function slugs(): string[] {
