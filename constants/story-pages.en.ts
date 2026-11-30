@@ -1380,7 +1380,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					{ value: "6 hours", label: "Approx. duration" },
 					{ value: "Snorkel + beach", label: "No diving needed" },
 					{ value: "Balandra + islands", label: "Espíritu Santo & Partida" },
-					{ value: "0-3 free", label: "Family friendly" },
+					{ value: "Under 3 free", label: "Family friendly" },
 				],
 			},
 			{
@@ -1502,7 +1502,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				title: "Important information",
 				items: [
 					{ label: "Duration", value: "6 hours." },
-					{ label: "Price", value: "$1,800 MXN per person. Children 0 to 3: free." },
+					{ label: "Price", value: "$1,800 MXN per person. Under 3: free; ages 3 to 6: half price." },
 					{ label: "Park access", value: "National Park wristbands included." },
 					{ label: "Sea lion season", value: "Between June and August they're observed from the boat due to their breeding season." },
 				],
@@ -1517,7 +1517,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 						name: "Shared",
 						amountMxn: 1800,
 						amountNote: "/ person",
-						desc: "A full day of snorkeling, beaches and islands in the Sea of Cortez. Children 0 to 3 free.",
+						desc: "A full day of snorkeling, beaches and islands in the Sea of Cortez. Under 3 free, ages 3 to 6 half price.",
 						items: [
 							"~6-hour tour with wristbands included",
 							"Balandra, Espíritu Santo and Partida Island",

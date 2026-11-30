@@ -1379,7 +1379,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					{ value: "6 Stunden", label: "Ungefähre Dauer" },
 					{ value: "Schnorcheln + Strand", label: "Kein Tauchen nötig" },
 					{ value: "Balandra + Inseln", label: "Espíritu Santo und Partida" },
-					{ value: "0–3 Jahre gratis", label: "Für Familien geeignet" },
+					{ value: "Unter 3 gratis", label: "Für Familien geeignet" },
 				],
 			},
 			{
@@ -1501,7 +1501,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				title: "Wichtige Informationen",
 				items: [
 					{ label: "Dauer", value: "6 Stunden." },
-					{ label: "Preis", value: "$1.800 MXN pro Person. Kinder von 0 bis 3 Jahren: kostenlos." },
+					{ label: "Preis", value: "$1.800 MXN pro Person. Unter 3 Jahren: kostenlos; 3 bis 6 Jahre: halber Preis." },
 					{ label: "Parkzugang", value: "Armbänder für den Nationalpark inklusive." },
 					{ label: "Seelöwen-Saison", value: "Von Juni bis August werden sie wegen ihrer Fortpflanzungszeit vom Boot aus beobachtet." },
 				],
@@ -1516,7 +1516,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 						name: "Geteilt",
 						amountMxn: 1800,
 						amountNote: "/ Person",
-						desc: "Ein ganzer Tag mit Schnorcheln, Stränden und Inseln im Golf von Kalifornien. Kinder von 0 bis 3 Jahren kostenlos.",
+						desc: "Ein ganzer Tag mit Schnorcheln, Stränden und Inseln im Golf von Kalifornien. Kinder unter 3 kostenlos, von 3 bis 6 zum halben Preis.",
 						items: [
 							"Tour von ~6 Stunden mit Armbändern inklusive",
 							"Balandra, Espíritu Santo und Insel Partida",

@@ -911,7 +911,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					{ value: "6 hores", label: "Durada aprox." },
 					{ value: "Snorkel + platja", label: "Sense necessitat de bussejar" },
 					{ value: "Balandra + illes", label: "Espíritu Santo i Partida" },
-					{ value: "0-3 anys gratis", label: "Apte per a famílies" },
+					{ value: "Menors de 3 gratis", label: "Apte per a famílies" },
 				],
 			},
 			{
@@ -1033,7 +1033,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				title: "Informació important",
 				items: [
 					{ label: "Durada", value: "6 hores." },
-					{ label: "Preu", value: "$1.800 MXN per persona. Infants de 0 a 3 anys: gratis." },
+					{ label: "Preu", value: "$1.800 MXN per persona. Menors de 3 anys: gratis; de 3 a 6 anys: meitat de preu." },
 					{ label: "Accés al parc", value: "Polseres del Parc Nacional incloses." },
 					{ label: "Temporada de lleons", value: "Entre juny i agost s'observen des de l'embarcació per la seva temporada reproductiva." },
 				],
@@ -1048,7 +1048,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 						name: "Compartit",
 						amountMxn: 1800,
 						amountNote: "/ persona",
-						desc: "Un dia complet de snorkel, platja i illes al Mar de Cortés. Infants de 0 a 3 anys gratis.",
+						desc: "Un dia complet de snorkel, platja i illes al Mar de Cortés. Menors de 3 anys gratis i de 3 a 6, meitat de preu.",
 						items: [
 							"Tour de ~6 hores amb polseres incloses",
 							"Balandra, Espíritu Santo i Illa Partida",

@@ -91,6 +91,8 @@ export interface Settings {
 	botEnabled: boolean
 	/** Horas que el bot se queda callado en un chat después de que el equipo escribe desde la app. */
 	ownerPauseHours: number
+	/** Reporte de avistamientos que el equipo escribe en el panel; el bot lo usa cuando preguntan qué se está viendo. */
+	sightings?: { text: string; updatedAt: number }
 }
 
 const DEFAULT_SETTINGS: Settings = { botEnabled: true, ownerPauseHours: 12 }
