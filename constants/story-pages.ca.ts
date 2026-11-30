@@ -1482,7 +1482,6 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					{ title: "Guia especialitzat", text: "Interpreta el comportament de les balenes i cuida la trobada responsable." },
 					{ title: "Armilla salvavides", text: "Per navegar amb total tranquil·litat." },
 					{ title: "Menjar i begudes", text: "Dinar a Puerto Chale preparat per la comunitat local, aigua i begudes." },
-					{ title: "Fotografies i vídeos", text: "Documentem els millors moments del teu dia amb les balenes." },
 				],
 			},
 			{
@@ -1524,7 +1523,6 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 							"2 hores en barca amb les balenes",
 							"Capità certificat i guia especialitzat",
 							"Menjar local, aigua i begudes",
-							"Fotografies i vídeos",
 						],
 						waText: "Hola! vull reservar la Balena Grisa a Puerto Chale (2 hores)",
 						ctaLabel: "Reservar 2 hores",
@@ -1539,7 +1537,6 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 							"3 hores en barca amb les balenes",
 							"Capità certificat i guia especialitzat",
 							"Menjar local, aigua i begudes",
-							"Fotografies i vídeos",
 						],
 						waText: "Hola! vull reservar la Balena Grisa a Puerto Chale (3 hores)",
 						ctaLabel: "Reservar 3 hores",

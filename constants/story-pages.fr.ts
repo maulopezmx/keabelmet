@@ -1276,7 +1276,6 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					{ title: "Guide spécialisé", text: "Interprète le comportement des baleines et veille à une rencontre responsable." },
 					{ title: "Gilet de sauvetage", text: "Pour naviguer en toute tranquillité." },
 					{ title: "Repas et boissons", text: "Déjeuner à Puerto Chale préparé par la communauté locale, eau et boissons." },
-					{ title: "Photos et vidéos", text: "Nous documentons les meilleurs moments de votre journée avec les baleines." },
 				],
 			},
 			{
@@ -1318,7 +1317,6 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 							"2 heures en bateau avec les baleines",
 							"Capitaine certifié et guide spécialisé",
 							"Repas local, eau et boissons",
-							"Photos et vidéos",
 						],
 						waText: "Bonjour! Je voudrais réserver la baleine grise à Puerto Chale (2 heures)",
 						ctaLabel: "Réserver 2 heures",
@@ -1333,7 +1331,6 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 							"3 heures en bateau avec les baleines",
 							"Capitaine certifié et guide spécialisé",
 							"Repas local, eau et boissons",
-							"Photos et vidéos",
 						],
 						waText: "Bonjour! Je voudrais réserver la baleine grise à Puerto Chale (3 heures)",
 						ctaLabel: "Réserver 3 heures",

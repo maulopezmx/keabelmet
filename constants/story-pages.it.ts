@@ -1275,7 +1275,6 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					{ title: "Guida specializzata", text: "Interpreta il comportamento delle balene e cura che l'incontro sia responsabile." },
 					{ title: "Giubbotto di salvataggio", text: "Per navigare in totale tranquillità." },
 					{ title: "Cibo e bevande", text: "Pranzo a Puerto Chale preparato dalla comunità locale, acqua e bevande." },
-					{ title: "Foto e video", text: "Documentiamo i momenti migliori della tua giornata con le balene." },
 				],
 			},
 			{
@@ -1317,7 +1316,6 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 							"2 ore in barca con le balene",
 							"Capitano certificato e guida specializzata",
 							"Cibo locale, acqua e bevande",
-							"Foto e video",
 						],
 						waText: "Ciao! Vorrei prenotare la Balena grigia a Puerto Chale (2 ore)",
 						ctaLabel: "Prenota 2 ore",
@@ -1332,7 +1330,6 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 							"3 ore in barca con le balene",
 							"Capitano certificato e guida specializzata",
 							"Cibo locale, acqua e bevande",
-							"Foto e video",
 						],
 						waText: "Ciao! Vorrei prenotare la Balena grigia a Puerto Chale (3 ore)",
 						ctaLabel: "Prenota 3 ore",

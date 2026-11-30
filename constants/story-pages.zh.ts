@@ -1275,7 +1275,6 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 					{ title: "专业向导", text: "解读鲸鱼的行为,守护这次负责任的相遇。" },
 					{ title: "救生衣", text: "让你能完全放心地航行。" },
 					{ title: "食物和饮品", text: "在查莱港由当地社区准备的午餐,以及水和饮品。" },
-					{ title: "照片和视频", text: "我们记录你与鲸鱼共度一天的最精彩时刻。" },
 				],
 			},
 			{
@@ -1317,7 +1316,6 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 							"2小时与鲸鱼共乘小船",
 							"持证船长和专业向导",
 							"当地食物、水和饮品",
-							"照片和视频",
 						],
 						waText: "你好!我想预订查莱港灰鲸之旅(2小时)",
 						ctaLabel: "预订2小时行程",
@@ -1332,7 +1330,6 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 							"3小时与鲸鱼共乘小船",
 							"持证船长和专业向导",
 							"当地食物、水和饮品",
-							"照片和视频",
 						],
 						waText: "你好!我想预订查莱港灰鲸之旅(3小时)",
 						ctaLabel: "预订3小时行程",
