@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import s from "./WhatsAppPanel.module.css"
+import { SIGHTING_SAFARIS, type SightingReport, type SightingSafari } from "@/lib/whatsapp/sightings"
 
 type MsgBy = "customer" | "bot" | "owner"
 interface Msg { id: string; by: MsgBy; text: string; at: number; note?: string }
@@ -18,7 +19,7 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number; sightings?: { text: string; updatedAt: number } }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; safariSightings?: Partial<Record<SightingSafari, SightingReport>> }
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
@@ -51,8 +52,8 @@ export default function WhatsAppPanel() {
 	const [conv, setConv] = useState<Conv | null>(null)
 	const [msgs, setMsgs] = useState<Msg[]>([])
 	const [draft, setDraft] = useState("")
-	/** Borrador del reporte de avistamientos; null = sin cambios (muestra lo guardado). */
-	const [sightDraft, setSightDraft] = useState<string | null>(null)
+	/** Borradores de los reportes de avistamientos por safari; sin entrada = sin cambios (muestra lo guardado). */
+	const [sightDrafts, setSightDrafts] = useState<Partial<Record<SightingSafari, string>>>({})
 	const [error, setError] = useState("")
 	const [busy, setBusy] = useState(false)
 	const msgsRef = useRef<HTMLDivElement>(null)
@@ -190,36 +191,49 @@ export default function WhatsAppPanel() {
 					</div>
 				)}
 			</div>
-			{settings && (
-				<details className={s.sightings} open={!settings.sightings?.text}>
-					<summary>
-						🐋 Avistamientos de la semana (el bot los usa cuando preguntan qué se está viendo)
-						<span className={s.muted}>
-							{settings.sightings?.text
-								? ` · actualizado el ${new Date(settings.sightings.updatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}`
-								: " · vacío"}
-						</span>
-					</summary>
-					<textarea
-						className={s.input}
-						rows={4}
-						maxLength={2000}
-						placeholder="Ej.: Esta semana: orcas el martes en La Ventana, muchas móbulas y delfines. Sardine Run: marlines y lobos el jueves. Tiburón ballena: 3 a 5 por salida."
-						value={sightDraft ?? settings.sightings?.text ?? ""}
-						onChange={(e) => setSightDraft(e.target.value)}
-					/>
-					<div className={s.row}>
-						<button
-							className={s.btn}
-							disabled={busy || sightDraft === null}
-							onClick={() => act({ action: "settings", sightings: sightDraft ?? "" }).then(() => setSightDraft(null))}
-						>
-							Guardar
-						</button>
-						<span className={s.muted}>Escríbelo cada semana; si pasan más de 2 semanas sin actualizar, el bot ya no lo usa.</span>
-					</div>
-				</details>
-			)}
+			{settings &&
+				SIGHTING_SAFARIS.map((safari) => {
+					const saved = settings.safariSightings?.[safari.slug]
+					const draftText = sightDrafts[safari.slug]
+					return (
+						<details key={safari.slug} className={s.sightings} open={!saved?.text}>
+							<summary>
+								🐋 Avistamientos de la semana · {safari.label}
+								<span className={s.muted}>
+									{saved?.text
+										? ` · actualizado el ${new Date(saved.updatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}`
+										: " · vacío"}
+								</span>
+							</summary>
+							<textarea
+								className={s.input}
+								rows={3}
+								maxLength={2000}
+								placeholder={safari.placeholder}
+								value={draftText ?? saved?.text ?? ""}
+								onChange={(e) => setSightDrafts((d) => ({ ...d, [safari.slug]: e.target.value }))}
+							/>
+							<div className={s.row}>
+								<button
+									className={s.btn}
+									disabled={busy || draftText === undefined}
+									onClick={() =>
+										act({ action: "settings", safariSightings: { slug: safari.slug, text: draftText ?? "" } }).then(() =>
+											setSightDrafts((d) => {
+												const next = { ...d }
+												delete next[safari.slug]
+												return next
+											}),
+										)
+									}
+								>
+									Guardar
+								</button>
+								<span className={s.muted}>El bot lo usa cuando preguntan qué se está viendo en este safari. Escríbelo cada semana; si pasan más de 2 semanas sin actualizar, ya no lo usa.</span>
+							</div>
+						</details>
+					)
+				})}
 			{error && <p className={s.error}>{error}</p>}
 
 			<div className={s.layout}>

@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n"
 import { buildQuote, catalogText, createDepositDeal, optionIds, quoteSummary, type QuoteItemInput } from "@/lib/whatsapp/catalog"
 import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FOREVER_MS, type WaMessage } from "@/lib/whatsapp/store"
 import { notifyOwner } from "@/lib/whatsapp/notify"
+import { SIGHTING_SAFARIS, SIGHTINGS_MAX_AGE_MS } from "@/lib/whatsapp/sightings"
 import { checkDates, confirmedDepartures, shortNoticeIssue, slugs } from "@/lib/whatsapp/dates"
 
 /**
@@ -104,7 +105,7 @@ Respuestas del equipo a lo que más preguntan (úsalas tal cual, sin inventar m�
 - Cupo por lancha: Espíritu Santo hasta 13 personas, tiburón ballena 10, Safari La Ventana 9, Sardine Run 8, buceo en lancha 8; buceo de playa sin problema.
 - ¿Nos metemos al agua? Sí, ese es el punto de estas salidas, cuando el comportamiento del animal, las condiciones del mar y las reglas lo permiten. Excepción: con la ballena gris en Puerto Chale no se entra al agua.
 - Lobos marinos: en Espíritu Santo no se nada con ellos en verano (están en reproducción y son territoriales); el resto del año sí. En La Ventana se puede todo el año, y en Bahía Magdalena siempre que no haya mar de fondo.
-- Avistamientos: dependen del animal y del tour, y nunca están garantizados; es vida silvestre, no cautiverio. Dilo con cariño, como viajeros de naturaleza. Si preguntan qué se está viendo, usa el reporte de avistamientos del equipo (te llega al final, si hay uno reciente) contado en una o dos líneas; si no hay reporte, di qué es temporada según el catálogo sin inventar avistamientos.
+- Avistamientos: dependen del animal y del tour, y nunca están garantizados; es vida silvestre, no cautiverio. Dilo con cariño, como viajeros de naturaleza. Los reportes de avistamientos son solo de los dos safaris de búsqueda de vida silvestre: Safari La Ventana y Sardine Run (te llegan al final, si hay uno reciente). Si preguntan qué se está viendo en uno de ellos, cuéntalo en una o dos líneas con su reporte; si no hay reporte, di qué es temporada según el catálogo sin inventar avistamientos. Los demás (tiburón ballena, Espíritu Santo, ballena gris, buceo) son tours con un animal o un recorrido fijo: no tienen reporte, así que no uses los de los safaris para ellos.
 - Qué llevar: rashguard o playera de manga larga de color oscuro (mínimo) y cámara (siempre recomendada). Por ahora no hace falta neopreno en el Safari La Ventana ni en el Sardine Run; a mediados de diciembre el agua empieza a enfriar y puede hacer falta: el equipo avisa.
 - Documentos: solo para Bahía Magdalena; a veces hay revisión en carretera al regresar.
 - Equipaje: se queda en la camioneta; no tenemos oficina y los lugares a los que vamos son muy seguros.
@@ -357,14 +358,18 @@ export interface AgentReply {
  * Genera la respuesta del bot para el historial dado (que debe terminar en
  * mensajes del cliente). No envía nada: quien llama manda el texto.
  */
-/** Reporte de avistamientos del panel, si tiene menos de 2 semanas. */
-const SIGHTINGS_MAX_AGE_MS = 14 * 24 * 3600 * 1000
+/** Reportes de avistamientos de cada safari en el panel, los que tengan menos de 2 semanas. */
 async function recentSightings(): Promise<string> {
 	try {
-		const s = (await getSettings()).sightings
-		if (!s?.text || Date.now() - s.updatedAt > SIGHTINGS_MAX_AGE_MS) return ""
-		const when = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long" }).format(new Date(s.updatedAt))
-		return `\n\nReporte de avistamientos del equipo (escrito el ${when}):\n${s.text}`
+		const reports = (await getSettings()).safariSightings ?? {}
+		const fmt = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long" })
+		const parts: string[] = []
+		for (const safari of SIGHTING_SAFARIS) {
+			const r = reports[safari.slug]
+			if (!r?.text || Date.now() - r.updatedAt > SIGHTINGS_MAX_AGE_MS) continue
+			parts.push(`${safari.label} (escrito el ${fmt.format(new Date(r.updatedAt))}):\n${r.text}`)
+		}
+		return parts.length ? `\n\nReportes de avistamientos del equipo:\n${parts.join("\n\n")}` : ""
 	} catch {
 		return ""
 	}
