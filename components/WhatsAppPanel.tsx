@@ -18,7 +18,7 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; sightings?: { text: string; updatedAt: number } }
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
@@ -51,6 +51,8 @@ export default function WhatsAppPanel() {
 	const [conv, setConv] = useState<Conv | null>(null)
 	const [msgs, setMsgs] = useState<Msg[]>([])
 	const [draft, setDraft] = useState("")
+	/** Borrador del reporte de avistamientos; null = sin cambios (muestra lo guardado). */
+	const [sightDraft, setSightDraft] = useState<string | null>(null)
 	const [error, setError] = useState("")
 	const [busy, setBusy] = useState(false)
 	const msgsRef = useRef<HTMLDivElement>(null)
@@ -188,6 +190,36 @@ export default function WhatsAppPanel() {
 					</div>
 				)}
 			</div>
+			{settings && (
+				<details className={s.sightings} open={!settings.sightings?.text}>
+					<summary>
+						🐋 Avistamientos de la semana (el bot los usa cuando preguntan qué se está viendo)
+						<span className={s.muted}>
+							{settings.sightings?.text
+								? ` · actualizado el ${new Date(settings.sightings.updatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}`
+								: " · vacío"}
+						</span>
+					</summary>
+					<textarea
+						className={s.input}
+						rows={4}
+						maxLength={2000}
+						placeholder="Ej.: Esta semana: orcas el martes en La Ventana, muchas móbulas y delfines. Sardine Run: marlines y lobos el jueves. Tiburón ballena: 3 a 5 por salida."
+						value={sightDraft ?? settings.sightings?.text ?? ""}
+						onChange={(e) => setSightDraft(e.target.value)}
+					/>
+					<div className={s.row}>
+						<button
+							className={s.btn}
+							disabled={busy || sightDraft === null}
+							onClick={() => act({ action: "settings", sightings: sightDraft ?? "" }).then(() => setSightDraft(null))}
+						>
+							Guardar
+						</button>
+						<span className={s.muted}>Escríbelo cada semana; si pasan más de 2 semanas sin actualizar, el bot ya no lo usa.</span>
+					</div>
+				</details>
+			)}
 			{error && <p className={s.error}>{error}</p>}
 
 			<div className={s.layout}>

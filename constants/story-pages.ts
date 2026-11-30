@@ -1485,7 +1485,7 @@ export const storyPages: Record<string, StoryPageData> = {
 					{ value: "6 horas", label: "Duración aprox." },
 					{ value: "Snorkel + playa", label: "Sin necesidad de bucear" },
 					{ value: "Balandra + islas", label: "Espíritu Santo y Partida" },
-					{ value: "0-3 años gratis", label: "Apto para familias" },
+					{ value: "Menores de 3 gratis", label: "Apto para familias" },
 				],
 			},
 			{
@@ -1607,7 +1607,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				title: "Información importante",
 				items: [
 					{ label: "Duración", value: "6 horas." },
-					{ label: "Precio", value: "$1,800 MXN por persona. Niños de 0 a 3 años: gratis." },
+					{ label: "Precio", value: "$1,800 MXN por persona. Menores de 3 años: gratis; de 3 a 6 años: mitad de precio." },
 					{ label: "Acceso al parque", value: "Brazaletes del Parque Nacional incluidos." },
 					{ label: "Temporada de lobos", value: "Entre junio y agosto se observan desde la embarcación por su temporada reproductiva." },
 				],
@@ -1622,7 +1622,7 @@ export const storyPages: Record<string, StoryPageData> = {
 						name: "Compartido",
 						amountMxn: 1800,
 						amountNote: "/ persona",
-						desc: "Un día completo de snorkel, playa e islas en el Mar de Cortés. Niños de 0 a 3 años gratis.",
+						desc: "Un día completo de snorkel, playa e islas en el Mar de Cortés. Menores de 3 años gratis y de 3 a 6, mitad de precio.",
 						items: [
 							"Tour de ~6 horas con brazaletes incluidos",
 							"Balandra, Espíritu Santo e Isla Partida",

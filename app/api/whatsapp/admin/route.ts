@@ -63,7 +63,8 @@ export async function POST(req: NextRequest) {
 
 	switch (body.action) {
 		case "settings": {
-			const patch: { botEnabled?: boolean; ownerPauseHours?: number } = {}
+			const patch: { botEnabled?: boolean; ownerPauseHours?: number; sightings?: { text: string; updatedAt: number } } = {}
+			if (typeof body.sightings === "string") patch.sightings = { text: body.sightings.trim().slice(0, 2000), updatedAt: Date.now() }
 			if (typeof body.botEnabled === "boolean") patch.botEnabled = body.botEnabled
 			const h = Number(body.ownerPauseHours)
 			if (Number.isFinite(h) && h >= 0 && h <= 24 * 30) patch.ownerPauseHours = h

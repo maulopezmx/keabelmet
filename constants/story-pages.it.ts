@@ -1379,7 +1379,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					{ value: "6 ore", label: "Durata approssimativa" },
 					{ value: "Snorkeling + spiaggia", label: "Non serve immergersi" },
 					{ value: "Balandra + isole", label: "Espíritu Santo e Partida" },
-					{ value: "0-3 anni gratis", label: "Adatto alle famiglie" },
+					{ value: "Sotto i 3 anni gratis", label: "Adatto alle famiglie" },
 				],
 			},
 			{
@@ -1501,7 +1501,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				title: "Informazioni importanti",
 				items: [
 					{ label: "Durata", value: "6 ore." },
-					{ label: "Prezzo", value: "$1.800 MXN a persona. Bambini da 0 a 3 anni: gratis." },
+					{ label: "Prezzo", value: "$1.800 MXN a persona. Sotto i 3 anni: gratis; da 3 a 6 anni: metà prezzo." },
 					{ label: "Accesso al parco", value: "Braccialetti del Parco Nazionale inclusi." },
 					{ label: "Stagione dei leoni marini", value: "Da giugno ad agosto si osservano dalla barca per la loro stagione riproduttiva." },
 				],
@@ -1516,7 +1516,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 						name: "Condiviso",
 						amountMxn: 1800,
 						amountNote: "/ persona",
-						desc: "Una giornata intera di snorkeling, spiagge e isole nel Mare di Cortez. Bambini da 0 a 3 anni gratis.",
+						desc: "Una giornata intera di snorkeling, spiagge e isole nel Mare di Cortez. Sotto i 3 anni gratis, da 3 a 6 anni metà prezzo.",
 						items: [
 							"Tour di ~6 ore con braccialetti inclusi",
 							"Balandra, Espíritu Santo e Isola Partida",

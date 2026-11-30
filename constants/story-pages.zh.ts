@@ -1379,7 +1379,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 					{ value: "6小时", label: "大约时长" },
 					{ value: "浮潜 + 海滩", label: "无需潜水" },
 					{ value: "巴兰德拉 + 岛屿", label: "圣埃斯皮里图圣托与帕蒂达" },
-					{ value: "0-3岁免费", label: "适合家庭" },
+					{ value: "3岁以下免费", label: "适合家庭" },
 				],
 			},
 			{
@@ -1501,7 +1501,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				title: "重要信息",
 				items: [
 					{ label: "时长", value: "6小时。" },
-					{ label: "价格", value: "每人1,800墨西哥比索。0至3岁儿童免费。" },
+					{ label: "价格", value: "每人1,800墨西哥比索。3岁以下儿童免费，3至6岁半价。" },
 					{ label: "公园门票", value: "包含国家公园门票手环。" },
 					{ label: "海狮季节", value: "6月至8月期间,由于繁殖季节,会从船上观察它们。" },
 				],
@@ -1516,7 +1516,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 						name: "拼团",
 						amountMxn: 1800,
 						amountNote: "/ 人",
-						desc: "在科尔特斯海度过充满浮潜、海滩和岛屿的完整一天。0至3岁儿童免费。",
+						desc: "在科尔特斯海度过充满浮潜、海滩和岛屿的完整一天。3岁以下儿童免费，3至6岁半价。",
 						items: [
 							"约6小时行程,包含手环",
 							"巴兰德拉、圣埃斯皮里图圣托和帕蒂达岛",
