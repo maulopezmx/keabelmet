@@ -143,6 +143,8 @@ export type Block =
         amountMxn?: number
         amountText?: string
         amountNote?: string
+        /** Cupo de la embarcación en precios por embarcación (si difiere del máximo de la temporada). */
+        maxPeople?: number
         desc?: string
         sub?: string
         items?: string[]
@@ -520,7 +522,7 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
                       <div className="price-ctas" style={{ marginTop: c.items ? undefined : "auto" }}>
                         {typeof c.amountMxn === "number" ? (
                           <>
-                            <PayButton slug={slug} expeditionName={h.title} cardName={c.name} amountMxn={c.amountMxn} amountNote={c.amountNote} label={payLabel[locale] ?? payLabel.es} locale={locale} featured={c.featured} items={c.items} image={modalImageBySlug[slug] ?? h.image} />
+                            <PayButton slug={slug} expeditionName={h.title} cardName={c.name} amountMxn={c.amountMxn} amountNote={c.amountNote} maxPeople={c.maxPeople} label={payLabel[locale] ?? payLabel.es} locale={locale} featured={c.featured} items={c.items} image={modalImageBySlug[slug] ?? h.image} />
                             <a href={wa(c.waText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                               {waAskLabel[locale] ?? waAskLabel.es}
                             </a>

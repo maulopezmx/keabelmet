@@ -17,6 +17,8 @@ import { expeditionPagesZh } from "@/constants/expedition-pages.zh"
 const validAmountsBySlug = new Map<string, Set<number>>()
 /** Montos que son por persona ("/ persona", "/ person"…); el resto (por embarcación) se cobra una sola vez. */
 const perPersonAmountsBySlug = new Map<string, Set<number>>()
+/** Cupo de la embarcación por precio por embarcación (campo maxPeople de la tarjeta). */
+const boatCapacityBySlug = new Map<string, Map<number, number>>()
 const PER_PERSON_NOTE = /^\/\s*(persona|person|personne|人|每人)$/i
 
 function addPerPerson(slug: string, amountMxn: number | undefined, note: string | undefined) {
@@ -38,6 +40,10 @@ function indexStoryPages(pages: Record<string, StoryPageData>) {
 				for (const card of block.cards) {
 					addAmount(slug, card.amountMxn)
 					addPerPerson(slug, card.amountMxn, card.amountNote)
+					if (typeof card.amountMxn === "number" && typeof card.maxPeople === "number") {
+						if (!boatCapacityBySlug.has(slug)) boatCapacityBySlug.set(slug, new Map())
+						boatCapacityBySlug.get(slug)!.set(card.amountMxn, card.maxPeople)
+					}
 				}
 			}
 		}
@@ -62,6 +68,11 @@ indexExpeditionPages(expeditionPagesZh)
 /** true si ese precio de la expedición se cobra por persona (y no por embarcación). */
 export function isPerPersonPrice(slug: string, amountMxn: number): boolean {
 	return perPersonAmountsBySlug.get(slug)?.has(amountMxn) ?? false
+}
+
+/** Cupo de la embarcación para un precio por embarcación, si la tarjeta lo define. */
+export function boatCapacity(slug: string, amountMxn: number): number | undefined {
+	return boatCapacityBySlug.get(slug)?.get(amountMxn)
 }
 
 export function isValidPrice(slug: string, amountMxn: number): boolean {

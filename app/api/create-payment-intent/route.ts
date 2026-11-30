@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getStripe } from "@/lib/stripe"
-import { isValidPrice, isPerPersonPrice } from "@/lib/pricing-catalog"
+import { isValidPrice, isPerPersonPrice, boatCapacity } from "@/lib/pricing-catalog"
 import { isDateInSeason, getSeason } from "@/lib/expedition-seasons"
 import { folioFromPaymentIntent, MAX_PEOPLE } from "@/lib/reservation"
 import { rideAddonAvailable, rideAddonMxn } from "@/lib/ride-addon"
@@ -43,7 +43,9 @@ export async function POST(req: NextRequest) {
 
 	const season = getSeason(slug)
 	const headcount = Number(people)
-	if (!Number.isInteger(headcount) || headcount < 1 || headcount > season.maxPeople) return bad("Número de personas inválido")
+	// En lancha privada el cupo lo define la tarjeta (p. ej. tiburón ballena privado: 10).
+	const maxHead = isPerPersonPrice(slug, unitAmountMxn) ? season.maxPeople : (boatCapacity(slug, unitAmountMxn) ?? season.maxPeople)
+	if (!Number.isInteger(headcount) || headcount < 1 || headcount > maxHead) return bad("Número de personas inválido")
 
 	// La cantidad la decide el servidor: precio por persona × personas, o una
 	// sola vez si el precio es por embarcación. Nunca confiamos en la del cliente.
