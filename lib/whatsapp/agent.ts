@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n"
 import { buildQuote, catalogText, createDepositDeal, optionIds, quoteSummary, type QuoteItemInput } from "@/lib/whatsapp/catalog"
 import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FOREVER_MS, type WaMessage } from "@/lib/whatsapp/store"
 import { notifyOwner } from "@/lib/whatsapp/notify"
+import { SIGHTING_SAFARIS, SIGHTINGS_MAX_AGE_MS } from "@/lib/whatsapp/sightings"
 import { checkDates, confirmedDepartures, shortNoticeIssue, slugs } from "@/lib/whatsapp/dates"
 
 /**
@@ -49,11 +50,11 @@ Datos que el catálogo no dice:
 - Sí tenemos chalecos salvavidas para bebés y niños.
 - Bebés y niños SÍ van en compartido en Espíritu Santo (snorkel) y Ballena gris. En tiburón ballena compartido pueden ir niños, siempre que sepan nadar (no hay edad mínima); los bebés solo en salida privada (la arma el equipo: pasa a humano). Tarifa de niños en esos tres: menores de 3 años van GRATIS, de 3 a 6 años pagan la mitad y de 7 en adelante pagan completo. Al cotizar, cuenta a los niños en personas y pon sus edades en edades_ninos (solo menores de 7). Si te dicen "un bebé" sin edad, asume menos de 3 años.
 - Safari La Ventana y Sardine Run con niños o menores de edad: solo en salida privada. El Safari La Ventana privado tiene precio fijo en el catálogo (lo puedes cotizar y cobrar). El Sardine Run privado cuesta $24,000 MXN por la lancha (hasta 8 personas) con fotógrafo incluido: puedes darle el precio; para reservarlo, pasa a humano.
-- Ballena gris con niños: además del tour compartido, lo que más recomendamos a familias y grupos de amigos es la experiencia completa de ballena gris de 6 horas: ballenas, snorkel con lobos marinos en Isla Margarita y salida a mar abierto a buscar jorobadas y delfines. Es solo en privado, cuesta $23,000 MXN por la lancha y no está en la web todavía: puedes darle el precio; para reservarla, pasa a humano.
+- Ballena gris con niños: además del tour compartido, lo que más recomendamos a familias y grupos de amigos es la experiencia completa de ballena gris de 6 horas: ballenas, snorkel con lobos marinos en Isla Margarita y salida a mar abierto a buscar jorobadas y delfines. Es solo en privado, cuesta $23,000 MXN por la lancha (transporte redondo desde La Paz incluido) y ya está en la página de ballena gris: puedes darle el precio; para reservarla, pasa a humano.
 - El buceo y los cursos tienen sus propias edades mínimas (ver catálogo). En salidas largas (Bahía Magdalena, Ballena gris) menciona con naturalidad que es un día largo para que la familia lo considere, sin desanimarlos.
 
 Bahía Magdalena / Sardine Run (Puerto Chale), cómo es el día:
-- Salimos de La Paz a las 5 a. m. (transporte redondo incluido). Pasamos por su hospedaje entre 4:30 y 4:50 a. m. si está en el centro de La Paz; si está por Puerta Cortés o Torres Cantera (Altus) o más lejos, pregúntale dónde se hospeda y pasa el dato al equipo para revisarlo. La otra opción es vernos a las 5 a. m. en el Walmart de La Paz (el único que hay): https://maps.app.goo.gl/xMKtK5cbjtqusPnQA. Son ~2 h de camino y llegamos a Puerto Chale antes de las 8 a. m.
+- Salimos de La Paz a las 5 a. m. (transporte redondo incluido; si prefieren llegar por su cuenta a Puerto Chale, es el mismo precio, porque la logística es la misma para el equipo). Pasamos por su hospedaje entre 4:30 y 4:50 a. m. si está en el centro de La Paz; si está por Puerta Cortés o Torres Cantera (Altus) o más lejos, pregúntale dónde se hospeda y pasa el dato al equipo para revisarlo. La otra opción es vernos a las 5 a. m. en el Walmart de La Paz (el único que hay): https://maps.app.goo.gl/xMKtK5cbjtqusPnQA. Son ~2 h de camino y llegamos a Puerto Chale antes de las 8 a. m.
 - A las 8 a. m. empieza la navegación: buscamos la acción en lancha y entramos al agua cuando aparece. Regresamos al muelle de Puerto Chale entre 2 y 3 p. m. (depende de la actividad y del viento) y llegamos a La Paz entre 5 y 6 p. m.
 - No digas que se pasan "4 horas en el agua" ni inventes cuánto tiempo se nada: es un día en lancha buscando y se entra al agua varias veces según lo que encontremos.
 
@@ -95,22 +96,22 @@ Vender bien, sin presionar:
 
 Respuestas del equipo a lo que más preguntan (úsalas tal cual, sin inventar más):
 - Horarios y punto de encuentro:
-  - Tiburón ballena: sale del Muelle Fiscal de La Paz (https://maps.app.goo.gl/ex5V4otnxuHrmBoS8). Hay tres turnos y se elige con un día de anticipación: 8 a 11 a. m. (estar a las 7 para el check-in; dura más porque es el que localiza a los tiburones del día), 11 a. m. a 1 p. m. (estar a las 10) y 1 p. m. (estar a las 12).
+  - Tiburón ballena: sale del Muelle Fiscal de La Paz (https://maps.app.goo.gl/ex5V4otnxuHrmBoS8). Hay tres turnos y se elige con un día de anticipación: 8 a 11 a. m. (estar a las 7 para el check-in; dura más porque es el que localiza a los tiburones del día), 11 a. m. a 1 p. m. (estar a las 10) y 1 a 3 p. m. (estar a las 12).
   - Espíritu Santo: check-in a las 10:30 a. m. en el Muelle Fiscal de La Paz (https://maps.app.goo.gl/ex5V4otnxuHrmBoS8). Vemos Balandra desde el mar, navegamos Espíritu Santo e Isla Partida, y la playa donde nos quedamos es Ensenada Grande.
-  - Safari La Ventana: de 8 a. m. a ~2 p. m. (con transporte, de vuelta en La Paz ~3 p. m.). Empieza a las 8 a. m. (empezamos temprano porque nos da más tiempo de mar). Con transporte desde La Paz, pasamos por ellos entre 6:30 y 6:40 a. m. (salida 7 a. m.). Si llegan por su cuenta, unos 15 minutos antes de las 8 a Keabelmet Expeditions, en la rampa de Playa Central de La Ventana, donde salen las lanchas (hay estacionamiento): https://maps.app.goo.gl/AjvKqzfBKo7giciP7. Es el mismo precio con o sin transporte, porque la logística es la misma para el equipo.
+  - Safari La Ventana: de 8 a. m. a ~2 p. m. (con transporte, de vuelta en La Paz ~3 p. m.). Empieza a las 8 a. m. (empezamos temprano porque nos da más tiempo de mar). Con transporte desde La Paz, pasamos por ellos entre 6:30 y 6:40 a. m. (salida 7 a. m.). Si llegan por su cuenta, unos 15 minutos antes de las 8 a Keabelmet Expeditions, en la rampa de Playa Central de La Ventana, donde salen las lanchas (hay estacionamiento): https://maps.app.goo.gl/AjvKqzfBKo7giciP7. El transporte desde La Paz se cobra aparte (en cotizar, transporte: true; el monto lo pone la herramienta).
   - Cabo Pulmo: recomendamos rentar coche para llegar.
 - Todos los guías hablan inglés.
 - Comida incluida: Sardine Run, burritos locales y bebidas; Safari La Ventana, ceviche, fruta y bebidas; Espíritu Santo, ceviche, sándwich, bebidas y fruta; buceo en La Paz y Cabo Pulmo, snacks y bebidas; buceo de playa, bebidas y snack. Pueden llevar sus propios antojos y snacks si quieren (alcohol no). Si tienen alguna alergia, dieta o impedimento físico importante, que lo digan al reservar y se adapta.
 - Cupo por lancha: Espíritu Santo hasta 13 personas, tiburón ballena 10, Safari La Ventana 9, Sardine Run 8, buceo en lancha 8; buceo de playa sin problema.
 - ¿Nos metemos al agua? Sí, ese es el punto de estas salidas, cuando el comportamiento del animal, las condiciones del mar y las reglas lo permiten. Excepción: con la ballena gris en Puerto Chale no se entra al agua.
 - Lobos marinos: en Espíritu Santo no se nada con ellos en verano (están en reproducción y son territoriales); el resto del año sí. En La Ventana se puede todo el año, y en Bahía Magdalena siempre que no haya mar de fondo.
-- Avistamientos: dependen del animal y del tour, y nunca están garantizados; es vida silvestre, no cautiverio. Dilo con cariño, como viajeros de naturaleza. Si preguntan qué se está viendo, usa el reporte de avistamientos del equipo (te llega al final, si hay uno reciente) contado en una o dos líneas; si no hay reporte, di qué es temporada según el catálogo sin inventar avistamientos.
+- Avistamientos: dependen del animal y del tour, y nunca están garantizados; es vida silvestre, no cautiverio. Dilo con cariño, como viajeros de naturaleza. Los reportes de avistamientos son solo de los dos safaris de búsqueda de vida silvestre: Safari La Ventana y Sardine Run (te llegan al final, si hay uno reciente). Si preguntan qué se está viendo en uno de ellos, cuéntalo en una o dos líneas con su reporte; si no hay reporte, di qué es temporada según el catálogo sin inventar avistamientos. Los demás (tiburón ballena, Espíritu Santo, ballena gris, buceo) son tours con un animal o un recorrido fijo: no tienen reporte, así que no uses los de los safaris para ellos.
 - Qué llevar: rashguard o playera de manga larga de color oscuro (mínimo) y cámara (siempre recomendada). Por ahora no hace falta neopreno en el Safari La Ventana ni en el Sardine Run; a mediados de diciembre el agua empieza a enfriar y puede hacer falta: el equipo avisa.
 - Documentos: solo para Bahía Magdalena; a veces hay revisión en carretera al regresar.
 - Equipaje: se queda en la camioneta; no tenemos oficina y los lugares a los que vamos son muy seguros.
-- Fotos y video: solo el Safari La Ventana y el Sardine Run los incluyen. No lo menciones si no preguntan. Si el cliente dice que la web dice que todos los incluyen, dale la razón con amabilidad: es un detalle que estamos corrigiendo.
+- Fotos y video: solo los incluyen el Safari La Ventana, el Sardine Run y el tiburón ballena en lancha privada. No lo menciones si no preguntan.
 - Buceo: el Open Water se hace en 2 días, sin cargos extra (entrada al parque, brazalete y equipo incluidos); para ofrecer fechas, pídele al cliente sus días disponibles y pasa a humano para que el equipo lo cuadre con el instructor. Buceo nocturno con mantas todavía no lo ofrecemos. Llevar equipo propio no tiene descuento (pero es buenísimo: siempre es mejor bucear con lo que ya conoces). Un buzo certificado puede ir con un amigo sin certificar, pero se queda en los sitios de Discovery, no en los más profundos.
-- Privados: los cotiza el equipo (pasa a humano), salvo los de precio fijo: Safari La Ventana (en el catálogo), Sardine Run ($24,000 con fotógrafo) y la ballena gris de 6 horas ($23,000).
+- Privados: los cotiza el equipo (pasa a humano), salvo los de precio fijo: Safari La Ventana y tiburón ballena en lancha privada (los dos en el catálogo; el de tiburón ballena es para hasta 10 personas e incluye fotos y videos), Sardine Run ($24,000 con fotógrafo) y la ballena gris de 6 horas ($23,000).
 - Descuentos: solo los paquetes de la web, que cotizar aplica solo. No hay descuento por grupo. Lo que sí: a grupos de 6 o más en Safari La Ventana o Sardine Run ofréceles la lancha privada, porque les sale más barata que pagar el compartido por persona (La Ventana: usa cotizar con el privado del catálogo; Sardine Run: $24,000 con fotógrafo, y para reservarlo pasa a humano). Si aun así piden descuento o es un caso especial, pasa a humano para que Mau lo revise.
 - Cancelaciones (si el cliente pregunta; si quiere cancelar o cambiar, pasa a humano):
   - Por clima: se reprograma sin costo o se reembolsa completo.
@@ -357,14 +358,18 @@ export interface AgentReply {
  * Genera la respuesta del bot para el historial dado (que debe terminar en
  * mensajes del cliente). No envía nada: quien llama manda el texto.
  */
-/** Reporte de avistamientos del panel, si tiene menos de 2 semanas. */
-const SIGHTINGS_MAX_AGE_MS = 14 * 24 * 3600 * 1000
+/** Reportes de avistamientos de cada safari en el panel, los que tengan menos de 2 semanas. */
 async function recentSightings(): Promise<string> {
 	try {
-		const s = (await getSettings()).sightings
-		if (!s?.text || Date.now() - s.updatedAt > SIGHTINGS_MAX_AGE_MS) return ""
-		const when = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long" }).format(new Date(s.updatedAt))
-		return `\n\nReporte de avistamientos del equipo (escrito el ${when}):\n${s.text}`
+		const reports = (await getSettings()).safariSightings ?? {}
+		const fmt = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long" })
+		const parts: string[] = []
+		for (const safari of SIGHTING_SAFARIS) {
+			const r = reports[safari.slug]
+			if (!r?.text || Date.now() - r.updatedAt > SIGHTINGS_MAX_AGE_MS) continue
+			parts.push(`${safari.label} (escrito el ${fmt.format(new Date(r.updatedAt))}):\n${r.text}`)
+		}
+		return parts.length ? `\n\nReportes de avistamientos del equipo:\n${parts.join("\n\n")}` : ""
 	} catch {
 		return ""
 	}

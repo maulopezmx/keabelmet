@@ -2,7 +2,7 @@ import { experiences } from "@/constants/experiences"
 import { getStoryPage } from "@/constants/story-pages"
 import { getSeason, isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
 import { computePackageDiscount, PACKAGES } from "@/lib/packages"
-import { isValidPrice } from "@/lib/pricing-catalog"
+import { isValidPrice, boatCapacity } from "@/lib/pricing-catalog"
 import { signDeal, computeDealTotals, DEAL_DEPOSIT_RATE, type Deal, type DealLine } from "@/lib/deal"
 import { SITE_URL } from "@/lib/seo"
 import { rideAddonAvailable, rideAddonMxn, rideRoute } from "@/lib/ride-addon"
@@ -236,7 +236,7 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 			return { ok: false, error: `"${opt.activity} · ${opt.name}" no tiene precio fijo (es "a cotizar"): pásalo al equipo con pasar_a_humano.` }
 		const people = Math.floor(it.personas)
 		if (!Number.isFinite(people) || people < 1) return { ok: false, error: "El número de personas debe ser 1 o más." }
-		const max = getSeason(opt.slug).maxPeople
+		const max = (opt.perBoat && boatCapacity(opt.slug, opt.amountMxn)) || getSeason(opt.slug).maxPeople
 		if (people > max)
 			return { ok: false, error: `${opt.activity} admite máximo ${max} personas por reserva; para ${people} el equipo arma la logística (pasar_a_humano).` }
 		let dateISO: string | undefined

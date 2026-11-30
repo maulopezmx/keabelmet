@@ -116,6 +116,8 @@ interface PayButtonProps {
 	cardName: string
 	amountMxn: number
 	amountNote?: string
+	/** Cupo de la embarcación (precio por embarcación); si no, el máximo de la temporada. */
+	maxPeople?: number
 	label: string
 	locale?: string
 	featured?: boolean
@@ -123,7 +125,7 @@ interface PayButtonProps {
 	image?: string
 }
 
-export default function PayButton({ slug, expeditionName, cardName, amountMxn, amountNote, label, locale = "es", featured, items, image }: PayButtonProps) {
+export default function PayButton({ slug, expeditionName, cardName, amountMxn, amountNote, maxPeople, label, locale = "es", featured, items, image }: PayButtonProps) {
 	const [open, setOpen] = useState(false)
 	return (
 		<>
@@ -137,6 +139,7 @@ export default function PayButton({ slug, expeditionName, cardName, amountMxn, a
 					cardName={cardName}
 					unitAmountMxn={amountMxn}
 					perPerson={isPerPerson(amountNote)}
+					maxPeople={maxPeople}
 					locale={locale}
 					items={items}
 					image={image}
@@ -153,8 +156,8 @@ interface Reservation {
 	folio: string; paymentIntentId: string
 }
 
-function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerson, locale, items, image, onClose }: {
-	slug: string; expeditionName: string; cardName: string; unitAmountMxn: number; perPerson: boolean; locale: string; items?: string[]; image?: string; onClose: () => void
+function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerson, maxPeople, locale, items, image, onClose }: {
+	slug: string; expeditionName: string; cardName: string; unitAmountMxn: number; perPerson: boolean; maxPeople?: number; locale: string; items?: string[]; image?: string; onClose: () => void
 }) {
 	const t = copy[locale] ?? copy.es
 	const season = getSeason(slug)
@@ -241,7 +244,8 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 			}
 		: undefined
 
-	const clamp = (n: number) => Math.max(1, Math.min(season.maxPeople, n))
+	const maxHead = !perPerson && maxPeople ? maxPeople : season.maxPeople
+	const clamp = (n: number) => Math.max(1, Math.min(maxHead, n))
 
 	const modal = (
 		<div className="checkout-overlay" onMouseDown={onClose}>
@@ -280,7 +284,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 							<span>{t.people}</span>
 							<div className="res-stepper">
 								<button type="button" onClick={() => setPeople((p) => clamp(p - 1))} aria-label="-">−</button>
-								<input type="number" min={1} max={season.maxPeople} value={people} onChange={(e) => setPeople(clamp(Number(e.target.value) || 1))} />
+								<input type="number" min={1} max={maxHead} value={people} onChange={(e) => setPeople(clamp(Number(e.target.value) || 1))} />
 								<button type="button" onClick={() => setPeople((p) => clamp(p + 1))} aria-label="+">+</button>
 							</div>
 						</div>

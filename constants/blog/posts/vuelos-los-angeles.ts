@@ -28,7 +28,7 @@ export const vuelosLosAngeles: BlogPost = {
 			{ type: "p", text: "Las rutas y frecuencias cambian por temporada. Antes de comprar, confirma el horario en el sitio de la aerolínea." },
 			{ type: "h2", text: "¿La Paz o Los Cabos?" },
 			{ type: "ul", items: [
-				"**Vuela a La Paz** si tu viaje es de fauna: el tiburón ballena, la Isla Espíritu Santo y los lobos marinos salen del malecón de La Paz.",
+				"**Vuela a La Paz** si tu viaje es de fauna: el tiburón ballena, la Isla Espíritu Santo y los lobos marinos salen del Muelle Fiscal de La Paz.",
 				"**Vuela a Los Cabos** si encuentras mejor precio u horario, o si vas a combinar con días en Cabo San Lucas. Del aeropuerto de San José del Cabo a La Paz hay unos **194 km**, cerca de 2 h 40 min en auto sin tráfico [^4].",
 				"**Combina:** llega a un aeropuerto y sal del otro si vas a recorrer la península.",
 			] },
@@ -61,7 +61,7 @@ export const vuelosLosAngeles: BlogPost = {
 			{ type: "p", text: "Routes and frequencies change by season. Check the schedule on the airline's site before you buy." },
 			{ type: "h2", text: "La Paz or Los Cabos?" },
 			{ type: "ul", items: [
-				"**Fly to La Paz** if your trip is about wildlife: whale sharks, Espíritu Santo Island and the sea lions all leave from the La Paz malecón.",
+				"**Fly to La Paz** if your trip is about wildlife: whale sharks, Espíritu Santo Island and the sea lions all leave from the Muelle Fiscal pier in La Paz.",
 				"**Fly to Los Cabos** if the price or schedule is better, or if you're adding days in Cabo San Lucas. From the San José del Cabo airport to La Paz it's about **194 km** (120 miles), roughly 2 h 40 min by car without traffic [^4].",
 				"**Mix them:** land at one airport and leave from the other if you're exploring the peninsula.",
 			] },
