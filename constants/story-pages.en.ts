@@ -1276,7 +1276,6 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					{ title: "Specialized guide", text: "Interprets the whales' behavior and looks after the responsible encounter." },
 					{ title: "Life vest", text: "So you can navigate with complete peace of mind." },
 					{ title: "Food and drinks", text: "Lunch in Puerto Chale prepared by the local community, water and drinks." },
-					{ title: "Photos and videos", text: "We document the best moments of your day with the whales." },
 				],
 			},
 			{
@@ -1318,7 +1317,6 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 							"2 hours on the boat with the whales",
 							"Certified captain and specialized guide",
 							"Local food, water and drinks",
-							"Photos and videos",
 						],
 						waText: "Hi! I'd like to book the Gray Whale in Puerto Chale (2 hours)",
 						ctaLabel: "Book 2 hours",
@@ -1333,7 +1331,6 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 							"3 hours on the boat with the whales",
 							"Certified captain and specialized guide",
 							"Local food, water and drinks",
-							"Photos and videos",
 						],
 						waText: "Hi! I'd like to book the Gray Whale in Puerto Chale (3 hours)",
 						ctaLabel: "Book 3 hours",

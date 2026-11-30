@@ -1275,7 +1275,6 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					{ title: "Spezialisierter Guide", text: "Erklärt das Verhalten der Wale und achtet auf eine verantwortungsvolle Begegnung." },
 					{ title: "Schwimmweste", text: "Damit du ganz entspannt auf dem Wasser bist." },
 					{ title: "Essen und Getränke", text: "Mittagessen in Puerto Chale, zubereitet von der örtlichen Gemeinschaft, Wasser und Getränke." },
-					{ title: "Fotos und Videos", text: "Wir halten die besten Momente deines Tages mit den Walen fest." },
 				],
 			},
 			{
@@ -1317,7 +1316,6 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 							"2 Stunden im Boot bei den Walen",
 							"Zertifizierter Kapitän und spezialisierter Guide",
 							"Regionales Essen, Wasser und Getränke",
-							"Fotos und Videos",
 						],
 						waText: "Hallo! Ich möchte die Grauwale in Puerto Chale buchen (2 Stunden)",
 						ctaLabel: "2 Stunden buchen",
@@ -1332,7 +1330,6 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 							"3 Stunden im Boot bei den Walen",
 							"Zertifizierter Kapitän und spezialisierter Guide",
 							"Regionales Essen, Wasser und Getränke",
-							"Fotos und Videos",
 						],
 						waText: "Hallo! Ich möchte die Grauwale in Puerto Chale buchen (3 Stunden)",
 						ctaLabel: "3 Stunden buchen",

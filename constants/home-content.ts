@@ -140,7 +140,7 @@ const es: HomeContent = {
 	toursHead: {
 		kicker: "Nuestras expediciones",
 		title: "Diseñadas para encuentros reales con la vida marina",
-		sub: "Grupos pequeños, guía biólogo marino, foto y video incluidos. Sin guion, sin masificación.",
+		sub: "Grupos pequeños y guía biólogo marino. Sin guion, sin masificación.",
 	},
 	tourCards: [
 		{
@@ -245,7 +245,7 @@ const es: HomeContent = {
 		good: [
 			{ title: "Grupos pequeños de verdad", text: "Máximo 8-10 personas por expedición, atención personalizada." },
 			{ title: "Guía biólogo marino", text: "Historias, comportamiento animal y buenas prácticas de conservación." },
-			{ title: "Foto y video incluidos", text: "Capturas profesionales entregadas siempre, sin letra chiquita." },
+			{ title: "Foto y video en La Ventana y Sardine Run", text: "Capturas profesionales incluidas en el Safari La Ventana y el Sardine Run." },
 		],
 	},
 	why: {
@@ -257,7 +257,7 @@ const es: HomeContent = {
 			{ title: "Grupos pequeños", text: "Atención personalizada y conexiones auténticas con quienes viajan contigo." },
 			{ title: "Liderado por biólogos marinos", text: "Especialistas con experiencia real en expediciones y campamentos remotos." },
 			{ title: "Educación y conservación", text: "Cada expedición es una oportunidad para aprender y proteger el ecosistema." },
-			{ title: "Foto y video incluidos", text: "Capturas profesionales de tu experiencia, listas para revivir el momento." },
+			{ title: "Foto y video en La Ventana y Sardine Run", text: "En el Safari La Ventana y el Sardine Run documentamos tu experiencia para que la revivas." },
 		],
 	},
 	testi: {
@@ -301,7 +301,7 @@ const es: HomeContent = {
 	insta: { kicker: "Síguenos", btn: "Ver en Instagram" },
 	finalCta: {
 		title: "Tu próximo encuentro salvaje empieza aquí",
-		text: "Escríbenos por WhatsApp y armamos tu expedición — grupos pequeños, guía biólogo marino, foto y video incluidos.",
+		text: "Escríbenos por WhatsApp y armamos tu expedición — grupos pequeños y guía biólogo marino.",
 		btn1: "Reservar por WhatsApp",
 		btn2: "Ver expediciones",
 		waText: "Hola! quiero reservar una expedición con Keabelmet",
@@ -375,7 +375,7 @@ const en: HomeContent = {
 	toursHead: {
 		kicker: "Our expeditions",
 		title: "Designed for real encounters with marine life",
-		sub: "Small groups, marine biologist guide, photo and video included. No script, no crowds.",
+		sub: "Small groups and a marine biologist guide. No script, no crowds.",
 	},
 	tourCards: [
 		{
@@ -480,7 +480,7 @@ const en: HomeContent = {
 		good: [
 			{ title: "Truly small groups", text: "Max 8-10 people per expedition, personalized attention." },
 			{ title: "Marine biologist guide", text: "Stories, animal behavior and real conservation practices." },
-			{ title: "Photo and video included", text: "Professional captures delivered every time, no fine print." },
+			{ title: "Photo and video on La Ventana and Sardine Run", text: "Professional captures included on the La Ventana Safari and the Sardine Run." },
 		],
 	},
 	why: {
@@ -492,7 +492,7 @@ const en: HomeContent = {
 			{ title: "Small groups", text: "Personalized attention and authentic connections with your fellow travelers." },
 			{ title: "Led by marine biologists", text: "Specialists with real experience in expeditions and remote camps." },
 			{ title: "Education and conservation", text: "Every expedition is a chance to learn about and protect the ecosystem." },
-			{ title: "Photo and video included", text: "Professional captures of your experience, ready to relive the moment." },
+			{ title: "Photo and video on La Ventana and Sardine Run", text: "On the La Ventana Safari and the Sardine Run we capture your experience so you can relive it." },
 		],
 	},
 	testi: {
@@ -536,7 +536,7 @@ const en: HomeContent = {
 	insta: { kicker: "Follow us", btn: "View on Instagram" },
 	finalCta: {
 		title: "Your next wild encounter starts here",
-		text: "Message us on WhatsApp and we will put your expedition together — small groups, marine biologist guide, photo and video included.",
+		text: "Message us on WhatsApp and we will put your expedition together — small groups and a marine biologist guide.",
 		btn1: "Book on WhatsApp",
 		btn2: "View expeditions",
 		waText: "Hi! I want to book an expedition with Keabelmet",
@@ -610,7 +610,7 @@ const fr: HomeContent = {
 	toursHead: {
 		kicker: "Nos expéditions",
 		title: "Conçues pour de vraies rencontres avec la vie marine",
-		sub: "Petits groupes, guide biologiste marin, photo et vidéo inclus. Sans scénario, sans foule.",
+		sub: "Petits groupes et guide biologiste marin. Sans scénario, sans foule.",
 	},
 	tourCards: [
 		{ tag: "Demi-journée", coral: false, image: "/images/orca-safari.jpg", alt: "Ocean Safari La Ventana", title: "Ocean Safari La Ventana", meta: ["2-8 personnes", "6 heures", "Mobules Avr-Juin"], priceMxn: 3000, per: "par personne", href: "/experiencias/safari-la-ventana" },
@@ -635,7 +635,7 @@ const fr: HomeContent = {
 		good: [
 			{ title: "De vrais petits groupes", text: "8-10 personnes maximum par expédition, attention personnalisée." },
 			{ title: "Guide biologiste marin", text: "Récits, comportement animal et véritables pratiques de conservation." },
-			{ title: "Photo et vidéo inclus", text: "Des clichés professionnels livrés à chaque fois, sans petits caractères." },
+			{ title: "Photo et vidéo à La Ventana et au Sardine Run", text: "Des clichés professionnels inclus dans le Safari La Ventana et le Sardine Run." },
 		],
 	},
 	why: {
@@ -647,7 +647,7 @@ const fr: HomeContent = {
 			{ title: "Petits groupes", text: "Attention personnalisée et connexions authentiques avec vos compagnons de voyage." },
 			{ title: "Dirigé par des biologistes marins", text: "Des spécialistes ayant une réelle expérience des expéditions et des campements isolés." },
 			{ title: "Éducation et conservation", text: "Chaque expédition est une occasion d'apprendre et de protéger l'écosystème." },
-			{ title: "Photo et vidéo inclus", text: "Des clichés professionnels de votre expérience, prêts à revivre le moment." },
+			{ title: "Photo et vidéo à La Ventana et au Sardine Run", text: "Au Safari La Ventana et au Sardine Run, nous capturons votre expérience pour que vous puissiez la revivre." },
 		],
 	},
 	testi: {
@@ -691,7 +691,7 @@ const fr: HomeContent = {
 	insta: { kicker: "Suivez-nous", btn: "Voir sur Instagram" },
 	finalCta: {
 		title: "Votre prochaine rencontre sauvage commence ici",
-		text: "Écrivez-nous sur WhatsApp et nous organiserons votre expédition — petits groupes, guide biologiste marin, photo et vidéo inclus.",
+		text: "Écrivez-nous sur WhatsApp et nous organiserons votre expédition — petits groupes et guide biologiste marin.",
 		btn1: "Réserver sur WhatsApp",
 		btn2: "Voir les expéditions",
 		waText: "Bonjour ! Je veux réserver une expédition avec Keabelmet",
@@ -765,7 +765,7 @@ const zh: HomeContent = {
 	toursHead: {
 		kicker: "我们的探险",
 		title: "为与海洋生物的真实相遇而设计",
-		sub: "小团体、海洋生物学家向导、含照片和视频。没有剧本，没有人潮。",
+		sub: "小团体、海洋生物学家向导。没有剧本，没有人潮。",
 	},
 	tourCards: [
 		{ tag: "半天", coral: false, image: "/images/orca-safari.jpg", alt: "拉文塔纳海洋探险", title: "拉文塔纳海洋探险", meta: ["2-8人", "6小时", "蝠鲼 4-6月"], priceMxn: 3000, per: "每人", href: "/experiencias/safari-la-ventana" },
@@ -790,7 +790,7 @@ const zh: HomeContent = {
 		good: [
 			{ title: "真正的小团体", text: "每次探险最多8-10人，个性化关注。" },
 			{ title: "海洋生物学家向导", text: "故事、动物行为和真正的保育实践。" },
-			{ title: "含照片和视频", text: "每次都交付专业影像，绝无附加条件。" },
+			{ title: "La Ventana 与 Sardine Run 含照片和视频", text: "La Ventana 海上之旅和 Sardine Run 包含专业影像。" },
 		],
 	},
 	why: {
@@ -802,7 +802,7 @@ const zh: HomeContent = {
 			{ title: "小团体", text: "个性化关注，与同行者建立真实的连接。" },
 			{ title: "由海洋生物学家带领", text: "在探险和偏远营地拥有真实经验的专家。" },
 			{ title: "教育与保育", text: "每次探险都是学习和保护生态系统的机会。" },
-			{ title: "含照片和视频", text: "专业记录你的体验，随时重温这一刻。" },
+			{ title: "La Ventana 与 Sardine Run 含照片和视频", text: "在 La Ventana 海上之旅和 Sardine Run，我们记录你的体验，让你随时重温。" },
 		],
 	},
 	testi: {
@@ -846,7 +846,7 @@ const zh: HomeContent = {
 	insta: { kicker: "关注我们", btn: "在 Instagram 查看" },
 	finalCta: {
 		title: "你的下一次野性相遇从这里开始",
-		text: "通过 WhatsApp 联系我们，我们将为你安排探险——小团体、海洋生物学家向导、含照片和视频。",
+		text: "通过 WhatsApp 联系我们，我们将为你安排探险——小团体、海洋生物学家向导。",
 		btn1: "通过 WhatsApp 预订",
 		btn2: "查看所有行程",
 		waText: "你好！我想预订 Keabelmet 的探险行程",
@@ -921,7 +921,7 @@ const ca: HomeContent = {
 	toursHead: {
 		kicker: "Les nostres expedicions",
 		title: "Dissenyades per a trobades reals amb la vida marina",
-		sub: "Grups petits, guia biòleg marí, foto i vídeo inclosos. Sense guió, sense massificació.",
+		sub: "Grups petits i guia biòleg marí. Sense guió, sense massificació.",
 	},
 	tourCards: [
 		{ tag: "Mig dia", coral: false, image: "/images/orca-safari.jpg", alt: "Ocean Safari La Ventana", title: "Ocean Safari La Ventana", meta: ["2-8 persones", "6 hores", "Móbules Abr-Jun"], priceMxn: 3000, per: "per persona", href: "/experiencias/safari-la-ventana" },
@@ -946,7 +946,7 @@ const ca: HomeContent = {
 		good: [
 			{ title: "Grups petits de veritat", text: "Màxim 8-10 persones per expedició, atenció personalitzada." },
 			{ title: "Guia biòleg marí", text: "Històries, comportament animal i bones pràctiques de conservació." },
-			{ title: "Foto i vídeo inclosos", text: "Captures professionals lliurades sempre, sense lletra petita." },
+			{ title: "Foto i vídeo a La Ventana i al Sardine Run", text: "Captures professionals incloses al Safari La Ventana i al Sardine Run." },
 		],
 	},
 	why: {
@@ -958,7 +958,7 @@ const ca: HomeContent = {
 			{ title: "Grups petits", text: "Atenció personalitzada i connexions autèntiques amb qui viatja amb tu." },
 			{ title: "Liderat per biòlegs marins", text: "Especialistes amb experiència real en expedicions i campaments remots." },
 			{ title: "Educació i conservació", text: "Cada expedició és una oportunitat per aprendre i protegir l'ecosistema." },
-			{ title: "Foto i vídeo inclosos", text: "Captures professionals de la teva experiència, a punt per reviure el moment." },
+			{ title: "Foto i vídeo a La Ventana i al Sardine Run", text: "Al Safari La Ventana i al Sardine Run documentem la teva experiència perquè la puguis reviure." },
 		],
 	},
 	testi: {
@@ -1002,7 +1002,7 @@ const ca: HomeContent = {
 	insta: { kicker: "Segueix-nos", btn: "Veure a Instagram" },
 	finalCta: {
 		title: "La teva propera trobada salvatge comença aquí",
-		text: "Escriu-nos per WhatsApp i preparem la teva expedició — grups petits, guia biòleg marí, foto i vídeo inclosos.",
+		text: "Escriu-nos per WhatsApp i preparem la teva expedició — grups petits i guia biòleg marí.",
 		btn1: "Reservar per WhatsApp",
 		btn2: "Veure expedicions",
 		waText: "Hola! vull reservar una expedició amb Keabelmet",
@@ -1076,7 +1076,7 @@ const de: HomeContent = {
 	toursHead: {
 		kicker: "Unsere Expeditionen",
 		title: "Gemacht für echte Begegnungen mit dem Leben im Meer",
-		sub: "Kleine Gruppen, Meeresbiologe als Guide, Fotos und Video inklusive. Kein Drehbuch, keine Massen.",
+		sub: "Kleine Gruppen und ein Meeresbiologe als Guide. Kein Drehbuch, keine Massen.",
 	},
 	tourCards: [
 		{
@@ -1181,7 +1181,7 @@ const de: HomeContent = {
 		good: [
 			{ title: "Wirklich kleine Gruppen", text: "Maximal 8–10 Personen pro Expedition, persönliche Betreuung." },
 			{ title: "Meeresbiologe als Guide", text: "Geschichten, Tierverhalten und echter Naturschutz in der Praxis." },
-			{ title: "Fotos und Video inklusive", text: "Professionelle Aufnahmen, jedes Mal geliefert, ohne Kleingedrucktes." },
+			{ title: "Fotos und Video bei La Ventana und Sardine Run", text: "Professionelle Aufnahmen inklusive bei der Safari La Ventana und beim Sardine Run." },
 		],
 	},
 	why: {
@@ -1193,7 +1193,7 @@ const de: HomeContent = {
 			{ title: "Kleine Gruppen", text: "Persönliche Betreuung und echte Verbindungen mit deinen Mitreisenden." },
 			{ title: "Geführt von Meeresbiologen", text: "Spezialisten mit echter Erfahrung auf Expeditionen und in abgelegenen Camps." },
 			{ title: "Bildung und Naturschutz", text: "Jede Expedition ist eine Chance, das Ökosystem kennenzulernen und zu schützen." },
-			{ title: "Fotos und Video inklusive", text: "Professionelle Aufnahmen deines Erlebnisses, um den Moment noch einmal zu erleben." },
+			{ title: "Fotos und Video bei La Ventana und Sardine Run", text: "Bei der Safari La Ventana und beim Sardine Run halten wir dein Erlebnis fest, damit du es noch einmal erleben kannst." },
 		],
 	},
 	testi: {
@@ -1237,7 +1237,7 @@ const de: HomeContent = {
 	insta: { kicker: "Folge uns", btn: "Auf Instagram ansehen" },
 	finalCta: {
 		title: "Deine nächste Begegnung mit der Wildnis beginnt hier",
-		text: "Schreib uns per WhatsApp und wir stellen deine Expedition zusammen – kleine Gruppen, Meeresbiologe als Guide, Fotos und Video inklusive.",
+		text: "Schreib uns per WhatsApp und wir stellen deine Expedition zusammen – kleine Gruppen und ein Meeresbiologe als Guide.",
 		btn1: "Per WhatsApp buchen",
 		btn2: "Expeditionen ansehen",
 		waText: "Hallo! Ich möchte eine Expedition mit Keabelmet buchen",
@@ -1311,7 +1311,7 @@ const it: HomeContent = {
 	toursHead: {
 		kicker: "Le nostre spedizioni",
 		title: "Pensate per incontri veri con la vita marina",
-		sub: "Piccoli gruppi, guida biologo marino, foto e video inclusi. Nessun copione, nessuna folla.",
+		sub: "Piccoli gruppi e guida biologo marino. Nessun copione, nessuna folla.",
 	},
 	tourCards: [
 		{
@@ -1416,7 +1416,7 @@ const it: HomeContent = {
 		good: [
 			{ title: "Gruppi davvero piccoli", text: "Massimo 8-10 persone per spedizione, attenzione personalizzata." },
 			{ title: "Guida biologo marino", text: "Storie, comportamento animale e vere pratiche di conservazione." },
-			{ title: "Foto e video inclusi", text: "Riprese professionali consegnate ogni volta, senza clausole nascoste." },
+			{ title: "Foto e video a La Ventana e al Sardine Run", text: "Riprese professionali incluse nel Safari La Ventana e nel Sardine Run." },
 		],
 	},
 	why: {
@@ -1428,7 +1428,7 @@ const it: HomeContent = {
 			{ title: "Piccoli gruppi", text: "Attenzione personalizzata e legami autentici con i tuoi compagni di viaggio." },
 			{ title: "Guidati da biologi marini", text: "Specialisti con vera esperienza in spedizioni e campi remoti." },
 			{ title: "Educazione e conservazione", text: "Ogni spedizione è un'occasione per conoscere e proteggere l'ecosistema." },
-			{ title: "Foto e video inclusi", text: "Riprese professionali della tua esperienza, pronte per rivivere il momento." },
+			{ title: "Foto e video a La Ventana e al Sardine Run", text: "Nel Safari La Ventana e nel Sardine Run documentiamo la tua esperienza perché tu possa riviverla." },
 		],
 	},
 	testi: {
@@ -1472,7 +1472,7 @@ const it: HomeContent = {
 	insta: { kicker: "Seguici", btn: "Vedi su Instagram" },
 	finalCta: {
 		title: "Il tuo prossimo incontro con la natura selvaggia inizia qui",
-		text: "Scrivici su WhatsApp e organizziamo la tua spedizione: piccoli gruppi, guida biologo marino, foto e video inclusi.",
+		text: "Scrivici su WhatsApp e organizziamo la tua spedizione: piccoli gruppi e guida biologo marino.",
 		btn1: "Prenota su WhatsApp",
 		btn2: "Vedi le spedizioni",
 		waText: "Ciao! Vorrei prenotare una spedizione con Keabelmet",

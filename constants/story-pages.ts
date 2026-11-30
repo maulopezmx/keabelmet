@@ -1381,7 +1381,6 @@ export const storyPages: Record<string, StoryPageData> = {
 					{ title: "Guía especializado", text: "Interpreta el comportamiento de las ballenas y cuida el encuentro responsable." },
 					{ title: "Chaleco salvavidas", text: "Para navegar con total tranquilidad." },
 					{ title: "Comida y bebidas", text: "Lunch en Puerto Chale preparado por la comunidad local, agua y bebidas." },
-					{ title: "Fotografías y videos", text: "Documentamos los mejores momentos de tu día con las ballenas." },
 				],
 			},
 			{
@@ -1423,7 +1422,6 @@ export const storyPages: Record<string, StoryPageData> = {
 							"2 horas en lancha con las ballenas",
 							"Capitán certificado y guía especializado",
 							"Comida local, agua y bebidas",
-							"Fotografías y videos",
 						],
 						waText: "Hola! quiero reservar la Ballena Gris en Puerto Chale (2 horas)",
 						ctaLabel: "Reservar 2 horas",
@@ -1438,7 +1436,6 @@ export const storyPages: Record<string, StoryPageData> = {
 							"3 horas en lancha con las ballenas",
 							"Capitán certificado y guía especializado",
 							"Comida local, agua y bebidas",
-							"Fotografías y videos",
 						],
 						waText: "Hola! quiero reservar la Ballena Gris en Puerto Chale (3 horas)",
 						ctaLabel: "Reservar 3 horas",
