@@ -55,7 +55,7 @@ export const TOURS: FinderTour[] = [
 		modes: { snorkel: { mxn: 2300 } },
 		months: [10, 11, 12, 1, 2, 3, 4],
 		time: "short",
-		minAge: 12,
+		minAge: 0, // niños que sepan nadar
 	},
 	{
 		id: "tour-espiritu-santo",

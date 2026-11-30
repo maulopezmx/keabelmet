@@ -451,7 +451,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2-3 hores", label: "Durada aprox." },
 					{ value: "Oct – abril", label: "Temporada" },
-					{ value: "12 anys", label: "Edat mínima" },
+					{ value: "Saber nedar", label: "Nens" },
 					{ value: "Passeig marítim de La Paz", label: "Punt de trobada" },
 				],
 			},
@@ -582,7 +582,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Durada", value: "Aproximadament 2-3 hores segons l'horari." },
 					{ label: "Temporada", value: "D'octubre a abril." },
-					{ label: "Edat mínima", value: "12 anys." },
+					{ label: "Nens", value: "Els nens hi poden venir sempre que sàpiguen nedar." },
 					{ label: "Punt de trobada", value: "Passeig marítim de La Paz." },
 					{ label: "Fotografia i vídeo", value: "Aquesta activitat no inclou servei de fotografia ni vídeo." },
 				],

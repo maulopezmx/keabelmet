@@ -709,7 +709,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2-3 hours", label: "Approx. duration" },
 					{ value: "Oct – April", label: "Season" },
-					{ value: "Age 12+", label: "Minimum age" },
+					{ value: "Must swim", label: "Kids" },
 					{ value: "La Paz malecón", label: "Meeting point" },
 				],
 			},
@@ -840,7 +840,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Duration", value: "Approximately 2-3 hours depending on the departure." },
 					{ label: "Season", value: "From October to April." },
-					{ label: "Minimum age", value: "12 years old." },
+					{ label: "Kids", value: "Kids are welcome as long as they can swim." },
 					{ label: "Meeting point", value: "La Paz malecón." },
 					{ label: "Photos and video", value: "This activity does not include photo or video service." },
 				],
