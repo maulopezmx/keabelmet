@@ -708,7 +708,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2–3 Stunden", label: "Ungefähre Dauer" },
 					{ value: "Okt. – April", label: "Saison" },
-					{ value: "Ab 12 Jahren", label: "Mindestalter" },
+					{ value: "Schwimmen können", label: "Kinder" },
 					{ value: "Malecón von La Paz", label: "Treffpunkt" },
 				],
 			},
@@ -839,7 +839,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Dauer", value: "Etwa 2–3 Stunden, je nach Abfahrt." },
 					{ label: "Saison", value: "Von Oktober bis April." },
-					{ label: "Mindestalter", value: "12 Jahre." },
+					{ label: "Kinder", value: "Kinder sind willkommen, wenn sie schwimmen können." },
 					{ label: "Treffpunkt", value: "Malecón von La Paz." },
 					{ label: "Fotos und Video", value: "Diese Aktivität beinhaltet keinen Foto- oder Videoservice." },
 				],

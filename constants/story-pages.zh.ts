@@ -708,7 +708,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2-3小时", label: "大约时长" },
 					{ value: "10月 - 4月", label: "季节" },
-					{ value: "12岁", label: "最低年龄" },
+					{ value: "需会游泳", label: "儿童" },
 					{ value: "拉巴斯滨海大道", label: "集合点" },
 				],
 			},
@@ -839,7 +839,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				items: [
 					{ label: "时长", value: "根据出发时段,大约2-3小时。" },
 					{ label: "季节", value: "从10月到4月。" },
-					{ label: "最低年龄", value: "12岁。" },
+					{ label: "儿童", value: "会游泳的孩子都可以参加。" },
 					{ label: "集合点", value: "拉巴斯滨海大道。" },
 					{ label: "摄影和视频", value: "此活动不包含摄影或视频服务。" },
 				],

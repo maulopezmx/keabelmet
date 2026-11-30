@@ -814,7 +814,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2-3 horas", label: "Duración aprox." },
 					{ value: "Oct – abril", label: "Temporada" },
-					{ value: "12 años", label: "Edad mínima" },
+					{ value: "Saber nadar", label: "Niños" },
 					{ value: "Malecón de La Paz", label: "Punto de encuentro" },
 				],
 			},
@@ -945,7 +945,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Duración", value: "Aproximadamente 2-3 horas según el horario." },
 					{ label: "Temporada", value: "De octubre a abril." },
-					{ label: "Edad mínima", value: "12 años." },
+					{ label: "Niños", value: "Pueden venir niños, siempre que sepan nadar." },
 					{ label: "Punto de encuentro", value: "Malecón de La Paz." },
 					{ label: "Fotografía y video", value: "Esta actividad no incluye servicio de fotografía ni video." },
 				],

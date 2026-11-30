@@ -709,7 +709,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				items: [
 					{ value: "2-3 heures", label: "Durée approx." },
 					{ value: "Oct - avril", label: "Saison" },
-					{ value: "12 ans", label: "Âge minimum" },
+					{ value: "Savoir nager", label: "Enfants" },
 					{ value: "Malecón de La Paz", label: "Point de rendez-vous" },
 				],
 			},
@@ -840,7 +840,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Durée", value: "Environ 2-3 heures selon l'horaire." },
 					{ label: "Saison", value: "D'octobre à avril." },
-					{ label: "Âge minimum", value: "12 ans." },
+					{ label: "Enfants", value: "Les enfants sont les bienvenus s'ils savent nager." },
 					{ label: "Point de rendez-vous", value: "Malecón de La Paz." },
 					{ label: "Photo et vidéo", value: "Cette activité n'inclut pas de service de photo ou vidéo." },
 				],
