@@ -16,6 +16,7 @@ import {
 	type FinBooking,
 	type FinSettings,
 	type MovementKind,
+	type StripeFee,
 } from "@/lib/finance-calc"
 
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
@@ -33,7 +34,7 @@ const KIND_LABEL: Record<MovementKind, string> = { operacion: "Operación", equi
 
 type Post = (body: Record<string, unknown>) => Promise<unknown>
 
-export default function PanelFinanzas({ bookings, expenses, fin, post, reload }: { bookings: FinBooking[]; expenses: Expense[]; fin: FinSettings; post: Post; reload: () => Promise<void> }) {
+export default function PanelFinanzas({ bookings, expenses, fin, stripeFees, post, reload }: { bookings: FinBooking[]; expenses: Expense[]; fin: FinSettings; stripeFees: Record<string, StripeFee>; post: Post; reload: () => Promise<void> }) {
 	const [year, setYear] = useState(new Date().getFullYear())
 	const [editExp, setEditExp] = useState<Partial<Expense> | null>(null)
 	const [settings, setSettings] = useState<FinSettings>(fin)
@@ -41,7 +42,7 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 	const [filter, setFilter] = useState<MovementKind | "todos">("todos")
 	// Mes del corte: el actual en el año en curso; en otros años, diciembre.
 	const [cutMonth, setCutMonth] = useState(new Date().getMonth() + 1)
-	const sum = useMemo(() => yearSummary(bookings, expenses, settings, year), [bookings, expenses, settings, year])
+	const sum = useMemo(() => yearSummary(bookings, expenses, settings, year, stripeFees), [bookings, expenses, settings, year, stripeFees])
 	const yearMoves = expenses.filter((e) => e.dateISO.startsWith(String(year))).sort((a, b) => a.dateISO.localeCompare(b.dateISO) || a.createdAt - b.createdAt)
 	const shownMoves = filter === "todos" ? yearMoves : yearMoves.filter((e) => kindOf(e) === filter)
 	// Solo los destinos por porcentaje deben sumar 100%
@@ -99,6 +100,7 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 				<Kpi label="Ventas" value={money(t.sales)} sub={`${t.bookings} reservas · ${t.people} personas`} />
 				<Kpi label="Costos de los tours" value={money(t.costs)} sub="Pagado a proveedores" />
 				<Kpi label="Gastos de operación" value={money(t.opex)} sub="Gasolina extra, publicidad, software…" />
+				<Kpi label="Comisiones de Stripe" value={money(t.fees)} sub="Reales, con IVA, en el mes de cada tour" />
 				<Kpi label="Utilidad real" value={money(t.netProfit)} sub={`Margen real ${pct(sum.netMargin)}`} tone={t.netProfit >= 0 ? "good" : "bad"} />
 				<Kpi label="Compras de equipo" value={money(t.expenses)} sub="Inversión en la empresa" />
 				<Kpi label="Por cobrar a clientes" value={money(t.pending)} />
@@ -118,6 +120,7 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 				<StatementRow label="− Costos de los tours (proveedores)" value={-t.costs} />
 				<StatementRow label="= Utilidad de los tours" value={t.profit} strong />
 				<StatementRow label="− Gastos de operación" value={-t.opex} />
+				<StatementRow label="− Comisiones de Stripe" value={-t.fees} />
 				<StatementRow label="= Utilidad real" value={t.netProfit} strong />
 				<StatementRow label="− Compromisos fijos (vivienda de Mau…)" value={-t.fixed} />
 				<StatementRow label="= Para repartir" value={t.toDistribute} strong />
@@ -130,7 +133,7 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 			<div className={s.tableWrap}>
 				<table className={s.table}>
 					<thead>
-						<tr><th>Mes</th><th>Reservas</th><th>Ventas</th><th>Costos tours</th><th>Utilidad tours</th><th>Operación</th><th>Utilidad real</th><th>Equipo</th><th>Por cobrar</th><th>Sin costo</th></tr>
+						<tr><th>Mes</th><th>Reservas</th><th>Ventas</th><th>Costos tours</th><th>Utilidad tours</th><th>Operación</th><th>Comisiones</th><th>Utilidad real</th><th>Equipo</th><th>Por cobrar</th><th>Sin costo</th></tr>
 					</thead>
 					<tbody>
 						{sum.months.map((m) => (
@@ -141,14 +144,15 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 								<td>{m.costs ? money(m.costs) : ""}</td>
 								<td>{m.sales || m.costs ? money(m.profit) : ""}</td>
 								<td>{m.opex ? money(m.opex) : ""}</td>
-								<td className={m.netProfit < 0 ? s.warn : ""}>{m.sales || m.costs || m.opex ? money(m.netProfit) : ""}</td>
+								<td>{m.fees ? money(m.fees) : ""}</td>
+								<td className={m.netProfit < 0 ? s.warn : ""}>{m.sales || m.costs || m.opex || m.fees ? money(m.netProfit) : ""}</td>
 								<td>{m.expenses ? money(m.expenses) : ""}</td>
 								<td>{m.pending ? money(m.pending) : ""}</td>
 								<td className={m.missingCost ? s.warn : ""}>{m.missingCost || ""}</td>
 							</tr>
 						))}
 						<tr className={`${s.static} ${s.totalRow}`}>
-							<td>Total</td><td>{t.bookings}</td><td>{money(t.sales)}</td><td>{money(t.costs)}</td><td>{money(t.profit)}</td><td>{money(t.opex)}</td><td>{money(t.netProfit)}</td><td>{money(t.expenses)}</td><td>{money(t.pending)}</td><td>{t.missingCost || ""}</td>
+							<td>Total</td><td>{t.bookings}</td><td>{money(t.sales)}</td><td>{money(t.costs)}</td><td>{money(t.profit)}</td><td>{money(t.opex)}</td><td>{money(t.fees)}</td><td>{money(t.netProfit)}</td><td>{money(t.expenses)}</td><td>{money(t.pending)}</td><td>{t.missingCost || ""}</td>
 						</tr>
 					</tbody>
 				</table>
@@ -159,7 +163,7 @@ export default function PanelFinanzas({ bookings, expenses, fin, post, reload }:
 				<button className={s.btn} onClick={() => { if (confirm("¿Cargar el reparto combinado (tu panel + la plantilla de Jaime)? Revisa y luego Guardar.")) change({ ...settings, ...COMBINED_REPARTO, fixed: settings.fixed.length ? settings.fixed : COMBINED_REPARTO.fixed }) }}>Usar reparto combinado</button>
 			</div>
 			<p className={s.muted}>
-				Cada mes, de la <b>utilidad real</b> (ya sin gastos de operación) primero salen los compromisos fijos y los destinos con monto fijo, y lo que queda se reparte con los porcentajes. Toca el <b>%</b> o el <b>$</b> de un destino para cambiarlo entre porcentaje y monto fijo al mes. Los porcentajes deben sumar 100%: ahora suman <b className={pctCats.length && Math.abs(pctTotal - 1) > 0.001 ? s.warn : ""}>{pct(pctTotal)}</b>.
+				Cada mes, de la <b>utilidad real</b> (ya sin gastos de operación ni comisiones de Stripe) primero salen los compromisos fijos y los destinos con monto fijo, y lo que queda se reparte con los porcentajes. Toca el <b>%</b> o el <b>$</b> de un destino para cambiarlo entre porcentaje y monto fijo al mes. Los porcentajes deben sumar 100%: ahora suman <b className={pctCats.length && Math.abs(pctTotal - 1) > 0.001 ? s.warn : ""}>{pct(pctTotal)}</b>.
 			</p>
 					<div className={s.cutBar}>
 				<label className={s.row}>
@@ -411,7 +415,7 @@ function MonthChart({ months }: { months: ReturnType<typeof yearSummary>["months
 	const W = 720
 	const H = 240
 	const pad = { l: 56, r: 10, t: 14, b: 26 }
-	const vals = months.flatMap((m) => [m.sales, m.costs + m.opex, m.netProfit])
+	const vals = months.flatMap((m) => [m.sales, m.costs + m.opex + m.fees, m.netProfit])
 	const maxV = Math.max(1, ...vals)
 	const minV = Math.min(0, ...vals)
 	const y = (v: number) => pad.t + ((maxV - v) / (maxV - minV)) * (H - pad.t - pad.b)
@@ -431,7 +435,7 @@ function MonthChart({ months }: { months: ReturnType<typeof yearSummary>["months
 				))}
 				{months.map((m, i) => {
 					const x0 = pad.l + i * cw + cw * 0.14
-					const gastos = m.costs + m.opex
+					const gastos = m.costs + m.opex + m.fees
 					return (
 						<g key={m.month}>
 							<rect x={x0} y={y(Math.max(0, m.sales))} width={bw} height={Math.abs(y(0) - y(m.sales))} className={s.barSales}><title>{`${MONTHS[i]}: ventas ${money(m.sales)}`}</title></rect>
