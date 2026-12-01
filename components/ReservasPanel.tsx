@@ -5,7 +5,7 @@ import s from "./ReservasPanel.module.css"
 import PanelFinanzas from "./PanelFinanzas"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
-import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem } from "@/lib/finance-calc"
+import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
 
 type Cell = string | number | null
 interface Booking {
@@ -46,6 +46,8 @@ interface State {
 	expenses?: Expense[]
 	inventory?: InventoryItem[]
 	fin?: FinSettings
+	stripeFees?: Record<string, StripeFee>
+	feeSync?: { saved: number; skipped?: string; error?: string }
 }
 
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
@@ -136,7 +138,10 @@ export default function ReservasPanel() {
 			const j = (await res.json()) as State
 			setState(j)
 			if (sync && j.sync) {
-				setNotice(j.sync.error ? `No pude revisar Stripe: ${j.sync.error}` : j.sync.skipped ? j.sync.skipped : `Revisé ${j.sync.checked} pagos; ${j.sync.added} reservas nuevas.`)
+				setNotice(
+					(j.sync.error ? `No pude revisar Stripe: ${j.sync.error}` : j.sync.skipped ? j.sync.skipped : `Revisé ${j.sync.checked} pagos; ${j.sync.added} reservas nuevas.`) +
+						(j.feeSync?.error ? ` No pude traer las comisiones de Stripe: ${j.feeSync.error}` : ""),
+				)
 			} else if (j.sync?.added) {
 				setNotice(`Entraron ${j.sync.added} reservas nuevas de la página.`)
 			}
@@ -307,7 +312,7 @@ export default function ReservasPanel() {
 			)}
 
 			{tab === "fin" && (
-				<PanelFinanzas bookings={all} expenses={state.expenses ?? []} fin={state.fin ?? DEFAULT_FIN} post={post} reload={() => load()} />
+				<PanelFinanzas bookings={all} expenses={state.expenses ?? []} fin={state.fin ?? DEFAULT_FIN} stripeFees={state.stripeFees ?? {}} post={post} reload={() => load()} />
 			)}
 			{tab === "ia" && <PanelRadarIA />}
 			{tab === "inv" && <PanelInventario items={state.inventory ?? []} post={post} reload={() => load()} />}

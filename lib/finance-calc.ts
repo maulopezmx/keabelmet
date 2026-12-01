@@ -9,6 +9,9 @@
 export type Cell = string | number | null
 
 export interface FinBooking {
+	id?: string
+	/** PaymentIntent de Stripe con que se pagó (si entró por la web). */
+	piId?: string
 	dateISO: string
 	people: number
 	paidFull: Cell
@@ -17,6 +20,13 @@ export interface FinBooking {
 	balance: Cell
 	cost?: number | null
 	status: "active" | "cancelled"
+}
+
+/** Comisión real de Stripe de un pago (MXN, IVA incluido) y cuándo se cobró (unix s). */
+export interface StripeFee {
+	fee: number
+	amount: number
+	created: number
 }
 
 /**
@@ -230,7 +240,9 @@ export interface MonthFin {
 	opex: number
 	/** Compras de equipo (inversión). */
 	expenses: number
-	/** Utilidad real: utilidad de tours menos gastos de operación. */
+	/** Comisiones de Stripe de las reservas del mes (y de cobros sin reserva ligada, en el mes del cobro). */
+	fees: number
+	/** Utilidad real: utilidad de tours menos gastos de operación y comisiones. */
 	netProfit: number
 	/** Compromisos fijos del mes (vivienda de Mau…). */
 	fixed: number
@@ -241,7 +253,7 @@ export interface MonthFin {
 	reparto: number[]
 }
 
-export function yearSummary(bookings: FinBooking[], expenses: Expense[], settings: FinSettings, year: number) {
+export function yearSummary(bookings: FinBooking[], expenses: Expense[], settings: FinSettings, year: number, stripeFees: Record<string, StripeFee> = {}) {
 	const fixedMonthly = settings.fixed.reduce((a, f) => a + (f.monthly || 0), 0)
 	const months: MonthFin[] = Array.from({ length: 12 }, (_, i) => ({
 		month: i + 1,
@@ -257,6 +269,7 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 		salesNoCost: 0,
 		opex: 0,
 		expenses: 0,
+		fees: 0,
 		netProfit: 0,
 		fixed: 0,
 		fixedSplit: settings.fixed.map(() => 0),
@@ -281,6 +294,32 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 		} else if (sale) {
 			m.missingCost++
 			m.salesNoCost += sale
+		}
+	}
+
+	// Comisiones de Stripe: cada pago se reparte entre sus reservas activas según lo que vale cada una
+	// y cae en el mes del tour. Si ya no tiene reservas (cancelada o rehecha a mano), va al mes del cobro.
+	const byPi = new Map<string, FinBooking[]>()
+	for (const b of bookings) {
+		const pi = b.piId || (b.id?.startsWith("pi_") ? b.id.split("#")[0] : "")
+		if (!pi || b.status !== "active") continue
+		const list = byPi.get(pi) ?? []
+		list.push(b)
+		byPi.set(pi, list)
+	}
+	for (const [pi, f] of Object.entries(stripeFees)) {
+		const list = byPi.get(pi)
+		if (list?.length) {
+			const weights = list.map((b) => saleOf(b) || 1)
+			const totalW = weights.reduce((a, w) => a + w, 0)
+			list.forEach((b, i) => {
+				if (!b.dateISO.startsWith(y)) return
+				const m = months[Number(b.dateISO.slice(5, 7)) - 1]
+				if (m) m.fees += (f.fee * weights[i]) / totalW
+			})
+		} else {
+			const d = new Date(f.created * 1000)
+			if (d.getFullYear() === year) months[d.getMonth()].fees += f.fee
 		}
 	}
 
@@ -323,8 +362,8 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 	for (const m of months) {
 		// Utilidad de tours: lo cobrado menos lo pagado al proveedor, solo de reservas con costo.
 		m.profit = m.salesWithCost - m.costs
-		m.netProfit = m.profit - m.opex
-		const active = m.sales || m.costs || m.opex
+		m.netProfit = m.profit - m.opex - m.fees
+		const active = m.sales || m.costs || m.opex || m.fees
 		m.fixed = active ? Math.min(fixedMonthly, Math.max(0, m.netProfit)) : 0
 		// Cada compromiso en orden, hasta donde alcance la utilidad
 		let left = m.fixed
@@ -358,6 +397,7 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 		salesNoCost: sum("salesNoCost"),
 		opex: sum("opex"),
 		expenses: sum("expenses"),
+		fees: sum("fees"),
 		netProfit: sum("netProfit"),
 		fixed: sum("fixed"),
 		toDistribute: sum("toDistribute"),

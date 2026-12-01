@@ -25,6 +25,7 @@ import {
 	saveFinSettings,
 	saveItems,
 } from "@/lib/finance"
+import { listStripeFees, syncStripeFees } from "@/lib/stripe-fees"
 import { RESERVAS_COOKIE, checkReservasPassword, isReservasRequest, reservasToken } from "@/lib/reservas-auth"
 
 export const runtime = "nodejs"
@@ -36,14 +37,22 @@ export async function GET(req: NextRequest) {
 	if (!isReservasRequest(req)) return NextResponse.json({ auth: false }, { status: 401, headers: noStore })
 	if (!kvConfigured()) return NextResponse.json({ auth: true, configured: false }, { headers: noStore })
 
+	const force = req.nextUrl.searchParams.get("sync") === "1"
 	let sync: { added: number; checked: number; skipped?: string; error?: string } = { added: 0, checked: 0 }
 	try {
-		sync = await syncFromStripe(getStripe(), { force: req.nextUrl.searchParams.get("sync") === "1" })
+		sync = await syncFromStripe(getStripe(), { force })
 	} catch (err) {
 		sync = { added: 0, checked: 0, error: err instanceof Error ? err.message : "error" }
 	}
-	const [bookings, since, expenses, inventory, fin] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings()])
-	return NextResponse.json({ auth: true, configured: true, since, sync, bookings, activities: ACTIVITIES, expenses, inventory, fin }, { headers: noStore })
+	// Comisiones de Stripe: si falla, el panel sigue funcionando sin ellas.
+	let feeSync: { saved: number; skipped?: string; error?: string } = { saved: 0 }
+	try {
+		feeSync = await syncStripeFees(getStripe(), await getSince(), { force: force || req.nextUrl.searchParams.get("fees") === "1" })
+	} catch (err) {
+		feeSync = { saved: 0, error: err instanceof Error ? err.message : "error" }
+	}
+	const [bookings, since, expenses, inventory, fin, stripeFees] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({}))])
+	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees }, { headers: noStore })
 }
 
 export async function POST(req: NextRequest) {
