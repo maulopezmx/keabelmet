@@ -140,6 +140,16 @@ import { vuelosVancouver } from "./posts/vuelos-vancouver"
 import { vuelosCalgary } from "./posts/vuelos-calgary"
 import { vuelosToronto } from "./posts/vuelos-toronto"
 import { vuelosMontreal } from "./posts/vuelos-montreal"
+import { cachalotesGolfoDeCalifornia } from "./posts/cachalotes-golfo-de-california"
+import { calamarGiganteGolfoDeCalifornia } from "./posts/calamar-gigante-golfo-de-california"
+import { avesMarinasLaPaz } from "./posts/aves-marinas-la-paz"
+import { medusasLaPaz } from "./posts/medusas-la-paz"
+import { mareasRojasLaPaz } from "./posts/mareas-rojas-la-paz"
+import { vientoNorteLaPaz } from "./posts/viento-norte-la-paz"
+import { bahiaDeLaPazRemolino } from "./posts/bahia-de-la-paz-remolino"
+import { bahiaMagdalenaGeografia } from "./posts/bahia-magdalena-geografia"
+import { islaCerralvo } from "./posts/isla-cerralvo"
+import { formacionGolfoDeCalifornia } from "./posts/formacion-golfo-de-california"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -286,6 +296,16 @@ const basePosts: BlogPost[] = [
 	vuelosCalgary,
 	vuelosToronto,
 	vuelosMontreal,
+	cachalotesGolfoDeCalifornia,
+	calamarGiganteGolfoDeCalifornia,
+	avesMarinasLaPaz,
+	medusasLaPaz,
+	mareasRojasLaPaz,
+	vientoNorteLaPaz,
+	bahiaDeLaPazRemolino,
+	bahiaMagdalenaGeografia,
+	islaCerralvo,
+	formacionGolfoDeCalifornia,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */

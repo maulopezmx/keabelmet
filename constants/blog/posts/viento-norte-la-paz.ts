@@ -1,0 +1,87 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { L } from "../fuentes-lote11"
+
+export const vientoNorteLaPaz: BlogPost = {
+	id: "viento-norte-la-paz",
+	category: "temporadas",
+	date: "2026-12-02",
+	cover: "/images/blog/grupo-en-tour-en-lancha-keabelmet-la-paz.webp",
+	experiences: ["safari-la-ventana", "tour-espiritu-santo", "tiburon-ballena"],
+	related: ["que-hacer-la-ventana", "mareo-en-lancha", "clima-la-paz-mes-a-mes", "mejor-epoca-la-paz"],
+	sources: fuentes(L.badanDangon1991, L.roden1964, L.sancetta1995, L.bordoni2006),
+	es: {
+		slug: "viento-norte-la-paz-la-ventana-tours",
+		title: "El viento \"Norte\" en La Paz y La Ventana: qué es y cómo afecta a los tours",
+		metaTitle: "Viento Norte en La Paz y La Ventana: cuándo sopla y cómo afecta los tours",
+		description: "En invierno, el Golfo de California recibe rachas de viento del noroeste que duran de 3 a 6 días. Por eso La Ventana es famosa por el kite y por eso a veces movemos un tour. Lo que dice la ciencia.",
+		excerpt: "En invierno sopla el Norte: rachas de 3 a 6 días de viento del noroeste. Así afecta al mar, a los tours y a tus planes.",
+		coverAlt: "Grupo en un tour en lancha de Keabelmet en La Paz",
+		answer: "En invierno, una zona de alta presión sobre el suroeste de Estados Unidos provoca **episodios de 3 a 6 días de viento del noroeste** de 8 a 12 m/s (unos 29 a 43 km/h) a lo largo del Golfo de California [^1]. Es el famoso **\"Norte\"**. En verano el viento cambia y sopla más débil desde el sureste [^2][^3]. Cuando el Norte sopla fuerte, el capitán revisa el pronóstico y, si no es seguro salir, movemos el tour sin costo.",
+		blocks: [
+			{ type: "p", text: "Si vienes a La Paz entre noviembre y marzo, es probable que escuches \"hoy entra Norte\". Es el viento que hace felices a los kitesurfistas de La Ventana y que a veces nos obliga a cambiar un tour de día. Aquí te explicamos de dónde viene." },
+			{ type: "h2", text: "De dónde viene el Norte" },
+			{ type: "p", text: "En invierno, el clima sobre el Golfo de California lo domina una zona de **alta presión sobre la Gran Cuenca**, en el suroeste de Estados Unidos [^1]. Cuando se activa, empuja aire frío y seco del desierto a lo largo del Golfo, en episodios de **3 a 6 días** con viento del noroeste de 8 a 12 m/s [^1]." },
+			{ type: "table", head: ["", "Invierno", "Verano"], rows: [
+				["Dirección del viento", "Del noroeste [^1][^2]", "Del sureste [^2][^3]"],
+				["Fuerza", "Episodios de 8 a 12 m/s (29–43 km/h) [^1]", "Más débil [^3]"],
+				["Qué trae", "Aire frío y seco del desierto [^1]", "Pulsos de viento del monzón, ligados a las lluvias de verano [^4]"],
+				["Temperatura del mar en el Golfo", "14–21 °C en febrero [^2]", "28–31 °C en agosto [^2]"],
+			] },
+			{ type: "h2", text: "Qué le hace al mar" },
+			{ type: "p", text: "El viento del noroeste empuja el agua superficial hacia el sur y provoca surgencias en la costa este del Golfo, la del lado continental [^2]. Ese inicio de vientos fuertes del noroeste dispara el florecimiento invernal del fitoplancton en el centro del Golfo [^3]. En otras palabras: el Norte incomoda en la lancha, pero alimenta al mar." },
+			{ type: "h2", text: "Cómo afecta a los tours" },
+			{ type: "ul", items: [
+				"**La Ventana:** el mismo viento que trae a los kitesurfistas puede picar el canal de Cerralvo. Si el pronóstico no es seguro, el safari se mueve de día.",
+				"**Espíritu Santo y tiburón ballena:** salen de La Paz, que está más protegida, pero con Norte fuerte el capitán puede cambiar la ruta o la hora.",
+				"**Las mañanas:** en nuestra experiencia suelen ser más tranquilas, y por eso salimos temprano.",
+				"**Sin costo:** si el capitán decide no salir por clima, reprogramamos o te devolvemos tu dinero.",
+			] },
+			{ type: "tip", text: "Si viajas en invierno, deja un día libre al final del viaje para mover un tour si entra Norte. Y si te mareas fácil, lee [cómo evitar el mareo en lancha](/blog/will-i-get-seasick-on-the-boat-tips)." },
+			{ type: "h2", text: "¿Y el kite en La Ventana?" },
+			{ type: "p", text: "Este viento es justo lo que hace de La Ventana uno de los lugares favoritos para el kitesurf en invierno. Si vienes a eso, aprovecha los días sin viento para salir al mar a ver fauna: lee [qué hacer en La Ventana además de kite](/blog/things-to-do-in-la-ventana-besides-kiteboarding)." },
+		],
+		faq: [
+			{ q: "¿Qué es el viento Norte en La Paz?", a: "Son episodios de 3 a 6 días de viento del noroeste, de 8 a 12 m/s, que en invierno soplan a lo largo del Golfo de California por una zona de alta presión sobre el suroeste de Estados Unidos [^1]." },
+			{ q: "¿Cuándo sopla el Norte?", a: "En invierno; en verano el viento cambia y sopla más débil desde el sureste [^1][^2][^3]." },
+			{ q: "¿Se cancelan los tours por el Norte?", a: "Si el capitán decide que no es seguro salir, el tour se reprograma sin costo o se te devuelve el dinero." },
+		],
+	},
+	en: {
+		slug: "el-norte-wind-la-paz-la-ventana-tours",
+		title: "The \"Norte\" wind in La Paz and La Ventana: what it is and how it affects tours",
+		metaTitle: "The Norte wind in La Paz & La Ventana: when it blows, how it affects tours",
+		description: "In winter, the Gulf of California gets northwesterly wind events lasting 3 to 6 days. That's why La Ventana is famous for kiting and why we sometimes move a tour. What science says.",
+		excerpt: "In winter the Norte blows: 3- to 6-day spells of northwesterly wind. Here's how it affects the sea, tours and your plans.",
+		coverAlt: "Group on a Keabelmet boat tour in La Paz",
+		answer: "In winter, a high-pressure system over the southwestern US drives **3- to 6-day events of northwesterly wind** at 8 to 12 m/s (about 18 to 27 mph) along the Gulf of California [^1]. That's the famous **\"Norte\"**. In summer the wind shifts and blows more weakly from the southeast [^2][^3]. When the Norte blows hard, the captain checks the forecast and, if it isn't safe to go out, we move the tour at no cost.",
+		blocks: [
+			{ type: "p", text: "If you come to La Paz between November and March, you'll probably hear \"the Norte is coming in today\". It's the wind that makes La Ventana's kitesurfers happy and that sometimes forces us to move a tour. Here's where it comes from." },
+			{ type: "h2", text: "Where the Norte comes from" },
+			{ type: "p", text: "In winter, the weather over the Gulf of California is dominated by a **high-pressure system over the Great Basin**, in the southwestern US [^1]. When it kicks in, it pushes cool, dry desert air along the Gulf in **3- to 6-day** events of northwesterly wind at 8 to 12 m/s [^1]." },
+			{ type: "table", head: ["", "Winter", "Summer"], rows: [
+				["Wind direction", "From the northwest [^1][^2]", "From the southeast [^2][^3]"],
+				["Strength", "Events of 8 to 12 m/s (18–27 mph) [^1]", "Weaker [^3]"],
+				["What it brings", "Cool, dry desert air [^1]", "Monsoon wind surges, linked to summer rains [^4]"],
+				["Gulf sea temperature", "14–21 °C in February [^2]", "28–31 °C in August [^2]"],
+			] },
+			{ type: "h2", text: "What it does to the sea" },
+			{ type: "p", text: "Northwesterly wind pushes surface water south and triggers upwelling along the Gulf's east coast, the mainland side [^2]. That onset of strong northwesterlies sparks the winter phytoplankton bloom in the central Gulf [^3]. In other words: the Norte is uncomfortable on the boat, but it feeds the sea." },
+			{ type: "h2", text: "How it affects tours" },
+			{ type: "ul", items: [
+				"**La Ventana:** the same wind that brings kitesurfers can chop up the Cerralvo channel. If the forecast isn't safe, the safari moves to another day.",
+				"**Espíritu Santo and whale sharks:** they leave from La Paz, which is more sheltered, but with a strong Norte the captain may change the route or time.",
+				"**Mornings:** in our experience they're usually calmer, which is why we start early.",
+				"**No cost:** if the captain decides not to go out because of weather, we reschedule or refund you.",
+			] },
+			{ type: "tip", text: "If you travel in winter, leave a free day at the end of your trip in case a tour needs to move for a Norte. And if you get seasick easily, read [how to avoid seasickness on the boat](/blog/will-i-get-seasick-on-the-boat-tips)." },
+			{ type: "h2", text: "What about kiting in La Ventana?" },
+			{ type: "p", text: "This wind is exactly what makes La Ventana a favorite winter kitesurfing spot. If that's why you're coming, use the no-wind days to go out and see wildlife: read [things to do in La Ventana besides kiteboarding](/blog/things-to-do-in-la-ventana-besides-kiteboarding)." },
+		],
+		faq: [
+			{ q: "What is the Norte wind in La Paz?", a: "They're 3- to 6-day events of northwesterly wind, at 8 to 12 m/s, that blow along the Gulf of California in winter because of a high-pressure system over the southwestern US [^1]." },
+			{ q: "When does the Norte blow?", a: "In winter; in summer the wind shifts and blows more weakly from the southeast [^1][^2][^3]." },
+			{ q: "Are tours canceled because of the Norte?", a: "If the captain decides it isn't safe to go out, the tour is rescheduled at no cost or you get a refund." },
+		],
+	},
+}
