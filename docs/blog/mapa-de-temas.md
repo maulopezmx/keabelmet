@@ -27,16 +27,16 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | ¿Qué delfines hay en el Mar de Cortés? | Flores-Ramírez et al. 1996; Pardo et al. 2013; Antichi et al. 2022 |
 | ✅ | ¿Cuánto mide y cuánto vive un tiburón ballena? | McClain et al. 2015; Ong et al. 2020; Meekan et al. 2020 |
 | ⏳ | Lobo marino de California: ¿por qué juegan con los buzos? | García-Aguilar & Aurioles-Gamboa 2003 |
-| ⏳ | ¿Qué es la ballena de Bryde y por qué aparece en el Sardine Run? | Viloria-Gómora et al. 2015 |
-| ⏳ | Cachalotes en el Golfo de California | buscar |
+| ✅ | ¿Qué es la ballena de Bryde y por qué aparece en el Sardine Run? | Viloria-Gómora et al. 2015 |
+| ✅ | Cachalotes en el Golfo de California | buscar |
 | ✅ | Marlín rayado: el cazador más rápido del Sardine Run | Abitia-Cárdenas et al. (dieta, LAJAR 2011) |
 | ✅ | Tortugas marinas de Baja California Sur | López-Castro et al. 2009; Seminoff et al. 2014; Mancini & Koch 2009 |
 | ✅ | Mantarraya gigante (manta oceánica) vs. móbula: diferencias | White et al. 2018; Cronin et al. 2025; Palacios et al. 2021 |
 | ✅ | Tiburones de Cabo Pulmo: ¿hay tiburón toro? | Lara-Lizardi et al. 2024; Ayres et al. 2024 |
-| ⏳ | Aves marinas: fragatas, pelícanos y bobos | buscar |
+| ✅ | Aves marinas: fragatas, pelícanos y bobos | buscar |
 | ✅ | ¿Qué peces veré haciendo snorkel en La Paz? | Pérez-España et al. 1996; Barjau-González et al. 2016 |
 | ⏳ | Pulpos, morenas y nudibranquios del arrecife | buscar |
-| ⏳ | ¿Hay medusas en La Paz? ¿Pican? | buscar |
+| ✅ | ¿Hay medusas en La Paz? ¿Pican? | buscar |
 | ✅ | Mantarrayas en la playa: cómo evitar picaduras (stingray shuffle) | CSULB Shark Lab; Clark et al. 2007; Myatt et al. 2018 |
 
 ## 2. Cuándo ir (temporadas)
@@ -55,7 +55,7 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | Temporada de huracanes en BCS: ¿es seguro viajar en septiembre? | Servicio Meteorológico / NOAA |
 | ✅ | Clima de La Paz mes a mes (invierno vs verano) | SMN, estación 3074, promedios 1991–2020; NOAA OISST |
 | ⏳ | La Paz en invierno vs. verano: qué esperar | buscar |
-| ⏳ | Viento en La Ventana (temporada de kite) y cómo afecta a los tours | buscar |
+| ✅ | Viento en La Ventana (temporada de kite) y cómo afecta a los tours | buscar |
 
 ## 3. Lugares
 
@@ -65,13 +65,13 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | Isla Espíritu Santo: qué es y cómo visitarla | UNESCO; Programa de Manejo; García-Aguilar 2003 |
 | ✅ | Playa Balandra: reglas, horarios y cómo llegar | Decreto APFF 2012; UNESCO (zona Balandra agregada en 2011) |
 | ✅ | Los Islotes: la colonia de lobos marinos | García-Aguilar & Aurioles-Gamboa 2003 |
-| ⏳ | Bahía Magdalena: geografía y fauna | Bizzarro 2008 |
-| ⏳ | Isla Cerralvo y el canal de La Ventana | buscar |
+| ✅ | Bahía Magdalena: geografía y fauna | Bizzarro 2008 |
+| ✅ | Isla Cerralvo y el canal de La Ventana | buscar |
 | ✅ | Puerto Chale: el santuario de la ballena gris | NOAA; Pérez-Cortés et al. 2004; NOM-131 |
 | ✅ | Las mejores playas de La Paz | Cofepris, monitoreo de playas verano 2026; decreto APFF Balandra |
 | ✅ | Isla Partida y Ensenada Grande | Palacios et al. 2021 |
 | ⏳ | Todos Santos, El Triunfo y otros pueblos cerca de La Paz | buscar |
-| ⏳ | ¿Qué es el Golfo de California y cómo se formó? (geología) | Oskin & Stock 2001, 2003 |
+| ✅ | ¿Qué es el Golfo de California y cómo se formó? (geología) | Oskin & Stock 2001, 2003 |
 
 ## 4. Buceo y tours
 
@@ -132,7 +132,7 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | Turismo responsable con fauna: el código Keabelmet | NOM-171; NOM-131; Conanp |
 | ✅ | Fotoidentificación: cómo los científicos reconocen a cada animal | Ramírez-Macías et al. 2012 |
 | ✅ | La vaquita marina: lo que hay que saber | Jaramillo-Legorreta et al. 2017, 2019; Robinson et al. 2022; López-Arzate et al. 2026 |
-| ⏳ | Surgencias: por qué el agua fría trae vida | Bizzarro 2008; Herrera-Cervantes 2019 |
+| ✅ | Surgencias: por qué el agua fría trae vida | Bizzarro 2008; Herrera-Cervantes 2019 |
 
 ## 7. Serie Sardine Run (Bahía Magdalena)
 
@@ -235,3 +235,22 @@ Para quien viene a Los Cabos de fiesta en marzo–abril (universidades, escuelas
 | ⏳ | Actualizar fechas de Semana Santa y temporadas para 2028 | enero 2028 |
 
 **Lote 9 en idiomas (2026-11-29):** traducidos al idioma de cada ciudad los artículos de vuelos de Europa: alemán (Frankfurt, Múnich, Zúrich), italiano (Roma, Milán), francés (París) y catalán (Barcelona).
+
+## Lote 11 · Fauna profunda, aves, mar y geografía (2026-12-02)
+
+Fuentes en `constants/blog/fuentes-lote11.ts` (`L`), verificadas en Crossref y contra el resumen de cada artículo.
+
+| id | Tema | Fuentes clave |
+|---|---|---|
+| cachalotes-golfo-de-california | Cachalotes: buceos, calamar y su salida en 2016–2018 | Pérez-Puig et al. 2024; Davis et al. 2007; Ruiz-Cooley et al. 2004; Irvine et al. 2017 |
+| calamar-gigante-golfo-de-california | Calamar gigante: migración vertical, pesquería y colapso | Gilly et al. 2006, 2012; Benoit-Bird & Gilly 2012; Morales-Bojórquez et al. 2001; Frawley et al. 2019; Vásquez-Ortiz et al. 2026 |
+| aves-marinas-la-paz | Fragatas (colonia en Espíritu Santo, cleptoparasitismo), pelícanos y bobos | Tershy et al. 1993; Giambalvo et al. 2022; Osorno et al. 1992; Calixto-Albarrán & Osorno 2000 |
+| medusas-la-paz | Medusa bola de cañón y qué hacer si te pica una | Reza et al. 2019; López-Martínez et al. 2018; Cegolon et al. 2013; DeLoughery 2022 |
+| mareas-rojas-la-paz | Mareas rojas documentadas en la bahía (2008, 2013, 2014) | Gárate-Lizárraga et al. 2009, 2014a, 2014b; Okolodkov et al. 2025 |
+| viento-norte-la-paz | El Norte: episodios de 3–6 días de viento del noroeste en invierno | Badan-Dangon et al. 1991; Roden 1964; Sancetta 1995; Bordoni & Stevens 2006 |
+| bahia-de-la-paz-remolino | Remolino ciclónico de verano, ondas internas y 533 especies de peces | Beier et al. 2021; Herrera-Cervantes 2019; Coria-Monter et al. 2019; González-Acosta et al. 2018 |
+| bahia-magdalena-geografia | Complejo lagunar, dos corrientes, islas con 19 endémicas, El Niño | Bizzarro 2008; León de la Luz et al. 2015; Palomares-García et al. 2003; Cervantes-Duarte 2017 |
+| isla-cerralvo | 174 peces, lagartija endémica, arrecife fósil de 122,000 años | Galván-Magaña et al. 1996; Goldberg et al. 2002; Tierney & Johnson 2012; Emhoff et al. 2012 |
+| formacion-golfo-de-california | Cómo se abrió el Golfo (12–10 Ma) y sigue abriéndose | Stock & Hodges 1989; Duque-Trujillo et al. 2014; Sutherland et al. 2012; Prol-Ledesma et al. 2013 |
+
+Pendientes que no se hicieron por falta de fuentes verificables: barcos hundidos de La Paz (Salvatierra, Fang Ming), nudibranquios y pulpos del arrecife, y áreas naturales protegidas de BCS (las páginas de UNESCO y CONANP no se dejaron verificar en esta ronda).

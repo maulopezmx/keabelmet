@@ -1,0 +1,85 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { L } from "../fuentes-lote11"
+
+export const mareasRojasLaPaz: BlogPost = {
+	id: "mareas-rojas-la-paz",
+	category: "conservacion",
+	date: "2026-12-02",
+	cover: "/images/blog/rocas-y-mar-isla-espiritu-santo-la-paz.webp",
+	experiences: ["tour-espiritu-santo", "tiburon-ballena"],
+	related: ["bahia-de-la-paz-remolino", "surgencias", "temperatura-agua-la-paz", "mar-de-cortes-acuario"],
+	sources: fuentes(L.garate2009, L.garate2014a, L.garate2014b, L.okolodkov2025),
+	es: {
+		slug: "mareas-rojas-en-la-bahia-de-la-paz",
+		title: "Mareas rojas en la Bahía de La Paz: qué son y qué hacer si ves una",
+		metaTitle: "Marea roja en La Paz: qué es, cuándo aparece y si es peligrosa",
+		description: "Una marea roja es una proliferación de microalgas que pinta el mar. En la Bahía de La Paz se han estudiado varias: en junio de 2008, enero de 2013 y agosto de 2014. Qué son y qué precauciones tomar.",
+		excerpt: "Manchas cafés o rojizas en el agua: son millones de microalgas por litro. En La Paz se han estudiado varias y aquí te contamos qué se sabe.",
+		coverAlt: "Rocas y mar en Isla Espíritu Santo, frente a La Paz",
+		answer: "Una **marea roja** es una proliferación de microalgas o protozoarios tan densa que cambia el color del agua. En la Bahía de La Paz se han documentado varias, como la de **junio de 2008**, con más de 4 millones de células por litro [^1]. Algunas microalgas de la bahía producen toxinas potentes [^4], así que si ves agua de color raro, mejor no nadar ahí.",
+		blocks: [
+			{ type: "p", text: "A veces, en vez de azul turquesa, el agua de la bahía amanece con manchas cafés, rojizas o anaranjadas. No es contaminación ni lodo: casi siempre son seres vivos microscópicos que se multiplicaron de golpe. Así es como los científicos han estudiado las mareas rojas de La Paz." },
+			{ type: "h2", text: "Qué es una marea roja" },
+			{ type: "p", text: "El fitoplancton son algas microscópicas que viven flotando en el mar. Cuando las condiciones son ideales, algunas especies se multiplican tanto que llegan a millones de células por litro y tiñen el agua: eso es una marea roja, aunque el color puede ser café, rojo o verde." },
+			{ type: "h2", text: "Mareas rojas estudiadas en la Bahía de La Paz" },
+			{ type: "table", head: ["Fecha", "Qué la causó", "Datos"], rows: [
+				["17–18 de junio de 2008", "Un ciliado (*Myrionecta rubra*) y dinoflagelados", "Más de 4 millones de células por litro, en condiciones parecidas a una surgencia [^1]"],
+				["16–17 de enero de 2013", "El dinoflagelado *Ceratoperidinium falcatum*", "De 11,200 a 145,400 células por litro, con el agua a 23 °C [^2]"],
+				["19–20 de agosto de 2014", "Los dinoflagelados *Levanderina fissa* y *Polykrikos hartmannii*", "Con marea baja, después de días de viento y lluvia [^3]"],
+			] },
+			{ type: "p", text: "Estas proliferaciones son también una oportunidad para la ciencia: en la de enero de 2013 se encontraron cuatro especies que nunca se habían registrado en el Golfo de California [^2]." },
+			{ type: "h2", text: "¿Son peligrosas?" },
+			{ type: "p", text: "Pueden serlo. En la Bahía de La Paz, la bahía más grande del sur del Golfo de California, viven dinoflagelados que crecen sobre las algas del fondo y que producen **toxinas potentes**, capaces de afectar la salud de las personas y de otros organismos marinos [^4]. Por eso conviene tener precaución:" },
+			{ type: "ul", items: [
+				"**No nades** en zonas donde el agua tenga un color raro o huela mal.",
+				"**No comas mariscos** recolectados en una zona con marea roja.",
+				"Si ves peces muertos o una mancha grande, **avisa** a tu guía o a las autoridades.",
+			] },
+			{ type: "h2", text: "¿Afectan a los tours?" },
+			{ type: "p", text: "Las que se han estudiado en la bahía fueron manchas que duraron pocos días o que se registraron en zonas concretas [^1][^3]. Si una aparece donde vamos a hacer snorkel, el capitán busca otro sitio con agua clara." },
+			{ type: "tip", text: "Las mareas rojas se relacionan con el viento, las surgencias y los nutrientes. Lee cómo funciona el [remolino de la Bahía de La Paz](/blog/bay-of-la-paz-cyclonic-eddy) y [qué es una surgencia](/blog/what-is-coastal-upwelling)." },
+		],
+		faq: [
+			{ q: "¿Qué es una marea roja?", a: "Una proliferación de microalgas o protozoarios tan densa que cambia el color del agua; en La Paz se han registrado más de 4 millones de células por litro [^1]." },
+			{ q: "¿Es peligrosa la marea roja en La Paz?", a: "Pueden serlo: en la bahía hay dinoflagelados que producen toxinas potentes [^4]. Mejor no nadar en agua de color raro ni comer mariscos de esa zona." },
+			{ q: "¿Cuándo hay marea roja en La Paz?", a: "Se han documentado en distintas épocas, por ejemplo en junio de 2008, enero de 2013 y agosto de 2014 [^1][^2][^3]." },
+		],
+	},
+	en: {
+		slug: "red-tides-in-la-paz-bay",
+		title: "Red tides in the Bay of La Paz: what they are and what to do if you see one",
+		metaTitle: "Red tide in La Paz, Mexico: what it is, when it happens and is it safe",
+		description: "A red tide is a bloom of microalgae that colors the sea. Several have been studied in the Bay of La Paz: June 2008, January 2013 and August 2014. What they are and what precautions to take.",
+		excerpt: "Brown or reddish patches in the water: millions of microalgae per liter. Several have been studied in La Paz, and here's what we know.",
+		coverAlt: "Rocks and sea at Espíritu Santo Island, off La Paz",
+		answer: "A **red tide** is a bloom of microalgae or protozoa so dense it changes the color of the water. Several have been documented in the Bay of La Paz, such as the one in **June 2008**, with more than 4 million cells per liter [^1]. Some microalgae in the bay produce potent toxins [^4], so if you see oddly colored water, better not swim there.",
+		blocks: [
+			{ type: "p", text: "Sometimes, instead of turquoise, the bay wakes up with brown, reddish or orange patches. It's not pollution or mud: it's almost always microscopic living things that suddenly multiplied. Here's how scientists have studied La Paz's red tides." },
+			{ type: "h2", text: "What a red tide is" },
+			{ type: "p", text: "Phytoplankton are microscopic algae that live floating in the sea. When conditions are ideal, some species multiply so much they reach millions of cells per liter and tint the water: that's a red tide, although the color can be brown, red or green." },
+			{ type: "h2", text: "Red tides studied in the Bay of La Paz" },
+			{ type: "table", head: ["Date", "What caused it", "Data"], rows: [
+				["June 17–18, 2008", "A ciliate (*Myrionecta rubra*) and dinoflagellates", "More than 4 million cells per liter, under upwelling-like conditions [^1]"],
+				["January 16–17, 2013", "The dinoflagellate *Ceratoperidinium falcatum*", "11,200 to 145,400 cells per liter, with water at 23 °C [^2]"],
+				["August 19–20, 2014", "The dinoflagellates *Levanderina fissa* and *Polykrikos hartmannii*", "At low tide, after windy and rainy days [^3]"],
+			] },
+			{ type: "p", text: "These blooms are also an opportunity for science: in the January 2013 one, four species never before recorded in the Gulf of California were found [^2]." },
+			{ type: "h2", text: "Are they dangerous?" },
+			{ type: "p", text: "They can be. The Bay of La Paz, the largest bay in the southern Gulf of California, is home to dinoflagellates that grow on seafloor algae and produce **potent toxins** that can affect human health and other marine life [^4]. So it pays to be careful:" },
+			{ type: "ul", items: [
+				"**Don't swim** where the water has an odd color or smells bad.",
+				"**Don't eat shellfish** gathered in an area with a red tide.",
+				"If you see dead fish or a large patch, **tell** your guide or the authorities.",
+			] },
+			{ type: "h2", text: "Do they affect tours?" },
+			{ type: "p", text: "The ones studied in the bay were patches lasting a few days or recorded in specific areas [^1][^3]. If one appears where we planned to snorkel, the captain looks for another spot with clear water." },
+			{ type: "tip", text: "Red tides are linked to wind, upwelling and nutrients. Read how the [Bay of La Paz eddy](/blog/bay-of-la-paz-cyclonic-eddy) works and [what upwelling is](/blog/what-is-coastal-upwelling)." },
+		],
+		faq: [
+			{ q: "What is a red tide?", a: "A bloom of microalgae or protozoa so dense it changes the water's color; in La Paz more than 4 million cells per liter have been recorded [^1]." },
+			{ q: "Is the red tide in La Paz dangerous?", a: "They can be: the bay has dinoflagellates that produce potent toxins [^4]. Better not to swim in oddly colored water or eat shellfish from that area." },
+			{ q: "When are there red tides in La Paz?", a: "They've been documented at different times of year, for example June 2008, January 2013 and August 2014 [^1][^2][^3]." },
+		],
+	},
+}

@@ -1,0 +1,87 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { L } from "../fuentes-lote11"
+
+export const bahiaDeLaPazRemolino: BlogPost = {
+	id: "bahia-de-la-paz-remolino",
+	category: "conservacion",
+	date: "2026-12-02",
+	cover: "/images/blog/manada-de-tursiones-vista-desde-dron-baja-california-sur.webp",
+	experiences: ["tiburon-ballena", "tour-espiritu-santo", "buceo-la-paz"],
+	related: ["mar-de-cortes-acuario", "temperatura-agua-la-paz", "mareas-rojas-la-paz", "que-comen-tiburones-ballena"],
+	sources: fuentes(L.beier2021, L.herreraCervantes2019, L.coriaMonter2019, L.gonzalezAcosta2018),
+	es: {
+		slug: "bahia-de-la-paz-remolino-ciclonico",
+		title: "Bahía de La Paz: el remolino que la hace tan rica en vida",
+		metaTitle: "Bahía de La Paz: el remolino ciclónico y por qué hay tanta vida",
+		description: "En verano, el agua de la Bahía de La Paz gira en un gran remolino que la mantiene más fría y con más clorofila que el resto del Golfo. Por eso tiene 533 especies de peces. Lo que dice la ciencia.",
+		excerpt: "Un remolino que da una vuelta cada uno o tres días, ondas bajo la superficie y 533 especies de peces. Así funciona la bahía.",
+		coverAlt: "Manada de delfines nariz de botella vista desde dron en Baja California Sur",
+		answer: "En verano, el agua de la **Bahía de La Paz** gira en un **remolino ciclónico** cerrado que da una vuelta cada 1 a 3 días [^1]. De mayo a septiembre, el viento favorece ese giro y la superficie de la bahía queda **más fría y con más clorofila** que el resto del Golfo de California [^1]. Esa productividad ayuda a explicar por qué en la bahía se han registrado **533 especies de peces** [^4].",
+		blocks: [
+			{ type: "p", text: "Desde el malecón, la Bahía de La Paz parece un lago tranquilo. Pero bajo la superficie hay un sistema en movimiento constante que la convierte en una de las zonas más productivas del sur del Golfo de California." },
+			{ type: "h2", text: "Un remolino en la bahía" },
+			{ type: "p", text: "Las primeras mediciones directas de corrientes en la bahía, con instrumentos desde barco y boyas a la deriva, confirmaron que en verano el rasgo principal es una **circulación ciclónica cerrada**, un remolino [^1]. Gira a unos 0.20–0.25 m/s, un 25 a 40 % más lento de lo que indicaban los cálculos anteriores [^1]." },
+			{ type: "table", head: ["Época", "Tiempo de una vuelta completa"], rows: [
+				["Junio–julio", "1 a 2 días [^1]"],
+				["Agosto (medición desde barco, 2004)", "Unos 1.4 días [^1]"],
+				["Septiembre–octubre", "2.5 a 3 días [^1]"],
+			] },
+			{ type: "h2", text: "Por qué el agua es más fría y verde" },
+			{ type: "p", text: "Los satélites muestran que de mayo a septiembre el viento sobre la bahía tiene un giro ciclónico fuerte, y que la superficie de la bahía está más fría y más rica en clorofila que el agua vecina del Golfo [^1]. Los autores proponen que se debe a ese efecto del viento [^1]." },
+			{ type: "p", text: "A lo largo del año, la bahía se calienta y se enfría siguiendo la llegada de agua con nutrientes que sube del fondo y el intercambio de agua con el Golfo [^2]. El patrón principal de ese ciclo explica el 93 % de la variación de la temperatura superficial [^2]." },
+			{ type: "h2", text: "Olas bajo la superficie" },
+			{ type: "p", text: "En la bahía también hay **ondas internas**: olas que no se ven arriba, sino en la frontera entre el agua cálida y la fría. Mueven la capa de máxima clorofila hasta 4.4 m y la termoclina hasta 8.7 m en unos minutos, con longitudes de onda de 3 a 15.5 km [^3]." },
+			{ type: "h2", text: "El resultado: 533 especies de peces" },
+			{ type: "p", text: "La lista más reciente de peces de la Bahía de La Paz suma **533 especies**: 467 de peces óseos y 66 de tiburones y rayas [^4]. La mezcla de especies de aguas templadas y tropicales sugiere que la bahía es una zona de transición [^4]." },
+			{ type: "ul", items: [
+				"**Fondos de arena y lodo:** hábitat preferido del 38 % de las especies [^4].",
+				"**Fondos rocosos:** 30 % [^4].",
+				"**Manglares:** 29 % [^4].",
+			] },
+			{ type: "tip", text: "Los tiburones ballena comen plancton, y la bahía es de los mejores lugares para nadar con ellos. Lee [qué comen los tiburones ballena](/blog/what-do-whale-sharks-eat) y [la temperatura del agua mes a mes](/blog/la-paz-water-temperature-by-month)." },
+		],
+		faq: [
+			{ q: "¿Por qué hay tanta vida en la Bahía de La Paz?", a: "En verano el agua gira en un remolino ciclónico y el viento mantiene la superficie más fría y con más clorofila que el resto del Golfo [^1]. En la bahía se han registrado 533 especies de peces [^4]." },
+			{ q: "¿Qué tan rápido gira el remolino de la Bahía de La Paz?", a: "Da una vuelta completa cada 1 a 3 días, según la época del año, a unos 0.20–0.25 m/s [^1]." },
+			{ q: "¿Cuántas especies de peces hay en la Bahía de La Paz?", a: "533 especies: 467 de peces óseos y 66 de tiburones y rayas [^4]." },
+		],
+	},
+	en: {
+		slug: "bay-of-la-paz-cyclonic-eddy",
+		title: "Bay of La Paz: the eddy that makes it so full of life",
+		metaTitle: "Bay of La Paz: the cyclonic eddy and why it's so full of life",
+		description: "In summer, the water in the Bay of La Paz spins in a large eddy that keeps it cooler and richer in chlorophyll than the rest of the Gulf. That's part of why it has 533 fish species. What science says.",
+		excerpt: "An eddy that turns once every one to three days, waves beneath the surface and 533 fish species. Here's how the bay works.",
+		coverAlt: "Pod of bottlenose dolphins seen from a drone in Baja California Sur",
+		answer: "In summer, the water in the **Bay of La Paz** spins in a closed **cyclonic eddy** that completes a turn every 1 to 3 days [^1]. From May to September, the wind favors that spin and the bay's surface stays **cooler and richer in chlorophyll** than the rest of the Gulf of California [^1]. That productivity helps explain why **533 fish species** have been recorded in the bay [^4].",
+		blocks: [
+			{ type: "p", text: "From the malecón, the Bay of La Paz looks like a calm lake. But beneath the surface there's a system in constant motion that makes it one of the most productive areas of the southern Gulf of California." },
+			{ type: "h2", text: "An eddy in the bay" },
+			{ type: "p", text: "The first direct current measurements in the bay, with ship-borne instruments and drifting buoys, confirmed that in summer the main feature is a **closed cyclonic circulation**, an eddy [^1]. It spins at about 0.20–0.25 m/s, 25 to 40% slower than earlier calculations suggested [^1]." },
+			{ type: "table", head: ["Season", "Time for one full turn"], rows: [
+				["June–July", "1 to 2 days [^1]"],
+				["August (ship measurement, 2004)", "About 1.4 days [^1]"],
+				["September–October", "2.5 to 3 days [^1]"],
+			] },
+			{ type: "h2", text: "Why the water is cooler and greener" },
+			{ type: "p", text: "Satellites show that from May to September the wind over the bay has a strong cyclonic curl, and the bay's surface is cooler and richer in chlorophyll than the neighboring Gulf water [^1]. The authors suggest it is due to that wind effect [^1]." },
+			{ type: "p", text: "Over the year, the bay warms and cools following the arrival of nutrient-rich water upwelled from below and the exchange of water with the Gulf [^2]. The main pattern of that cycle explains 93% of the variation in surface temperature [^2]." },
+			{ type: "h2", text: "Waves beneath the surface" },
+			{ type: "p", text: "The bay also has **internal waves**: waves you can't see on top, but that travel along the boundary between warm and cold water. They shift the chlorophyll-maximum layer up to 4.4 m and the thermocline up to 8.7 m within minutes, with wavelengths of 3 to 15.5 km [^3]." },
+			{ type: "h2", text: "The result: 533 fish species" },
+			{ type: "p", text: "The most recent list of fishes of the Bay of La Paz adds up to **533 species**: 467 bony fishes and 66 sharks and rays [^4]. The mix of temperate and tropical species suggests the bay is a transition zone [^4]." },
+			{ type: "ul", items: [
+				"**Sandy and muddy bottoms:** the preferred habitat of 38% of species [^4].",
+				"**Rocky bottoms:** 30% [^4].",
+				"**Mangroves:** 29% [^4].",
+			] },
+			{ type: "tip", text: "Whale sharks eat plankton, and the bay is one of the best places to swim with them. Read [what whale sharks eat](/blog/what-do-whale-sharks-eat) and [the water temperature by month](/blog/la-paz-water-temperature-by-month)." },
+		],
+		faq: [
+			{ q: "Why is there so much life in the Bay of La Paz?", a: "In summer the water spins in a cyclonic eddy and the wind keeps the surface cooler and richer in chlorophyll than the rest of the Gulf [^1]. 533 fish species have been recorded in the bay [^4]." },
+			{ q: "How fast does the Bay of La Paz eddy spin?", a: "It completes a full turn every 1 to 3 days, depending on the season, at about 0.20–0.25 m/s [^1]." },
+			{ q: "How many fish species are there in the Bay of La Paz?", a: "533 species: 467 bony fishes and 66 sharks and rays [^4]." },
+		],
+	},
+}
