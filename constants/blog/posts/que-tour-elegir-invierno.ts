@@ -1,0 +1,87 @@
+import type { BlogPost } from "@/lib/blog/types"
+import { fuentes } from "../fuentes"
+import { T } from "../fuentes-temporada"
+
+export const queTourElegirInvierno: BlogPost = {
+	id: "que-tour-elegir-invierno",
+	category: "planea",
+	date: "2026-12-02",
+	cover: "/images/blog/lobos-marinos-y-bola-de-sardinas-sardine-run-bahia-magdalena.webp",
+	experiences: ["tiburon-ballena", "safari-bahia-magdalena", "tour-ballena-gris", "tour-espiritu-santo", "safari-la-ventana"],
+	related: ["mejores-tours-la-paz", "itinerario-invierno-la-paz", "la-paz-en-diciembre", "la-paz-en-enero"],
+	sources: fuentes(T.tiburonTemporada, T.noaaGris, T.urban1987, T.conanpIslotes, T.unescoGolfo),
+	es: {
+		slug: "que-tour-elegir-en-la-paz-en-invierno",
+		title: "¿Qué tour elegir en La Paz en invierno? Tiburón ballena, Sardine Run, ballena gris y más",
+		metaTitle: "Qué tour elegir en La Paz en invierno: comparativa de 5 experiencias",
+		description: "Tiburón ballena, Sardine Run, ballena gris, Espíritu Santo o safari en La Ventana: comparamos los cinco tours de invierno en La Paz por temporada, tipo de experiencia y para quién es cada uno.",
+		excerpt: "Cinco experiencias, pocos días. Esta comparativa te ayuda a elegir según el mes, tu nivel en el agua y con quién viajas.",
+		coverAlt: "Lobos marinos y una bola de sardinas durante el Sardine Run en Bahía Magdalena",
+		answer: "Si solo puedes hacer uno, depende del mes: en **diciembre**, el **Sardine Run** (solo hay en noviembre y diciembre) o el **tiburón ballena** (1 de octubre al 30 de abril) [^1]; de **enero a marzo**, la **ballena gris** (temporada de enero a marzo) [^2] o el tiburón ballena. Para **familias con niños pequeños**, **Espíritu Santo** o la ballena gris. Para ver **jorobadas** y delfines, el **safari en La Ventana** [^3].",
+		blocks: [
+			{ type: "p", text: "En invierno coinciden en La Paz más experiencias que en cualquier otra época, y casi nadie tiene tiempo para todas. Esta es la comparativa que usamos cuando nos escriben preguntando cuál elegir." },
+			{ type: "h2", text: "Las cinco experiencias, lado a lado" },
+			{ type: "table", head: ["Experiencia", "Temporada", "Qué haces", "Ideal para"], rows: [
+				["Tiburón ballena", "1 oct – 30 abr [^1]", "Snorkel junto al pez más grande del mundo, en la bahía de La Paz", "Casi todos; niños que sepan nadar"],
+				["Sardine Run (Bahía Magdalena)", "Noviembre y diciembre", "Snorkel en mar abierto entre lobos marinos, marlines y bolas de sardina", "Nadadores con experiencia que buscan lo más salvaje"],
+				["Ballena gris (Puerto Chale)", "Enero a marzo [^2]", "Observación desde la lancha de madres y crías en la laguna", "Familias y cualquier edad; no hay que meterse al agua"],
+				["Isla Espíritu Santo", "Todo el año; nado con lobos de septiembre a mayo [^4]", "Snorkel con lobos marinos, playas y paisajes de un sitio Patrimonio Mundial [^5]", "Familias, primer tour en La Paz"],
+				["Safari en La Ventana", "Todo el año; jorobadas de septiembre a abril [^3]", "Búsqueda de fauna en mar abierto: ballenas, delfines y lo que aparezca", "Quien quiere explorar y no le importa un día largo"],
+			] },
+			{ type: "h2", text: "Elige según tu situación" },
+			{ type: "ul", items: [
+				"**Vienes en diciembre y quieres algo único:** Sardine Run. Lee la [guía del Sardine Run](/blog/magdalena-bay-sardine-run-guide).",
+				"**Vienes de enero a marzo:** ballena gris. Lee el [tour de ballena gris en Puerto Chale](/blog/gray-whale-tour-puerto-chale-from-la-paz).",
+				"**Es tu primera vez en el mar:** tiburón ballena o Espíritu Santo; son los más tranquilos y siempre hay guía en el agua contigo.",
+				"**Viajas con niños pequeños:** Espíritu Santo o ballena gris. Lee las [edades de cada tour](/blog/tours-with-kids-in-la-paz-minimum-ages).",
+				"**Te mareas fácil:** evita los días largos en mar abierto y lee [¿me voy a marear en la lancha?](/blog/will-i-get-seasick-on-the-boat-tips).",
+				"**Tienes un solo día y vienes de Cabo:** tiburón ballena. Lee [de Cabo a La Paz en un día](/blog/day-trip-from-cabo-san-lucas-to-la-paz).",
+			] },
+			{ type: "h2", text: "¿Y si puedo hacer dos o tres?" },
+			{ type: "p", text: "La combinación que más recomendamos es **tiburón ballena + Espíritu Santo + Sardine Run (diciembre) o ballena gris (enero a marzo)**. Arma los días con el [itinerario de 5 días en invierno](/blog/5-day-winter-itinerary-la-paz-mexico) y revisa nuestros [paquetes](/blog/la-paz-tour-packages)." },
+			{ type: "tip", text: "Haz primero el tour que más te importa. Si el viento o la Semarnat obligan a mover una salida (el nado con tiburón ballena se suspende si hay menos de seis ejemplares [^1]), te quedan días para reprogramar." },
+		],
+		faq: [
+			{ q: "¿Cuál es el mejor tour en La Paz en diciembre?", a: "El Sardine Run, porque solo existe en noviembre y diciembre, y el tiburón ballena, cuya temporada va del 1 de octubre al 30 de abril [^1]." },
+			{ q: "¿Cuál es el mejor tour en enero?", a: "La ballena gris, cuya temporada es de enero a marzo [^2], y el tiburón ballena." },
+			{ q: "¿Qué tour es mejor para niños en invierno?", a: "Isla Espíritu Santo y la ballena gris, que se ve desde la lancha." },
+		],
+	},
+	en: {
+		slug: "which-winter-tour-to-choose-in-la-paz",
+		title: "Which tour should you choose in La Paz in winter? Whale sharks, Sardine Run, gray whales and more",
+		metaTitle: "Which La Paz tour to choose in winter: 5 experiences compared",
+		description: "Whale sharks, the Sardine Run, gray whales, Espíritu Santo or a La Ventana safari: we compare La Paz's five winter tours by season, type of experience and who each one is for.",
+		excerpt: "Five experiences, only a few days. This comparison helps you choose by month, your comfort in the water and who you're traveling with.",
+		coverAlt: "Sea lions and a sardine bait ball during the Sardine Run in Magdalena Bay",
+		answer: "If you can only do one, it depends on the month: in **December**, the **Sardine Run** (November and December only) or **whale sharks** (October 1 to April 30) [^1]; from **January to March**, **gray whales** (season January to March) [^2] or whale sharks. For **families with young kids**, **Espíritu Santo** or gray whales. To see **humpbacks** and dolphins, the **La Ventana safari** [^3].",
+		blocks: [
+			{ type: "p", text: "In winter more experiences overlap in La Paz than at any other time of year, and almost nobody has time for all of them. This is the comparison we use when people message us asking which one to pick." },
+			{ type: "h2", text: "The five experiences, side by side" },
+			{ type: "table", head: ["Experience", "Season", "What you do", "Best for"], rows: [
+				["Whale sharks", "Oct 1 – Apr 30 [^1]", "Snorkel next to the world's biggest fish, in La Paz bay", "Almost everyone; kids who can swim"],
+				["Sardine Run (Magdalena Bay)", "November and December", "Open-ocean snorkeling among sea lions, marlin and sardine bait balls", "Experienced swimmers after the wildest option"],
+				["Gray whales (Puerto Chale)", "January to March [^2]", "Watching mothers and calves from the boat in the lagoon", "Families and all ages; no need to get in the water"],
+				["Espíritu Santo Island", "Year-round; sea lion swimming September to May [^4]", "Snorkeling with sea lions, beaches and scenery in a World Heritage site [^5]", "Families, first tour in La Paz"],
+				["La Ventana safari", "Year-round; humpbacks September to April [^3]", "Open-ocean wildlife search: whales, dolphins and whatever shows up", "Those who want to explore and don't mind a long day"],
+			] },
+			{ type: "h2", text: "Choose by your situation" },
+			{ type: "ul", items: [
+				"**Visiting in December and want something unique:** the Sardine Run. Read the [Sardine Run guide](/blog/magdalena-bay-sardine-run-guide).",
+				"**Visiting January to March:** gray whales. Read about the [gray whale tour at Puerto Chale](/blog/gray-whale-tour-puerto-chale-from-la-paz).",
+				"**First time in the ocean:** whale sharks or Espíritu Santo; they're the most relaxed and a guide is always in the water with you.",
+				"**Traveling with young kids:** Espíritu Santo or gray whales. Read the [ages for each tour](/blog/tours-with-kids-in-la-paz-minimum-ages).",
+				"**Get seasick easily:** skip long open-ocean days and read [will I get seasick on the boat?](/blog/will-i-get-seasick-on-the-boat-tips).",
+				"**One day only, coming from Cabo:** whale sharks. Read [Cabo to La Paz in a day](/blog/day-trip-from-cabo-san-lucas-to-la-paz).",
+			] },
+			{ type: "h2", text: "What if I can do two or three?" },
+			{ type: "p", text: "The combination we recommend most is **whale sharks + Espíritu Santo + the Sardine Run (December) or gray whales (January to March)**. Plan the days with the [5-day winter itinerary](/blog/5-day-winter-itinerary-la-paz-mexico) and check our [packages](/blog/la-paz-tour-packages)." },
+			{ type: "tip", text: "Do the tour you care most about first. If wind or Semarnat forces a trip to move (whale shark swimming is suspended if there are fewer than six sharks [^1]), you'll still have days to reschedule." },
+		],
+		faq: [
+			{ q: "What's the best tour in La Paz in December?", a: "The Sardine Run, because it only happens in November and December, and whale sharks, whose season runs October 1 to April 30 [^1]." },
+			{ q: "What's the best tour in January?", a: "Gray whales, whose season is January to March [^2], and whale sharks." },
+			{ q: "Which tour is best for kids in winter?", a: "Espíritu Santo Island and gray whales, which you watch from the boat." },
+		],
+	},
+}

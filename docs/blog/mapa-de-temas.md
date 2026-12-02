@@ -254,3 +254,20 @@ Fuentes en `constants/blog/fuentes-lote11.ts` (`L`), verificadas en Crossref y c
 | formacion-golfo-de-california | Cómo se abrió el Golfo (12–10 Ma) y sigue abriéndose | Stock & Hodges 1989; Duque-Trujillo et al. 2014; Sutherland et al. 2012; Prol-Ledesma et al. 2013 |
 
 Pendientes que no se hicieron por falta de fuentes verificables: barcos hundidos de La Paz (Salvatierra, Fang Ming), nudibranquios y pulpos del arrecife, y áreas naturales protegidas de BCS (las páginas de UNESCO y CONANP no se dejaron verificar en esta ronda).
+
+## Lote 12 · Diciembre y enero (2026-12-02)
+
+Artículos para quien viaja en invierno. Reutilizan fuentes ya verificadas: `T` (SMN La Paz, OISST La Paz, temporada de tiburón ballena, NOAA ballena gris, Urbán 1987, CONANP islotes, OSRM, UNESCO, CDC, Canadá), `V.osrm` y `L.badanDangon1991`.
+
+| id | Tema | Fuentes clave |
+|---|---|---|
+| la-paz-en-diciembre | Clima, agua y qué hacer en diciembre | SMN; OISST; aviso Semarnat; Urbán 1987; CONANP |
+| la-paz-en-enero | Clima, agua y qué hacer en enero (empieza la ballena gris) | SMN; OISST; NOAA; aviso Semarnat |
+| navidad-y-ano-nuevo-la-paz | Cómo planear las fiestas: reservar, días festivos, margen por viento | SMN; OISST; Badan-Dangon 1991 |
+| que-llevar-la-paz-invierno | Lista de ropa para ciudad, lancha y madrugadas | SMN; OISST; Badan-Dangon 1991; CDC |
+| snorkel-invierno-la-paz | Agua de diciembre a marzo y qué neopreno usar | OISST; SMN; CONANP |
+| itinerario-invierno-la-paz | Plan de 5 días con versión diciembre y enero–marzo | Semarnat; NOAA; Urbán 1987; OSRM |
+| invierno-largo-la-paz | Estancias largas: calendario de fauna de diciembre a marzo | SMN; OISST; NOAA; Badan-Dangon 1991 |
+| navidad-los-cabos-escapada-la-paz | Escapada desde Los Cabos en fiestas | OSRM; Canadá (manejo); UNESCO |
+| planes-dias-de-viento-la-paz | Qué pasa si cierran el puerto y qué hacer en tierra | Badan-Dangon 1991; Semarnat; CDC |
+| que-tour-elegir-invierno | Comparativa de las cinco experiencias de invierno | Semarnat; NOAA; Urbán 1987; CONANP; UNESCO |

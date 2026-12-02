@@ -150,6 +150,16 @@ import { bahiaDeLaPazRemolino } from "./posts/bahia-de-la-paz-remolino"
 import { bahiaMagdalenaGeografia } from "./posts/bahia-magdalena-geografia"
 import { islaCerralvo } from "./posts/isla-cerralvo"
 import { formacionGolfoDeCalifornia } from "./posts/formacion-golfo-de-california"
+import { laPazEnDiciembre } from "./posts/la-paz-en-diciembre"
+import { laPazEnEnero } from "./posts/la-paz-en-enero"
+import { navidadYAnoNuevoLaPaz } from "./posts/navidad-y-ano-nuevo-la-paz"
+import { queLlevarLaPazInvierno } from "./posts/que-llevar-la-paz-invierno"
+import { snorkelInviernoLaPaz } from "./posts/snorkel-invierno-la-paz"
+import { itinerarioInviernoLaPaz } from "./posts/itinerario-invierno-la-paz"
+import { inviernoLargoLaPaz } from "./posts/invierno-largo-la-paz"
+import { navidadLosCabosEscapadaLaPaz } from "./posts/navidad-los-cabos-escapada-la-paz"
+import { planesDiasDeVientoLaPaz } from "./posts/planes-dias-de-viento-la-paz"
+import { queTourElegirInvierno } from "./posts/que-tour-elegir-invierno"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -306,6 +316,16 @@ const basePosts: BlogPost[] = [
 	bahiaMagdalenaGeografia,
 	islaCerralvo,
 	formacionGolfoDeCalifornia,
+	laPazEnDiciembre,
+	laPazEnEnero,
+	navidadYAnoNuevoLaPaz,
+	queLlevarLaPazInvierno,
+	snorkelInviernoLaPaz,
+	itinerarioInviernoLaPaz,
+	inviernoLargoLaPaz,
+	navidadLosCabosEscapadaLaPaz,
+	planesDiasDeVientoLaPaz,
+	queTourElegirInvierno,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
