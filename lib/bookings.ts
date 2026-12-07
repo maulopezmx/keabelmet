@@ -21,6 +21,7 @@ import { unpackItems } from "@/lib/deposit"
 import { unchunkToken, verifyDeal, computeDealTotals } from "@/lib/deal"
 import { folioFromPaymentIntent } from "@/lib/reservation"
 import { optionLabel } from "@/lib/bookable-activities"
+import { splitDeal, spread } from "@/lib/deal-split"
 
 export { kvConfigured }
 
@@ -285,6 +286,31 @@ export function bookingsFromPaymentIntent(pi: Stripe.PaymentIntent): Booking[] {
 	if (m.kind === "deal") {
 		const deal = verifyDeal(unchunkToken(m))
 		const totals = deal ? computeDealTotals(deal) : null
+		const dealNote = deal
+			? `Deal: ${deal.lines.map((l) => `${l.label} ($${l.amountMxn.toLocaleString("en-US")})`).join("; ")}${deal.endISO ? `. Hasta ${deal.endISO}` : ""}.`
+			: ""
+		// Si cada concepto dice qué actividad es y cuándo, entra un renglón por actividad.
+		const parts = deal && totals ? splitDeal(deal) : null
+		if (deal && totals && parts) {
+			const full = totals.remainingMxn <= 0
+			const deposits = spread(totals.depositMxn, parts)
+			const multi = parts.length > 1
+			return parts.map((p, i) => ({
+				...base,
+				id: `${pi.id}#${i}`,
+				dateISO: p.dateISO,
+				activity: p.slug,
+				activityLabel: activityLabel(p.slug),
+				people: p.people,
+				paidFull: full ? p.amountMxn : null,
+				deposit: full ? "nd" : deposits[i],
+				settled: full ? "si" : null,
+				balance: full ? "nd" : p.amountMxn - deposits[i],
+				transport: p.ride ? "si" : "",
+				cost: defaultCost(p.slug, p.people, p.amountMxn),
+				notes: `${multi ? `Deal ${full ? "pagado completo" : "con anticipo"} (${parts.length} actividades), folio ${base.folio}. ` : ""}${dealNote}${p.people ? "" : " Revisa cuántas personas son."}`,
+			}))
+		}
 		return [
 			{
 				...base,
