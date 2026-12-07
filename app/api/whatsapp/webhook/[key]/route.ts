@@ -31,6 +31,14 @@ export const maxDuration = 300
  * propia de Meta, WHATSAPP_APP_SECRET activa además la firma X-Hub-Signature-256.
  */
 
+/**
+ * Si el equipo escribe desde la app un mensaje con 👩‍💻 (por ejemplo "Te dejo con
+ * nuestra asistente 👩‍💻"), el bot se vuelve a prender en ese chat en lugar de
+ * pausarse. El cliente sí ve ese mensaje, por eso es una frase natural.
+ * Acepta el emoji con cualquier tono de piel.
+ */
+const RESUME_MARK = /👩[🏻-🏿]?‍💻/u
+
 /** Espera para juntar mensajes seguidos del cliente antes de contestar. */
 const DEBOUNCE_MS = 6000
 
@@ -157,6 +165,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ key
 					if (e.type === "edit" || e.type === "revoke") continue
 					const at = e.timestamp ? Number(e.timestamp) * 1000 : Date.now()
 					await appendMessage(e.to, { id: e.id, by: "owner", text, at })
+					if (RESUME_MARK.test(text)) {
+						await updateConversation(e.to, { pausedUntil: 0, pauseReason: undefined, needsHuman: false, unread: 0 })
+						continue
+					}
 					const conv = await getConversation(e.to)
 					const pauseUntil = Date.now() + settings.ownerPauseHours * 3600 * 1000
 					if (conv && (conv.pausedUntil ?? 0) < pauseUntil)
