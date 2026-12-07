@@ -32,11 +32,12 @@ export const maxDuration = 300
  */
 
 /**
- * Si el equipo escribe desde la app un mensaje con 🤖 (por ejemplo "Te dejo con
- * nuestro asistente 🤖"), el bot se vuelve a prender en ese chat en lugar de
+ * Si el equipo escribe desde la app un mensaje con 👩‍💻 (por ejemplo "Te dejo con
+ * nuestra asistente 👩‍💻"), el bot se vuelve a prender en ese chat en lugar de
  * pausarse. El cliente sí ve ese mensaje, por eso es una frase natural.
+ * Acepta el emoji con cualquier tono de piel.
  */
-const RESUME_MARK = "🤖"
+const RESUME_MARK = /👩[🏻-🏿]?‍💻/u
 
 /** Espera para juntar mensajes seguidos del cliente antes de contestar. */
 const DEBOUNCE_MS = 6000
@@ -164,7 +165,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ key
 					if (e.type === "edit" || e.type === "revoke") continue
 					const at = e.timestamp ? Number(e.timestamp) * 1000 : Date.now()
 					await appendMessage(e.to, { id: e.id, by: "owner", text, at })
-					if (text.includes(RESUME_MARK)) {
+					if (RESUME_MARK.test(text)) {
 						await updateConversation(e.to, { pausedUntil: 0, pauseReason: undefined, needsHuman: false, unread: 0 })
 						continue
 					}
