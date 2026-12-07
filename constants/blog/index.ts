@@ -160,6 +160,9 @@ import { inviernoLargoLaPaz } from "./posts/invierno-largo-la-paz"
 import { navidadLosCabosEscapadaLaPaz } from "./posts/navidad-los-cabos-escapada-la-paz"
 import { planesDiasDeVientoLaPaz } from "./posts/planes-dias-de-viento-la-paz"
 import { queTourElegirInvierno } from "./posts/que-tour-elegir-invierno"
+import { bioluminiscenciaLaPaz } from "./posts/bioluminiscencia-la-paz"
+import { mobulasPeligrosas } from "./posts/mobulas-peligrosas"
+import { hayTiburonesLaPaz } from "./posts/hay-tiburones-la-paz"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -326,6 +329,9 @@ const basePosts: BlogPost[] = [
 	navidadLosCabosEscapadaLaPaz,
 	planesDiasDeVientoLaPaz,
 	queTourElegirInvierno,
+	bioluminiscenciaLaPaz,
+	mobulasPeligrosas,
+	hayTiburonesLaPaz,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */

@@ -271,3 +271,15 @@ Artículos para quien viaja en invierno. Reutilizan fuentes ya verificadas: `T` 
 | navidad-los-cabos-escapada-la-paz | Escapada desde Los Cabos en fiestas | OSRM; Canadá (manejo); UNESCO |
 | planes-dias-de-viento-la-paz | Qué pasa si cierran el puerto y qué hacer en tierra | Badan-Dangon 1991; Semarnat; CDC |
 | que-tour-elegir-invierno | Comparativa de las cinco experiencias de invierno | Semarnat; NOAA; Urbán 1987; CONANP; UNESCO |
+
+## Lote automático 2026-12-07
+
+Elegidos del reporte de búsquedas `docs/busquedas/2026-12-07-13h.md` (rama `claude/datos-busquedas`), huecos sin cobertura. Fuentes nuevas en `constants/blog/fuentes-auto.ts` (`A`), verificadas en Crossref/OpenAlex/PubMed contra el resumen; Notarbartolo di Sciara 1988 contra el texto completo.
+
+| id | Pregunta | Fuentes clave |
+|---|---|---|
+| bioluminiscencia-la-paz | Bioluminiscencia en La Paz / bioluminescence la paz | Haddock et al. 2010; Valiadi & Iglesias-Rodriguez 2013; Maldonado & Latz 2007; Hanley & Widder 2017; Huang et al. 2024; Bustillos-Guzmán et al. 2013; Valiadi et al. 2019 |
+| mobulas-peligrosas | ¿Son peligrosas las móbulas? ¿Pican? / are mobula rays dangerous | Notarbartolo di Sciara 1988; White et al. 2018; Palacios et al. 2021, 2023; Croll et al. 2016; Clark et al. 2007 |
+| hay-tiburones-la-paz | ¿Hay tiburones en La Paz? / are there sharks in la paz | Midway et al. 2019; Ketchum et al. 2013; Whitehead et al. 2020; NOM-171; Lara-Lizardi et al. 2024; Klimley et al. 1993; Ayres et al. 2024; Cabrera-Chávez-Costa et al. 2010; Ramírez-Amaro et al. 2013 |
+
+Nota: no hay estudios publicados que midan si la *Noctiluca* de la Bahía de La Paz es bioluminiscente; el artículo lo dice así y no promete temporada.
