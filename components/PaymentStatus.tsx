@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { getStripeClient } from "@/lib/stripe-client"
 import { defaultLocale, type Locale } from "@/lib/i18n"
+import ParticipantInfoPrompt from "@/components/ParticipantInfoPrompt"
 
 const copy: Record<string, { checking: string; success: string; successBody: string; processing: string; processingBody: string; failed: string; failedBody: string; missing: string; missingBody: string; cta: string }> = {
 	es: { checking: "Verificando tu pago…", success: "¡Pago confirmado!", successBody: "Gracias por reservar con Keabelmet. Te enviamos la confirmación por correo y nuestro equipo te contactará para coordinar los detalles.", processing: "Tu pago está en proceso", processingBody: "En cuanto se confirme te avisaremos por correo. Si pagaste en OXXO o por transferencia, puede tardar unas horas.", failed: "El pago no se completó", failedBody: "Algo salió mal al procesar tu pago. Puedes intentarlo de nuevo desde la página de la expedición.", missing: "No encontramos tu pago", missingBody: "Si acabas de pagar, revisa tu correo para la confirmación. Si tienes dudas, escríbenos.", cta: "Volver al inicio" },
@@ -50,6 +51,7 @@ export default function PaymentStatus({ locale = defaultLocale }: { locale?: Loc
 					<div className="checkout-loading" style={{ padding: "20px 0" }}>{t.checking}</div>
 				) : (
 					<>
+						{(state === "success" || state === "processing") && <ParticipantInfoPrompt clientSecret={searchParams.get("payment_intent_client_secret")} locale={locale} />}
 						<div className={`checkout-result-ic${state === "success" ? " ok" : state === "failed" ? " fail" : ""}`} style={{ margin: "0 auto 18px" }}>{icon}</div>
 						<h1 style={{ fontFamily: "var(--font-poppins), Poppins, sans-serif", fontSize: 22, fontWeight: 800, marginBottom: 10 }}>{title}</h1>
 						{body && <p style={{ color: "var(--sand-dim)", fontSize: 14.5, marginBottom: 24 }}>{body}</p>}

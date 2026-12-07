@@ -5,6 +5,7 @@ import { Elements, PaymentElement, LinkAuthenticationElement, useStripe, useElem
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
 import { formatMxn } from "@/lib/reservation"
+import ParticipantInfoPrompt from "@/components/ParticipantInfoPrompt"
 
 export interface DealView {
 	title: string
@@ -201,6 +202,7 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 		return (
 			<div className="deal-wrap">
 				<div className="dep-result">
+					<ParticipantInfoPrompt clientSecret={clientSecret} locale={locale} />
 					{cover && <div className="deal-result-cover" role="img" aria-label={cover.label} style={{ backgroundImage: `url("${cover.src}")` }} />}
 					<div className="dep-result-badge">✓</div>
 					<h2>{full ? t.okTitleFull : t.okTitle}</h2>

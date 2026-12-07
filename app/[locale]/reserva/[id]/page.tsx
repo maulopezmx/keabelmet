@@ -3,7 +3,9 @@ import { isValidLocale, defaultLocale } from "@/lib/i18n"
 import { getStripe } from "@/lib/stripe"
 import { folioFromPaymentIntent } from "@/lib/reservation"
 import { getActivityDetails } from "@/lib/activity-details"
+import { Suspense } from "react"
 import Voucher, { type VoucherData } from "@/components/Voucher"
+import ParticipantInfoFromUrl from "@/components/ParticipantInfoFromUrl"
 
 export const metadata = {
 	title: "Voucher de reserva · Keabelmet",
@@ -53,6 +55,11 @@ export default async function ReservaPage({ params }: { params: Promise<{ locale
 
 	return (
 		<main className="reserva-page">
+			{voucher && (
+				<Suspense fallback={null}>
+					<ParticipantInfoFromUrl locale={voucher.locale} />
+				</Suspense>
+			)}
 			<div className="reserva-card">
 				{voucher ? (
 					<Voucher data={voucher} />
