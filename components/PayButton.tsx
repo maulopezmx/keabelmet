@@ -15,6 +15,7 @@ import { getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons
 import { formatMxn } from "@/lib/reservation"
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
 import Voucher from "@/components/Voucher"
+import ParticipantInfoPrompt from "@/components/ParticipantInfoPrompt"
 
 function stripeLocale(locale: string): StripeElementLocale {
 	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh" || locale === "de" || locale === "it") return locale
@@ -345,6 +346,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 
 				{step === "result" && reservation && (
 					<>
+						<ParticipantInfoPrompt clientSecret={clientSecret} locale={locale} />
 						<Voucher data={{ folio: reservation.folio, expeditionName, cardName, dateISO: reservation.dateISO, people: reservation.people, totalMxn: reservation.totalMxn, locale, status: resultStatus, includes: rideMxn > 0 ? [...(items ?? []), fillRide(t.rideLine)] : items }} />
 						<div className="voucher-actions">
 							<a className="btn btn-solid" href={`/${locale}/reserva/${reservation.paymentIntentId}`}>{t.viewVoucher}</a>

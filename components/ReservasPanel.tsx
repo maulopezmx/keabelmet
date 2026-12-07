@@ -5,6 +5,7 @@ import s from "./ReservasPanel.module.css"
 import PanelFinanzas from "./PanelFinanzas"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
+import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
 
 type Cell = string | number | null
@@ -29,6 +30,7 @@ interface Booking {
 	notes: string
 	status: "active" | "cancelled"
 	cost?: number | null
+	piId?: string
 }
 interface Activity {
 	slug: string
@@ -47,6 +49,7 @@ interface State {
 	inventory?: InventoryItem[]
 	fin?: FinSettings
 	stripeFees?: Record<string, StripeFee>
+	participantInfo?: Record<string, ParticipantInfo>
 	feeSync?: { saved: number; skipped?: string; error?: string }
 }
 
@@ -358,7 +361,7 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
@@ -374,7 +377,7 @@ export default function ReservasPanel() {
 								inMonth.filter((b) => b.dateISO === iso).map((b) => (
 									<tr key={b.id} className={b.status === "cancelled" ? s.cancelled : ""} onClick={() => setEdit(b)}>
 										<td>{Number(iso.slice(8))}</td>
-										<td>{b.name}{b.source === "web" && <span className={s.web}>web</span>}</td>
+										<td>{b.name}{b.source === "web" && <span className={s.web}>web</span>}{infoOf(b, state.participantInfo) && <span className={s.web} title="El cliente llenó los datos del grupo">📋 datos</span>}</td>
 										<td><i className={s.dot} style={{ background: COLORS[b.activity] ?? COLORS.otro }} />{b.activityLabel}</td>
 										<td>{b.people || ""}</td>
 										<td>{show(b.paidFull)}</td>
@@ -396,7 +399,7 @@ export default function ReservasPanel() {
 			)}
 			</>)}
 
-			{edit && <Editor booking={edit} activities={activities} busy={busy} onSave={save} onDelete={remove} onClose={() => setEdit(null)} />}
+			{edit && <Editor booking={edit} info={infoOf(edit, state.participantInfo)} activities={activities} busy={busy} onSave={save} onDelete={remove} onClose={() => setEdit(null)} />}
 		</main>
 	)
 }
@@ -405,7 +408,72 @@ function short(label: string) {
 	return label.replace(/^Safari /, "").replace(/^Snorkel Isla /, "").replace(/^Buceo /, "B. ").slice(0, 16)
 }
 
-function DayDetail({ iso, list, groups, onEdit, onAdd }: { iso: string; list: Booking[]; groups: Group[]; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function infoOf(b: Booking, all: Record<string, ParticipantInfo> | undefined): ParticipantInfo | null {
+	const pi = b.piId || (b.id?.startsWith("pi_") ? b.id.split("#")[0] : "")
+	return (pi && all?.[pi]) || null
+}
+
+/** Resumen corto: "3 pers. · 1 vegetariano · alergias: nuez · tallas M, L" */
+function infoSummary(info: ParticipantInfo): string {
+	const ps = info.participants
+	const diets = Object.entries(
+		ps.reduce<Record<string, number>>((acc, p) => {
+			if (p.diet && p.diet !== "todo") acc[DIET_LABEL_ES[p.diet]] = (acc[DIET_LABEL_ES[p.diet]] ?? 0) + 1
+			return acc
+		}, {}),
+	).map(([d, n]) => `${n} ${d.toLowerCase()}`)
+	const allergies = ps.map((p) => p.allergies).filter((a) => a && !/^(no|ninguna?|none|nada|-)$/i.test(a))
+	const limits = ps.map((p) => p.limitation).filter((a) => a && !/^(no|ninguna?|none|nada|-)$/i.test(a))
+	return [
+		`📋 ${ps.length} con datos`,
+		...diets,
+		allergies.length ? `⚠️ alergias: ${allergies.join("; ")}` : "",
+		limits.length ? `⚠️ limitación: ${limits.join("; ")}` : "",
+		ps.some(hasMissingSizes) ? `⏳ faltan tallas de ${ps.filter(hasMissingSizes).length} (las manda por WhatsApp, ref. ${infoRef(info.piId)})` : "",
+	].filter(Boolean).join(" · ")
+}
+
+/** Aletas en talla mexicana; si la dio en otro sistema, entre paréntesis la original. */
+function finCell(p: ParticipantInfo["participants"][number]) {
+	if (!p.fin) return ""
+	const mx = p.finMx ?? finToMx(p.fin, p.finSystem, p.sex)
+	if (p.finSystem === "mx") return `${p.fin} MX`
+	return mx ? `${mx} MX (${p.fin} ${SHOE_LABEL[p.finSystem]})` : `${p.fin} ${SHOE_LABEL[p.finSystem]}`
+}
+
+function InfoTable({ info }: { info: ParticipantInfo }) {
+	return (
+		<div className={s.full}>
+			<b>Datos del grupo</b> <span className={s.muted}>(los llenó el cliente el {new Date(info.submittedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}{info.sizesUpdatedAt ? `; tallas por WhatsApp el ${new Date(info.sizesUpdatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}` : ""} · ref. {infoRef(info.piId)})</span>
+			<div style={{ overflowX: "auto" }}>
+				<table className={s.table}>
+					<thead>
+						<tr><th>#</th><th>Nombre</th><th>Edad</th><th>Sexo</th><th>Alimentación</th><th>Alergias</th><th>Limitación física</th><th>Estatura</th><th>Neopreno</th><th>Aletas (MX)</th></tr>
+					</thead>
+					<tbody>
+						{info.participants.map((p, i) => (
+							<tr key={i}>
+								<td>{i + 1}</td>
+								<td>{p.name}</td>
+								<td>{p.age ?? ""}</td>
+								<td>{p.sex ? SEX_LABEL_ES[p.sex] : ""}</td>
+								<td>{p.diet ? DIET_LABEL_ES[p.diet] : ""}</td>
+								<td>{p.allergies}</td>
+								<td>{p.limitation}</td>
+								<td>{p.heightCm ? `${p.heightCm} cm` : ""}</td>
+								<td>{p.wetsuit ? WETSUIT_MX[p.wetsuit] ?? p.wetsuit : <span className={s.muted}>{p.heightCm ? "por estatura" : "⏳ pendiente"}</span>}</td>
+								<td>{finCell(p) || <span className={s.muted}>⏳ pendiente</span>}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			{info.comments && <p className={s.muted}>Comentarios: {info.comments}</p>}
+		</div>
+	)
+}
+
+function DayDetail({ iso, list, groups, info, onEdit, onAdd }: { iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
 	return (
 		<aside className={s.detail}>
@@ -442,6 +510,7 @@ function DayDetail({ iso, list, groups, onEdit, onAdd }: { iso: string; list: Bo
 									{[b.captain && `Capitán ${b.captain}`, b.guide && `Guía ${b.guide}`, b.transport === "si" && "Transporte", b.notes].filter(Boolean).join(" · ")}
 								</span>
 							)}
+							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
 						</button>
 					))}
 				</div>
@@ -465,7 +534,7 @@ function payLine(b: Booking) {
 	return parts.join(" · ") || "Sin pago registrado"
 }
 
-function Editor({ booking, activities, busy, onSave, onDelete, onClose }: { booking: Booking; activities: Activity[]; busy: boolean; onSave: (b: Booking) => void; onDelete: (b: Booking) => void; onClose: () => void }) {
+function Editor({ booking, info, activities, busy, onSave, onDelete, onClose }: { booking: Booking; info: ParticipantInfo | null; activities: Activity[]; busy: boolean; onSave: (b: Booking) => void; onDelete: (b: Booking) => void; onClose: () => void }) {
 	const [b, setB] = useState<Booking>(booking)
 	const set = (k: keyof Booking, v: unknown) => setB((x) => ({ ...x, [k]: v }))
 	const cellIn = (k: "paidFull" | "deposit" | "settled" | "balance") => (
@@ -520,6 +589,7 @@ function Editor({ booking, activities, busy, onSave, onDelete, onClose }: { book
 						</select>
 					</label>
 					<label className={s.full}>Notas<textarea className={s.input} rows={2} value={b.notes} onChange={(e) => set("notes", e.target.value)} /></label>
+					{info && <InfoTable info={info} />}
 				</div>
 				<div className={s.modalFoot}>
 					{b.id ? <button type="button" className={`${s.btn} ${s.btnWarn}`} onClick={() => onDelete(b)} disabled={busy}>{b.source === "web" ? "Cancelar reserva" : "Borrar"}</button> : <span />}

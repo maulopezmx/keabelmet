@@ -1,3 +1,4 @@
+import { listParticipantInfo } from "@/lib/participants"
 import { NextRequest, NextResponse } from "next/server"
 import { getStripe } from "@/lib/stripe"
 import {
@@ -51,8 +52,8 @@ export async function GET(req: NextRequest) {
 	} catch (err) {
 		feeSync = { saved: 0, error: err instanceof Error ? err.message : "error" }
 	}
-	const [bookings, since, expenses, inventory, fin, stripeFees] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({}))])
-	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees }, { headers: noStore })
+	const [bookings, since, expenses, inventory, fin, stripeFees, participantInfo] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({})), listParticipantInfo().catch(() => ({}))])
+	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees, participantInfo }, { headers: noStore })
 }
 
 export async function POST(req: NextRequest) {
