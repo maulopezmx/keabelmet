@@ -589,7 +589,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Età minima", value: "12 anni." },
 					{ label: "Brevetto minimo", value: "Open Water per l'opzione con brevetto." },
-					{ label: "Refresher", value: "Se non ti immergi da più di 6 mesi, il diving center può addebitare $600 MXN in più per un refresher (un ripasso con istruttore prima dell'immersione)." },
+					{ label: "Refresher", value: "Anche se hai il brevetto, se non ti immergi da più di 6 mesi è obbligatorio un refresher (un ripasso con istruttore prima dell'immersione), con un costo aggiuntivo di $600 MXN a persona." },
 					{ label: "Foto e video", value: "Questa attività non include il servizio foto o video." },
 					{ label: "Trasporto", value: "Non offriamo trasporto da La Paz a Cabo Pulmo." },
 					{ label: "Bagni", value: "Il diving center ha i bagni prima della partenza. La barca non ha bagno, quindi ti consigliamo di usarli prima di salire a bordo." },
@@ -600,7 +600,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				id: "precios",
 				kicker: "Prezzi",
 				title: "Scegli la tua esperienza a Cabo Pulmo",
-				note: "Immersioni con brevetto: se non ti immergi da più di 6 mesi, il diving center può addebitare $600 MXN in più per un refresher.",
+				note: "Immersioni con brevetto: se non ti immergi da più di 6 mesi, è obbligatorio un refresher con un costo aggiuntivo di $600 MXN a persona.",
 				cards: [
 					{
 						name: "Discovery",
