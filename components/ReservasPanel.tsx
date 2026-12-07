@@ -5,7 +5,7 @@ import s from "./ReservasPanel.module.css"
 import PanelFinanzas from "./PanelFinanzas"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
-import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, type ParticipantInfo } from "@/lib/participants"
+import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
 
 type Cell = string | number | null
@@ -429,6 +429,7 @@ function infoSummary(info: ParticipantInfo): string {
 		...diets,
 		allergies.length ? `⚠️ alergias: ${allergies.join("; ")}` : "",
 		limits.length ? `⚠️ limitación: ${limits.join("; ")}` : "",
+		ps.some(hasMissingSizes) ? `⏳ faltan tallas de ${ps.filter(hasMissingSizes).length} (las manda por WhatsApp, ref. ${infoRef(info.piId)})` : "",
 	].filter(Boolean).join(" · ")
 }
 
@@ -443,7 +444,7 @@ function finCell(p: ParticipantInfo["participants"][number]) {
 function InfoTable({ info }: { info: ParticipantInfo }) {
 	return (
 		<div className={s.full}>
-			<b>Datos del grupo</b> <span className={s.muted}>(los llenó el cliente el {new Date(info.submittedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })})</span>
+			<b>Datos del grupo</b> <span className={s.muted}>(los llenó el cliente el {new Date(info.submittedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}{info.sizesUpdatedAt ? `; tallas por WhatsApp el ${new Date(info.sizesUpdatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}` : ""} · ref. {infoRef(info.piId)})</span>
 			<div style={{ overflowX: "auto" }}>
 				<table className={s.table}>
 					<thead>
@@ -460,8 +461,8 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 								<td>{p.allergies}</td>
 								<td>{p.limitation}</td>
 								<td>{p.heightCm ? `${p.heightCm} cm` : ""}</td>
-								<td>{p.wetsuit ? WETSUIT_MX[p.wetsuit] ?? p.wetsuit : <span className={s.muted}>no sabe</span>}</td>
-								<td>{finCell(p)}</td>
+								<td>{p.wetsuit ? WETSUIT_MX[p.wetsuit] ?? p.wetsuit : <span className={s.muted}>{p.heightCm ? "por estatura" : "⏳ pendiente"}</span>}</td>
+								<td>{finCell(p) || <span className={s.muted}>⏳ pendiente</span>}</td>
 							</tr>
 						))}
 					</tbody>

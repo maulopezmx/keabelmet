@@ -42,7 +42,9 @@ interface Copy {
 	heightHint: string
 	ft: string
 	inch: string
-	errHeight: string
+	missingText: string
+	waButton: string
+	waMsg: string
 	comments: string
 	commentsPh: string
 	add: string
@@ -83,10 +85,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "México", us: "EE. UU.", eu: "Europa" },
 		systemOpts: {"mx":"México (cm)","us":"EE. UU. (pies y pulgadas)","eu":"Europa (cm)"},
 		height: "Estatura",
-		heightHint: "Si no sabes tu talla de neopreno, con tu estatura nos basta.",
+		heightHint: "¿No sabes la talla de alguien? Déjala en blanco y mándanosla por WhatsApp cuando la sepas. Si no sabes la de neopreno, con la estatura nos basta.",
 		ft: "pies",
 		inch: "pulg.",
-		errHeight: "Si no sabes la talla de neopreno de alguien, pon su estatura.",
+		missingText: "Faltan tallas de {n} persona(s). Cuando las sepas, mándanoslas por WhatsApp con tu referencia {ref}.",
+		waButton: "Mandar tallas por WhatsApp",
+		waMsg: "Hola, les mando las tallas de mi grupo (ref. {ref}):\n",
 		comments: "¿Algo más que debamos saber?",
 		commentsPh: "Opcional",
 		add: "+ Agregar participante",
@@ -125,10 +129,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "Mexico", us: "US", eu: "Europe" },
 		systemOpts: {"mx":"Mexico (cm)","us":"US (feet & inches)","eu":"Europe (cm)"},
 		height: "Height",
-		heightHint: "Not sure of your wetsuit size? Your height is enough.",
+		heightHint: "Don't know someone's size? Leave it blank and send it to us on WhatsApp when you know it. If you don't know the wetsuit size, height is enough.",
 		ft: "ft",
 		inch: "in",
-		errHeight: "If you don't know someone's wetsuit size, add their height.",
+		missingText: "Sizes are missing for {n} person(s). When you know them, send them to us on WhatsApp with your reference {ref}.",
+		waButton: "Send sizes on WhatsApp",
+		waMsg: "Hi, here are my group's sizes (ref. {ref}):\n",
 		comments: "Anything else we should know?",
 		commentsPh: "Optional",
 		add: "+ Add participant",
@@ -167,10 +173,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "Mexique", us: "États-Unis", eu: "Europe" },
 		systemOpts: {"mx":"Mexique (cm)","us":"États-Unis (pieds et pouces)","eu":"Europe (cm)"},
 		height: "Stature",
-		heightHint: "Vous ne connaissez pas votre taille de combinaison ? Votre stature suffit.",
+		heightHint: "Vous ne connaissez pas la taille de quelqu'un ? Laissez vide et envoyez-la-nous sur WhatsApp quand vous la saurez. Pour la combinaison, la stature suffit.",
 		ft: "pi",
 		inch: "po",
-		errHeight: "Si vous ne connaissez pas la taille de combinaison de quelqu'un, indiquez sa stature.",
+		missingText: "Il manque les tailles de {n} personne(s). Quand vous les aurez, envoyez-les-nous sur WhatsApp avec votre référence {ref}.",
+		waButton: "Envoyer les tailles sur WhatsApp",
+		waMsg: "Bonjour, voici les tailles de mon groupe (réf. {ref}) :\n",
 		comments: "Autre chose à savoir ?",
 		commentsPh: "Facultatif",
 		add: "+ Ajouter un participant",
@@ -209,10 +217,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "Mexiko", us: "USA", eu: "Europa" },
 		systemOpts: {"mx":"Mexiko (cm)","us":"USA (Fuß und Zoll)","eu":"Europa (cm)"},
 		height: "Körpergröße",
-		heightHint: "Du kennst deine Neoprengröße nicht? Deine Körpergröße reicht.",
+		heightHint: "Du kennst die Größe von jemandem nicht? Lass das Feld leer und schick sie uns später per WhatsApp. Für den Neoprenanzug reicht die Körpergröße.",
 		ft: "ft",
 		inch: "in",
-		errHeight: "Wenn du die Neoprengröße einer Person nicht kennst, gib ihre Körpergröße an.",
+		missingText: "Für {n} Person(en) fehlen noch Größen. Sobald du sie kennst, schick sie uns per WhatsApp mit deiner Referenz {ref}.",
+		waButton: "Größen per WhatsApp senden",
+		waMsg: "Hallo, hier sind die Größen meiner Gruppe (Ref. {ref}):\n",
 		comments: "Sonst noch etwas, das wir wissen sollten?",
 		commentsPh: "Optional",
 		add: "+ Teilnehmer hinzufügen",
@@ -251,10 +261,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "Messico", us: "USA", eu: "Europa" },
 		systemOpts: {"mx":"Messico (cm)","us":"USA (piedi e pollici)","eu":"Europa (cm)"},
 		height: "Altezza",
-		heightHint: "Non sai la taglia della muta? Ci basta la tua altezza.",
+		heightHint: "Non sai la taglia di qualcuno? Lascia vuoto e mandacela su WhatsApp quando la sai. Per la muta ci basta l'altezza.",
 		ft: "ft",
 		inch: "in",
-		errHeight: "Se non sai la taglia della muta di qualcuno, indica la sua altezza.",
+		missingText: "Mancano le taglie di {n} persona/e. Quando le sai, mandacele su WhatsApp con il tuo riferimento {ref}.",
+		waButton: "Manda le taglie su WhatsApp",
+		waMsg: "Ciao, ecco le taglie del mio gruppo (rif. {ref}):\n",
 		comments: "Altro che dovremmo sapere?",
 		commentsPh: "Facoltativo",
 		add: "+ Aggiungi partecipante",
@@ -293,10 +305,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "Mèxic", us: "EUA", eu: "Europa" },
 		systemOpts: {"mx":"Mèxic (cm)","us":"EUA (peus i polzades)","eu":"Europa (cm)"},
 		height: "Alçada",
-		heightHint: "No saps la talla de neoprè? Amb la teva alçada n'hi ha prou.",
+		heightHint: "No saps la talla d'algú? Deixa-ho en blanc i envia-la'ns per WhatsApp quan la sàpigues. Per al neoprè, amb l'alçada n'hi ha prou.",
 		ft: "peus",
 		inch: "polz.",
-		errHeight: "Si no saps la talla de neoprè d'algú, posa la seva alçada.",
+		missingText: "Falten talles de {n} persona(es). Quan les sàpigues, envia-les'ns per WhatsApp amb la teva referència {ref}.",
+		waButton: "Envia les talles per WhatsApp",
+		waMsg: "Hola, us envio les talles del meu grup (ref. {ref}):\n",
 		comments: "Alguna cosa més que hàgim de saber?",
 		commentsPh: "Opcional",
 		add: "+ Afegir participant",
@@ -335,10 +349,12 @@ const COPY: Record<string, Copy> = {
 		systems: { mx: "墨西哥", us: "美国", eu: "欧洲" },
 		systemOpts: {"mx":"墨西哥(厘米)","us":"美国(英尺和英寸)","eu":"欧洲(厘米)"},
 		height: "身高",
-		heightHint: "不知道潜水服尺码?告诉我们身高就够了。",
+		heightHint: "不知道某人的尺码?先留空,知道后通过 WhatsApp 发给我们。不清楚潜水服尺码的话,告诉我们身高就够了。",
 		ft: "英尺",
 		inch: "英寸",
-		errHeight: "如果不知道某人的潜水服尺码,请填写其身高。",
+		missingText: "还缺 {n} 人的尺码。知道后请通过 WhatsApp 发给我们,并附上参考号 {ref}。",
+		waButton: "通过 WhatsApp 发送尺码",
+		waMsg: "你好,这是我们团队的尺码(参考号 {ref}):\n",
 		comments: "还有什么需要我们知道的吗?",
 		commentsPh: "选填",
 		add: "+ 添加参与者",
@@ -378,6 +394,8 @@ export default function ParticipantInfoPrompt({ clientSecret, locale = "es" }: {
 	const [busy, setBusy] = useState(false)
 	const [err, setErr] = useState<string | null>(null)
 	const [done, setDone] = useState(false)
+	const [missing, setMissing] = useState(0)
+	const ref = clientSecret ? (/^(pi_[A-Za-z0-9]+)_secret_/.exec(clientSecret)?.[1] ?? "").slice(-8).toUpperCase() : ""
 
 	useEffect(() => {
 		if (!clientSecret) return
@@ -418,7 +436,6 @@ export default function ParticipantInfoPrompt({ clientSecret, locale = "es" }: {
 	async function submit(e: FormEvent) {
 		e.preventDefault()
 		if (rows.some((r) => r.age.trim() === "")) return setErr(t.errEmpty)
-		if (rows.some((r) => !r.wetsuit && heightToCm(r, system) === null)) return setErr(t.errHeight)
 		setErr(null)
 		setBusy(true)
 		try {
@@ -432,6 +449,7 @@ export default function ParticipantInfoPrompt({ clientSecret, locale = "es" }: {
 				}),
 			})
 			if (!res.ok) throw new Error("save")
+			setMissing(rows.filter((r) => (!r.wetsuit && heightToCm(r, system) === null) || !r.fin.trim()).length)
 			setDone(true)
 			try {
 				if (clientSecret) window.sessionStorage.setItem(`kb-info:${clientSecret.slice(0, 32)}`, "1")
@@ -456,7 +474,15 @@ export default function ParticipantInfoPrompt({ clientSecret, locale = "es" }: {
 						<div className="checkout-result-ic">✓</div>
 						<h4>{t.doneTitle}</h4>
 						<p>{t.doneText}</p>
-						<button type="button" className="btn btn-teal" onClick={close}>{t.close}</button>
+						{missing > 0 && ref ? (
+							<>
+								<p className="pinfo-missing">{t.missingText.replace("{n}", String(missing)).replace("{ref}", ref)}</p>
+								<a className="btn btn-teal" href={`https://wa.me/526122347897?text=${encodeURIComponent(t.waMsg.replace("{ref}", ref))}`} target="_blank" rel="noopener noreferrer">{t.waButton}</a>
+								<button type="button" className="pinfo-later" onClick={close}>{t.close}</button>
+							</>
+						) : (
+							<button type="button" className="btn btn-teal" onClick={close}>{t.close}</button>
+						)}
 					</div>
 				) : (
 					<form className="pinfo-form" onSubmit={submit}>
@@ -513,7 +539,7 @@ export default function ParticipantInfoPrompt({ clientSecret, locale = "es" }: {
 										</select>
 									</label>
 									<div className="pinfo-field">
-										<span>{t.height}{!r.wetsuit ? " *" : ""}</span>
+										<span>{t.height}</span>
 										{system === "us" ? (
 											<div className="pinfo-ftin">
 												<input type="number" inputMode="numeric" min={2} max={7} value={r.heightFt} aria-label={`${t.height} (${t.ft})`} onChange={(e) => setRow(i, "heightFt", e.target.value)} />

@@ -41,13 +41,15 @@ export interface ParticipantInfo {
 	locale: string
 	participants: Participant[]
 	comments: string
+	/** Última vez que llegaron tallas por WhatsApp (el bot las anota). */
+	sizesUpdatedAt?: number
 }
 
 export const MAX_PARTICIPANTS = 20
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "")
 
-function cleanParticipant(raw: unknown): Participant | null {
+export function cleanParticipant(raw: unknown): Participant | null {
 	if (!raw || typeof raw !== "object") return null
 	const r = raw as Record<string, unknown>
 	const ageNum = Number(r.age)
@@ -141,3 +143,88 @@ export const WETSUIT_MX: Record<string, string> = { nino: "Infantil", XS: "ECH (
 
 export const SHOE_LABEL: Record<ShoeSystem, string> = { mx: "MX", us: "US", eu: "EU" }
 export const WETSUIT_LABEL_ES: Record<string, string> = { nino: "Infantil" }
+
+/** ¿A esta persona le falta talla de neopreno (o estatura) o de aletas? */
+export function missingSizes(p: Participant): { wetsuit: boolean; fin: boolean } {
+	return { wetsuit: !p.wetsuit && p.heightCm === null, fin: !p.fin }
+}
+export const hasMissingSizes = (p: Participant) => {
+	const m = missingSizes(p)
+	return m.wetsuit || m.fin
+}
+
+/** Referencia corta del pago para que el cliente mande tallas por WhatsApp. */
+export const infoRef = (piId: string) => piId.slice(-8).toUpperCase()
+
+export async function findInfoByRef(ref: string): Promise<ParticipantInfo | null> {
+	const want = ref.replace(/[^A-Za-z0-9]/g, "").slice(-8).toLowerCase()
+	if (want.length < 6) return null
+	const all = await listParticipantInfo()
+	const hits = Object.values(all).filter((i) => i.piId.slice(-8).toLowerCase() === want)
+	return hits.length === 1 ? hits[0] : null
+}
+
+/** Talla de neopreno como la diga el cliente (CH, G, small, niño…) → XS…XXL / nino. */
+export function normalizeWetsuit(raw: string): string {
+	const t = raw.trim().toUpperCase().replace(/[().\s-]/g, "")
+	if (!t) return ""
+	if (/^(NI[NÑ]O|NINA|NIÑA|INFANTIL|KIDS?|CHILD)/.test(t)) return "nino"
+	const map: Record<string, string> = { XS: "XS", ECH: "XS", EXTRACHICA: "XS", S: "S", CH: "S", CHICA: "S", SMALL: "S", M: "M", MEDIANA: "M", MEDIUM: "M", L: "L", G: "L", GRANDE: "L", LARGE: "L", XL: "XL", EG: "XL", EXTRAGRANDE: "XL", XXL: "XXL", "2XL": "XXL", "2EG": "XXL", XXG: "XXL" }
+	return map[t] ?? ""
+}
+
+export interface SizeUpdate {
+	numero?: number
+	nombre?: string
+	sexo?: string
+	neopreno?: string
+	estatura_cm?: number | null
+	aletas?: string
+	sistema_aletas?: string
+}
+
+/**
+ * Mete las tallas que llegaron por WhatsApp en los datos del grupo: busca a la
+ * persona por número o por nombre; si no aparece, la agrega. Solo toca tallas,
+ * estatura y sexo (y el nombre si estaba vacío).
+ */
+export function mergeSizes(info: ParticipantInfo, updates: SizeUpdate[]): { info: ParticipantInfo; changed: number } {
+	const list = info.participants.map((p) => ({ ...p }))
+	let changed = 0
+	for (const u of updates.slice(0, MAX_PARTICIPANTS)) {
+		const name = (u.nombre ?? "").trim().toLowerCase()
+		let idx = u.numero && u.numero >= 1 && u.numero <= list.length ? u.numero - 1 : -1
+		if (idx < 0 && name) idx = list.findIndex((p) => p.name && (p.name.toLowerCase().includes(name) || name.includes(p.name.toLowerCase())))
+		if (idx < 0) idx = list.findIndex((p) => !p.name && hasMissingSizes(p))
+		const base: Record<string, unknown> = idx >= 0 ? { ...list[idx] } : { name: u.nombre ?? "" }
+		if (idx >= 0 && !list[idx].name && u.nombre) base.name = u.nombre
+		const wetsuit = u.neopreno ? normalizeWetsuit(u.neopreno) : ""
+		if (wetsuit) base.wetsuit = wetsuit
+		if (u.estatura_cm) base.heightCm = u.estatura_cm
+		if (u.sexo && (SEXES as readonly string[]).includes(u.sexo)) base.sex = u.sexo
+		if (u.aletas) {
+			base.fin = u.aletas
+			base.finSystem = (SHOE_SYSTEMS as readonly string[]).includes(String(u.sistema_aletas)) ? u.sistema_aletas : "mx"
+		}
+		const clean = cleanParticipant(base)
+		if (!clean) continue
+		if (idx >= 0) list[idx] = clean
+		else if (list.length < MAX_PARTICIPANTS) list.push(clean)
+		else continue
+		changed++
+	}
+	return { info: { ...info, participants: list, sizesUpdatedAt: Date.now() }, changed }
+}
+
+/** Una línea por persona, en medidas mexicanas (para avisos al equipo). */
+export function sizesLineMx(p: Participant, i: number): string {
+	const parts = [
+		p.name || `Persona ${i + 1}`,
+		p.sex ? SEX_LABEL_ES[p.sex] : "",
+		p.age !== null ? `${p.age} años` : "",
+		p.heightCm ? `${p.heightCm} cm` : "",
+		p.wetsuit ? `neopreno ${WETSUIT_MX[p.wetsuit] ?? p.wetsuit}` : p.heightCm ? "neopreno por estatura" : "neopreno pendiente",
+		p.finMx ? `aletas ${p.finMx} MX` : p.fin ? `aletas ${p.fin} ${SHOE_LABEL[p.finSystem]}` : "aletas pendientes",
+	]
+	return `${i + 1}. ${parts.filter(Boolean).join(" · ")}`
+}

@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n"
 import { buildQuote, catalogText, createDepositDeal, optionIds, quoteSummary, type QuoteItemInput } from "@/lib/whatsapp/catalog"
 import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FOREVER_MS, type WaMessage } from "@/lib/whatsapp/store"
 import { notifyOwner } from "@/lib/whatsapp/notify"
+import { findInfoByRef, hasMissingSizes, mergeSizes, saveParticipantInfo, sizesLineMx, type SizeUpdate } from "@/lib/participants"
 import { SIGHTING_SAFARIS, SIGHTINGS_MAX_AGE_MS } from "@/lib/whatsapp/sightings"
 import { checkDates, confirmedDepartures, shortNoticeIssue, slugs } from "@/lib/whatsapp/dates"
 
@@ -92,6 +93,7 @@ Vender bien, sin presionar:
 - El equipo confirma punto de encuentro y logística después del pago.
 - Si el cliente pide algo de un precio "a cotizar" (privados, grupos grandes), quiere pagar por transferencia, pide factura, tiene una queja, quiere cancelar, cambiar o pedir reembolso de una reserva, pide hablar con una persona, o la conversación se sale de lo que puedes resolver con seguridad, usa pasar_a_humano y despídete diciendo que alguien del equipo le escribe en breve.
 - Mensajes marcados como [Equipo Keabelmet] los escribió una persona del equipo: respeta lo que haya dicho o acordado.
+- Tallas del grupo: después de pagar, la web le pide al cliente las tallas de neopreno y aletas de cada persona; si no sabe las de alguien, nos las manda aquí con una referencia de 8 caracteres ("ref. XXXXXXXX"). Cuando un cliente mande tallas, usa registrar_tallas con la referencia y lo que diga de cada persona (pasa la estatura en cm: si te la da en pies y pulgadas, conviértela; las tallas pásalas tal cual las dé y di en qué sistema vienen las aletas: mx, us o eu). Si no trae referencia, pídesela (viene en el mensaje que le preparó la web); si no la tiene, pasa a humano con las tallas en el resumen. Después confírmale en una frase que ya quedaron anotadas y, si faltan de alguien, recuérdale cuáles.
 - Si el cliente manda una nota de voz, foto o archivo que no puedes ver, pídele amablemente que lo escriba; si insiste o parece importante, pasa a humano.
 
 Respuestas del equipo a lo que más preguntan (úsalas tal cual, sin inventar más):
@@ -231,6 +233,37 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
 		},
 	},
 	{
+		name: "registrar_tallas",
+		description:
+			"Anota en el panel de reservas las tallas de neopreno, estatura y aletas que el cliente manda por WhatsApp para su grupo, usando la referencia de su pago (8 caracteres). Devuelve cómo quedó el grupo y quién sigue sin tallas.",
+		strict: true,
+		input_schema: {
+			type: "object",
+			properties: {
+				referencia: { type: "string", description: "La referencia que trae el mensaje (\"ref. XXXXXXXX\")" },
+				personas: {
+					type: "array",
+					items: {
+						type: "object",
+						properties: {
+							numero: { type: ["integer", "null"], description: "Número de participante si el cliente lo dice (1, 2…); null si no" },
+							nombre: { type: "string", description: "Nombre de la persona; cadena vacía si no lo dice" },
+							sexo: { type: "string", enum: ["mujer", "hombre", ""], description: "Solo si lo dice" },
+							neopreno: { type: "string", description: "Talla de neopreno tal cual (CH, M, G, S, L, XL, niño…); cadena vacía si no la sabe" },
+							estatura_cm: { type: ["integer", "null"], description: "Estatura en cm; null si no la da" },
+							aletas: { type: "string", description: "Talla de calzado/aletas, solo el número; cadena vacía si no la da" },
+							sistema_aletas: { type: "string", enum: ["mx", "us", "eu"], description: "Sistema de la talla de aletas (si no lo dice y escribe en español desde México, mx)" },
+						},
+						required: ["numero", "nombre", "sexo", "neopreno", "estatura_cm", "aletas", "sistema_aletas"],
+						additionalProperties: false,
+					},
+				},
+			},
+			required: ["referencia", "personas"],
+			additionalProperties: false,
+		},
+	},
+	{
 		name: "registrar_viaje_completo",
 		description:
 			"Registra a un cliente que busca un viaje completo de varios días todo incluido (Argo Navis Expeditions): avisa a Mau y Jaime con sus datos y pausa el asistente en esta conversación para que ellos le armen el viaje. Úsalo después de compartirle el link de Argo Navis.",
@@ -314,6 +347,32 @@ async function runTool(name: string, input: Record<string, unknown>, ctx: AgentC
 		})
 		await notifyOwner("🙋 Un cliente necesita atención", { phone: ctx.phone, name: ctx.name, body: `Motivo: ${motivo}\n\n${resumen}` })
 		return { content: "Listo: el asistente queda en pausa en este chat y el equipo ya fue avisado. Despídete en una o dos frases.", handoff: true }
+	}
+
+	if (name === "registrar_tallas") {
+		const info = await findInfoByRef(String(input.referencia ?? ""))
+		if (!info) return { content: "No encontré esa referencia. Pídele al cliente que la revise (8 caracteres, viene en el mensaje que le preparó la web); si no la tiene, pasa a humano con las tallas en el resumen.", isError: true }
+		const raw = Array.isArray(input.personas) ? input.personas : []
+		const updates: SizeUpdate[] = raw.map((r) => {
+			const o = (r ?? {}) as Record<string, unknown>
+			return {
+				numero: Number.isInteger(o.numero) ? Number(o.numero) : undefined,
+				nombre: String(o.nombre ?? "").slice(0, 80),
+				sexo: String(o.sexo ?? ""),
+				neopreno: String(o.neopreno ?? ""),
+				estatura_cm: Number.isFinite(Number(o.estatura_cm)) && o.estatura_cm !== null ? Number(o.estatura_cm) : null,
+				aletas: String(o.aletas ?? ""),
+				sistema_aletas: String(o.sistema_aletas ?? "mx"),
+			}
+		})
+		const { info: merged, changed } = mergeSizes(info, updates)
+		if (!changed) return { content: "No pude anotar ninguna talla con esos datos. Pídele al cliente que las mande de nuevo, una persona por línea.", isError: true }
+		await saveParticipantInfo(merged)
+		const lines = merged.participants.map(sizesLineMx).join("\n")
+		const pending = merged.participants.filter(hasMissingSizes).length
+		await appendMessage(ctx.phone, { id: `note-${Date.now()}`, by: "bot", text: "", at: Date.now(), note: `Tallas anotadas en el panel (ref. ${String(input.referencia).toUpperCase()})` })
+		await notifyOwner("📏 Tallas del grupo recibidas por WhatsApp", { phone: ctx.phone, name: ctx.name, body: `${lines}${pending ? `\n\nFaltan tallas de ${pending}.` : ""}` })
+		return { content: `Anotado en el panel. Así queda el grupo:\n${lines}${pending ? `\nSiguen faltando tallas de ${pending} persona(s).` : "\nYa están todas."}` }
 	}
 
 	if (name === "registrar_viaje_completo") {
