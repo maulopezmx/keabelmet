@@ -589,7 +589,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Mindestalter", value: "12 Jahre." },
 					{ label: "Mindest-Tauchschein", value: "Open Water für die Option mit Tauchschein." },
-					{ label: "Refresher", value: "Wenn du in den letzten 6 Monaten nicht getaucht bist, kann die Tauchbasis $600 MXN extra für einen Refresher berechnen (eine Auffrischung mit Tauchlehrer vor dem Tauchgang)." },
+					{ label: "Refresher", value: "Auch mit Tauchschein gilt: Wenn du in den letzten 6 Monaten nicht getaucht bist, ist ein Refresher (eine Auffrischung mit Tauchlehrer vor dem Tauchgang) Pflicht, für $600 MXN extra pro Person." },
 					{ label: "Fotos und Video", value: "Diese Aktivität beinhaltet keinen Foto- oder Videoservice." },
 					{ label: "Transport", value: "Wir bieten keinen Transport von La Paz nach Cabo Pulmo an." },
 					{ label: "Toiletten", value: "Die Tauchbasis hat vor der Abfahrt Toiletten. Das Boot hat keine Toilette; wir empfehlen daher, sie vor dem Einsteigen zu nutzen." },
@@ -600,7 +600,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				id: "precios",
 				kicker: "Preise",
 				title: "Wähle dein Erlebnis in Cabo Pulmo",
-				note: "Tauchen mit Tauchschein: Wenn du in den letzten 6 Monaten nicht getaucht bist, kann die Tauchbasis $600 MXN extra für einen Refresher berechnen.",
+				note: "Tauchen mit Tauchschein: Wenn du in den letzten 6 Monaten nicht getaucht bist, ist ein Refresher Pflicht, für $600 MXN extra pro Person.",
 				cards: [
 					{
 						name: "Discovery",
