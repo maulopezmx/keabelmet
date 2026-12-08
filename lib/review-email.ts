@@ -148,7 +148,21 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * (normalmente ayer). Toma las reservas del panel (web, deals y manuales).
  */
 export async function sendReviewRequests(stripe: Stripe, dateISO: string): Promise<{ sent: number; skipped: number; errors: string[] }> {
-	const out = { sent: 0, skipped: 0, errors: [] as string[] }
+	const r = await sendReviewsInRange(stripe, dateISO, dateISO)
+	return { sent: r.sent, skipped: r.skipped, errors: r.errors }
+}
+
+/**
+ * Igual, pero para todos los clientes cuyo último tour cayó entre `fromISO` y
+ * `toISO` (para pedírsela una vez a clientes anteriores). `dryRun` solo cuenta.
+ */
+export async function sendReviewsInRange(
+	stripe: Stripe,
+	fromISO: string,
+	toISO: string,
+	opts: { dryRun?: boolean } = {},
+): Promise<{ sent: number; skipped: number; errors: string[]; would: { name: string; dateISO: string; locale: Locale }[] }> {
+	const out = { sent: 0, skipped: 0, errors: [] as string[], would: [] as { name: string; dateISO: string; locale: Locale }[] }
 	const apiKey = process.env.RESEND_API_KEY
 	if (!apiKey) return { ...out, errors: ["RESEND_API_KEY no configurada"] }
 	if (!kvConfigured()) return { ...out, errors: ["Redis no configurado"] }
@@ -163,13 +177,15 @@ export async function sendReviewRequests(stripe: Stripe, dateISO: string): Promi
 
 	const resend = new Resend(apiKey)
 	for (const [email, list] of byEmail) {
-		const yesterday = list.filter((b) => b.dateISO === dateISO)
-		if (!yesterday.length) continue
-		// Si todavía le queda otro tour, esperamos al último.
-		if (list.some((b) => b.dateISO > dateISO)) { out.skipped++; continue }
+		const last = list.reduce((a, b) => (b.dateISO > a ? b.dateISO : a), "")
+		// Su último tour tiene que caer en el rango; si le queda otro después, esperamos a ese.
+		if (last < fromISO || last > toISO) {
+			if (list.some((b) => b.dateISO >= fromISO && b.dateISO <= toISO)) out.skipped++
+			continue
+		}
 		if (Number(await kv("SISMEMBER", "rv:sent", email)) === 1) { out.skipped++; continue }
 
-		const b = yesterday[0]
+		const b = list.find((x) => x.dateISO === last)!
 		let locale: Locale = localeFromPhone(b.phone)
 		const pi = list.map((x) => x.piId).find(Boolean)
 		if (pi) {
@@ -179,6 +195,10 @@ export async function sendReviewRequests(stripe: Stripe, dateISO: string): Promi
 			} catch {
 				/* nos quedamos con el idioma por lada */
 			}
+		}
+		if (opts.dryRun) {
+			out.would.push({ name: greetName(b.name), dateISO: last, locale })
+			continue
 		}
 		const { subject, html } = reviewEmailHtml(greetName(b.name), locale, b.activity)
 		try {
