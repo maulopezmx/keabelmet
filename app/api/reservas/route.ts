@@ -1,6 +1,7 @@
 import { listParticipantInfo } from "@/lib/participants"
 import { NextRequest, NextResponse } from "next/server"
 import { getStripe } from "@/lib/stripe"
+import { sendReviewsInRange } from "@/lib/review-email"
 import {
 	ACTIVITIES,
 	deleteBooking,
@@ -78,6 +79,13 @@ export async function POST(req: NextRequest) {
 	if (!kvConfigured()) return NextResponse.json({ error: "Falta conectar la base de datos" }, { status: 400 })
 
 	try {
+		// Pedir reseña una sola vez a clientes anteriores (dryRun = solo contar).
+		if (action === "reviewBackfill") {
+			const from = String(body.from ?? ""), to = String(body.to ?? "")
+			if (!/^d{4}-d{2}-d{2}$/.test(from) || !/^d{4}-d{2}-d{2}$/.test(to) || from > to) return NextResponse.json({ error: "Fechas inválidas" }, { status: 400 })
+			const r = await sendReviewsInRange(getStripe(), from, to, { dryRun: body.dryRun !== false })
+			return NextResponse.json({ ok: true, ...r })
+		}
 		if (action === "save") {
 			const input = (body.booking ?? {}) as Record<string, unknown>
 			const id = typeof input.id === "string" ? input.id : ""
