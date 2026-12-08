@@ -232,7 +232,7 @@ export async function sendReviewsInRange(
 	stripe: Stripe,
 	fromISO: string,
 	toISO: string,
-	opts: { dryRun?: boolean } = {},
+	opts: { dryRun?: boolean; again?: boolean } = {},
 ): Promise<{ sent: number; skipped: number; errors: string[]; would: { name: string; dateISO: string; locale: Locale }[] }> {
 	const out = { sent: 0, skipped: 0, errors: [] as string[], would: [] as { name: string; dateISO: string; locale: Locale }[] }
 	const apiKey = process.env.RESEND_API_KEY
@@ -255,7 +255,10 @@ export async function sendReviewsInRange(
 			if (list.some((b) => b.dateISO >= fromISO && b.dateISO <= toISO)) out.skipped++
 			continue
 		}
-		if (Number(await kv("SISMEMBER", "rv:sent", email)) === 1) { out.skipped++; continue }
+		// again: reenviar la versión nueva (v2) solo a quien ya recibió la vieja, una sola vez.
+		const sentSet = opts.again ? "rv:sent:v2" : "rv:sent"
+		const gotOld = Number(await kv("SISMEMBER", "rv:sent", email)) === 1
+		if (opts.again ? !gotOld || Number(await kv("SISMEMBER", sentSet, email)) === 1 : gotOld) { out.skipped++; continue }
 
 		const b = list.find((x) => x.dateISO === last)!
 		let locale: Locale = localeFromPhone(b.phone)
@@ -278,7 +281,7 @@ export async function sendReviewsInRange(
 		try {
 			const { error } = await resend.emails.send({ from: FROM, to: [email], replyTo: OWNER_EMAIL, subject, html })
 			if (error) { out.errors.push(`${b.id}: ${error.message}`); continue }
-			await kv("SADD", "rv:sent", email)
+			await kv("SADD", sentSet, email)
 			out.sent++
 		} catch (err) {
 			out.errors.push(`${b.id}: ${err instanceof Error ? err.message : "send_failed"}`)

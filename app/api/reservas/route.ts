@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
 			const from = String(body.from ?? ""), to = String(body.to ?? "")
 			const DAY = /^\d{4}-\d{2}-\d{2}$/
 			if (!DAY.test(from) || !DAY.test(to) || from > to) return NextResponse.json({ error: "Fechas inválidas" }, { status: 400 })
-			const r = await sendReviewsInRange(getStripe(), from, to, { dryRun: body.dryRun !== false })
+			const r = await sendReviewsInRange(getStripe(), from, to, { dryRun: body.dryRun !== false, again: body.again === true })
 			return NextResponse.json({ ok: true, ...r })
 		}
 		if (action === "save") {
