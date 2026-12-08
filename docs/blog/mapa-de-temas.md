@@ -283,3 +283,15 @@ Elegidos del reporte de búsquedas `docs/busquedas/2026-12-07-13h.md` (rama `cla
 | hay-tiburones-la-paz | ¿Hay tiburones en La Paz? / are there sharks in la paz | Midway et al. 2019; Ketchum et al. 2013; Whitehead et al. 2020; NOM-171; Lara-Lizardi et al. 2024; Klimley et al. 1993; Ayres et al. 2024; Cabrera-Chávez-Costa et al. 2010; Ramírez-Amaro et al. 2013 |
 
 Nota: no hay estudios publicados que midan si la *Noctiluca* de la Bahía de La Paz es bioluminiscente; el artículo lo dice así y no promete temporada.
+
+## Lote automático 2026-12-08
+
+Elegidos del reporte de búsquedas `docs/busquedas/2026-12-08-06h.md` (rama `claude/datos-busquedas`): "cardon cactus baja california sur" (flora, sin cobertura), "manglar la paz" (otras señales) y "la paz o loreto / is la paz or loreto better" (autocompletado en dos idiomas). Fuentes nuevas en `constants/blog/fuentes-auto.ts` (`A`), verificadas en OpenAlex/Crossref contra el resumen; Félix-Pico et al. 2006 contra la página del artículo en Ciencias Marinas; la Ley General de Vida Silvestre contra el PDF de la Cámara de Diputados; distancias con OSRM.
+
+| id | Pregunta | Fuentes clave |
+|---|---|---|
+| cardon-baja-california-sur | ¿Qué es el cardón? / cardon cactus baja california sur | Puente et al. 2004; Niklas et al. 2002; Fleming et al. 2001; Molina-Freaner et al. 2003; Gutiérrez-Flores et al. 2018; Cerdá-Ardura 2021; Wilder et al. 2025 |
+| manglares-la-paz | Manglares de La Paz: especies, dónde verlos y por qué importan | Félix-Pico et al. 2006; Romero-López et al. 2006; Aburto-Oropeza et al. 2008, 2009; Ezcurra et al. 2016; Ávila-Flores et al. 2017; LGVS art. 60 TER |
+| la-paz-o-loreto | ¿La Paz o Loreto? / is la paz or loreto better | OSRM; Paniagua-Mendoza et al. 2017; Whittome et al. 2024; Ávila-Foucat et al. 2017; aviso Semarnat 2026-27; Labrada-Martagón et al. 2005; Palacios et al. 2023; NOAA |
+
+Notas: no se afirma la altura máxima del cardón (no hubo fuente verificada). En La Paz o Loreto no se dan fechas del decreto del Parque Nacional Bahía de Loreto ni datos de UNESCO porque no se pudieron verificar en esta ronda; donde no hay estudios de una especie en Loreto, el artículo lo dice así.
