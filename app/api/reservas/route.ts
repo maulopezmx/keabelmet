@@ -82,7 +82,8 @@ export async function POST(req: NextRequest) {
 		// Pedir reseña una sola vez a clientes anteriores (dryRun = solo contar).
 		if (action === "reviewBackfill") {
 			const from = String(body.from ?? ""), to = String(body.to ?? "")
-			if (!/^d{4}-d{2}-d{2}$/.test(from) || !/^d{4}-d{2}-d{2}$/.test(to) || from > to) return NextResponse.json({ error: "Fechas inválidas" }, { status: 400 })
+			const DAY = /^\d{4}-\d{2}-\d{2}$/
+			if (!DAY.test(from) || !DAY.test(to) || from > to) return NextResponse.json({ error: "Fechas inválidas" }, { status: 400 })
 			const r = await sendReviewsInRange(getStripe(), from, to, { dryRun: body.dryRun !== false })
 			return NextResponse.json({ ok: true, ...r })
 		}

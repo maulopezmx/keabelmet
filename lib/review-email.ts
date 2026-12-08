@@ -29,7 +29,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Dejar reseña en Google",
 		trip: "Dejar reseña en TripAdvisor",
 		photos: "¿Tienes fotos o videos? Etiquétanos en Instagram",
-		problem: "Si algo no salió como esperabas, contéstanos este correo o escríbenos por WhatsApp: queremos saberlo.",
+		problem: "Si algo no salió como esperabas, contéstanos este correo o escríbenos por {wa}: queremos saberlo.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	en: {
@@ -40,7 +40,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Review us on Google",
 		trip: "Review us on TripAdvisor",
 		photos: "Got photos or videos? Tag us on Instagram",
-		problem: "If anything didn't go as you expected, just reply to this email or message us on WhatsApp — we want to know.",
+		problem: "If anything didn't go as you expected, just reply to this email or message us on {wa} — we want to know.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	fr: {
@@ -51,7 +51,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Laisser un avis sur Google",
 		trip: "Laisser un avis sur TripAdvisor",
 		photos: "Vous avez des photos ou vidéos ? Identifiez-nous sur Instagram",
-		problem: "Si quelque chose ne s'est pas passé comme prévu, répondez à cet e-mail ou écrivez-nous sur WhatsApp : nous voulons le savoir.",
+		problem: "Si quelque chose ne s'est pas passé comme prévu, répondez à cet e-mail ou écrivez-nous sur {wa} : nous voulons le savoir.",
 		footer: "Keabelmet Expeditions · La Paz, Basse-Californie du Sud",
 	},
 	de: {
@@ -62,7 +62,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Auf Google bewerten",
 		trip: "Auf TripAdvisor bewerten",
 		photos: "Hast du Fotos oder Videos? Markiere uns auf Instagram",
-		problem: "Wenn etwas nicht so lief wie erwartet, antworte einfach auf diese E-Mail oder schreib uns auf WhatsApp – wir wollen es wissen.",
+		problem: "Wenn etwas nicht so lief wie erwartet, antworte einfach auf diese E-Mail oder schreib uns auf {wa} – wir wollen es wissen.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	it: {
@@ -73,7 +73,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Lascia una recensione su Google",
 		trip: "Lascia una recensione su TripAdvisor",
 		photos: "Hai foto o video? Taggaci su Instagram",
-		problem: "Se qualcosa non è andato come ti aspettavi, rispondi a questa email o scrivici su WhatsApp: vogliamo saperlo.",
+		problem: "Se qualcosa non è andato come ti aspettavi, rispondi a questa email o scrivici su {wa}: vogliamo saperlo.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	ca: {
@@ -84,7 +84,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "Deixar ressenya a Google",
 		trip: "Deixar ressenya a TripAdvisor",
 		photos: "Tens fotos o vídeos? Etiqueta'ns a Instagram",
-		problem: "Si alguna cosa no va sortir com esperaves, respon aquest correu o escriu-nos per WhatsApp: ho volem saber.",
+		problem: "Si alguna cosa no va sortir com esperaves, respon aquest correu o escriu-nos per {wa}: ho volem saber.",
 		footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud",
 	},
 	zh: {
@@ -95,7 +95,7 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		google: "在 Google 上评价",
 		trip: "在 TripAdvisor 上评价",
 		photos: "有照片或视频吗?在 Instagram 上标记我们",
-		problem: "如果有任何不如意的地方,请直接回复此邮件或通过 WhatsApp 联系我们,我们很想知道。",
+		problem: "如果有任何不如意的地方,请直接回复此邮件或通过 {wa} 联系我们,我们很想知道。",
 		footer: "Keabelmet Expeditions · 拉巴斯,南下加利福尼亚",
 	},
 }
@@ -103,7 +103,10 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 /** Nombre para el saludo: sin "(pagó …)" ni "y pareja". */
 export function greetName(raw: string): string {
 	const n = raw.replace(/\(.*?\)/g, "").split(/\s+y\s+|\s*&\s*|,/i)[0].replace(/\s+/g, " ").trim()
-	return n.slice(0, 40)
+	// Solo el nombre de pila ("Abraham Saucedo" → "Abraham"); si viene en mayúsculas (p. ej. nombres chinos), completo.
+	const first = n.split(" ")[0]
+	const useFirst = n.includes(" ") && first.length >= 3 && first !== first.toUpperCase()
+	return (useFirst ? first : n).slice(0, 40)
 }
 
 const ES_PREFIXES = ["52", "34", "54", "56", "57", "51", "58", "53", "591", "593", "595", "598", "502", "503", "504", "505", "506", "507"]
@@ -131,11 +134,11 @@ export function reviewEmailHtml(name: string, locale: Locale, slug?: string): { 
 <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:${cardBg};border:1px solid ${line};border-radius:20px;overflow:hidden">
 	<tr><td style="padding:0"><img src="${heroUrl(slug)}" width="480" alt="Keabelmet" style="display:block;width:100%;height:170px;object-fit:cover;border:0" /></td></tr>
 	<tr><td style="padding:22px 32px 0;text-align:center"><div style="color:${teal};letter-spacing:0.22em;font-size:12px;font-weight:700">KEABELMET</div><h1 style="margin:10px 0 0;color:${sand};font-size:24px;font-weight:800">${L.heading}</h1></td></tr>
-	<tr><td style="padding:8px 32px 0;text-align:center"><p style="color:${dim};font-size:14.5px;line-height:1.6;margin:10px 0 20px">${L.hello}${name ? ` ${name}` : ""}, ${L.body}</p></td></tr>
+	<tr><td style="padding:8px 32px 0;text-align:center"><p style="color:${dim};font-size:14.5px;line-height:1.6;margin:10px 0 20px"><strong style="color:${sand}">${L.hello}${name ? ` ${name}` : ""},</strong><br />${L.body}</p></td></tr>
 	<tr><td style="padding:0 32px 10px" align="center">${btn(GOOGLE_REVIEW_URL, `⭐ ${L.google}`, true)}</td></tr>
 	${TRIPADVISOR_REVIEW_URL ? `<tr><td style="padding:4px 32px 10px" align="center">${btn(TRIPADVISOR_REVIEW_URL, L.trip, false)}</td></tr>` : ""}
 	<tr><td style="padding:14px 32px 0;text-align:center"><a href="${INSTAGRAM}" style="color:${teal};font-size:13px">${L.photos} @keabelmet__expeditions</a></td></tr>
-	<tr><td style="padding:14px 32px 22px;text-align:center"><p style="color:${dim};font-size:12.5px;line-height:1.55;margin:0">${L.problem} <a href="${WHATSAPP}" style="color:${teal}">WhatsApp</a></p></td></tr>
+	<tr><td style="padding:14px 32px 22px;text-align:center"><p style="color:${dim};font-size:12.5px;line-height:1.55;margin:0">${L.problem.replace("{wa}", `<a href="${WHATSAPP}" style="color:${teal}">WhatsApp</a>`)}</p></td></tr>
 	<tr><td style="padding:14px 32px 22px;text-align:center;border-top:1px solid ${line}"><p style="color:${dim};font-size:11px;margin:0"><a href="${SITE_URL}" style="color:${dim}">${L.footer}</a></p></td></tr>
 </table></td></tr></table></body></html>`
 	return { subject: L.subject, html }
