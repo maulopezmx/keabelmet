@@ -2,24 +2,35 @@
 
 import { useMemo, useState } from "react"
 import s from "./ReservasPanel.module.css"
+import { currencyConfig, type Currency } from "@/config/currency"
+import { useCurrency } from "@/contexts/CurrencyContext"
 import { kindOf, keabelmetShare, monthDays, packageSales, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
 
 type GBooking = FinBooking & { name?: string; activityLabel?: string }
 
 const WEEK = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
-const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`
-/** Montos cortos para la cuadrícula: $2.5K, $930. */
-const short = (n: number) => {
-	const a = Math.abs(n)
-	const v = a >= 1000 ? `$${(a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : `$${Math.round(a)}`
-	return `${n < 0 ? "−" : ""}${v}`
+/** Formateadores en la moneda elegida (las cuentas siempre se hacen en MXN y aquí solo se convierten). */
+const formatters = (c: Currency, rates: Record<Currency, number>) => {
+	const rate = rates[c] ?? currencyConfig.exchangeRates[c]
+	const sym = currencyConfig.symbols[c]
+	const money = (n: number) => `${n < 0 ? "−" : ""}${sym}${Math.round(Math.abs(n) * rate).toLocaleString("en-US")}`
+	/** Montos cortos para la cuadrícula: $2.5K, $930. */
+	const short = (n: number) => {
+		const a = Math.abs(n) * rate
+		const v = a >= 1000 ? `${sym}${(a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : `${sym}${Math.round(a)}`
+		return `${n < 0 ? "−" : ""}${v}`
+	}
+	return { money, short }
 }
 const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
 
 /** Ganancias día por día: calendario verde/rojo con la utilidad de cada día y el resumen del mes. */
 export default function PanelGanancias({ bookings, expenses, stripeFees }: { bookings: GBooking[]; expenses: Expense[]; stripeFees: Record<string, StripeFee> }) {
 	const now = new Date()
+	// Moneda del selector del encabezado (junto al idioma); las cuentas siempre son en pesos.
+	const { currency, rates } = useCurrency()
+	const { money, short } = formatters(currency, rates)
 	const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() + 1 })
 	const [sel, setSel] = useState<string | null>(null)
 	const days = useMemo(() => monthDays(bookings, expenses, ym.y, ym.m, stripeFees), [bookings, expenses, stripeFees, ym])
