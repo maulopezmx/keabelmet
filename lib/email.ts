@@ -159,7 +159,7 @@ function buildHtml(d: EmailData): string {
 		<img src="${heroUrl(d.slug)}" width="480" alt="${d.expeditionName}" style="display:block;width:100%;height:180px;object-fit:cover;border:0" />
 	</td></tr>
 	<tr><td style="padding:24px 32px 0;text-align:center">
-		<img src="${SITE_URL}/logo.png" width="60" height="60" alt="Keabelmet" style="display:block;width:60px;height:60px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
+		<img src="${SITE_URL}/logo-email.png" width="60" height="60" alt="Keabelmet" style="display:block;width:60px;height:60px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
 		<div style="color:${teal};letter-spacing:0.22em;font-size:12px;font-weight:700">KEABELMET</div>
 		<h1 style="margin:10px 0 0;color:${sand};font-size:22px;font-weight:800">&#10003; ${L.confirmed}</h1>
 	</td></tr>
@@ -463,7 +463,7 @@ function buildDepositHtml(d: DepositEmailData): string {
 <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:${card};border:1px solid ${line};border-radius:20px;overflow:hidden">
 	<tr><td style="padding:0"><img src="${hero}" width="480" alt="Keabelmet" style="display:block;width:100%;height:170px;object-fit:cover" /></td></tr>
 	<tr><td style="padding:26px 30px 6px;text-align:center">
-		<img src="${SITE_URL}/logo.png" width="56" height="56" alt="Keabelmet" style="display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
+		<img src="${SITE_URL}/logo-email.png" width="56" height="56" alt="Keabelmet" style="display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
 		<h1 style="margin:6px 0 0;color:${sand};font-size:23px;font-weight:800">${L.hello}, ${d.customerName}!</h1>
 		<p style="color:${dim};font-size:14px;line-height:1.55;margin:10px 0 18px">${full ? L.introFull : L.intro}</p>
 	</td></tr>
@@ -647,7 +647,7 @@ function buildDealHtml(d: DealEmailData): string {
 <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:${card};border:1px solid ${line};border-radius:20px;overflow:hidden">
 	<tr><td style="padding:0"><img src="${hero}" width="480" alt="Keabelmet" style="display:block;width:100%;height:170px;object-fit:cover" /></td></tr>
 	<tr><td style="padding:26px 30px 6px;text-align:center">
-		<img src="${SITE_URL}/logo.png" width="56" height="56" alt="Keabelmet" style="display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
+		<img src="${SITE_URL}/logo-email.png" width="56" height="56" alt="Keabelmet" style="display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(244,239,228,0.16)" />
 		<h1 style="margin:6px 0 0;color:${sand};font-size:23px;font-weight:800">${L.hello}, ${d.customerName}!</h1>
 		<p style="color:${dim};font-size:14px;line-height:1.55;margin:10px 0 4px">${full ? F.introFull : L.intro}</p>
 		<div style="color:${teal};font-size:15px;font-weight:700;margin-top:8px">${d.title}</div>
