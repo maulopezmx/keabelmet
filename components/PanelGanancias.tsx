@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import s from "./ReservasPanel.module.css"
-import { kindOf, keabelmetShare, monthDays, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
+import { kindOf, keabelmetShare, monthDays, packageSales, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
 
 type GBooking = FinBooking & { name?: string; activityLabel?: string }
 
@@ -46,8 +46,10 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 		})
 	}
 
+	const saleMap = useMemo(() => packageSales(bookings), [bookings])
+	const saleFor = (b: GBooking) => saleMap.get(b) ?? saleOf(b)
 	const selDay = sel ? days.get(sel) : undefined
-	const selBookings = sel ? bookings.filter((b) => b.status === "active" && b.dateISO === sel && (saleOf(b) || b.cost)) : []
+	const selBookings = sel ? bookings.filter((b) => b.status === "active" && b.dateISO === sel && (saleFor(b) || b.cost)) : []
 	const selExpenses = sel ? expenses.filter((e) => e.dateISO.slice(0, 10) === sel && kindOf(e) === "operacion") : []
 
 	return (
@@ -119,7 +121,7 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 									{selBookings.map((b, i) => (
 										<div key={b.id ?? i} className={s.pLine}>
 											<span>{b.name || "Reserva"} · {b.activityLabel} · {b.people} p.</span>
-											<span>{typeof b.cost === "number" ? <b className={saleOf(b) - b.cost >= 0 ? s.pUp : s.pDown}>{money(saleOf(b) - b.cost)}</b> : <span className={s.muted}>{money(saleOf(b))} · sin costo</span>}</span>
+											<span>{typeof b.cost === "number" ? <b className={saleFor(b) - b.cost >= 0 ? s.pUp : s.pDown}>{money(saleFor(b) - b.cost)}</b> : <span className={s.muted}>{money(saleFor(b))} · sin costo</span>}</span>
 										</div>
 									))}
 									{selExpenses.map((e) => (
