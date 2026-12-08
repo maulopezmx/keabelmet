@@ -3,3 +3,4 @@
 Un reporte cada 12 h con lo que pregunta la gente sobre La Paz / BCS y su fauna. Formato: fecha — 3 preguntas principales.
 
 - 2026-12-07 13h — (1) cuando hay tiburon ballena en la paz, (2) whale shark la paz season, (3) is la paz mexico safe
+- 2026-12-07 18h — (1) tiburon ballena la paz temporada / whale shark la paz season, (2) is la paz mexico safe / worth visiting, (3) orcas: nado con orcas la paz / can you swim with orcas in baja
