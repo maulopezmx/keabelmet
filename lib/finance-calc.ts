@@ -197,6 +197,42 @@ export function saleOf(b: FinBooking): number {
 	return cellNum(b.deposit) + cellNum(b.balance)
 }
 
+const piOf = (b: FinBooking) => b.piId || (b.id?.startsWith("pi_") ? b.id.split("#")[0] : "")
+
+/**
+ * Venta que le toca a cada reserva para las cuentas de utilidad. En los paquetes de la web
+ * (varias actividades en un pago) todo el cobro va en el primer renglón, como en el Excel;
+ * aquí se reparte entre los renglones del paquete según su costo (o sus personas si falta
+ * algún costo), para que cada día y cada mes muestren lo que de verdad dejó. El total del
+ * paquete no cambia; lo cobrado y lo pendiente siguen en el primer renglón.
+ */
+export function packageSales(bookings: FinBooking[]): Map<FinBooking, number> {
+	const out = new Map<FinBooking, number>()
+	const groups = new Map<string, FinBooking[]>()
+	for (const b of bookings) {
+		if (b.status !== "active") continue
+		out.set(b, saleOf(b))
+		const pi = piOf(b)
+		if (pi) groups.set(pi, [...(groups.get(pi) ?? []), b])
+	}
+	for (const list of groups.values()) {
+		if (list.length < 2) continue
+		const sales = list.map((b) => out.get(b) ?? 0)
+		if (!sales.some((v) => v === 0) || !sales.some((v) => v > 0)) continue
+		const total = sales.reduce((a, v) => a + v, 0)
+		const byCost = list.every((b) => typeof b.cost === "number" && b.cost > 0)
+		const weights = list.map((b) => (byCost ? (b.cost as number) : b.people || 1))
+		const totalW = weights.reduce((a, w) => a + w, 0)
+		let left = total
+		list.forEach((b, i) => {
+			const v = i === list.length - 1 ? left : Math.round((total * weights[i]) / totalW)
+			out.set(b, v)
+			left -= v
+		})
+	}
+	return out
+}
+
 /** Ya cobrado: pago completo, o anticipo (+ saldo si está liquidado). */
 export function collectedOf(b: FinBooking): number {
 	if (typeof b.paidFull === "number") return b.paidFull
@@ -277,9 +313,10 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 		reparto: settings.reparto.map(() => 0),
 	}))
 	const y = String(year)
+	const saleMap = packageSales(bookings)
 	for (const b of bookings) {
 		if (b.status !== "active" || !b.dateISO.startsWith(y)) continue
-		const sale = saleOf(b)
+		const sale = saleMap.get(b) ?? saleOf(b)
 		if (!sale && !b.cost) continue
 		const m = months[Number(b.dateISO.slice(5, 7)) - 1]
 		if (!m) continue
@@ -310,7 +347,7 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 	for (const [pi, f] of Object.entries(stripeFees)) {
 		const list = byPi.get(pi)
 		if (list?.length) {
-			const weights = list.map((b) => saleOf(b) || 1)
+			const weights = list.map((b) => (saleMap.get(b) ?? saleOf(b)) || 1)
 			const totalW = weights.reduce((a, w) => a + w, 0)
 			list.forEach((b, i) => {
 				if (!b.dateISO.startsWith(y)) return
@@ -509,9 +546,10 @@ export function monthDays(bookings: FinBooking[], expenses: Expense[], year: num
 		}
 		return v
 	}
+	const saleMap = packageSales(bookings)
 	for (const b of bookings) {
 		if (b.status !== "active" || !b.dateISO.startsWith(prefix)) continue
-		const sale = saleOf(b)
+		const sale = saleMap.get(b) ?? saleOf(b)
 		if (!sale && !b.cost) continue
 		const d = day(b.dateISO)
 		d.bookings++
@@ -534,7 +572,7 @@ export function monthDays(bookings: FinBooking[], expenses: Expense[], year: num
 	for (const [pi, f] of Object.entries(stripeFees)) {
 		const list = byPi.get(pi)
 		if (list?.length) {
-			const weights = list.map((b) => saleOf(b) || 1)
+			const weights = list.map((b) => (saleMap.get(b) ?? saleOf(b)) || 1)
 			const totalW = weights.reduce((a, w) => a + w, 0)
 			list.forEach((b, i) => {
 				if (b.dateISO.startsWith(prefix)) day(b.dateISO).fees += (f.fee * weights[i]) / totalW
