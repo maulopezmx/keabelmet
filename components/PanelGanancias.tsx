@@ -24,7 +24,13 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 	const [sel, setSel] = useState<string | null>(null)
 	const days = useMemo(() => monthDays(bookings, expenses, ym.y, ym.m, stripeFees), [bookings, expenses, stripeFees, ym])
 
-	const list = [...days.values()]
+	// Solo cuenta lo que ya pasó: la ganancia de cada día se libera cuando llega ese día.
+	const todayISO = iso(now.getFullYear(), now.getMonth() + 1, now.getDate())
+	const all = [...days.values()]
+	const list = all.filter((d) => d.dateISO <= todayISO)
+	const upcoming = all.filter((d) => d.dateISO > todayISO).reduce((a, d) => a + d.bookings, 0)
+	const monthStarted = iso(ym.y, ym.m, 1) <= todayISO
+	const monthOver = iso(ym.y, ym.m, new Date(ym.y, ym.m, 0).getDate()) <= todayISO
 	const sum = (k: "net" | "sales" | "costs" | "profit" | "opex" | "fees" | "salesNoCost" | "missingCost" | "bookings" | "people") => list.reduce((a, d) => a + d[k], 0)
 	const net = sum("net")
 	const active = list.filter((d) => Math.round(d.net) !== 0)
@@ -37,7 +43,6 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 	const first = new Date(ym.y, ym.m - 1, 1)
 	const lead = (first.getDay() + 6) % 7 // lunes = 0
 	const nDays = new Date(ym.y, ym.m, 0).getDate()
-	const todayISO = iso(now.getFullYear(), now.getMonth() + 1, now.getDate())
 	const move = (delta: number) => {
 		setSel(null)
 		setYm(({ y, m }) => {
@@ -48,7 +53,8 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 
 	const saleMap = useMemo(() => packageSales(bookings), [bookings])
 	const saleFor = (b: GBooking) => saleMap.get(b) ?? saleOf(b)
-	const selDay = sel ? days.get(sel) : undefined
+	const selFuture = !!sel && sel > todayISO
+	const selDay = sel && !selFuture ? days.get(sel) : undefined
 	const selBookings = sel ? bookings.filter((b) => b.status === "active" && b.dateISO === sel && (saleFor(b) || b.cost)) : []
 	const selExpenses = sel ? expenses.filter((e) => e.dateISO.slice(0, 10) === sel && kindOf(e) === "operacion") : []
 
@@ -68,11 +74,12 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 						{Array.from({ length: lead }, (_, i) => <div key={`e${i}`} />)}
 						{Array.from({ length: nDays }, (_, i) => {
 							const d = iso(ym.y, ym.m, i + 1)
-							const v = days.get(d)
+							const future = d > todayISO
+							const v = future ? undefined : days.get(d)
 							const n = v ? Math.round(v.net) : 0
 							const tone = n > 0 ? s.pDayUp : n < 0 ? s.pDayDown : ""
 							return (
-								<button key={d} className={`${s.pDay} ${tone} ${sel === d ? s.dayOn : ""} ${d === todayISO ? s.today : ""}`} onClick={() => setSel(sel === d ? null : d)}>
+								<button key={d} className={`${s.pDay} ${tone} ${sel === d ? s.dayOn : ""} ${d === todayISO ? s.today : ""}`} style={future ? { opacity: 0.4 } : undefined} onClick={() => setSel(sel === d ? null : d)}>
 									<span className={s.dnum}>{i + 1}</span>
 									{n !== 0 && <span className={s.pAmt}>{short(n)}</span>}
 									{v && v.missingCost > 0 && <span className={s.pWarn} title="Hay reservas sin costo capturado">⚠<span className={s.pWarnTxt}> sin costo</span></span>}
@@ -84,7 +91,7 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 
 				<div>
 					<div className={s.card}>
-						<div className={s.muted}>Utilidad de {MONTHS[ym.m - 1].toLowerCase()}</div>
+						<div className={s.muted}>{!monthStarted ? `${MONTHS[ym.m - 1]} todavía no empieza` : `Utilidad de ${MONTHS[ym.m - 1].toLowerCase()}${monthOver ? "" : ` al día ${now.getDate()}`}`}</div>
 						<div className={net >= 0 ? s.pBigUp : s.pBigDown}>{net >= 0 ? "+" : ""}{money(net)}</div>
 						<div className={s.pRecord}>
 							<span><b className={s.pUp}>{green.length}</b> días en verde</span>
@@ -104,6 +111,11 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 								{worst && <tr><td>Peor día</td><td className={s.pDown}>{Number(worst.dateISO.slice(8))} · {money(worst.net)}</td></tr>}
 							</tbody>
 						</table>
+						{upcoming > 0 && (
+							<p className={s.muted} style={{ marginTop: 10 }}>
+								📅 {upcoming} reserva(s) por venir este mes. Su ganancia aparece el día del tour.
+							</p>
+						)}
 						{sum("missingCost") > 0 && (
 							<p className={s.muted} style={{ marginTop: 10 }}>
 								⚠ {sum("missingCost")} reserva(s) sin costo capturado ({money(sum("salesNoCost"))} en ventas) todavía no cuentan en la utilidad.
@@ -114,7 +126,9 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 					{sel && (
 						<div className={s.card}>
 							<h3>{Number(sel.slice(8))} de {MONTHS[ym.m - 1].toLowerCase()}</h3>
-							{!selDay ? (
+							{selFuture ? (
+								<p className={s.muted}>Todavía no llega este día. Su ganancia aparece cuando pase.</p>
+							) : !selDay ? (
 								<p className={s.muted}>Sin movimientos este día.</p>
 							) : (
 								<>
@@ -141,7 +155,7 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 							)}
 						</div>
 					)}
-					<p className={s.muted}>Verde: el día dejó ganancia. Rojo: hubo más gastos que utilidad (por ejemplo, gasolina o publicidad sin salidas ese día). Mismas cuentas que la pestaña Finanzas.</p>
+					<p className={s.muted}>Verde: el día dejó ganancia. Rojo: hubo más gastos que utilidad (por ejemplo, gasolina o publicidad sin salidas ese día). Cada día suma su ganancia cuando llega; Finanzas muestra el mes completo, con lo que ya está reservado.</p>
 				</div>
 			</div>
 		</div>
