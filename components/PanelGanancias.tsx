@@ -11,8 +11,8 @@ type GBooking = FinBooking & { name?: string; activityLabel?: string }
 const WEEK = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
 /** Formateadores en la moneda elegida (las cuentas siempre se hacen en MXN y aquí solo se convierten). */
-const formatters = (c: Currency) => {
-	const rate = currencyConfig.exchangeRates[c]
+const formatters = (c: Currency, rates: Record<Currency, number>) => {
+	const rate = rates[c] ?? currencyConfig.exchangeRates[c]
 	const sym = currencyConfig.symbols[c]
 	const money = (n: number) => `${n < 0 ? "−" : ""}${sym}${Math.round(Math.abs(n) * rate).toLocaleString("en-US")}`
 	/** Montos cortos para la cuadrícula: $2.5K, $930. */
@@ -29,8 +29,8 @@ const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "
 export default function PanelGanancias({ bookings, expenses, stripeFees }: { bookings: GBooking[]; expenses: Expense[]; stripeFees: Record<string, StripeFee> }) {
 	const now = new Date()
 	// Moneda del selector del encabezado (junto al idioma); las cuentas siempre son en pesos.
-	const { currency } = useCurrency()
-	const { money, short } = formatters(currency)
+	const { currency, rates } = useCurrency()
+	const { money, short } = formatters(currency, rates)
 	const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() + 1 })
 	const [sel, setSel] = useState<string | null>(null)
 	const days = useMemo(() => monthDays(bookings, expenses, ym.y, ym.m, stripeFees), [bookings, expenses, stripeFees, ym])
