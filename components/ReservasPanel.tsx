@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import s from "./ReservasPanel.module.css"
 import PanelFinanzas from "./PanelFinanzas"
+import PanelGanancias from "./PanelGanancias"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
@@ -128,7 +129,7 @@ export default function ReservasPanel() {
 	const [y, setY] = useState(t0.y)
 	const [m, setM] = useState(t0.m)
 	const [view, setView] = useState<"cal" | "list">("cal")
-	const [tab, setTab] = useState<"res" | "fin" | "inv" | "ia">("res")
+	const [tab, setTab] = useState<"res" | "gan" | "fin" | "inv" | "ia">("res")
 	const [day, setDay] = useState<string>(t0.iso)
 	const [edit, setEdit] = useState<Booking | null>(null)
 	const [showCancelled, setShowCancelled] = useState(false)
@@ -294,6 +295,7 @@ export default function ReservasPanel() {
 					<h1 className={s.title}>Panel</h1>
 					<div className={s.tabs}>
 						<button className={tab === "res" ? s.tabOn : ""} onClick={() => setTab("res")}>Reservas</button>
+						<button className={tab === "gan" ? s.tabOn : ""} onClick={() => setTab("gan")}>Ganancias</button>
 						<button className={tab === "fin" ? s.tabOn : ""} onClick={() => setTab("fin")}>Finanzas</button>
 						<button className={tab === "inv" ? s.tabOn : ""} onClick={() => setTab("inv")}>Inventario</button>
 						<button className={tab === "ia" ? s.tabOn : ""} onClick={() => setTab("ia")}>Radar IA</button>
@@ -327,6 +329,7 @@ export default function ReservasPanel() {
 			{tab === "fin" && (
 				<PanelFinanzas bookings={all} expenses={state.expenses ?? []} fin={state.fin ?? DEFAULT_FIN} stripeFees={state.stripeFees ?? {}} post={post} reload={() => load()} />
 			)}
+			{tab === "gan" && <PanelGanancias bookings={all} expenses={state.expenses ?? []} stripeFees={state.stripeFees ?? {}} />}
 			{tab === "ia" && <PanelRadarIA />}
 			{tab === "inv" && <PanelInventario items={state.inventory ?? []} post={post} reload={() => load()} />}
 

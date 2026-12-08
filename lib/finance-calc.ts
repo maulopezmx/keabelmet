@@ -474,3 +474,81 @@ export function sanitizeFinSettings(raw: unknown): FinSettings {
 		scenarios,
 	}
 }
+
+export interface DayFin {
+	dateISO: string
+	bookings: number
+	people: number
+	sales: number
+	costs: number
+	/** Utilidad de los tours del día (solo reservas con costo capturado). */
+	profit: number
+	/** Ventas del día que todavía no tienen costo (no cuentan en la utilidad). */
+	salesNoCost: number
+	missingCost: number
+	opex: number
+	fees: number
+	/** Lo que dejó el día: utilidad de tours menos gastos de operación y comisiones. */
+	net: number
+}
+
+/**
+ * Utilidad día por día de un mes, con las mismas reglas que el resumen mensual de Finanzas:
+ * tours por la fecha del tour (venta − costo, solo con costo), gastos de operación por su fecha
+ * (parte de Keabelmet) y comisiones de Stripe repartidas entre las reservas del pago (o en el día
+ * del cobro si el pago ya no tiene reservas). La suma de los días da la "utilidad real" del mes.
+ */
+export function monthDays(bookings: FinBooking[], expenses: Expense[], year: number, month: number, stripeFees: Record<string, StripeFee> = {}): Map<string, DayFin> {
+	const prefix = `${year}-${String(month).padStart(2, "0")}-`
+	const days = new Map<string, DayFin>()
+	const day = (d: string) => {
+		let v = days.get(d)
+		if (!v) {
+			v = { dateISO: d, bookings: 0, people: 0, sales: 0, costs: 0, profit: 0, salesNoCost: 0, missingCost: 0, opex: 0, fees: 0, net: 0 }
+			days.set(d, v)
+		}
+		return v
+	}
+	for (const b of bookings) {
+		if (b.status !== "active" || !b.dateISO.startsWith(prefix)) continue
+		const sale = saleOf(b)
+		if (!sale && !b.cost) continue
+		const d = day(b.dateISO)
+		d.bookings++
+		d.people += b.people || 0
+		d.sales += sale
+		if (typeof b.cost === "number") {
+			d.costs += b.cost
+			d.profit += sale - b.cost
+		} else if (sale) {
+			d.missingCost++
+			d.salesNoCost += sale
+		}
+	}
+	const byPi = new Map<string, FinBooking[]>()
+	for (const b of bookings) {
+		const pi = b.piId || (b.id?.startsWith("pi_") ? b.id.split("#")[0] : "")
+		if (!pi || b.status !== "active") continue
+		byPi.set(pi, [...(byPi.get(pi) ?? []), b])
+	}
+	for (const [pi, f] of Object.entries(stripeFees)) {
+		const list = byPi.get(pi)
+		if (list?.length) {
+			const weights = list.map((b) => saleOf(b) || 1)
+			const totalW = weights.reduce((a, w) => a + w, 0)
+			list.forEach((b, i) => {
+				if (b.dateISO.startsWith(prefix)) day(b.dateISO).fees += (f.fee * weights[i]) / totalW
+			})
+		} else {
+			const dt = new Date(f.created * 1000)
+			const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`
+			if (iso.startsWith(prefix)) day(iso).fees += f.fee
+		}
+	}
+	for (const e of expenses) {
+		if (!e.dateISO.startsWith(prefix) || kindOf(e) !== "operacion") continue
+		day(e.dateISO.slice(0, 10)).opex += keabelmetShare(e)
+	}
+	for (const d of days.values()) d.net = d.profit - d.opex - d.fees
+	return days
+}
