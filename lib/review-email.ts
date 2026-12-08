@@ -204,6 +204,8 @@ export async function sendReviewsInRange(
 			continue
 		}
 		const { subject, html } = reviewEmailHtml(greetName(b.name), locale, b.activity)
+		// Resend acepta máximo 10 envíos por segundo: vamos de uno en uno con una pausa corta.
+		await new Promise((r) => setTimeout(r, 250))
 		try {
 			const { error } = await resend.emails.send({ from: FROM, to: [email], replyTo: OWNER_EMAIL, subject, html })
 			if (error) { out.errors.push(`${b.id}: ${error.message}`); continue }
