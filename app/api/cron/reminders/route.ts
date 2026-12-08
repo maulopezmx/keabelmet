@@ -3,6 +3,7 @@ import type Stripe from "stripe"
 import { getStripe } from "@/lib/stripe"
 import { folioFromPaymentIntent } from "@/lib/reservation"
 import { sendClientReminder, sendOwnerReminder } from "@/lib/reminder-email"
+import { sendReviewRequests } from "@/lib/review-email"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -116,5 +117,13 @@ async function run(req: NextRequest) {
 		}
 	}
 
-	return NextResponse.json({ ok: true, ...summary })
+	// Reseñas: al día siguiente del último tour de cada cliente.
+	let reviews: { sent: number; skipped: number; errors: string[] } = { sent: 0, skipped: 0, errors: [] }
+	try {
+		reviews = await sendReviewRequests(stripe, addDaysISO(today, -1))
+	} catch (err) {
+		reviews.errors.push(err instanceof Error ? err.message : "error")
+	}
+
+	return NextResponse.json({ ok: true, ...summary, reviews })
 }
