@@ -2,24 +2,34 @@
 
 import { useMemo, useState } from "react"
 import s from "./ReservasPanel.module.css"
+import { currencyConfig, type Currency } from "@/config/currency"
+import { useCurrency } from "@/contexts/CurrencyContext"
 import { kindOf, keabelmetShare, monthDays, packageSales, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
 
 type GBooking = FinBooking & { name?: string; activityLabel?: string }
 
 const WEEK = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
-const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`
-/** Montos cortos para la cuadrícula: $2.5K, $930. */
-const short = (n: number) => {
-	const a = Math.abs(n)
-	const v = a >= 1000 ? `$${(a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : `$${Math.round(a)}`
-	return `${n < 0 ? "−" : ""}${v}`
+/** Formateadores en la moneda elegida (las cuentas siempre se hacen en MXN y aquí solo se convierten). */
+const formatters = (c: Currency) => {
+	const rate = currencyConfig.exchangeRates[c]
+	const sym = currencyConfig.symbols[c]
+	const money = (n: number) => `${n < 0 ? "−" : ""}${sym}${Math.round(Math.abs(n) * rate).toLocaleString("en-US")}`
+	/** Montos cortos para la cuadrícula: $2.5K, $930. */
+	const short = (n: number) => {
+		const a = Math.abs(n) * rate
+		const v = a >= 1000 ? `${sym}${(a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : `${sym}${Math.round(a)}`
+		return `${n < 0 ? "−" : ""}${v}`
+	}
+	return { money, short }
 }
 const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
 
 /** Ganancias día por día: calendario verde/rojo con la utilidad de cada día y el resumen del mes. */
 export default function PanelGanancias({ bookings, expenses, stripeFees }: { bookings: GBooking[]; expenses: Expense[]; stripeFees: Record<string, StripeFee> }) {
 	const now = new Date()
+	const { currency, setCurrency } = useCurrency()
+	const { money, short } = formatters(currency)
 	const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() + 1 })
 	const [sel, setSel] = useState<string | null>(null)
 	const days = useMemo(() => monthDays(bookings, expenses, ym.y, ym.m, stripeFees), [bookings, expenses, stripeFees, ym])
@@ -65,7 +75,17 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 				<h2 className={s.month}>{MONTHS[ym.m - 1]} {ym.y}</h2>
 				<button className={s.btn} onClick={() => move(1)} aria-label="Mes siguiente">›</button>
 				<button className={s.btn} onClick={() => { setSel(null); setYm({ y: now.getFullYear(), m: now.getMonth() + 1 }) }}>Hoy</button>
+				<span style={{ display: "inline-flex", gap: 4, marginLeft: "auto" }} role="group" aria-label="Moneda">
+					{currencyConfig.available.map((c) => (
+						<button key={c} className={`${s.btn} ${c === currency ? s.btnOn : ""}`} onClick={() => setCurrency(c)} aria-pressed={c === currency}>{c}</button>
+					))}
+				</span>
 			</div>
+			{currency !== "MXN" && (
+				<p className={s.muted} style={{ margin: "0 0 8px" }}>
+					Montos en {currency} con tipo de cambio aproximado: 1 {currency} = ${(1 / currencyConfig.exchangeRates[currency]).toFixed(2)} MXN. Las cuentas se hacen en pesos.
+				</p>
+			)}
 
 			<div className={s.layout}>
 				<div>
