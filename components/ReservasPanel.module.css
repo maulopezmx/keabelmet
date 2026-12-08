@@ -191,3 +191,30 @@
 .refunds { border: 1px solid var(--coral); background: rgba(255, 120, 100, 0.08); border-radius: 10px; padding: 10px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
 .refundRow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .refundTag { color: var(--coral); font-size: 0.8rem; margin-left: 6px; }
+
+/* Ganancias por día */
+.pDay { min-height: 74px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); color: var(--sand-dim); font: inherit; cursor: pointer; }
+.pDay:hover { border-color: var(--teal-dim); }
+.pDayUp { background: rgba(40, 194, 160, 0.16); border-color: rgba(40, 194, 160, 0.45); color: var(--sand); }
+.pDayDown { background: rgba(255, 107, 94, 0.14); border-color: rgba(255, 107, 94, 0.45); color: var(--sand); }
+.pAmt { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.pDayUp .pAmt { color: var(--teal); }
+.pDayDown .pAmt { color: var(--coral); }
+.pWarn { font-size: 0.65rem; color: var(--sand-dim); white-space: nowrap; }
+.pBigUp, .pBigDown { font-size: 2rem; font-weight: 800; margin: 2px 0 6px; }
+.pBigUp { color: var(--teal); }
+.pBigDown { color: var(--coral); }
+.pUp { color: var(--teal); }
+.pDown { color: var(--coral); }
+.pRecord { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--sand-dim); margin-bottom: 10px; }
+.pTable { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.pTable td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.pTable td:last-child { text-align: right; white-space: nowrap; }
+.pLine { display: flex; justify-content: space-between; gap: 10px; font-size: 0.88rem; padding: 4px 0; }
+@media (max-width: 640px) {
+	.pDay { min-height: 58px; border-radius: 8px; }
+	.pDay { padding: 4px 1px; gap: 2px; }
+	.pAmt { font-size: 0.64rem; letter-spacing: -0.02em; }
+	.pWarnTxt { display: none; }
+}
+.pDay .dnum { align-self: center; font-weight: 600; }

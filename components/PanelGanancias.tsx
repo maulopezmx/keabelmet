@@ -1,0 +1,147 @@
+"use client"
+
+import { useMemo, useState } from "react"
+import s from "./ReservasPanel.module.css"
+import { kindOf, keabelmetShare, monthDays, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
+
+type GBooking = FinBooking & { name?: string; activityLabel?: string }
+
+const WEEK = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]
+const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`
+/** Montos cortos para la cuadrícula: $2.5K, $930. */
+const short = (n: number) => {
+	const a = Math.abs(n)
+	const v = a >= 1000 ? `$${(a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : `$${Math.round(a)}`
+	return `${n < 0 ? "−" : ""}${v}`
+}
+const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+
+/** Ganancias día por día: calendario verde/rojo con la utilidad de cada día y el resumen del mes. */
+export default function PanelGanancias({ bookings, expenses, stripeFees }: { bookings: GBooking[]; expenses: Expense[]; stripeFees: Record<string, StripeFee> }) {
+	const now = new Date()
+	const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() + 1 })
+	const [sel, setSel] = useState<string | null>(null)
+	const days = useMemo(() => monthDays(bookings, expenses, ym.y, ym.m, stripeFees), [bookings, expenses, stripeFees, ym])
+
+	const list = [...days.values()]
+	const sum = (k: "net" | "sales" | "costs" | "profit" | "opex" | "fees" | "salesNoCost" | "missingCost" | "bookings" | "people") => list.reduce((a, d) => a + d[k], 0)
+	const net = sum("net")
+	const active = list.filter((d) => Math.round(d.net) !== 0)
+	const green = active.filter((d) => d.net > 0)
+	const red = active.filter((d) => d.net < 0)
+	const best = active.reduce<typeof list[number] | null>((a, d) => (!a || d.net > a.net ? d : a), null)
+	const worst = red.reduce<typeof list[number] | null>((a, d) => (!a || d.net < a.net ? d : a), null)
+	const tourDays = list.filter((d) => d.bookings > 0).length
+
+	const first = new Date(ym.y, ym.m - 1, 1)
+	const lead = (first.getDay() + 6) % 7 // lunes = 0
+	const nDays = new Date(ym.y, ym.m, 0).getDate()
+	const todayISO = iso(now.getFullYear(), now.getMonth() + 1, now.getDate())
+	const move = (delta: number) => {
+		setSel(null)
+		setYm(({ y, m }) => {
+			const d = new Date(y, m - 1 + delta, 1)
+			return { y: d.getFullYear(), m: d.getMonth() + 1 }
+		})
+	}
+
+	const selDay = sel ? days.get(sel) : undefined
+	const selBookings = sel ? bookings.filter((b) => b.status === "active" && b.dateISO === sel && (saleOf(b) || b.cost)) : []
+	const selExpenses = sel ? expenses.filter((e) => e.dateISO.slice(0, 10) === sel && kindOf(e) === "operacion") : []
+
+	return (
+		<div>
+			<div className={s.monthBar}>
+				<button className={s.btn} onClick={() => move(-1)} aria-label="Mes anterior">‹</button>
+				<h2 className={s.month}>{MONTHS[ym.m - 1]} {ym.y}</h2>
+				<button className={s.btn} onClick={() => move(1)} aria-label="Mes siguiente">›</button>
+				<button className={s.btn} onClick={() => { setSel(null); setYm({ y: now.getFullYear(), m: now.getMonth() + 1 }) }}>Hoy</button>
+			</div>
+
+			<div className={s.layout}>
+				<div>
+					<div className={s.cal}>
+						{WEEK.map((w) => <div key={w} className={s.wd}>{w}</div>)}
+						{Array.from({ length: lead }, (_, i) => <div key={`e${i}`} />)}
+						{Array.from({ length: nDays }, (_, i) => {
+							const d = iso(ym.y, ym.m, i + 1)
+							const v = days.get(d)
+							const n = v ? Math.round(v.net) : 0
+							const tone = n > 0 ? s.pDayUp : n < 0 ? s.pDayDown : ""
+							return (
+								<button key={d} className={`${s.pDay} ${tone} ${sel === d ? s.dayOn : ""} ${d === todayISO ? s.today : ""}`} onClick={() => setSel(sel === d ? null : d)}>
+									<span className={s.dnum}>{i + 1}</span>
+									{n !== 0 && <span className={s.pAmt}>{short(n)}</span>}
+									{v && v.missingCost > 0 && <span className={s.pWarn} title="Hay reservas sin costo capturado">⚠<span className={s.pWarnTxt}> sin costo</span></span>}
+								</button>
+							)
+						})}
+					</div>
+				</div>
+
+				<div>
+					<div className={s.card}>
+						<div className={s.muted}>Utilidad de {MONTHS[ym.m - 1].toLowerCase()}</div>
+						<div className={net >= 0 ? s.pBigUp : s.pBigDown}>{net >= 0 ? "+" : ""}{money(net)}</div>
+						<div className={s.pRecord}>
+							<span><b className={s.pUp}>{green.length}</b> días en verde</span>
+							<span><b className={s.pDown}>{red.length}</b> en rojo</span>
+							<span><b>{tourDays}</b> con salidas</span>
+						</div>
+						<table className={s.pTable}>
+							<tbody>
+								<tr><td>Ventas{sum("salesNoCost") > 0 ? " con costo" : ""}</td><td>{money(sum("sales") - sum("salesNoCost"))}</td></tr>
+								<tr><td>Costos de los tours</td><td>−{money(sum("costs"))}</td></tr>
+								<tr><td>Gastos de operación</td><td>−{money(sum("opex"))}</td></tr>
+								<tr><td>Comisiones de Stripe</td><td>−{money(sum("fees"))}</td></tr>
+								<tr><td><b>Utilidad</b></td><td><b>{money(net)}</b></td></tr>
+								<tr><td>Reservas · personas</td><td>{sum("bookings")} · {sum("people")}</td></tr>
+								{tourDays > 0 && <tr><td>Promedio por día con salidas</td><td>{money(net / tourDays)}</td></tr>}
+								{best && <tr><td>Mejor día</td><td className={s.pUp}>{Number(best.dateISO.slice(8))} · {money(best.net)}</td></tr>}
+								{worst && <tr><td>Peor día</td><td className={s.pDown}>{Number(worst.dateISO.slice(8))} · {money(worst.net)}</td></tr>}
+							</tbody>
+						</table>
+						{sum("missingCost") > 0 && (
+							<p className={s.muted} style={{ marginTop: 10 }}>
+								⚠ {sum("missingCost")} reserva(s) sin costo capturado ({money(sum("salesNoCost"))} en ventas) todavía no cuentan en la utilidad.
+							</p>
+						)}
+					</div>
+
+					{sel && (
+						<div className={s.card}>
+							<h3>{Number(sel.slice(8))} de {MONTHS[ym.m - 1].toLowerCase()}</h3>
+							{!selDay ? (
+								<p className={s.muted}>Sin movimientos este día.</p>
+							) : (
+								<>
+									{selBookings.map((b, i) => (
+										<div key={b.id ?? i} className={s.pLine}>
+											<span>{b.name || "Reserva"} · {b.activityLabel} · {b.people} p.</span>
+											<span>{typeof b.cost === "number" ? <b className={saleOf(b) - b.cost >= 0 ? s.pUp : s.pDown}>{money(saleOf(b) - b.cost)}</b> : <span className={s.muted}>{money(saleOf(b))} · sin costo</span>}</span>
+										</div>
+									))}
+									{selExpenses.map((e) => (
+										<div key={e.id} className={s.pLine}>
+											<span>{e.item || e.category || "Gasto"}</span>
+											<b className={s.pDown}>−{money(keabelmetShare(e))}</b>
+										</div>
+									))}
+									{selDay.fees > 0 && (
+										<div className={s.pLine}><span>Comisiones de Stripe</span><b className={s.pDown}>−{money(selDay.fees)}</b></div>
+									)}
+									<div className={s.pLine} style={{ borderTop: "1px solid var(--line)", paddingTop: 6 }}>
+										<b>Total del día</b>
+										<b className={selDay.net >= 0 ? s.pUp : s.pDown}>{money(selDay.net)}</b>
+									</div>
+								</>
+							)}
+						</div>
+					)}
+					<p className={s.muted}>Verde: el día dejó ganancia. Rojo: hubo más gastos que utilidad (por ejemplo, gasolina o publicidad sin salidas ese día). Mismas cuentas que la pestaña Finanzas.</p>
+				</div>
+			</div>
+		</div>
+	)
+}
