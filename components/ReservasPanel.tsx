@@ -7,6 +7,7 @@ import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
+import type { StripeRefund } from "@/lib/stripe-fees"
 
 type Cell = string | number | null
 interface Booking {
@@ -49,6 +50,7 @@ interface State {
 	inventory?: InventoryItem[]
 	fin?: FinSettings
 	stripeFees?: Record<string, StripeFee>
+	stripeRefunds?: Record<string, StripeRefund>
 	participantInfo?: Record<string, ParticipantInfo>
 	feeSync?: { saved: number; skipped?: string; error?: string }
 }
@@ -176,6 +178,14 @@ export default function ReservasPanel() {
 	const activities = state?.activities ?? []
 	const actMax = (slug: string) => activities.find((a) => a.slug === slug)?.max ?? 0
 	const all = useMemo(() => state?.bookings ?? [], [state])
+	const folioPi = useMemo(() => folioMap(all), [all])
+	const refunds = useMemo(() => state?.stripeRefunds ?? {}, [state])
+	const refundRows = useMemo(() => refundReview(all, refunds, state?.stripeFees ?? {}, folioPi), [all, refunds, state, folioPi])
+	const pendingRefunds = refundRows.filter((r) => r.pending)
+	const refundOf = (b: Booking): StripeRefund | null => {
+		const pi = linkedPi(b, folioPi)
+		return (pi && refunds[pi]) || null
+	}
 	const visible = useMemo(() => all.filter((b) => showCancelled || b.status === "active"), [all, showCancelled])
 	const monthKey = ym(y, m)
 	const inMonth = visible.filter((b) => b.dateISO.startsWith(monthKey))
@@ -321,6 +331,22 @@ export default function ReservasPanel() {
 			{tab === "inv" && <PanelInventario items={state.inventory ?? []} post={post} reload={() => load()} />}
 
 			{tab === "res" && (<>
+			{pendingRefunds.length > 0 && (
+				<div className={s.refunds}>
+					<b>↩ Reembolsos de Stripe por acomodar ({pendingRefunds.length})</b>
+					<span className={s.muted}>Stripe ya regresó este dinero, pero en el panel sigue activa una reserva por más de lo que quedó. Abre la actividad que se regresó y ponla como cancelada, o baja lo pagado si fue reembolso parcial.</span>
+					{pendingRefunds.map((r) => (
+						<div key={r.pi} className={s.refundRow}>
+							<span><b>{r.name || r.pi}</b> · reembolsado {money(r.refunded)} de {money(r.charged)} · {fmtDay(r.created)}</span>
+							{r.active.map((b) => (
+								<button key={b.id} className={s.btn} onClick={() => setEdit(b)}>
+									{Number(b.dateISO.slice(8))} {MONTHS[Number(b.dateISO.slice(5, 7)) - 1].slice(0, 3).toLowerCase()} · {short(b.activityLabel)} · {show(b.paidFull) || "sin monto"}
+								</button>
+							))}
+						</div>
+					))}
+				</div>
+			)}
 			<div className={s.monthBar}>
 				<button className={s.btn} onClick={prevMonth}>‹</button>
 				<h2 className={s.month}>{MONTHS[m - 1]} {y}</h2>
@@ -361,7 +387,7 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
@@ -377,7 +403,7 @@ export default function ReservasPanel() {
 								inMonth.filter((b) => b.dateISO === iso).map((b) => (
 									<tr key={b.id} className={b.status === "cancelled" ? s.cancelled : ""} onClick={() => setEdit(b)}>
 										<td>{Number(iso.slice(8))}</td>
-										<td>{b.name}{b.source === "web" && <span className={s.web}>web</span>}{infoOf(b, state.participantInfo) && <span className={s.web} title="El cliente llenó los datos del grupo">📋 datos</span>}</td>
+										<td>{b.name}{b.source === "web" && <span className={s.web}>web</span>}{infoOf(b, state.participantInfo) && <span className={s.web} title="El cliente llenó los datos del grupo">📋 datos</span>}{refundOf(b) && <span className={s.refundTag} title="Stripe ya reembolsó (todo o parte de) este pago">↩ {money(refundOf(b)!.amount)}</span>}</td>
 										<td><i className={s.dot} style={{ background: COLORS[b.activity] ?? COLORS.otro }} />{b.activityLabel}</td>
 										<td>{b.people || ""}</td>
 										<td>{show(b.paidFull)}</td>
@@ -406,6 +432,53 @@ export default function ReservasPanel() {
 
 function short(label: string) {
 	return label.replace(/^Safari /, "").replace(/^Snorkel Isla /, "").replace(/^Buceo /, "B. ").slice(0, 16)
+}
+
+/** Folio KEA-XXXXXXXX → PaymentIntent, para ligar reservas separadas a mano (dicen "Folio KEA-…" en las notas). */
+function folioMap(all: Booking[]): Map<string, string> {
+	const m = new Map<string, string>()
+	for (const b of all) if (b.piId && b.folio) m.set(b.folio.toUpperCase(), b.piId)
+	return m
+}
+
+function linkedPi(b: Booking, folioPi: Map<string, string>): string {
+	const direct = b.piId || (b.id?.startsWith("pi_") ? b.id.split("#")[0] : "")
+	if (direct) return direct
+	const folio = /\bfolio\s+(KEA-[A-Z0-9]{8})\b/i.exec(b.notes || "")?.[1]
+	return folio ? folioPi.get(folio.toUpperCase()) ?? "" : ""
+}
+
+const fmtDay = (unix: number) => {
+	const d = new Date(unix * 1000)
+	return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3).toLowerCase()}`
+}
+
+interface RefundRow {
+	pi: string
+	name: string
+	refunded: number
+	charged: number
+	created: number
+	active: Booking[]
+	/** Hay reservas activas que suman más de lo que quedó después del reembolso. */
+	pending: boolean
+}
+
+function refundReview(all: Booking[], refunds: Record<string, StripeRefund>, fees: Record<string, StripeFee>, folioPi: Map<string, string>): RefundRow[] {
+	const byPi = new Map<string, Booking[]>()
+	for (const b of all) {
+		const pi = linkedPi(b, folioPi)
+		if (pi && refunds[pi]) byPi.set(pi, [...(byPi.get(pi) ?? []), b])
+	}
+	return [...byPi.entries()]
+		.map(([pi, list]) => {
+			const r = refunds[pi]
+			const active = list.filter((b) => b.status === "active")
+			const charged = fees[pi]?.amount || list.reduce((a, b) => a + saleOf(b), 0)
+			const activeSum = active.reduce((a, b) => a + saleOf(b), 0)
+			return { pi, name: list[0].name, refunded: r.amount, charged, created: r.created, active, pending: active.length > 0 && activeSum > charged - r.amount + 1 }
+		})
+		.sort((a, b) => b.created - a.created)
 }
 
 function infoOf(b: Booking, all: Record<string, ParticipantInfo> | undefined): ParticipantInfo | null {
@@ -473,7 +546,7 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 	)
 }
 
-function DayDetail({ iso, list, groups, info, onEdit, onAdd }: { iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function DayDetail({ iso, list, groups, info, refundOf, onEdit, onAdd }: { iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
 	return (
 		<aside className={s.detail}>
@@ -511,6 +584,7 @@ function DayDetail({ iso, list, groups, info, onEdit, onAdd }: { iso: string; li
 								</span>
 							)}
 							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
+							{refundOf(b) && <span className={s.refundTag}>↩ Stripe reembolsó {money(refundOf(b)!.amount)} de este pago ({fmtDay(refundOf(b)!.created)})</span>}
 						</button>
 					))}
 				</div>

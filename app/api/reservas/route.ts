@@ -26,7 +26,7 @@ import {
 	saveFinSettings,
 	saveItems,
 } from "@/lib/finance"
-import { listStripeFees, syncStripeFees } from "@/lib/stripe-fees"
+import { listStripeFees, listStripeRefunds, syncStripeFees } from "@/lib/stripe-fees"
 import { RESERVAS_COOKIE, checkReservasPassword, isReservasRequest, reservasToken } from "@/lib/reservas-auth"
 
 export const runtime = "nodejs"
@@ -52,8 +52,8 @@ export async function GET(req: NextRequest) {
 	} catch (err) {
 		feeSync = { saved: 0, error: err instanceof Error ? err.message : "error" }
 	}
-	const [bookings, since, expenses, inventory, fin, stripeFees, participantInfo] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({})), listParticipantInfo().catch(() => ({}))])
-	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees, participantInfo }, { headers: noStore })
+	const [bookings, since, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({})), listStripeRefunds().catch(() => ({})), listParticipantInfo().catch(() => ({}))])
+	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo }, { headers: noStore })
 }
 
 export async function POST(req: NextRequest) {
