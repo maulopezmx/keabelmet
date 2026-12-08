@@ -6,12 +6,16 @@
  * utilidad real, reparto planeado contra real, aportaciones de socios y metas.
  */
 
+import { getExperience } from "@/constants/experiences"
+
 export type Cell = string | number | null
 
 export interface FinBooking {
 	id?: string
 	/** PaymentIntent de Stripe con que se pagó (si entró por la web). */
 	piId?: string
+	/** Slug de la actividad (para repartir paquetes por precio de lista). */
+	activity?: string
 	dateISO: string
 	people: number
 	paidFull: Cell
@@ -202,8 +206,8 @@ const piOf = (b: FinBooking) => b.piId || (b.id?.startsWith("pi_") ? b.id.split(
 /**
  * Venta que le toca a cada reserva para las cuentas de utilidad. En los paquetes de la web
  * (varias actividades en un pago) todo el cobro va en el primer renglón, como en el Excel;
- * aquí se reparte entre los renglones del paquete según su costo (o sus personas si falta
- * algún costo), para que cada día y cada mes muestren lo que de verdad dejó. El total del
+ * aquí se reparte entre los renglones del paquete según su costo (si falta algún costo,
+ * según el precio de lista "desde" × personas; si tampoco hay, según personas), para que cada día y cada mes muestren lo que de verdad dejó. El total del
  * paquete no cambia; lo cobrado y lo pendiente siguen en el primer renglón.
  */
 export function packageSales(bookings: FinBooking[]): Map<FinBooking, number> {
@@ -221,7 +225,9 @@ export function packageSales(bookings: FinBooking[]): Map<FinBooking, number> {
 		if (!sales.some((v) => v === 0) || !sales.some((v) => v > 0)) continue
 		const total = sales.reduce((a, v) => a + v, 0)
 		const byCost = list.every((b) => typeof b.cost === "number" && b.cost > 0)
-		const weights = list.map((b) => (byCost ? (b.cost as number) : b.people || 1))
+		const listPrice = (b: FinBooking) => (getExperience(b.activity ?? "")?.fromMxn ?? 0) * Math.max(1, b.people || 0)
+		const byList = !byCost && list.every((b) => listPrice(b) > 0)
+		const weights = list.map((b) => (byCost ? (b.cost as number) : byList ? listPrice(b) : b.people || 1))
 		const totalW = weights.reduce((a, w) => a + w, 0)
 		let left = total
 		list.forEach((b, i) => {
