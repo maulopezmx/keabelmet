@@ -25,7 +25,7 @@ const ARGO_IMG = "/cabo-pulmo-cardumen-buzo.jpg"
 const ARGO_IMG_ALT = "/lobo-marino-espiritu-hero.jpg"
 const WHATSAPP = "https://wa.me/526122347897"
 
-const T: Record<Locale, { subject: string; heading: string; hello: string; body: string; google: string; trip: string; photos: string; problem: string; wTitle: string; wText: string; argoBadge: string; argoTag: string; argoChips: string[]; argoCta: string; footer: string }> = {
+const T: Record<Locale, { subject: string; heading: string; hello: string; body: string; google: string; trip: string; photos: string; problem: string; wTitle: string; wText: string; argoBadge: string; argoTag: string; argoChips: string[]; argoCta: string; argoIntro: string; footer: string }> = {
 	es: {
 		subject: "¿Cómo te fue en tu expedición? 🐋",
 		heading: "¡Gracias por venir!",
@@ -40,7 +40,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "EMPRESA HERMANA",
 		argoTag: "Viajes de varios días · grupales o privados",
 		argoChips: ["🤿 Snorkel","🫧 Buceo","🧭 Y mucho más"],
-		argoCta: "Síguelos",
+		argoCta: "Síguenos",
+		argoIntro: "¿Quieres conocer más de Baja? Nuestra empresa hermana organiza expediciones de varios días todo incluido: transporte, hospedaje, comidas y salidas al mar con rutas pensadas para snorkel, buceo y más. Únete a un grupo pequeño o arma tu viaje privado.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	en: {
@@ -57,7 +58,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "SISTER COMPANY",
 		argoTag: "Multi-day trips · group or private",
 		argoChips: ["🤿 Snorkeling","🫧 Diving","🧭 And much more"],
-		argoCta: "Follow",
+		argoCta: "Follow us",
+		argoIntro: "Want to see more of Baja? Our sister company runs all-inclusive multi-day expeditions: transport, lodging, meals and days at sea on routes built for snorkeling, diving and more. Join a small group or plan your own private trip.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	fr: {
@@ -74,7 +76,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "ENTREPRISE SŒUR",
 		argoTag: "Voyages de plusieurs jours · en groupe ou privés",
 		argoChips: ["🤿 Snorkeling","🫧 Plongée","🧭 Et bien plus"],
-		argoCta: "Suivre",
+		argoCta: "Suivez-nous",
+		argoIntro: "Envie de découvrir davantage la Basse-Californie ? Notre entreprise sœur organise des expéditions tout compris de plusieurs jours : transport, hébergement, repas et sorties en mer sur des itinéraires pensés pour le snorkeling, la plongée et plus encore. Rejoignez un petit groupe ou créez votre voyage privé.",
 		footer: "Keabelmet Expeditions · La Paz, Basse-Californie du Sud",
 	},
 	de: {
@@ -91,7 +94,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "SCHWESTERFIRMA",
 		argoTag: "Mehrtägige Reisen · in der Gruppe oder privat",
 		argoChips: ["🤿 Schnorcheln","🫧 Tauchen","🧭 Und vieles mehr"],
-		argoCta: "Folgen",
+		argoCta: "Folge uns",
+		argoIntro: "Lust, mehr von Baja zu sehen? Unsere Schwesterfirma organisiert mehrtägige All-inclusive-Expeditionen: Transport, Unterkunft, Verpflegung und Ausfahrten aufs Meer auf Routen zum Schnorcheln, Tauchen und mehr. Schließ dich einer kleinen Gruppe an oder plane deine private Reise.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	it: {
@@ -108,7 +112,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "AZIENDA SORELLA",
 		argoTag: "Viaggi di più giorni · di gruppo o privati",
 		argoChips: ["🤿 Snorkeling","🫧 Immersioni","🧭 E molto altro"],
-		argoCta: "Seguili",
+		argoCta: "Seguici",
+		argoIntro: "Vuoi scoprire di più della Baja? La nostra azienda sorella organizza spedizioni all inclusive di più giorni: trasporto, alloggio, pasti e uscite in mare su itinerari pensati per snorkeling, immersioni e altro. Unisciti a un piccolo gruppo o organizza il tuo viaggio privato.",
 		footer: "Keabelmet Expeditions · La Paz, Baja California Sur",
 	},
 	ca: {
@@ -125,7 +130,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "EMPRESA GERMANA",
 		argoTag: "Viatges de diversos dies · en grup o privats",
 		argoChips: ["🤿 Snorkel","🫧 Busseig","🧭 I molt més"],
-		argoCta: "Segueix-los",
+		argoCta: "Segueix-nos",
+		argoIntro: "Vols conèixer més la Baixa Califòrnia? La nostra empresa germana organitza expedicions tot inclòs de diversos dies: transport, allotjament, menjars i sortides al mar amb rutes pensades per a snorkel, busseig i més. Uneix-te a un grup petit o munta el teu viatge privat.",
 		footer: "Keabelmet Expeditions · La Paz, Baixa Califòrnia Sud",
 	},
 	zh: {
@@ -142,7 +148,8 @@ const T: Record<Locale, { subject: string; heading: string; hello: string; body:
 		argoBadge: "姐妹公司",
 		argoTag: "多日旅行 · 拼团或私人定制",
 		argoChips: ["🤿 浮潜","🫧 潜水","🧭 更多精彩"],
-		argoCta: "关注",
+		argoCta: "关注我们",
+		argoIntro: "想更深入探索下加利福尼亚吗?我们的姐妹公司组织多日全包探险:交通、住宿、餐食和出海活动,路线专为浮潜、潜水等设计。可以加入小团,也可以定制私人行程。",
 		footer: "Keabelmet Expeditions · 拉巴斯,南下加利福尼亚",
 	},
 }
@@ -180,6 +187,7 @@ export function reviewEmailHtml(name: string, locale: Locale, slug?: string): { 
 	const hero = heroUrl(slug)
 	// Foto real para la tarjeta de Argo Navis, distinta de la portada del correo.
 	const argoImg = `${SITE_URL}${hero.endsWith(ARGO_IMG) ? ARGO_IMG_ALT : ARGO_IMG}`
+	const igBtn = (href: string, label: string) => `<a href="${href}" style="display:inline-block;border:1px solid ${teal};color:${teal};text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;margin:4px">${label}</a>`
 	const chips = L.argoChips.map((c) => `<span style="display:inline-block;background:rgba(244,239,228,0.08);color:${sand};font-size:12px;padding:5px 11px;border-radius:999px;margin:3px">${c}</span>`).join("")
 	const html = `<!doctype html><html><body style="margin:0;background:${ink};font-family:'Poppins',Segoe UI,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ink};padding:28px 16px"><tr><td align="center">
@@ -190,9 +198,10 @@ export function reviewEmailHtml(name: string, locale: Locale, slug?: string): { 
 	<tr><td style="padding:0 32px 6px" align="center">${btn(GOOGLE_REVIEW_URL, `⭐ ${L.google}`, true)}</td></tr>
 	${TRIPADVISOR_REVIEW_URL ? `<tr><td style="padding:8px 32px 6px" align="center">${btn(TRIPADVISOR_REVIEW_URL, L.trip, false)}</td></tr>` : ""}
 	<tr><td style="padding:22px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:rgba(40,194,160,0.10);border:1px solid rgba(40,194,160,0.35);border-radius:14px"><tr><td style="padding:16px 18px;text-align:center"><div style="font-size:24px;line-height:1">🌊</div><div style="color:${sand};font-size:16px;font-weight:700;margin-top:8px">${L.wTitle}</div><div style="color:${dim};font-size:13px;line-height:1.5;margin-top:4px">${L.wText}</div></td></tr></table></td></tr>
-	${ARGO_INSTAGRAM_HANDLE ? `<tr><td style="padding:14px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ink};border:1px solid ${line};border-radius:14px;overflow:hidden">
+	${ARGO_INSTAGRAM_HANDLE ? `<tr><td style="padding:24px 30px 0;text-align:center"><p style="color:${dim};font-size:13.5px;line-height:1.6;margin:0">${L.argoIntro}</p></td></tr>
+	<tr><td style="padding:14px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ink};border:1px solid ${line};border-radius:14px;overflow:hidden">
 	<tr><td style="padding:0"><a href="${argoUrl}"><img src="${argoImg}" width="430" alt="Argo Navis Expeditions" style="display:block;width:100%;height:140px;object-fit:cover;border:0" /></a></td></tr>
-	<tr><td style="padding:14px 18px 18px;text-align:center"><div style="color:${teal};letter-spacing:0.18em;font-size:10.5px;font-weight:700">${L.argoBadge}</div><div style="color:${sand};font-size:19px;font-weight:800;margin-top:4px">Argo Navis Expeditions</div><div style="color:${dim};font-size:13px;margin-top:4px">${L.argoTag}</div><div style="margin-top:10px">${chips}</div><div style="margin-top:14px"><a href="${argoUrl}" style="display:inline-block;border:1px solid ${teal};color:${teal};text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:999px">📸 ${L.argoCta} @${ARGO_INSTAGRAM_HANDLE}</a></div></td></tr>
+	<tr><td style="padding:14px 18px 18px;text-align:center"><div style="color:${teal};letter-spacing:0.18em;font-size:10.5px;font-weight:700">${L.argoBadge}</div><div style="color:${sand};font-size:19px;font-weight:800;margin-top:4px">Argo Navis Expeditions</div><div style="color:${dim};font-size:13px;margin-top:4px">${L.argoTag}</div><div style="margin-top:10px">${chips}</div><div style="margin-top:16px;color:${sand};font-size:13px;font-weight:700">📸 ${L.argoCta}</div><div style="margin-top:6px">${igBtn(argoUrl, `@${ARGO_INSTAGRAM_HANDLE}`)}${igBtn(INSTAGRAM, "@keabelmet__expeditions")}</div></td></tr>
 	</table></td></tr>` : ""}
 	<tr><td style="padding:18px 24px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 	<td width="50%" valign="top" style="text-align:center;padding:4px"><a href="${INSTAGRAM}" style="color:${sand};text-decoration:none;font-size:12.5px;line-height:1.5"><span style="font-size:20px">📸</span><br />${L.photos}<br /><span style="color:${teal}">@keabelmet__expeditions</span></a></td>
