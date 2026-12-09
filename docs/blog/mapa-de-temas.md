@@ -295,3 +295,15 @@ Elegidos del reporte de búsquedas `docs/busquedas/2026-12-08-06h.md` (rama `cla
 | la-paz-o-loreto | ¿La Paz o Loreto? / is la paz or loreto better | OSRM; Paniagua-Mendoza et al. 2017; Whittome et al. 2024; Ávila-Foucat et al. 2017; aviso Semarnat 2026-27; Labrada-Martagón et al. 2005; Palacios et al. 2023; NOAA |
 
 Notas: no se afirma la altura máxima del cardón (no hubo fuente verificada). En La Paz o Loreto no se dan fechas del decreto del Parque Nacional Bahía de Loreto ni datos de UNESCO porque no se pudieron verificar en esta ronda; donde no hay estudios de una especie en Loreto, el artículo lo dice así.
+
+## Lote automático 2026-12-09
+
+Del reporte `docs/busquedas/2026-12-09-06h.md` (rama `claude/datos-busquedas`), casi todos los huecos de turismo ya tenían artículo (orcas, Cabo Pulmo, lobos marinos, temperatura, diciembre), así que se eligieron temas de fauna y fenómenos naturales sin cobertura y ligados a las búsquedas de "isla espiritu santo" y "cabo pulmo snorkeling": fauna terrestre endémica de Espíritu Santo, corales y sargazo. Fuentes nuevas en `constants/blog/fuentes-auto.ts` (`A`), verificadas en OpenAlex/Crossref contra el resumen; las marcadas en el archivo, contra el texto completo.
+
+| id | Pregunta | Fuentes clave |
+|---|---|---|
+| sargazo-la-paz | ¿Hay sargazo en La Paz? Sargazo nativo vs. el del Caribe | Casas-Valdez et al. 2016; Rivera & Scrosati 2006; Espinoza 1990; Rocha-Ramírez & Siqueiros-Beltrones 1990; Aburto-Oropeza et al. 2007; Wang et al. 2019; Godínez-Ortega et al. 2021; Chávez et al. 2020 |
+| corales-la-paz | ¿Hay arrecifes de coral en La Paz? Cabo Pulmo y Espíritu Santo | Brusca & Thomson 1975; Calderón-Aguilera et al. 2021; Navarrete-Torices et al. 2023; San Esteban-Belmar et al. 2026; Iglesias-Prieto et al. 2003; Hernández et al. 2010; Martínez-Sarabia et al. 2025; Rojo-Acosta et al. 2026; Aranceta-Garza et al. 2021; Aburto-Oropeza et al. 2011 |
+| fauna-endemica-espiritu-santo | ¿Qué animales viven solo en Isla Espíritu Santo? (liebre negra, babisuri) | Arnaud et al. 2017, 2021; Cervantes et al. 1999; Cervantes & Castañeda 2012; Lorenzo et al. 2012; Sansores 2016; Zuercher et al. 2025; Álvarez-Castañeda 2007; Taylor & Walker 2014; Cerdá-Ardura 2021; CONANP 2000, 2014; Latofski-Robles et al. 2014 |
+
+Notas: no hay fuente que diga si el sargazo flotante del Atlántico llega al Golfo de California; el artículo no lo afirma ni lo niega. No se afirma que ya se hayan erradicado cabras o gatos de Espíritu Santo (solo que se recomienda y que es prioridad). La cifra de "51 liebres" de Arnaud et al. 2017 no cuadra con su densidad y no se usó. La ardilla antílope de la isla se presenta como población distinta, no como especie, según Álvarez-Castañeda 2007. No hay foto de coral en el repo: se usan fotos reales de Cabo Pulmo.

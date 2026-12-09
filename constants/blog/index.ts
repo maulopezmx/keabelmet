@@ -166,6 +166,9 @@ import { hayTiburonesLaPaz } from "./posts/hay-tiburones-la-paz"
 import { cardonBajaCaliforniaSur } from "./posts/cardon-baja-california-sur"
 import { manglaresLaPaz } from "./posts/manglares-la-paz"
 import { laPazOLoreto } from "./posts/la-paz-o-loreto"
+import { sargazoLaPaz } from "./posts/sargazo-la-paz"
+import { coralesLaPaz } from "./posts/corales-la-paz"
+import { faunaEndemicaEspirituSanto } from "./posts/fauna-endemica-espiritu-santo"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -338,6 +341,9 @@ const basePosts: BlogPost[] = [
 	cardonBajaCaliforniaSur,
 	manglaresLaPaz,
 	laPazOLoreto,
+	sargazoLaPaz,
+	coralesLaPaz,
+	faunaEndemicaEspirituSanto,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
