@@ -5,3 +5,4 @@ Un reporte cada 12 h con lo que pregunta la gente sobre La Paz / BCS y su fauna.
 - 2026-12-07 13h — (1) cuando hay tiburon ballena en la paz, (2) whale shark la paz season, (3) is la paz mexico safe
 - 2026-12-07 18h — (1) tiburon ballena la paz temporada / whale shark la paz season, (2) is la paz mexico safe / worth visiting, (3) orcas: nado con orcas la paz / can you swim with orcas in baja
 - 2026-12-08 06h — (1) tiburón ballena la paz temporada / are there whale sharks in la paz now, (2) is la paz mexico safe / worth visiting, (3) se puede nadar con orcas / can you swim with orcas (la paz, la ventana)
+- 2026-12-08 18h — (1) tiburón ballena la paz temporada / whale shark la paz season / whale sharks la paz 2026, (2) is la paz mexico safe / worth visiting, (3) la paz whale shark reddit; novedad: se puede nadar con orcas y diving la paz or cabo pulmo
