@@ -10,3 +10,6 @@ Las corridas del blog automático registran aquí cada pregunta que convirtieron
 | 2026-12-08 | cardon cactus baja california sur / types of cactus in baja california | cardon-el-cactus-gigante-de-baja-california-sur / cardon-cactus-baja-california-sur | #226 | Sí (fusionado a main) |
 | 2026-12-08 | manglar la paz / manglares de La Paz | manglares-de-la-paz-bcs / mangroves-of-la-paz-mexico | #226 | Sí (fusionado a main) |
 | 2026-12-08 | la paz o loreto / que es mejor la paz o loreto / is la paz or loreto better | la-paz-o-loreto-cual-elegir-para-ver-fauna / la-paz-or-loreto-which-is-better-for-wildlife | #226 | Sí (fusionado a main) |
+| 2026-12-09 | isla espiritu santo (qué animales hay / animales endémicos: liebre negra, babisuri) | animales-endemicos-de-isla-espiritu-santo / endemic-animals-of-espiritu-santo-island | #227 | Sí (fusionado a main) |
+| 2026-12-09 | cabo pulmo snorkeling / ¿hay corales en La Paz? / coral reef la paz | hay-corales-en-la-paz-cabo-pulmo-espiritu-santo / are-there-coral-reefs-in-la-paz-mexico | #227 | Sí (fusionado a main) |
+| 2026-12-09 | ¿hay sargazo en La Paz? / sargassum la paz baja california sur | hay-sargazo-en-la-paz-bcs / is-there-sargassum-in-la-paz-mexico | #227 | Sí (fusionado a main) |
