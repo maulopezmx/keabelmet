@@ -13,3 +13,6 @@ Las corridas del blog automático registran aquí cada pregunta que convirtieron
 | 2026-12-09 | isla espiritu santo (qué animales hay / animales endémicos: liebre negra, babisuri) | animales-endemicos-de-isla-espiritu-santo / endemic-animals-of-espiritu-santo-island | #227 | Sí (fusionado a main) |
 | 2026-12-09 | cabo pulmo snorkeling / ¿hay corales en La Paz? / coral reef la paz | hay-corales-en-la-paz-cabo-pulmo-espiritu-santo / are-there-coral-reefs-in-la-paz-mexico | #227 | Sí (fusionado a main) |
 | 2026-12-09 | ¿hay sargazo en La Paz? / sargassum la paz baja california sur | hay-sargazo-en-la-paz-bcs / is-there-sargassum-in-la-paz-mexico | #227 | Sí (fusionado a main) |
+| 2026-12-10 | isla espiritu santo camping / ¿se puede acampar en Isla Espíritu Santo? | se-puede-acampar-en-isla-espiritu-santo / camping-on-espiritu-santo-island | #228 | Sí (fusionado a main) |
+| 2026-12-10 | ballena gris y ballena jorobada (diferencias) | ballena-gris-y-ballena-jorobada-diferencias / gray-whale-vs-humpback-whale | #228 | Sí (fusionado a main) |
+| 2026-12-10 | is swimming with whale sharks in la paz ethical | es-etico-nadar-con-tiburon-ballena-en-la-paz / is-swimming-with-whale-sharks-in-la-paz-ethical | #228 | Sí (fusionado a main) |
