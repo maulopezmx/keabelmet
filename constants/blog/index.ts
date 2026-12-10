@@ -169,6 +169,9 @@ import { laPazOLoreto } from "./posts/la-paz-o-loreto"
 import { sargazoLaPaz } from "./posts/sargazo-la-paz"
 import { coralesLaPaz } from "./posts/corales-la-paz"
 import { faunaEndemicaEspirituSanto } from "./posts/fauna-endemica-espiritu-santo"
+import { acamparIslaEspirituSanto } from "./posts/acampar-isla-espiritu-santo"
+import { ballenaGrisVsJorobada } from "./posts/ballena-gris-vs-jorobada"
+import { tiburonBallenaEtico } from "./posts/tiburon-ballena-etico"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -344,6 +347,9 @@ const basePosts: BlogPost[] = [
 	sargazoLaPaz,
 	coralesLaPaz,
 	faunaEndemicaEspirituSanto,
+	acamparIslaEspirituSanto,
+	ballenaGrisVsJorobada,
+	tiburonBallenaEtico,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */

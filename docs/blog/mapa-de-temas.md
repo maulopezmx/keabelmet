@@ -307,3 +307,15 @@ Del reporte `docs/busquedas/2026-12-09-06h.md` (rama `claude/datos-busquedas`), 
 | fauna-endemica-espiritu-santo | ¿Qué animales viven solo en Isla Espíritu Santo? (liebre negra, babisuri) | Arnaud et al. 2017, 2021; Cervantes et al. 1999; Cervantes & Castañeda 2012; Lorenzo et al. 2012; Sansores 2016; Zuercher et al. 2025; Álvarez-Castañeda 2007; Taylor & Walker 2014; Cerdá-Ardura 2021; CONANP 2000, 2014; Latofski-Robles et al. 2014 |
 
 Notas: no hay fuente que diga si el sargazo flotante del Atlántico llega al Golfo de California; el artículo no lo afirma ni lo niega. No se afirma que ya se hayan erradicado cabras o gatos de Espíritu Santo (solo que se recomienda y que es prioridad). La cifra de "51 liebres" de Arnaud et al. 2017 no cuadra con su densidad y no se usó. La ardilla antílope de la isla se presenta como población distinta, no como especie, según Álvarez-Castañeda 2007. No hay foto de coral en el repo: se usan fotos reales de Cabo Pulmo.
+
+## Lote automático 2026-12-10
+
+Del reporte `docs/busquedas/2026-12-10-06h.md` (rama `claude/datos-busquedas`): huecos "isla espiritu santo camping" (autocompletado en), "ballena gris y ballena jorobada" (autocompletado en dos idiomas) e "is swimming with whale sharks in la paz ethical" (autocompletado en, pos. 2). Fuentes nuevas en `constants/blog/fuentes-auto.ts` (`A`). Los programas de manejo de la CONANP y Gayford et al. 2023 se verificaron contra el texto completo; las fichas de NOAA contra la página; el resto contra el resumen en OpenAlex/Crossref.
+
+| id | Pregunta | Fuentes clave |
+|---|---|---|
+| acampar-isla-espiritu-santo | ¿Se puede acampar en Isla Espíritu Santo? / isla espiritu santo camping | CONANP 2000 (reglas 36–42, APFF Islas del Golfo); CONANP 2014 (reglas administrativas y diagnóstico de turismo del Parque Nacional) |
+| ballena-gris-vs-jorobada | Ballena gris y ballena jorobada: diferencias y dónde verlas | NOAA (fichas de ballena gris y jorobada); Payne & McVay 1971; Urbán & Aguayo 1987; Urbán et al. 2000, 2003; Pérez-Cortés et al. 2004; NOM-131 |
+| tiburon-ballena-etico | ¿Es ético nadar con tiburón ballena en La Paz? | Gayford et al. 2023; Montero-Quintana et al. 2020; Haskell et al. 2015; Legaspi et al. 2020; Barry et al. 2023; NOM-171; aviso Semarnat 2026-27; Ramírez-Macías et al. 2012; Whitehead et al. 2020; Moreno-Gutiérrez et al. 2026 |
+
+Notas: el programa de manejo de las islas es de 2000 y el del parque marino de 2014; el artículo de campismo no afirma qué playas están habilitadas hoy ni cuánto cuestan las cuotas, y recomienda confirmarlo con la CONANP. La tabla de actividades viene de un diagnóstico de 2003 citado en el programa de 2014. NOAA no menciona la aleta dorsal de la jorobada, así que no se usa como rasgo para distinguirla. Los dos artículos de 2025 en Marine Policy sobre el turismo de tiburón ballena en La Paz (García-Baciero et al.; Ramírez-Macías et al.) no se citaron porque no se pudo leer su resumen.
