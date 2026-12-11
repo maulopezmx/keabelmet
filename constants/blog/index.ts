@@ -172,6 +172,9 @@ import { faunaEndemicaEspirituSanto } from "./posts/fauna-endemica-espiritu-sant
 import { acamparIslaEspirituSanto } from "./posts/acampar-isla-espiritu-santo"
 import { ballenaGrisVsJorobada } from "./posts/ballena-gris-vs-jorobada"
 import { tiburonBallenaEtico } from "./posts/tiburon-ballena-etico"
+import { lobosMarinosPeligrosos } from "./posts/lobos-marinos-peligrosos"
+import { buceoLaPazOCaboPulmo } from "./posts/buceo-la-paz-o-cabo-pulmo"
+import { pulposMorenasNudibranquios } from "./posts/pulpos-morenas-nudibranquios"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -350,6 +353,9 @@ const basePosts: BlogPost[] = [
 	acamparIslaEspirituSanto,
 	ballenaGrisVsJorobada,
 	tiburonBallenaEtico,
+	lobosMarinosPeligrosos,
+	buceoLaPazOCaboPulmo,
+	pulposMorenasNudibranquios,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
