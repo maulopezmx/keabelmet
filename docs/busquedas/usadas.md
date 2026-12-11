@@ -16,3 +16,6 @@ Las corridas del blog automático registran aquí cada pregunta que convirtieron
 | 2026-12-10 | isla espiritu santo camping / ¿se puede acampar en Isla Espíritu Santo? | se-puede-acampar-en-isla-espiritu-santo / camping-on-espiritu-santo-island | #228 | Sí (fusionado a main) |
 | 2026-12-10 | ballena gris y ballena jorobada (diferencias) | ballena-gris-y-ballena-jorobada-diferencias / gray-whale-vs-humpback-whale | #228 | Sí (fusionado a main) |
 | 2026-12-10 | is swimming with whale sharks in la paz ethical | es-etico-nadar-con-tiburon-ballena-en-la-paz / is-swimming-with-whale-sharks-in-la-paz-ethical | #228 | Sí (fusionado a main) |
+| 2026-12-11 | nado / snorkel con lobos marinos la paz → ¿son peligrosos los lobos marinos? ¿muerden? | son-peligrosos-los-lobos-marinos / are-sea-lions-dangerous | #229 | Sí (fusionado a main) |
+| 2026-12-11 | diving la paz or cabo pulmo | bucear-en-la-paz-o-cabo-pulmo / diving-la-paz-or-cabo-pulmo | #229 | Sí (fusionado a main) |
+| 2026-12-11 | snorkel isla espiritu santo → pulpos, morenas y nudibranquios (tema pendiente del mapa) | pulpos-morenas-y-nudibranquios-de-la-paz / octopus-moray-eels-and-nudibranchs-in-la-paz | #229 | Sí (fusionado a main) |
