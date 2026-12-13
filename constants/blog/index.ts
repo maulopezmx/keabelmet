@@ -178,6 +178,9 @@ import { pulposMorenasNudibranquios } from "./posts/pulpos-morenas-nudibranquios
 import { nadarConOrcas } from "./posts/nadar-con-orcas"
 import { barcosHundidosLaPaz } from "./posts/barcos-hundidos-la-paz"
 import { areasNaturalesProtegidasBcs } from "./posts/areas-naturales-protegidas-bcs"
+import { vientoCoromuel } from "./posts/viento-coromuel"
+import { sierraLaLaguna } from "./posts/sierra-la-laguna"
+import { todosSantosElTriunfo } from "./posts/todos-santos-el-triunfo"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -362,6 +365,9 @@ const basePosts: BlogPost[] = [
 	nadarConOrcas,
 	barcosHundidosLaPaz,
 	areasNaturalesProtegidasBcs,
+	vientoCoromuel,
+	sierraLaLaguna,
+	todosSantosElTriunfo,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
