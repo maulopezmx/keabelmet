@@ -26,7 +26,7 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | ¿Qué ballenas se pueden ver en La Paz y cuándo? (jorobada, azul, aleta, Bryde, cachalote) | Paniagua-Mendoza et al. 2017 (ballena azul); Viloria-Gómora et al. 2015 (Bryde) |
 | ✅ | ¿Qué delfines hay en el Mar de Cortés? | Flores-Ramírez et al. 1996; Pardo et al. 2013; Antichi et al. 2022 |
 | ✅ | ¿Cuánto mide y cuánto vive un tiburón ballena? | McClain et al. 2015; Ong et al. 2020; Meekan et al. 2020 |
-| ⏳ | Lobo marino de California: ¿por qué juegan con los buzos? | García-Aguilar & Aurioles-Gamboa 2003 |
+| ✅ | Lobo marino de California: ¿por qué juegan con los buzos? (cubierto en lobos-marinos-peligrosos) | García-Aguilar & Aurioles-Gamboa 2003 |
 | ✅ | ¿Qué es la ballena de Bryde y por qué aparece en el Sardine Run? | Viloria-Gómora et al. 2015 |
 | ✅ | Cachalotes en el Golfo de California | buscar |
 | ✅ | Marlín rayado: el cazador más rápido del Sardine Run | Abitia-Cárdenas et al. (dieta, LAJAR 2011) |
@@ -35,7 +35,7 @@ Leyenda: ✅ publicado · ⏳ pendiente
 | ✅ | Tiburones de Cabo Pulmo: ¿hay tiburón toro? | Lara-Lizardi et al. 2024; Ayres et al. 2024 |
 | ✅ | Aves marinas: fragatas, pelícanos y bobos | buscar |
 | ✅ | ¿Qué peces veré haciendo snorkel en La Paz? | Pérez-España et al. 1996; Barjau-González et al. 2016 |
-| ⏳ | Pulpos, morenas y nudibranquios del arrecife | buscar |
+| ✅ | Pulpos, morenas y nudibranquios del arrecife | Lote automático 2026-12-11 |
 | ✅ | ¿Hay medusas en La Paz? ¿Pican? | buscar |
 | ✅ | Mantarrayas en la playa: cómo evitar picaduras (stingray shuffle) | CSULB Shark Lab; Clark et al. 2007; Myatt et al. 2018 |
 
@@ -355,3 +355,15 @@ Del reporte `docs/busquedas/2026-12-13-06h.md` (rama `claude/datos-busquedas`), 
 | todos-santos-el-triunfo | Todos Santos y El Triunfo: distancia desde La Paz, historia y qué saber | OSRM; Troyo Vega & Ibáñez Pérez 2026; Cruz & Juárez 2017; Imaz-Lamadrid et al. 2020; Mahlknecht et al. 2018; Mateo-Cid & Mendoza-González 1994; Wurl et al. 2018; Bojórquez Luque et al. 2022 |
 
 Notas: solo Cervantes-Duarte et al. 2021 usa el nombre "Coromuel" (viento del sur-sureste en verano e inicio del otoño, ~4 m/s); Turrent & Zaitsev 2014 describen las brisas diarias de la bahía sin nombrarlo, y el artículo lo dice así. No se afirma que el Coromuel refresque las noches ni la hora exacta en que sopla. La relación Coromuel-productividad en junio se presenta como no confirmada, como dicen los autores. No se da la altura de un pico concreto de la Sierra de la Laguna (solo el gradiente de 500 a 2,100 m de la reserva) ni su clima, por falta de fuente verificada; el madroño aparece como *Arbutus peninsularis* (Álvarez-Cárdenas et al. 1999) y como *A. xalapensis* (CONANP), cada uno con su fuente. El Triunfo no se presenta como Pueblo Mágico: según Troyo Vega & Ibáñez Pérez 2026 los de BCS son Loreto, Todos Santos y Santa Rosalía (OpenAlex listaba mal a la coautora; se usó Crossref y la página de la revista). No hay fotos de Todos Santos, El Triunfo ni la Sierra de la Laguna en el repo: las portadas son fotos reales de La Paz (Balandra y Espíritu Santo) con texto alternativo que dice lo que muestran, y los artículos no llevan imágenes en el cuerpo.
+
+## Lote automático 2026-12-14
+
+Del reporte `docs/busquedas/2026-12-14-06h.md` (rama `claude/datos-busquedas`), los huecos con señal ya tenían artículo (temporada de tiburón ballena, ballenas en BCS, agua en diciembre, cómo llegar a Cabo Pulmo en la guía de buceo, playas y calidad del agua) o no tienen fuentes científicas (reddit, precios, traslados, cruceros). Se eligieron tres temas de fauna de la región sin cobertura, con autocompletado propio comprobado el 2026-12-14 (hl=es, gl=mx): pez globo ("pez globo la paz baja california sur", "hay pez globo en la paz", "botete pescado venenoso", "botete o pez globo"), lobo marino vs. foca ("lobo marino y foca", "lobo marino y leon marino son lo mismo", "lobo marino de california"; ligado a las búsquedas de nado con lobos marinos) y alacranes ("alacranes en la paz bcs", "hay alacranes en la paz", "hay alacranes en baja california sur"). Fuentes nuevas en `constants/blog/fuentes-auto.ts` (`A`), con metadatos en Crossref/OpenAlex/PubMed.
+
+| id | Pregunta | Fuentes clave |
+|---|---|---|
+| pez-globo-botete-la-paz | ¿Hay pez globo en La Paz? ¿Es venenoso el botete? | Abitia-Cárdenas et al. 1994; Núñez-Vázquez et al. 2000 y 2012; Sierra-Beltrán et al. 1998; Brainerd 1994; Wainwright et al. 1995; Wainwright & Turingan 1997; Reyes-Bonilla & Calderón-Aguilera 1999; Moreno et al. 2009; Salas-Singh et al. 2022; García-Ortega 2009 |
+| lobo-marino-leon-marino-foca | ¿Lobo marino, león marino y foca son lo mismo? ¿Hay focas en La Paz? | NOAA NOS; NOAA Fisheries; Kerr et al. 2022; English 1976; Berta et al. 2018; DOF 2019 (NOM-059); Aurioles-Gamboa & Zavala-González 1994; Szteren et al. 2006; Adame et al. 2020; Elorriaga-Verplancken et al. 2016 y 2025; Arias-Del-Razo et al. 2017; Tapia-Harris et al. 2017 |
+| alacranes-la-paz-bcs | ¿Hay alacranes en La Paz, BCS? ¿Son peligrosos? ¿Qué hacer si te pica uno? | Due & Polis 1986; Santibáñez-López et al. 2016; Valdez-Mondragón & Palacios-Cardiel 2026; Gómez Del-Pozo et al. 2026; Valdez-Cruz et al. 2004; González-Santillán & Possani 2018; Chippaux & Goyffon 2008; Hernández-Muñoz et al. 2026; NOM-033-SSA2-2011; Boletín Epidemiológico DGE 2023 (sem. 52); Boyer et al. 2009 |
+
+Notas: no hay fotos de pez globo ni de alacranes en el repo; las portadas son fotos reales (buceo en Espíritu Santo y matorral con cardones en BCS) con texto alternativo que dice lo que muestran, y esos artículos no llevan imágenes en el cuerpo. Pez globo: la toxicidad del pez erizo (*Diodon*) no se afirma porque no se verificó; no se encontró fuente sobre el daño de tocarlo, y el artículo lo dice así (la recomendación de no tocarlo es consejo de guía). Moreno et al.: año 2009 según la revista (Crossref da 2013). Lobo marino: no se afirma qué aletas usa la foca para nadar (sin fuente verificada); la ausencia de focas en la Bahía de La Paz no se afirma, solo que la foca de puerto en México va de la isla Todos Santos a la isla San Roque (Pacífico). El registro del lobo fino de Guadalupe en la bahía se cita solo por el título del artículo (sin resumen disponible). Alacranes: no se afirma que *C. exilicauda* sea inofensivo (las pruebas fueron en ratones); las cifras de BCS (83 casos en 2023 hasta la semana 51, preliminares) se leyeron en el cuadro 13.7 del boletín oficial; el antiveneno del ensayo de Boyer et al. no se identifica por marca ni origen.
