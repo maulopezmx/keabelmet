@@ -13,6 +13,7 @@ import {
 	type Settings,
 } from "@/lib/whatsapp/store"
 import { isSightingSafari } from "@/lib/whatsapp/sightings"
+import { isPortId } from "@/lib/whatsapp/ports"
 import { sendText } from "@/lib/whatsapp/send"
 import { checkPassword, isPanelRequest, PANEL_COOKIE, panelToken } from "@/lib/whatsapp/panel-auth"
 
@@ -70,6 +71,12 @@ export async function POST(req: NextRequest) {
 			if (sight && isSightingSafari(sight.slug) && typeof sight.text === "string") {
 				const current = (await getSettings()).safariSightings ?? {}
 				patch.safariSightings = { ...current, [sight.slug]: { text: sight.text.trim().slice(0, 2000), updatedAt: Date.now() } }
+			}
+			const port = body.port as { id?: unknown; closed?: unknown; note?: unknown } | undefined
+			if (port && isPortId(port.id) && typeof port.closed === "boolean") {
+				const current = (await getSettings()).ports ?? {}
+				const note = typeof port.note === "string" ? port.note.trim().slice(0, 500) : ""
+				patch.ports = { ...current, [port.id]: { closed: port.closed, note, updatedAt: Date.now() } }
 			}
 			if (typeof body.botEnabled === "boolean") patch.botEnabled = body.botEnabled
 			const h = Number(body.ownerPauseHours)

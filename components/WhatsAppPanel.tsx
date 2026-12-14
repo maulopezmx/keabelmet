@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import s from "./WhatsAppPanel.module.css"
 import { SIGHTING_SAFARIS, type SightingReport, type SightingSafari } from "@/lib/whatsapp/sightings"
+import { PORT_ZONES, type PortId, type PortStatus } from "@/lib/whatsapp/ports"
 
 type MsgBy = "customer" | "bot" | "owner"
 interface Msg { id: string; by: MsgBy; text: string; at: number; note?: string }
@@ -19,7 +20,7 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number; safariSightings?: Partial<Record<SightingSafari, SightingReport>> }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>> }
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
@@ -54,6 +55,7 @@ export default function WhatsAppPanel() {
 	const [draft, setDraft] = useState("")
 	/** Borradores de los reportes de avistamientos por safari; sin entrada = sin cambios (muestra lo guardado). */
 	const [sightDrafts, setSightDrafts] = useState<Partial<Record<SightingSafari, string>>>({})
+	const [portNotes, setPortNotes] = useState<Partial<Record<PortId, string>>>({})
 	const [error, setError] = useState("")
 	const [busy, setBusy] = useState(false)
 	const msgsRef = useRef<HTMLDivElement>(null)
@@ -191,6 +193,65 @@ export default function WhatsAppPanel() {
 					</div>
 				)}
 			</div>
+			{settings && (
+				<details className={s.sightings} open={PORT_ZONES.some((z) => settings.ports?.[z.id]?.closed)}>
+					<summary>
+						⚓ Estado de puertos
+						<span className={s.muted}>
+							{PORT_ZONES.some((z) => settings.ports?.[z.id]?.closed)
+								? ` · cerrado: ${PORT_ZONES.filter((z) => settings.ports?.[z.id]?.closed).map((z) => z.label.split(" (")[0]).join(", ")}`
+								: " · todos abiertos"}
+						</span>
+					</summary>
+					{PORT_ZONES.map((zone) => {
+						const st = settings.ports?.[zone.id]
+						const note = portNotes[zone.id] ?? st?.note ?? ""
+						const save = (closed: boolean) =>
+							act({ action: "settings", port: { id: zone.id, closed, note: closed ? note : "" } }).then(() =>
+								setPortNotes((d) => {
+									const next = { ...d }
+									delete next[zone.id]
+									return next
+								}),
+							)
+						return (
+							<div key={zone.id} className={s.row}>
+								<strong style={{ minWidth: 150 }}>{st?.closed ? "🔴" : "🟢"} {zone.label}</strong>
+								<input
+									className={s.input}
+									style={{ flex: 1, minWidth: 160 }}
+									placeholder="Nota: p. ej. posiblemente abre el martes"
+									value={note}
+									maxLength={500}
+									onChange={(e) => setPortNotes((d) => ({ ...d, [zone.id]: e.target.value }))}
+								/>
+								{st?.closed ? (
+									<>
+										<button className={s.btn} disabled={busy || portNotes[zone.id] === undefined} onClick={() => save(true)}>
+											Guardar nota
+										</button>
+										<button className={s.btn} disabled={busy} onClick={() => save(false)}>
+											Ya abrió
+										</button>
+									</>
+								) : (
+									<button className={s.btn} disabled={busy} onClick={() => save(true)}>
+										Marcar cerrado
+									</button>
+								)}
+								{st && (
+									<span className={s.muted}>
+										{new Date(st.updatedAt).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
+									</span>
+								)}
+							</div>
+						)
+					})}
+					<span className={s.muted}>
+						Con un puerto cerrado el bot no cobra salidas de esa zona para hoy ni mañana y le explica al cliente. Cada tarde llega un correo si se pronostica viento fuerte o si un puerto lleva días cerrado.
+					</span>
+				</details>
+			)}
 			{settings &&
 				SIGHTING_SAFARIS.map((safari) => {
 					const saved = settings.safariSightings?.[safari.slug]
