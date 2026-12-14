@@ -6,6 +6,7 @@ import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FO
 import { notifyOwner } from "@/lib/whatsapp/notify"
 import { findInfoByRef, hasMissingSizes, mergeSizes, saveParticipantInfo, sizesLineMx, type SizeUpdate } from "@/lib/participants"
 import { SIGHTING_SAFARIS, SIGHTINGS_MAX_AGE_MS } from "@/lib/whatsapp/sightings"
+import { PORT_BLOCK_DAYS, PORT_ZONES, portZoneFor } from "@/lib/whatsapp/ports"
 import { checkDates, confirmedDepartures, shortNoticeIssue, slugs } from "@/lib/whatsapp/dates"
 
 /**
@@ -77,6 +78,7 @@ Fechas, clima y logística:
   - MOVIDO: no lo menciones si no preguntan. Si preguntan, algo como "puede estar un poco movido; si te mareas, tómate una pastilla antes y vas a estar bien".
   - RIESGOSO: no hables de "olas muy grandes" ni de peligro. Dilo tranquilo: "ese día pinta con viento; el capitán lo revisa un día antes y, si no conviene salir, lo movemos sin costo". Si tiene flexibilidad, sugiere la fecha cercana con mejor pronóstico.
   - Más allá de ~16 días no hay pronóstico; solo si preguntan, di que el capitán revisa el clima uno o dos días antes y que si no se puede salir se reprograma sin costo.
+  - PUERTO CERRADO: si el aviso de puertos dice que la Capitanía cerró el puerto de una zona, no ofrezcas ni cobres salidas de esa zona para hoy ni mañana. Explícalo tranquilo: "con el viento, Capitanía de Puerto cerró la navegación; en cuanto abra salimos". Usa la nota del equipo (p. ej. "posiblemente abre el martes") sin prometer fecha. Propón otra zona abierta o una fecha más adelante, y si el cliente necesita certeza pasa a humano. Si no hay aviso de puertos, no menciones cierres.
   - Comparte el link de Windy solo si el cliente pregunta por el clima. Nunca prometas buen clima ni garantices avistamientos.
 - Logística: La Paz es la base. La Ventana está a ~1 h por carretera, Cabo Pulmo a ~2.5 h y Puerto Chale (Ballena gris, Bahía Magdalena) a ~2 h; se sale de La Paz a las 5 a. m. En el Sardine Run (Bahía Magdalena) el transporte redondo desde La Paz YA está incluido en el precio: no lo cobres aparte (transporte: false). Bahía Magdalena, Ballena gris y Cabo Pulmo ocupan el día completo: no los juntes con otra actividad el mismo día. Para varias actividades, ordena los días con sentido (no dos madrugadas seguidas si se puede evitar) y respeta lo que diga cotizar en sus avisos. Si el cliente está en otra ciudad (Los Cabos, Todos Santos) o necesita traslado especial, pasa a humano para cotizarlo.
 
@@ -321,6 +323,8 @@ async function runTool(name: string, input: Record<string, unknown>, ctx: AgentC
 			if (l.extra || !l.dateISO) continue
 			const rush = await shortNoticeIssue(l.slug, l.dateISO, l.people)
 			if (rush) return { content: rush, isError: true }
+			const closed = await portClosedFor(l.slug, l.dateISO)
+			if (closed) return { content: closed, isError: true }
 		}
 		const customer = String(input.nombre_cliente ?? "").trim() || ctx.name || ""
 		if (!customer) return { content: "Falta el nombre del cliente.", isError: true }
@@ -434,16 +438,42 @@ async function recentSightings(): Promise<string> {
 	}
 }
 
+/** Aviso de puertos cerrados (lo marca el equipo en el panel). */
+async function portsNotice(): Promise<string> {
+	try {
+		const ports = (await getSettings()).ports ?? {}
+		const fmt = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })
+		const closed = PORT_ZONES.filter((z) => ports[z.id]?.closed).map((z) => {
+			const p = ports[z.id]!
+			return `• ${z.label}: CERRADO por Capitanía de Puerto (marcado el ${fmt.format(new Date(p.updatedAt))})${p.note ? `. Nota del equipo: ${p.note}` : ""}`
+		})
+		return closed.length ? `\n\nAviso de puertos:\n${closed.join("\n")}\nLas demás zonas están abiertas.` : ""
+	} catch {
+		return ""
+	}
+}
+
+/** true si el puerto de la actividad está cerrado y la fecha es hoy o mañana. */
+async function portClosedFor(slug: string, dateISO: string): Promise<string | null> {
+	const zone = portZoneFor(slug)
+	if (!zone) return null
+	const p = (await getSettings()).ports?.[zone.id]
+	if (!p?.closed) return null
+	const limit = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date(Date.now() + PORT_BLOCK_DAYS * 24 * 3600 * 1000))
+	if (dateISO >= limit) return null
+	return `El puerto de ${zone.label} está CERRADO por Capitanía${p.note ? ` (${p.note})` : ""}: no se puede cobrar la salida del ${dateISO}. Propón otra fecha u otra zona, o pasa a humano.`
+}
+
 export async function runAgent(history: WaMessage[], ctx: AgentContext): Promise<AgentReply> {
 	const messages = toMessages(history)
 	if (!messages.length || messages[messages.length - 1].role !== "user") return { text: "", handoff: false }
 
 	const today = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "full" }).format(new Date())
-	const sightings = await recentSightings()
+	const [sightings, ports] = await Promise.all([recentSightings(), portsNotice()])
 	// Datos que cambian (fecha, cliente) van al final como mensaje de sistema para no romper el caché del prefijo.
 	messages.push({
 		role: "system",
-		content: `Hoy es ${today} (hora de La Paz). Cliente: ${ctx.name || "sin nombre"} (+${ctx.phone}).${sightings}`,
+		content: `Hoy es ${today} (hora de La Paz). Cliente: ${ctx.name || "sin nombre"} (+${ctx.phone}).${sightings}${ports}`,
 	})
 
 	let handoff = false

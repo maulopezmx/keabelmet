@@ -2,6 +2,8 @@ import { experiences } from "@/constants/experiences"
 import { isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
 import { availabilityFor, departuresWithRoom, describeAvailability } from "@/lib/whatsapp/availability"
 import { describeForecast, forecastFor, FORECAST_DAYS, windyUrl } from "@/lib/whatsapp/weather"
+import { portZoneFor } from "@/lib/whatsapp/ports"
+import { getSettings } from "@/lib/whatsapp/store"
 
 /** Herramienta revisar_fechas: temporada + calendario + clima en un solo paso. */
 
@@ -67,6 +69,9 @@ export async function checkDates(slug: string, rawDates: unknown, people: number
 	const [avail, forecast] = await Promise.all([availabilityFor(slug, inSeason), forecastable.length ? forecastFor(slug, forecastable) : null])
 
 	const lines = [`${exp.i18n.es.title} · ${people} ${people === 1 ? "persona" : "personas"}`]
+	const zone = portZoneFor(slug)
+	const port = zone ? (await getSettings().catch(() => null))?.ports?.[zone.id] : undefined
+	if (zone && port?.closed) lines.push(`⚠️ PUERTO CERRADO: Capitanía cerró ${zone.label}${port.note ? ` (nota del equipo: ${port.note})` : ""}. No se sale hasta que abra.`)
 	for (const d of past) lines.push(`• ${d}: ya pasó.`)
 	for (const d of dates) {
 		if (!isDateInSeason(slug, d)) {

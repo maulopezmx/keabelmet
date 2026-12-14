@@ -1,4 +1,5 @@
 import type { SightingReport, SightingSafari } from "./sightings"
+import type { PortId, PortStatus } from "./ports"
 /**
  * Almacenamiento del bot de WhatsApp en Upstash Redis (vía su API REST, sin
  * dependencias). Se conecta desde el Marketplace de Vercel, que crea las
@@ -94,6 +95,8 @@ export interface Settings {
 	ownerPauseHours: number
 	/** Reporte de avistamientos de cada safari (La Ventana y Sardine Run) que el equipo escribe en el panel. */
 	safariSightings?: Partial<Record<SightingSafari, SightingReport>>
+	/** Estado del puerto de cada zona (Capitanía cierra con viento fuerte); lo marca el equipo en el panel. */
+	ports?: Partial<Record<PortId, PortStatus>>
 }
 
 const DEFAULT_SETTINGS: Settings = { botEnabled: true, ownerPauseHours: 12 }
