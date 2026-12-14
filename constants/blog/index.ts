@@ -181,6 +181,9 @@ import { areasNaturalesProtegidasBcs } from "./posts/areas-naturales-protegidas-
 import { vientoCoromuel } from "./posts/viento-coromuel"
 import { sierraLaLaguna } from "./posts/sierra-la-laguna"
 import { todosSantosElTriunfo } from "./posts/todos-santos-el-triunfo"
+import { pezGloboBoteteLaPaz } from "./posts/pez-globo-botete-la-paz"
+import { loboMarinoLeonMarinoFoca } from "./posts/lobo-marino-leon-marino-foca"
+import { alacranesLaPazBcs } from "./posts/alacranes-la-paz-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -368,6 +371,9 @@ const basePosts: BlogPost[] = [
 	vientoCoromuel,
 	sierraLaLaguna,
 	todosSantosElTriunfo,
+	pezGloboBoteteLaPaz,
+	loboMarinoLeonMarinoFoca,
+	alacranesLaPazBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
