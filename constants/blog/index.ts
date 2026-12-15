@@ -184,6 +184,9 @@ import { todosSantosElTriunfo } from "./posts/todos-santos-el-triunfo"
 import { pezGloboBoteteLaPaz } from "./posts/pez-globo-botete-la-paz"
 import { loboMarinoLeonMarinoFoca } from "./posts/lobo-marino-leon-marino-foca"
 import { alacranesLaPazBcs } from "./posts/alacranes-la-paz-bcs"
+import { serpientesBajaCaliforniaSur } from "./posts/serpientes-baja-california-sur"
+import { pitahayaBajaCaliforniaSur } from "./posts/pitahaya-baja-california-sur"
+import { elMogoteLaPaz } from "./posts/el-mogote-la-paz"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -374,6 +377,9 @@ const basePosts: BlogPost[] = [
 	pezGloboBoteteLaPaz,
 	loboMarinoLeonMarinoFoca,
 	alacranesLaPazBcs,
+	serpientesBajaCaliforniaSur,
+	pitahayaBajaCaliforniaSur,
+	elMogoteLaPaz,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
