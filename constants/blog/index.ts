@@ -187,6 +187,9 @@ import { alacranesLaPazBcs } from "./posts/alacranes-la-paz-bcs"
 import { serpientesBajaCaliforniaSur } from "./posts/serpientes-baja-california-sur"
 import { pitahayaBajaCaliforniaSur } from "./posts/pitahaya-baja-california-sur"
 import { elMogoteLaPaz } from "./posts/el-mogote-la-paz"
+import { tembloresLaPazBcs } from "./posts/temblores-la-paz-bcs"
+import { perlasDeLaPaz } from "./posts/perlas-de-la-paz"
+import { mareasLaPazBcs } from "./posts/mareas-la-paz-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -380,6 +383,9 @@ const basePosts: BlogPost[] = [
 	serpientesBajaCaliforniaSur,
 	pitahayaBajaCaliforniaSur,
 	elMogoteLaPaz,
+	tembloresLaPazBcs,
+	perlasDeLaPaz,
+	mareasLaPazBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
