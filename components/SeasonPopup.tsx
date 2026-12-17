@@ -24,9 +24,8 @@ export interface SeasonPopupItem {
 
 type Mode = "sardine-last" | "ventana-shark"
 
-/** Fecha de la última salida al Sardine Run del año y lugares libres que se anuncian. */
+/** Fecha de la última salida al Sardine Run del año. Los lugares libres salen del panel (/api/cupo). */
 const SARDINE_LAST_DATE = "2026-12-20"
-const SARDINE_SPOTS = 6
 
 const MODE_SLUGS: Record<Mode, string[]> = {
 	"sardine-last": ["safari-bahia-magdalena"],
@@ -45,6 +44,18 @@ function todayLaPaz(): string {
 /** El día de la salida ya no se puede apartar (sale de madrugada): desde ese día va el otro aviso. */
 const modeFor = (today: string): Mode => (today < SARDINE_LAST_DATE ? "sardine-last" : "ventana-shark")
 
+/** Lugares libres de la salida (null si no se pudo saber: el aviso sale sin número). */
+async function fetchSpotsLeft(): Promise<number | null> {
+	try {
+		const r = await fetch(`/api/cupo?slug=safari-bahia-magdalena&date=${SARDINE_LAST_DATE}`)
+		if (!r.ok) return null
+		const j = (await r.json()) as { left?: unknown }
+		return typeof j.left === "number" ? j.left : null
+	} catch {
+		return null
+	}
+}
+
 type ModeCopy = { badge: string; title: string; text: string; cta: string; waMsg: string }
 
 type Copy = {
@@ -55,8 +66,9 @@ type Copy = {
 	wa: string
 	names: Record<string, string>
 	hooks: Record<string, string>
-	/** {n} = lugares que quedan. */
-	spots: string
+	/** Lugares que quedan: en la tarjeta y como remate del texto (", y quedan 6 lugares"). */
+	spots: (n: number) => string
+	spotsText: (n: number) => string
 	modes: Record<Mode, ModeCopy>
 }
 
@@ -65,12 +77,13 @@ const copy: Record<Locale, Copy> = {
 		see: "Ver", from: "desde", per: "persona", close: "Cerrar", wa: "Preguntar por WhatsApp",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tiburón ballena", "safari-la-ventana": "Safari La Ventana" },
 		hooks: { "safari-bahia-magdalena": "Marlines cazando sardinas en Bahía Magdalena", "tiburon-ballena": "Nado con el pez más grande del mundo", "safari-la-ventana": "Mar abierto con biólogos marinos en el canal de Cerralvo" },
-		spots: "Quedan {n} lugares",
+		spots: (n) => (n === 1 ? "Queda 1 lugar" : `Quedan ${n} lugares`),
+		spotsText: (n) => (n === 1 ? ", y queda 1 lugar" : `, y quedan ${n} lugares`),
 		modes: {
 			"sardine-last": {
 				badge: "Última salida del año",
 				title: "Último Sardine Run de 2026",
-				text: "El domingo 20 de diciembre sale nuestra última expedición del año al Sardine Run en Bahía Magdalena, y quedan 6 lugares. Después, hasta la próxima temporada.",
+				text: "El domingo 20 de diciembre sale nuestra última expedición del año al Sardine Run en Bahía Magdalena{spots}. Después, hasta la próxima temporada.",
 				cta: "Apartar mi lugar",
 				waMsg: "Hola! Quiero un lugar en la última salida al Sardine Run, el domingo 20 de diciembre.",
 			},
@@ -87,12 +100,13 @@ const copy: Record<Locale, Copy> = {
 		see: "See", from: "from", per: "person", close: "Close", wa: "Ask on WhatsApp",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Whale sharks", "safari-la-ventana": "La Ventana Ocean Safari" },
 		hooks: { "safari-bahia-magdalena": "Marlin hunting sardines in Magdalena Bay", "tiburon-ballena": "Swim with the biggest fish in the world", "safari-la-ventana": "Open ocean with marine biologists in the Cerralvo Channel" },
-		spots: "{n} spots left",
+		spots: (n) => (n === 1 ? "1 spot left" : `${n} spots left`),
+		spotsText: (n) => (n === 1 ? ", and there's 1 spot left" : `, and there are ${n} spots left`),
 		modes: {
 			"sardine-last": {
 				badge: "Last trip of the year",
 				title: "Last Sardine Run of 2026",
-				text: "On Sunday, December 20 we head out on our last Sardine Run expedition of the year in Magdalena Bay, and there are 6 spots left. After that, see you next season.",
+				text: "On Sunday, December 20 we head out on our last Sardine Run expedition of the year in Magdalena Bay{spots}. After that, see you next season.",
 				cta: "Save my spot",
 				waMsg: "Hi! I'd like a spot on the last Sardine Run trip, on Sunday, December 20.",
 			},
@@ -109,12 +123,13 @@ const copy: Record<Locale, Copy> = {
 		see: "Voir", from: "dès", per: "personne", close: "Fermer", wa: "Demander sur WhatsApp",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Requin-baleine", "safari-la-ventana": "Safari La Ventana" },
 		hooks: { "safari-bahia-magdalena": "Des marlins chassent les sardines à Bahía Magdalena", "tiburon-ballena": "Nage avec le plus grand poisson du monde", "safari-la-ventana": "Le large avec des biologistes marins dans le canal de Cerralvo" },
-		spots: "Plus que {n} places",
+		spots: (n) => (n === 1 ? "Plus qu'une place" : `Plus que ${n} places`),
+		spotsText: (n) => (n === 1 ? ", et il reste 1 place" : `, et il reste ${n} places`),
 		modes: {
 			"sardine-last": {
 				badge: "Dernière sortie de l'année",
 				title: "Dernier Sardine Run de 2026",
-				text: "Le dimanche 20 décembre part notre dernière expédition de l'année au Sardine Run à Bahía Magdalena, et il reste 6 places. Ensuite, rendez-vous la saison prochaine.",
+				text: "Le dimanche 20 décembre part notre dernière expédition de l'année au Sardine Run à Bahía Magdalena{spots}. Ensuite, rendez-vous la saison prochaine.",
 				cta: "Réserver ma place",
 				waMsg: "Bonjour ! Je voudrais une place pour la dernière sortie Sardine Run, le dimanche 20 décembre.",
 			},
@@ -131,12 +146,13 @@ const copy: Record<Locale, Copy> = {
 		see: "查看", from: "起", per: "人", close: "关闭", wa: "通过 WhatsApp 咨询",
 		names: { "safari-bahia-magdalena": "沙丁鱼奔流", "tiburon-ballena": "鲸鲨", "safari-la-ventana": "拉文塔纳海洋之旅" },
 		hooks: { "safari-bahia-magdalena": "马林鱼在马格达莱纳湾追捕沙丁鱼", "tiburon-ballena": "与世界上最大的鱼一起游泳", "safari-la-ventana": "与海洋生物学家一起探索塞拉尔沃海峡" },
-		spots: "仅剩 {n} 个名额",
+		spots: (n) => `仅剩 ${n} 个名额`,
+		spotsText: (n) => `，仅剩 ${n} 个名额`,
 		modes: {
 			"sardine-last": {
 				badge: "年度最后一次出海",
 				title: "2026 年最后一次沙丁鱼奔流",
-				text: "12月20日（周日）是我们今年最后一次前往马格达莱纳湾的沙丁鱼奔流探险，仅剩 6 个名额。之后要等到下一个季节。",
+				text: "12月20日（周日）是我们今年最后一次前往马格达莱纳湾的沙丁鱼奔流探险{spots}。之后要等到下一个季节。",
 				cta: "预订我的名额",
 				waMsg: "你好！我想预订12月20日（周日）最后一次沙丁鱼奔流的名额。",
 			},
@@ -153,12 +169,13 @@ const copy: Record<Locale, Copy> = {
 		see: "Veure", from: "des de", per: "persona", close: "Tancar", wa: "Pregunta per WhatsApp",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tauró balena", "safari-la-ventana": "Safari La Ventana" },
 		hooks: { "safari-bahia-magdalena": "Marlins caçant sardines a Badia Magdalena", "tiburon-ballena": "Neda amb el peix més gran del món", "safari-la-ventana": "Mar obert amb biòlegs marins al canal de Cerralvo" },
-		spots: "Queden {n} places",
+		spots: (n) => (n === 1 ? "Queda 1 plaça" : `Queden ${n} places`),
+		spotsText: (n) => (n === 1 ? ", i queda 1 plaça" : `, i queden ${n} places`),
 		modes: {
 			"sardine-last": {
 				badge: "Última sortida de l'any",
 				title: "Últim Sardine Run del 2026",
-				text: "El diumenge 20 de desembre surt la nostra última expedició de l'any al Sardine Run a Badia Magdalena, i queden 6 places. Després, fins a la propera temporada.",
+				text: "El diumenge 20 de desembre surt la nostra última expedició de l'any al Sardine Run a Badia Magdalena{spots}. Després, fins a la propera temporada.",
 				cta: "Reserva la meva plaça",
 				waMsg: "Hola! Vull una plaça a l'última sortida al Sardine Run, el diumenge 20 de desembre.",
 			},
@@ -175,12 +192,13 @@ const copy: Record<Locale, Copy> = {
 		see: "Ansehen", from: "ab", per: "Person", close: "Schließen", wa: "Per WhatsApp fragen",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Walhai", "safari-la-ventana": "Ocean Safari La Ventana" },
 		hooks: { "safari-bahia-magdalena": "Marline jagen Sardinen in der Bahía Magdalena", "tiburon-ballena": "Schwimm mit dem größten Fisch der Welt", "safari-la-ventana": "Offenes Meer mit Meeresbiologen im Cerralvo-Kanal" },
-		spots: "Noch {n} Plätze frei",
+		spots: (n) => (n === 1 ? "Noch 1 Platz frei" : `Noch ${n} Plätze frei`),
+		spotsText: (n) => (n === 1 ? ", und es ist noch 1 Platz frei" : `, und es sind noch ${n} Plätze frei`),
 		modes: {
 			"sardine-last": {
 				badge: "Letzte Tour des Jahres",
 				title: "Letzter Sardine Run 2026",
-				text: "Am Sonntag, 20. Dezember, startet unsere letzte Sardine-Run-Expedition des Jahres in die Bahía Magdalena, und es sind noch 6 Plätze frei. Danach geht es erst nächste Saison weiter.",
+				text: "Am Sonntag, 20. Dezember, startet unsere letzte Sardine-Run-Expedition des Jahres in die Bahía Magdalena{spots}. Danach geht es erst nächste Saison weiter.",
 				cta: "Platz sichern",
 				waMsg: "Hallo! Ich möchte einen Platz auf der letzten Sardine-Run-Tour am Sonntag, 20. Dezember.",
 			},
@@ -197,12 +215,13 @@ const copy: Record<Locale, Copy> = {
 		see: "Vedi", from: "da", per: "persona", close: "Chiudi", wa: "Chiedi su WhatsApp",
 		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Squalo balena", "safari-la-ventana": "Safari La Ventana" },
 		hooks: { "safari-bahia-magdalena": "Marlin a caccia di sardine a Bahía Magdalena", "tiburon-ballena": "Nuota con il pesce più grande del mondo", "safari-la-ventana": "Mare aperto con biologi marini nel canale di Cerralvo" },
-		spots: "Restano {n} posti",
+		spots: (n) => (n === 1 ? "Resta 1 posto" : `Restano ${n} posti`),
+		spotsText: (n) => (n === 1 ? ", e resta 1 posto" : `, e restano ${n} posti`),
 		modes: {
 			"sardine-last": {
 				badge: "Ultima uscita dell'anno",
 				title: "Ultimo Sardine Run del 2026",
-				text: "Domenica 20 dicembre parte la nostra ultima spedizione dell'anno al Sardine Run a Bahía Magdalena, e restano 6 posti. Poi, alla prossima stagione.",
+				text: "Domenica 20 dicembre parte la nostra ultima spedizione dell'anno al Sardine Run a Bahía Magdalena{spots}. Poi, alla prossima stagione.",
 				cta: "Prenota il mio posto",
 				waMsg: "Ciao! Vorrei un posto nell'ultima uscita al Sardine Run, domenica 20 dicembre.",
 			},
@@ -246,6 +265,7 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 	const [open, setOpen] = useState(false)
 	const [mounted, setMounted] = useState(false)
 	const [mode, setMode] = useState<Mode>("sardine-last")
+	const [spotsLeft, setSpotsLeft] = useState<number | null>(null)
 
 	const close = useCallback(() => {
 		setOpen(false)
@@ -254,21 +274,29 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 
 	useEffect(() => {
 		setMounted(true)
-		const m = modeFor(todayLaPaz())
+		let cancelled = false
+		let m = modeFor(todayLaPaz())
 		setMode(m)
-		let seen = false
-		try { seen = sessionStorage.getItem(storageKey(m)) === "1" } catch { /* storage bloqueado */ }
-		if (seen) return
+		if (m === "sardine-last") {
+			// Si ya se llenó la salida, va directo el aviso de La Ventana + tiburón ballena.
+			fetchSpotsLeft().then((left) => {
+				if (cancelled) return
+				setSpotsLeft(left)
+				if (left === 0) { m = "ventana-shark"; setMode(m) }
+			})
+		}
 		// Se abre cuando la persona ya bajó por la página, no con un temporizador:
 		// un modal a pantalla completa al entrar es un "intersticial intrusivo"
 		// para Google en móvil y además se volvía el LCP de la portada.
 		const onScroll = () => {
 			if (window.scrollY < window.innerHeight * 0.6) return
 			window.removeEventListener("scroll", onScroll)
-			setOpen(true)
+			let seenNow = false
+			try { seenNow = sessionStorage.getItem(storageKey(m)) === "1" } catch { /* storage bloqueado */ }
+			if (!seenNow) setOpen(true)
 		}
 		window.addEventListener("scroll", onScroll, { passive: true })
-		return () => window.removeEventListener("scroll", onScroll)
+		return () => { cancelled = true; window.removeEventListener("scroll", onScroll) }
 	}, [])
 
 	useEffect(() => {
@@ -295,7 +323,7 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 				<div className="season-pop-head">
 					<span className="sr-pop-badge"><span className="sr-dot" />{mc.badge}</span>
 					<h3>{mc.title}</h3>
-					<p>{mc.text}</p>
+					<p>{mc.text.replace("{spots}", isSardine && spotsLeft ? c.spotsText(spotsLeft) : "")}</p>
 				</div>
 				<div className={`season-pop-cards${shown.length === 1 ? " season-pop-cards-one" : ""}`}>
 					{shown.map((it) => (
@@ -304,7 +332,7 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 							<span className="season-pop-info">
 								<strong>{c.names[it.slug] ?? it.slug}</strong>
 								<small className="season-pop-hook">{c.hooks[it.slug]}</small>
-								<small className="season-pop-season">{isSardine ? `📅 ${new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${SARDINE_LAST_DATE}T12:00:00Z`))} · ${c.spots.replace("{n}", String(SARDINE_SPOTS))}` : seasonLabel(it.slug, locale)}</small>
+								<small className="season-pop-season">{isSardine ? `📅 ${new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${SARDINE_LAST_DATE}T12:00:00Z`))}${spotsLeft ? ` · ${c.spots(spotsLeft)}` : ""}` : seasonLabel(it.slug, locale)}</small>
 								{it.slug === "safari-bahia-magdalena" && <small className="season-pop-warn">🚐 {RIDE_INCLUDED[locale] ?? RIDE_INCLUDED.es}</small>}
 								<span className="season-pop-price">{c.from} {formatMxn(it.fromMxn)} MXN / {c.per}</span>
 							</span>
