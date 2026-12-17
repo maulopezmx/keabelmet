@@ -2,6 +2,8 @@ import { experiences } from "@/constants/experiences"
 import { getAllPosts } from "@/lib/blog"
 import { blogPostToText } from "@/lib/blog/text"
 import { GUIDE_PATH, guideMarkdown } from "@/lib/tour-guide"
+import { priceOptions, storyMarkdown } from "@/lib/geo-text"
+import { seasonLabel } from "@/lib/expedition-seasons"
 
 const SITE = "https://www.keabelmet.com"
 
@@ -27,87 +29,6 @@ function fmtCategory(c: string): string {
     diving: "Buceo / Snorkel",
     island: "Isla / Tour",
   } as Record<string, string>)[c] ?? c
-}
-
-// Pretty-print a key as a heading: "duration_title" -> "Duration title"
-function humanizeKey(k: string): string {
-  const s = k.replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2")
-  return s.charAt(0).toUpperCase() + s.slice(1)
-}
-
-const SKIP_KEYS = new Set(["meta", "imageAlt", "image_alt", "imageUrl", "image_url", "alt"])
-
-function renderNode(out: string[], node: unknown, depth: number, label?: string): void {
-  const headingPrefix = "#".repeat(Math.min(6, depth))
-
-  if (node == null) return
-
-  if (typeof node === "string") {
-    if (label) out.push(`**${humanizeKey(label)}:** ${node}`)
-    else out.push(node)
-    out.push("")
-    return
-  }
-
-  if (typeof node === "number" || typeof node === "boolean") {
-    if (label) out.push(`**${humanizeKey(label)}:** ${node}`)
-    else out.push(String(node))
-    out.push("")
-    return
-  }
-
-  if (Array.isArray(node)) {
-    if (label) {
-      out.push(`${headingPrefix} ${humanizeKey(label)}`)
-      out.push("")
-    }
-    const allPrimitive = node.every(
-      (x) => typeof x === "string" || typeof x === "number" || typeof x === "boolean",
-    )
-    if (allPrimitive) {
-      for (const x of node) out.push(`- ${x}`)
-      out.push("")
-      return
-    }
-    for (let i = 0; i < node.length; i++) {
-      const item = node[i] as Record<string, unknown>
-      const itemLabel =
-        (item && typeof item === "object" && (item.title || item.name || item.q)) || `Elemento ${i + 1}`
-      out.push(`${"#".repeat(Math.min(6, depth + 1))} ${itemLabel}`)
-      out.push("")
-      renderNode(out, item, depth + 2)
-    }
-    return
-  }
-
-  if (typeof node === "object") {
-    const obj = node as Record<string, unknown>
-    if (label) {
-      out.push(`${headingPrefix} ${humanizeKey(label)}`)
-      out.push("")
-    }
-    for (const [k, v] of Object.entries(obj)) {
-      if (SKIP_KEYS.has(k)) continue
-      if (v == null) continue
-      // Inline simple primitives without bumping heading
-      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
-        renderNode(out, v, depth + 1, k)
-      } else {
-        renderNode(out, v, depth + 1, k)
-      }
-    }
-  }
-}
-
-async function loadPageEs(slug: string): Promise<Record<string, unknown> | null> {
-  try {
-    const mod = await import(`@/locales/pages/${slug}.json`)
-    const data = (mod.default ?? mod) as Record<string, unknown>
-    const es = data.es as Record<string, unknown> | undefined
-    return es ?? null
-  } catch {
-    return null
-  }
 }
 
 export async function GET() {
@@ -154,20 +75,20 @@ export async function GET() {
     out.push(`- Capacidad: ${fmtCapacity(e.capacity)} (${i.capacityLabel})`)
     out.push(`- Dificultad: ${fmtDifficulty(e.difficulty)}`)
     out.push(`- Precio: ${fmtPrice(e.fromMxn)}`)
-    out.push(`- Calificación: ${e.rating.toFixed(1)} (${e.reviews} reseñas)`)
+    for (const p of priceOptions(e.slug, "es")) out.push(`  - ${p.name}: ${p.price}${p.note ? ` ${p.note}` : ""}`)
+    out.push(`- Temporada: ${seasonLabel(e.slug, "es")}`)
     out.push(`- Highlights: ${i.highlights.join(", ")}`)
     out.push(`- Imagen: ${SITE}${e.image}`)
     if (e.featuredOrder != null) out.push(`- Destacada (orden): ${e.featuredOrder}`)
     out.push("")
 
-    const page = await loadPageEs(e.slug)
-    if (page) {
+    // Mismo contenido que la página que ve el cliente (precios, horarios, políticas, preguntas).
+    const md = storyMarkdown(e.slug, "es")
+    if (md) {
       out.push(`### Contenido completo`)
       out.push("")
-      for (const [k, v] of Object.entries(page)) {
-        if (SKIP_KEYS.has(k)) continue
-        renderNode(out, v, 4, k)
-      }
+      out.push(md)
+      out.push("")
     }
     out.push("---")
     out.push("")

@@ -596,6 +596,19 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Domande frequenti",
+				title: "Tutto ciò che di solito si vuole sapere",
+				items: [
+					{ q: "Quanto costa immergersi a Cabo Pulmo?", a: ["Discovery: 3.800 MXN a persona. Immersioni per brevettati: 3.200 MXN a persona. Snorkeling: 1.500 MXN a persona. Se sei brevettato ma non ti immergi da 6 mesi, il refresher è obbligatorio e costa 600 MXN in più a persona."] },
+					{ q: "Serve il brevetto?", a: ["No. Con la formula Discovery non serve esperienza: fai due immersioni accompagnato da un istruttore certificato. Per le immersioni da brevettato serve l'Open Water o superiore. L'età minima è 12 anni."] },
+					{ q: "Quanto dura e a che ora parte?", a: ["Circa 5 ore, con partenze alle 8:00 e alle 12:00. Ci incontriamo al diving center di Cabo Pulmo."] },
+					{ q: "Il trasporto da La Paz è incluso?", a: ["No. Non offriamo trasporto da La Paz a Cabo Pulmo."] },
+					{ q: "Possiamo scegliere il sito d'immersione?", a: ["No. Ogni mattina il Parco Nazionale assegna i siti a rotazione e per sorteggio tra gli operatori autorizzati. Questo riduce la pressione sulla barriera ed è uno dei motivi per cui Cabo Pulmo è ancora così sano."] },
+					{ q: "E se il tempo è brutto o devo cancellare?", a: ["Se il meteo non permette di uscire in sicurezza, scegli tra riprogrammare o il rimborso completo. Se cancelli con più di 24 ore di anticipo, puoi chiedere il rimborso o tenere il pagamento come credito."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Prezzi",
@@ -848,6 +861,19 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Domande frequenti",
+				title: "Tutto ciò che di solito si vuole sapere",
+				items: [
+					{ q: "Quando è la stagione dello squalo balena a La Paz?", a: ["Da ottobre ad aprile. Ci sono tre uscite al giorno: 8:00, 11:00 e 13:00. Quella del mattino è la più lunga (circa 3 ore) ed è quella che consigliamo di più; le altre durano circa 2 ore."] },
+					{ q: "Quanto costa nuotare con lo squalo balena?", a: ["2.300 MXN a persona nel tour condiviso. La barca privata costa 16.000 MXN a barca, fino a 12 persone, con foto e video dell'incontro inclusi. Sotto i 3 anni gratis; dai 3 ai 6 anni metà prezzo."] },
+					{ q: "Serve esperienza di snorkeling?", a: ["Non serve esperienza di snorkeling. Forniamo maschera, boccaglio, pinne, muta e giubbotto di galleggiamento, e prima di entrare in acqua facciamo un briefing di sicurezza."] },
+					{ q: "Possono venire i bambini?", a: ["Sì, purché sappiano nuotare. Sotto i 3 anni non pagano e dai 3 ai 6 anni pagano metà. I neonati possono venire solo in barca privata."] },
+					{ q: "Dov'è il punto d'incontro?", a: ["Al Muelle Fiscal di La Paz. Il check-in è un'ora prima della partenza e il turno viene confermato il giorno prima."] },
+					{ q: "È garantito vedere lo squalo balena?", a: ["No. Sono animali liberi e nessun incontro è garantito. L'attività è regolata dalle autorità ambientali, che limitano il tempo di osservazione, il numero di barche e il modo di avvicinarsi."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Prezzo",
@@ -1077,6 +1103,19 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					{ label: "Opzioni", value: "Scuba Discovery o immersioni con brevetto (Open Water o superiore)." },
 					{ label: "Stagione dei leoni marini", value: "Da giugno ad agosto non si entra in acqua con i leoni marini per la loro stagione riproduttiva; si osservano dalla barca." },
 					{ label: "Foto e video", value: "Questa esperienza non include il servizio foto o video." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Domande frequenti",
+				title: "Tutto ciò che di solito si vuole sapere",
+				items: [
+					{ q: "Quanto costa immergersi all'isola Espíritu Santo da La Paz?", a: ["Scuba Discovery: 4.400 MXN a persona. Immersioni per brevettati: 3.900 MXN a persona. Entrambe includono due immersioni guidate, attrezzatura completa, istruttore o divemaster certificato, barca, capitano, snack e acqua."] },
+					{ q: "Serve il brevetto?", a: ["No. Con Scuba Discovery non serve esperienza e un istruttore ti accompagna sempre. Per le immersioni da brevettato serve l'Open Water o superiore. L'età minima è 12 anni."] },
+					{ q: "Quanto dura e da dove parte?", a: ["Circa 7 ore. Partiamo alle 8:00 dal Muelle Fiscal di La Paz. L'uscita è confermata con almeno 3 persone."] },
+					{ q: "Ci si immerge con i leoni marini?", a: ["Alcuni passano a distanza, altri si avvicinano; decidono loro: non li chiamiamo, non li nutriamo e non li inseguiamo mai. Tra giugno e agosto non entriamo in acqua con loro perché è la stagione riproduttiva; li osserviamo dalla barca."] },
+					{ q: "Visitiamo relitti?", a: ["Quando le condizioni lo permettono. Scegliamo i siti in base alle condizioni del giorno, alla visibilità e all'attività marina: barriere, pareti o relitti."] },
+					{ q: "Foto e video sono inclusi?", a: ["No. Questa esperienza non include foto né video."] },
 				],
 			},
 			{
@@ -1545,6 +1584,19 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					{ label: "Accesso al parco", value: "Braccialetti del Parco Nazionale inclusi." },
 					{ label: "Stagione dei leoni marini", value: "Da giugno ad agosto si osservano dalla barca per la loro stagione riproduttiva." },
 					{ label: "Bagno", value: "La barca non ha bagno; usa i servizi prima di partire." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Domande frequenti",
+				title: "Tutto ciò che di solito si vuole sapere",
+				items: [
+					{ q: "Quanto costa il tour all'isola Espíritu Santo?", a: ["2.200 MXN a persona, braccialetti del Parco Nazionale inclusi. Sotto i 3 anni gratis; dai 3 ai 6 anni metà prezzo. La barca privata costa 16.000 MXN a barca, fino a 12 persone."] },
+					{ q: "Quanto dura e a che ora parte?", a: ["Circa 6 ore. Il check-in è alle 10:30 al Muelle Fiscal di La Paz e partiamo alle 11:00."] },
+					{ q: "Cosa include il tour?", a: ["Balandra dal mare, l'isola Espíritu Santo, l'isola Partida e una spiaggia a Ensenada Grande; snorkeling sulle barriere con attrezzatura da spiaggia; ceviche, panino, frutta e bevande; barca con tettoia, capitano certificato e guida."] },
+					{ q: "Si può nuotare con i leoni marini?", a: ["Tra giugno e agosto no: è la loro stagione riproduttiva e li osserviamo dalla barca. Nel resto dell'anno, l'incontro dipende dalle condizioni del giorno; con la fauna selvatica niente è garantito."] },
+					{ q: "Serve saper fare immersioni?", a: ["No. È un tour di snorkeling e spiaggia, senza bombole. Un'esperienza rilassata, ideale per coppie, amici e famiglie."] },
+					{ q: "C'è un bagno sulla barca?", a: ["No. Ti consigliamo di andare in bagno prima della partenza."] },
 				],
 			},
 			{

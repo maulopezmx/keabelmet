@@ -181,7 +181,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 					waText: "Je veux réserver le tour Requin-Baleine",
 				},
 			],
-			note: "Saison officielle : de novembre à mars, avec une haute saison de décembre à février. Accessible à tous les âges — les mineurs participent sous la surveillance d'un adulte.",
+			note: "Saison : d'octobre à avril. Accessible à tous les âges — les mineurs participent sous la surveillance d'un adulte.",
 		},
 		finalCta: {
 			image: "/manta-ray-swimming.png",

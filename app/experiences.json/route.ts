@@ -1,26 +1,17 @@
 import { NextResponse } from "next/server"
 import { experiences } from "@/constants/experiences"
+import { infoFacts, priceOptions, storyMarkdown } from "@/lib/geo-text"
+import { seasonLabel } from "@/lib/expedition-seasons"
 
 const SITE = "https://www.keabelmet.com"
 
 export const dynamic = "force-static"
 
-async function loadPageEs(slug: string): Promise<Record<string, unknown> | null> {
-  try {
-    const mod = await import(`@/locales/pages/${slug}.json`)
-    const data = (mod.default ?? mod) as Record<string, unknown>
-    const es = data.es as Record<string, unknown> | undefined
-    return es ?? null
-  } catch {
-    return null
-  }
-}
-
 export async function GET() {
   const items = await Promise.all(
     experiences.map(async (e) => {
       const i = e.i18n.es
-      const content = await loadPageEs(e.slug)
+      const content = storyMarkdown(e.slug, "es")
       return {
         slug: e.slug,
         url: `${SITE}${e.href}`,
@@ -34,9 +25,10 @@ export async function GET() {
         days: e.days,
         difficulty: e.difficulty,
         capacity: e.capacity,
-        rating: e.rating,
-        reviews: e.reviews,
         priceFromMxn: e.fromMxn,
+        prices: priceOptions(e.slug, "es"),
+        season: seasonLabel(e.slug, "es"),
+        facts: infoFacts(e.slug, "es"),
         image: `${SITE}${e.image}`,
         featuredOrder: e.featuredOrder ?? null,
         content,

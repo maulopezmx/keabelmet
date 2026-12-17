@@ -596,6 +596,19 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Häufige Fragen",
+				title: "Alles, was man meistens wissen will",
+				items: [
+					{ q: "Was kostet Tauchen in Cabo Pulmo?", a: ["Discovery: 3.800 MXN pro Person. Tauchen für Zertifizierte: 3.200 MXN pro Person. Schnorcheln: 1.500 MXN pro Person. Wer zertifiziert ist, aber in den letzten 6 Monaten nicht getaucht ist, muss einen Refresher machen; er kostet 600 MXN zusätzlich pro Person."] },
+					{ q: "Muss ich zertifiziert sein?", a: ["Nein. Bei Discovery brauchst du keine Vorkenntnisse: Du machst zwei Tauchgänge mit einem zertifizierten Instructor. Für das Tauchen als Zertifizierter brauchst du Open Water oder höher. Das Mindestalter ist 12 Jahre."] },
+					{ q: "Wie lange dauert es und wann geht es los?", a: ["Etwa 5 Stunden, Abfahrten um 8 und um 12 Uhr. Treffpunkt ist das Tauchzentrum in Cabo Pulmo."] },
+					{ q: "Ist der Transport ab La Paz inklusive?", a: ["Nein. Wir bieten keinen Transport von La Paz nach Cabo Pulmo an."] },
+					{ q: "Können wir den Tauchplatz wählen?", a: ["Nein. Jeden Morgen teilt der Nationalpark die Tauchplätze per Rotation und Losverfahren unter den zugelassenen Anbietern auf. Das entlastet das Riff und ist einer der Gründe, warum Cabo Pulmo so gesund ist."] },
+					{ q: "Was passiert bei schlechtem Wetter oder wenn ich stornieren muss?", a: ["Wenn das Wetter keine sichere Ausfahrt erlaubt, kannst du zwischen Verschieben und voller Erstattung wählen. Stornierst du mehr als 24 Stunden vorher, kannst du die Erstattung oder ein Guthaben für eine spätere Tour wählen."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Preise",
@@ -848,6 +861,19 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Häufige Fragen",
+				title: "Alles, was man meistens wissen will",
+				items: [
+					{ q: "Wann ist Walhai-Saison in La Paz?", a: ["Von Oktober bis April. Es gibt drei Ausfahrten am Tag: 8:00, 11:00 und 13:00 Uhr. Die Morgentour ist die längste (etwa 3 Stunden) und die, die wir am meisten empfehlen; die anderen dauern etwa 2 Stunden."] },
+					{ q: "Was kostet das Schwimmen mit Walhaien?", a: ["2.300 MXN pro Person auf der geteilten Tour. Das private Boot kostet 16.000 MXN pro Boot, für bis zu 12 Personen, inklusive Fotos und Videos eurer Begegnung. Kinder unter 3 Jahren sind frei, von 3 bis 6 Jahren zahlen sie die Hälfte."] },
+					{ q: "Brauche ich Schnorchelerfahrung?", a: ["Du brauchst keine Schnorchelerfahrung. Maske, Schnorchel, Flossen, Neoprenanzug und Schwimmweste sind inklusive, und vor dem Einstieg gibt es eine Sicherheitseinweisung."] },
+					{ q: "Können Kinder mitkommen?", a: ["Ja, sofern sie schwimmen können. Kinder unter 3 Jahren sind frei, von 3 bis 6 Jahren zahlen sie die Hälfte. Babys können nur auf einem privaten Boot mitfahren."] },
+					{ q: "Wo ist der Treffpunkt?", a: ["Am Muelle Fiscal in La Paz. Der Check-in ist eine Stunde vor Abfahrt, und die Uhrzeit wird am Vortag bestätigt."] },
+					{ q: "Ist eine Walhai-Begegnung garantiert?", a: ["Nein. Es sind frei lebende Tiere, und keine Begegnung ist garantiert. Die Aktivität wird von den Umweltbehörden reguliert, die Beobachtungszeit, Anzahl der Boote und die Art der Annäherung begrenzen."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Preis",
@@ -1077,6 +1103,19 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					{ label: "Optionen", value: "Scuba Discovery oder Tauchen mit Tauchschein (Open Water oder höher)." },
 					{ label: "Seelöwen-Saison", value: "Von Juni bis August geht man wegen ihrer Fortpflanzungszeit nicht mit den Seelöwen ins Wasser; sie werden vom Boot aus beobachtet." },
 					{ label: "Fotos und Video", value: "Dieses Erlebnis beinhaltet keinen Foto- oder Videoservice." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Häufige Fragen",
+				title: "Alles, was man meistens wissen will",
+				items: [
+					{ q: "Was kostet Tauchen an der Insel Espíritu Santo ab La Paz?", a: ["Scuba Discovery: 4.400 MXN pro Person. Tauchen für Zertifizierte: 3.900 MXN pro Person. Beides mit zwei geführten Tauchgängen, kompletter Ausrüstung, zertifiziertem Instructor oder Divemaster, Boot, Kapitän, Snacks und Wasser."] },
+					{ q: "Muss ich zertifiziert sein?", a: ["Nein. Bei Scuba Discovery brauchst du keine Vorkenntnisse, ein Instructor ist die ganze Zeit bei dir. Für das Tauchen als Zertifizierter brauchst du Open Water oder höher. Das Mindestalter ist 12 Jahre."] },
+					{ q: "Wie lange dauert es und wo geht es los?", a: ["Etwa 7 Stunden. Abfahrt um 8:00 Uhr am Muelle Fiscal in La Paz. Die Ausfahrt findet ab 3 Personen statt."] },
+					{ q: "Taucht man mit Seelöwen?", a: ["Manche ziehen in der Ferne vorbei, andere kommen näher; das entscheiden sie: Wir locken, füttern oder verfolgen sie nie. Von Juni bis August gehen wir wegen ihrer Fortpflanzungszeit nicht mit ihnen ins Wasser und beobachten sie vom Boot aus."] },
+					{ q: "Besuchen wir Wracks?", a: ["Wenn die Bedingungen es erlauben. Wir wählen die Plätze nach den Bedingungen des Tages, der Sicht und der Aktivität im Meer: Riffe, Steilwände oder Wracks."] },
+					{ q: "Sind Fotos oder Videos inklusive?", a: ["Nein. Fotos und Videos sind bei diesem Erlebnis nicht inklusive."] },
 				],
 			},
 			{
@@ -1545,6 +1584,19 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					{ label: "Parkzugang", value: "Armbänder für den Nationalpark inklusive." },
 					{ label: "Seelöwen-Saison", value: "Von Juni bis August werden sie wegen ihrer Fortpflanzungszeit vom Boot aus beobachtet." },
 					{ label: "Toilette", value: "Das Boot hat keine Toilette; geh bitte vor der Abfahrt noch auf die Toilette." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Häufige Fragen",
+				title: "Alles, was man meistens wissen will",
+				items: [
+					{ q: "Was kostet die Tour zur Insel Espíritu Santo?", a: ["2.200 MXN pro Person, inklusive Nationalpark-Armbändern. Kinder unter 3 Jahren sind frei, von 3 bis 6 Jahren zahlen sie die Hälfte. Das private Boot kostet 16.000 MXN pro Boot, für bis zu 12 Personen."] },
+					{ q: "Wie lange dauert sie und wann geht es los?", a: ["Etwa 6 Stunden. Check-in ist um 10:30 Uhr am Muelle Fiscal in La Paz, Abfahrt um 11:00 Uhr."] },
+					{ q: "Was ist inklusive?", a: ["Balandra vom Meer aus, die Inseln Espíritu Santo und Partida sowie ein Strand in Ensenada Grande; Schnorcheln an Riffen mit Strandausrüstung; Ceviche, Sandwich, Obst und Getränke; ein Boot mit Sonnendach, zertifiziertem Kapitän und Guide."] },
+					{ q: "Kann man mit den Seelöwen schwimmen?", a: ["Von Juni bis August nicht: Dann ist ihre Fortpflanzungszeit, und wir beobachten sie vom Boot aus. Den Rest des Jahres hängt die Begegnung von den Bedingungen des Tages ab; bei Wildtieren ist nichts garantiert."] },
+					{ q: "Muss ich tauchen können?", a: ["Nein. Es ist eine Schnorchel- und Strandtour ohne Flasche. Ein entspanntes Erlebnis, ideal für Paare, Freunde und Familien."] },
+					{ q: "Gibt es eine Toilette an Bord?", a: ["Nein. Bitte geh vor der Abfahrt noch zur Toilette."] },
 				],
 			},
 			{

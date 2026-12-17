@@ -597,6 +597,19 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Questions fréquentes",
+				title: "Tout ce que vous voulez savoir",
+				items: [
+					{ q: "Combien coûte la plongée à Cabo Pulmo ?", a: ["Discovery : 3 800 MXN par personne. Plongée certifiée : 3 200 MXN par personne. Snorkeling : 1 500 MXN par personne. Si vous êtes certifié mais n'avez pas plongé depuis 6 mois, un refresher est obligatoire, pour 600 MXN de plus par personne."] },
+					{ q: "Faut-il être certifié ?", a: ["Non. En formule Discovery, aucune expérience n'est nécessaire : vous faites deux plongées accompagné d'un instructeur certifié. Pour la plongée certifiée, il faut le niveau Open Water ou supérieur. L'âge minimum est de 12 ans."] },
+					{ q: "Combien de temps dure-t-elle et à quelle heure part-elle ?", a: ["Environ 5 heures, avec des départs à 8 h et à 12 h. Rendez-vous au centre de plongée de Cabo Pulmo."] },
+					{ q: "Le transport depuis La Paz est-il inclus ?", a: ["Non. Nous ne proposons pas de transport de La Paz à Cabo Pulmo."] },
+					{ q: "Peut-on choisir le site de plongée ?", a: ["Non. Chaque matin, le Parc national attribue les sites par rotation et tirage au sort entre les opérateurs autorisés. Cela réduit la pression sur le récif et c'est l'une des raisons pour lesquelles Cabo Pulmo reste si sain."] },
+					{ q: "Et s'il fait mauvais ou si je dois annuler ?", a: ["Si la météo ne permet pas de sortir en sécurité, vous choisissez entre reporter ou être remboursé intégralement. Si vous annulez plus de 24 heures à l'avance, vous pouvez demander le remboursement ou garder votre paiement en avoir."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Tarifs",
@@ -849,6 +862,19 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Questions fréquentes",
+				title: "Tout ce que vous voulez savoir",
+				items: [
+					{ q: "Quand est la saison du requin-baleine à La Paz ?", a: ["D'octobre à avril. Il y a trois sorties par jour : 8 h, 11 h et 13 h. Celle du matin est la plus longue (environ 3 heures) et celle que nous recommandons le plus ; les autres durent environ 2 heures."] },
+					{ q: "Combien coûte la nage avec le requin-baleine ?", a: ["2 300 MXN par personne en sortie partagée. Le bateau privé coûte 16 000 MXN par bateau, jusqu'à 12 personnes, photos et vidéos de la rencontre incluses. Moins de 3 ans : gratuit ; de 3 à 6 ans : demi-tarif."] },
+					{ q: "Faut-il de l'expérience en snorkeling ?", a: ["Aucune expérience en snorkeling n'est nécessaire. Nous fournissons masque, tuba, palmes, combinaison et gilet de flottaison, et un briefing de sécurité avant d'entrer dans l'eau."] },
+					{ q: "Les enfants peuvent-ils venir ?", a: ["Oui, s'ils savent nager. Les moins de 3 ans sont gratuits et les 3 à 6 ans paient demi-tarif. Les bébés ne peuvent venir qu'en bateau privé."] },
+					{ q: "Où est le point de rendez-vous ?", a: ["Au Muelle Fiscal de La Paz. L'enregistrement a lieu une heure avant le départ, et le créneau est confirmé la veille."] },
+					{ q: "Est-il garanti de voir un requin-baleine ?", a: ["Non. Ce sont des animaux sauvages et aucune rencontre n'est garantie. L'activité est réglementée par les autorités environnementales, qui limitent le temps d'observation, le nombre de bateaux et la manière de s'approcher."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Tarif",
@@ -1078,6 +1104,19 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					{ label: "Formules", value: "Scuba Discovery ou plongée certifiée (Open Water ou supérieur)." },
 					{ label: "Saison des otaries", value: "Entre juin et août, on n'entre pas dans l'eau avec les otaries en raison de leur période de reproduction ; elles sont observées depuis le bateau." },
 					{ label: "Photo et vidéo", value: "Cette expérience n'inclut pas de photo ni de vidéo." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Questions fréquentes",
+				title: "Tout ce que vous voulez savoir",
+				items: [
+					{ q: "Combien coûte la plongée à l'île Espíritu Santo depuis La Paz ?", a: ["Scuba Discovery : 4 400 MXN par personne. Plongée certifiée : 3 900 MXN par personne. Les deux incluent deux plongées guidées, l'équipement complet, un instructeur ou divemaster certifié, le bateau, le capitaine, des en-cas et de l'eau."] },
+					{ q: "Faut-il être certifié ?", a: ["Non. Avec Scuba Discovery, aucune expérience n'est nécessaire et un instructeur vous accompagne en permanence. Pour la plongée certifiée, il faut le niveau Open Water ou supérieur. L'âge minimum est de 12 ans."] },
+					{ q: "Combien de temps dure-t-elle et d'où part-elle ?", a: ["Environ 7 heures. Départ à 8 h du Muelle Fiscal de La Paz. La sortie est confirmée à partir de 3 personnes."] },
+					{ q: "Plonge-t-on avec les lions de mer ?", a: ["Certains passent au loin, d'autres s'approchent ; c'est leur choix : nous ne les appelons, ne les nourrissons ni ne les poursuivons jamais. Entre juin et août, nous n'entrons pas dans l'eau avec eux car c'est leur saison de reproduction ; nous les observons depuis le bateau."] },
+					{ q: "Visite-t-on des épaves ?", a: ["Quand les conditions le permettent. Nous choisissons les sites selon les conditions du jour, la visibilité et l'activité marine : récifs, tombants ou épaves."] },
+					{ q: "Les photos ou vidéos sont-elles incluses ?", a: ["Non. Cette expérience n'inclut ni photos ni vidéos."] },
 				],
 			},
 			{
@@ -1546,6 +1585,19 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					{ label: "Accès au parc", value: "Bracelets du parc national inclus." },
 					{ label: "Saison des otaries", value: "Entre juin et août, elles sont observées depuis le bateau en raison de leur période de reproduction." },
 					{ label: "Toilettes", value: "Le bateau n'a pas de toilettes ; utilisez les sanitaires avant de partir." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Questions fréquentes",
+				title: "Tout ce que vous voulez savoir",
+				items: [
+					{ q: "Combien coûte l'excursion à l'île Espíritu Santo ?", a: ["2 200 MXN par personne, bracelets du Parc national inclus. Moins de 3 ans : gratuit ; de 3 à 6 ans : demi-tarif. Le bateau privé coûte 16 000 MXN par bateau, jusqu'à 12 personnes."] },
+					{ q: "Combien de temps dure-t-elle et à quelle heure part-elle ?", a: ["Environ 6 heures. L'enregistrement est à 10 h 30 au Muelle Fiscal de La Paz et nous partons à 11 h."] },
+					{ q: "Qu'est-ce qui est inclus ?", a: ["Balandra depuis la mer, l'île Espíritu Santo, l'île Partida et une plage à Ensenada Grande ; snorkeling sur les récifs avec équipement de plage ; ceviche, sandwich, fruits et boissons ; bateau avec auvent, capitaine certifié et guide."] },
+					{ q: "Peut-on nager avec les lions de mer ?", a: ["Pas entre juin et août : c'est leur saison de reproduction et nous les observons depuis le bateau. Le reste de l'année, la rencontre dépend des conditions du jour ; rien n'est garanti avec la faune sauvage."] },
+					{ q: "Faut-il savoir plonger ?", a: ["Non. C'est une sortie snorkeling et plage, sans bouteille. Une expérience détendue, idéale en couple, entre amis ou en famille."] },
+					{ q: "Y a-t-il des toilettes sur le bateau ?", a: ["Non. Nous vous conseillons de passer aux toilettes avant le départ."] },
 				],
 			},
 			{

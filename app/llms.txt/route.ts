@@ -1,7 +1,8 @@
 import { experiences } from "@/constants/experiences"
-import { getAllPosts, plainText } from "@/lib/blog"
+import { getAllPosts } from "@/lib/blog"
 import { blogPostUrl } from "@/lib/blog/text"
 import { GUIDE_PATH, guideMarkdown } from "@/lib/tour-guide"
+import { experienceSummary } from "@/lib/geo-text"
 
 const SITE = "https://www.keabelmet.com"
 
@@ -31,22 +32,22 @@ export function GET() {
   lines.push(`- [Sobre nosotros](${SITE}/sobre-nosotros)`)
   lines.push(`- [Contacto](${SITE}/contacto)`)
   lines.push("")
-  lines.push(guideMarkdown("es", `${SITE}${GUIDE_PATH}`))
-  lines.push("## Experiencias")
+  // Lo primero que lee una IA: cada actividad con precio, temporada y datos clave
+  // (sacados de la misma página que ve el cliente).
+  lines.push("## Experiencias (precios en MXN)")
   lines.push("")
   for (const e of experiences) {
     const i = e.i18n.es
-    lines.push(`- [${i.title}](${SITE}${e.href}): ${i.description}`)
+    lines.push(`- [${i.title}](${SITE}${e.href}) ([EN](${SITE}/en${e.href})): ${i.description} ${experienceSummary(e.slug, "es")}`)
   }
   lines.push("")
+  lines.push(guideMarkdown("es", `${SITE}${GUIDE_PATH}`))
   const posts = getAllPosts()
   if (posts.length) {
+    // Solo títulos: las respuestas completas están en llms-full.txt y en cada artículo.
     lines.push("## Blog: respuestas para viajeros (con fuentes científicas)")
     lines.push("")
-    for (const p of posts) {
-      lines.push(`- [${p.es.title}](${blogPostUrl(p, "es")}): ${plainText(p.es.answer)}`)
-      lines.push(`- [${p.en.title}](${blogPostUrl(p, "en")}) (EN): ${plainText(p.en.answer)}`)
-    }
+    for (const p of posts) lines.push(`- [${p.es.title}](${blogPostUrl(p, "es")}) · [EN: ${p.en.title}](${blogPostUrl(p, "en")})`)
     lines.push("")
   }
   return new Response(lines.join("\n"), {
