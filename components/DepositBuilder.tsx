@@ -100,11 +100,16 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 		if (addedFromLink || !cartReady) return
 		setAddedFromLink(true)
 		let slugs: string[] = []
+		// &date=YYYY-MM-DD (p. ej. la última salida del Sardine Run) llega ya puesta si es válida.
+		let linkDate = ""
 		try {
 			const url = new URL(window.location.href)
 			slugs = (url.searchParams.get("add") ?? "").split(",").map((s) => s.trim()).filter(Boolean)
 			if (!slugs.length) return
+			const d = url.searchParams.get("date") ?? ""
+			if (/^\d{4}-\d{2}-\d{2}$/.test(d)) linkDate = d
 			url.searchParams.delete("add")
+			url.searchParams.delete("date")
 			window.history.replaceState(null, "", url.pathname + url.search + url.hash)
 		} catch {
 			return
@@ -113,7 +118,8 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 		for (const slug of slugs) {
 			const a = activities.find((x) => x.slug === slug)
 			if (!a || cart.some((it) => it.slug === slug) || count >= MAX_ITEMS) continue
-			add({ slug: a.slug, title: a.title, cardName: a.cardName, unitAmountMxn: a.unitAmountMxn, image: a.image, dateISO: "", people: 1 })
+			const dateISO = linkDate && linkDate >= tomorrowISO() && isDateInSeason(a.slug, linkDate) ? linkDate : ""
+			add({ slug: a.slug, title: a.title, cardName: a.cardName, unitAmountMxn: a.unitAmountMxn, image: a.image, dateISO, people: 1 })
 			count++
 		}
 	}, [addedFromLink, cartReady, cart, activities, add])
