@@ -34,7 +34,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 				["Safari La Ventana (compartido)", "$3,000", "$158"],
 				["Buceo Cabo Pulmo (certificado)", "$3,200", "$168"],
 				["Sardine Run en Bahía Magdalena (con transporte desde La Paz)", "$4,500", "$236"],
-				["Buceo La Paz (certificado / Discovery)", "$3,800 / $4,200", "$200 / $221"],
+				["Buceo La Paz (certificado / Discovery)", "$3,900 / $4,200", "$205 / $221"],
 			] },
 			{ type: "h2", text: "Paquetes con descuento" },
 			{ type: "table", head: ["Paquete", "Incluye", "Precio por persona", "≈ USD"], rows: [
@@ -84,7 +84,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 				["La Ventana safari (shared)", "$3,000", "$158"],
 				["Cabo Pulmo diving (certified)", "$3,200", "$168"],
 				["Sardine Run in Magdalena Bay (transport from La Paz included)", "$4,500", "$236"],
-				["La Paz diving (certified / Discovery)", "$3,800 / $4,200", "$200 / $221"],
+				["La Paz diving (certified / Discovery)", "$3,900 / $4,200", "$205 / $221"],
 			] },
 			{ type: "h2", text: "Discount packages" },
 			{ type: "table", head: ["Package", "Includes", "Price per person", "≈ USD"], rows: [

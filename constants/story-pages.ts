@@ -1207,10 +1207,11 @@ export const storyPages: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Buceo certificado",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ persona",
 						desc: "Dos inmersiones para buzos con certificación Open Water o superior.",
 						items: [
+							"1 o 2 personas: $4,500 por persona",
 							"Dos inmersiones en el parque",
 							"Requiere certificación Open Water o superior",
 							"Equipo completo de buceo",

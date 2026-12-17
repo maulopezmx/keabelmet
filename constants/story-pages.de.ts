@@ -1101,10 +1101,11 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Tauchen mit Tauchschein",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ Person",
 						desc: "Zwei Tauchgänge für Taucher mit Open Water oder höher.",
 						items: [
+							"1 oder 2 Personen: $4.500 pro Person",
 							"Zwei Tauchgänge im Park",
 							"Open Water oder höher erforderlich",
 							"Komplette Tauchausrüstung",

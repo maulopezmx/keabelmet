@@ -693,9 +693,10 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Certified divers",
-					amountMxn: 3800,
+					amountMxn: 3900,
 					amountNote: "/ person",
 					items: [
+						"1 or 2 people: $4,500 per person",
 						"2-3 dives in the archipelago",
 						"Certified dive master",
 						"Lunch and drinks included",

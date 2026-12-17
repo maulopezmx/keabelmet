@@ -3,6 +3,7 @@ import { getStoryPage } from "@/constants/story-pages"
 import { getSeason, isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
 import { computePackageDiscount, PACKAGES } from "@/lib/packages"
 import { isValidPrice, boatCapacity } from "@/lib/pricing-catalog"
+import { groupUnitPrice, smallGroupRule } from "@/lib/group-pricing"
 import { signDeal, computeDealTotals, DEAL_DEPOSIT_RATE, type Deal, type DealLine } from "@/lib/deal"
 import { SITE_URL } from "@/lib/seo"
 import { rideAddonAvailable, rideAddonMxn, rideRoute } from "@/lib/ride-addon"
@@ -112,6 +113,8 @@ export function catalogText(): string {
 						const price = typeof c.amountMxn === "number" ? `${mxn(c.amountMxn)} ${c.amountNote ?? ""}`.trim() : `${c.amountText ?? "A cotizar"} ${c.amountNote ?? ""}`.trim()
 						lines.push(`- [${exp.slug}#${i}] ${c.name}: ${price}${c.sub ? ` (${c.sub})` : ""}${c.desc ? `. ${c.desc}` : ""}`)
 						if (c.items?.length) lines.push(`  Incluye: ${c.items.join("; ")}`)
+						const g = typeof c.amountMxn === "number" ? smallGroupRule(exp.slug, c.amountMxn) : undefined
+						if (g) lines.push(`  Precio según el grupo: ${mxn(g.groupMxn)} por persona con ${g.minPeople} o más personas; con menos, ${mxn(g.smallMxn)} por persona (cotizar lo aplica solo).`)
 					})
 					if (b.note) lines.push(`Nota de precios: ${b.note}`)
 					break
@@ -250,7 +253,9 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 		}
 		const kids = opt.perBoat ? { free: 0, half: 0 } : kidsBreakdown(opt.slug, people, it.edadesNinos)
 		const fullPayers = people - kids.free - kids.half
-		const gross = opt.perBoat ? opt.amountMxn : opt.amountMxn * fullPayers + Math.round(opt.amountMxn / 2) * kids.half
+		// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas).
+		const unit = opt.perBoat ? opt.amountMxn : groupUnitPrice(opt.slug, opt.amountMxn, people)
+		const gross = opt.perBoat ? unit : unit * fullPayers + Math.round(unit / 2) * kids.half
 		if (!opt.perBoat && KIDS_PRIVATE_ONLY.has(opt.slug) && (it.edadesNinos ?? []).length)
 			warnings.push(`${opt.activity}: con niños solo se puede en salida privada, no en compartido.`)
 		else if (!opt.perBoat && !KIDS_PRICING.has(opt.slug) && (it.edadesNinos ?? []).some((a) => a < 7))
@@ -261,7 +266,7 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 			label: `${opt.activity} · ${opt.name}`,
 			people,
 			dateISO,
-			unitMxn: opt.amountMxn,
+			unitMxn: unit,
 			perBoat: opt.perBoat,
 			grossMxn: gross,
 			discountMxn: 0,

@@ -28,7 +28,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 				["Ojo con las fechas", "Del 1 de junio al 31 de agosto no se nada con los lobos de Los Islotes [^7][^8]", "El tiburón toro suele no estar de septiembre a noviembre [^11]"],
 				["Salida con Keabelmet", "8:00 a. m. desde el Muelle Fiscal de La Paz; ≈ 7 h", "8 a. m. o 12 p. m. en Cabo Pulmo; ≈ 5 h"],
 				["Cómo llegas", "Sales en lancha desde la ciudad", "≈ 163 km y ≈ 3 h en auto desde La Paz; no incluye transporte [^13]"],
-				["Buzo certificado (2 inmersiones)", "$3,800 MXN", "$3,200 MXN"],
+				["Buzo certificado (2 inmersiones)", "Desde $3,900 MXN", "$3,200 MXN"],
 				["Discovery (sin experiencia)", "$4,200 MXN", "$3,800 MXN"],
 				["Edad mínima", "12 años", "12 años"],
 			] },
@@ -59,7 +59,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 			{ type: "h2", text: "Según tu nivel" },
 			{ type: "ul", items: [
 				"**Nunca has buceado:** los dos tienen modalidad **Discovery** con instructor: $4,200 MXN en La Paz y $3,800 MXN en Cabo Pulmo. Si prefieres empezar desde la playa, mira el [Scuba Discovery](/experiencias/scuba-discovery) y lee [¿puedo bucear sin certificación?](/blog/puedo-bucear-sin-certificacion-en-la-paz).",
-				"**Estás certificado:** dos inmersiones por $3,800 MXN en La Paz o $3,200 MXN en Cabo Pulmo.",
+				"**Estás certificado:** dos inmersiones desde $3,900 MXN en La Paz o $3,200 MXN en Cabo Pulmo.",
 				"**Estás certificado pero no has buceado en los últimos 6 meses:** en Cabo Pulmo el **refresh es obligatorio** y cuesta **$600 MXN por persona**.",
 				"**Viajas con alguien que no bucea:** en Cabo Pulmo puede hacer snorkel por $1,500 MXN.",
 				"**Quieres certificarte:** haz tu [certificación Open Water](/experiencias/certificacion-open-water) en La Paz.",
@@ -84,7 +84,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 		],
 		faq: [
 			{ q: "¿Qué es mejor para bucear, La Paz o Cabo Pulmo?", a: "Depende de lo que busques: Cabo Pulmo es un arrecife de coral en un parque sin pesca bien vigilado [^1][^2]; desde La Paz buceas en los arrecifes rocosos de Espíritu Santo, con lobos marinos, barcos hundidos y El Bajo [^4][^6]." },
-			{ q: "¿Dónde es más barato bucear, en La Paz o en Cabo Pulmo?", a: "Con Keabelmet, dos inmersiones certificado cuestan $3,200 MXN en Cabo Pulmo y $3,800 MXN en La Paz; el Discovery, $3,800 MXN y $4,200 MXN. A Cabo Pulmo hay que sumar el traslado: está a unos 163 km de La Paz [^13]." },
+			{ q: "¿Dónde es más barato bucear, en La Paz o en Cabo Pulmo?", a: "Con Keabelmet, dos inmersiones certificado cuestan $3,200 MXN en Cabo Pulmo y desde $3,900 MXN en La Paz; el Discovery, $3,800 MXN y $4,200 MXN. A Cabo Pulmo hay que sumar el traslado: está a unos 163 km de La Paz [^13]." },
 			{ q: "¿Puedo bucear en Cabo Pulmo si no he buceado en mucho tiempo?", a: "Sí, pero si estás certificado y no has buceado en los últimos 6 meses, el refresh es obligatorio y cuesta $600 MXN por persona." },
 			{ q: "¿Cuándo no se puede bucear con lobos marinos en La Paz?", a: "Del 1 de junio al 31 de agosto, por la temporada reproductiva en Los Islotes [^7][^8]." },
 			{ q: "¿Cuándo hay tiburón toro en Cabo Pulmo?", a: "No está garantizado; en un estudio con telemetría, los tiburones toro en general no estuvieron de septiembre a noviembre [^11]." },
@@ -108,7 +108,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 				["Watch the calendar", "From 1 June to 31 August there's no swimming with the Los Islotes sea lions [^7][^8]", "Bull sharks are usually absent from September to November [^11]"],
 				["Departure with Keabelmet", "8:00 am from Muelle Fiscal in La Paz; ≈ 7 h", "8 am or 12 pm in Cabo Pulmo; ≈ 5 h"],
 				["Getting there", "You leave by boat from the city", "≈ 163 km and ≈ 3 h by car from La Paz; transport not included [^13]"],
-				["Certified diver (2 dives)", "$3,800 MXN", "$3,200 MXN"],
+				["Certified diver (2 dives)", "From $3,900 MXN", "$3,200 MXN"],
 				["Discovery (no experience)", "$4,200 MXN", "$3,800 MXN"],
 				["Minimum age", "12", "12"],
 			] },
@@ -139,7 +139,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 			{ type: "h2", text: "By experience level" },
 			{ type: "ul", items: [
 				"**Never dived before:** both offer a **Discovery** option with an instructor: $4,200 MXN in La Paz and $3,800 MXN in Cabo Pulmo. If you'd rather start from the beach, see the [Scuba Discovery](/experiencias/scuba-discovery) and read [can I dive without certification?](/blog/can-i-scuba-dive-without-certification-in-la-paz).",
-				"**Certified:** two dives for $3,800 MXN in La Paz or $3,200 MXN in Cabo Pulmo.",
+				"**Certified:** two dives from $3,900 MXN in La Paz or $3,200 MXN in Cabo Pulmo.",
 				"**Certified but haven't dived in the last 6 months:** in Cabo Pulmo the **refresher is mandatory** and costs **$600 MXN per person**.",
 				"**Traveling with a non-diver:** in Cabo Pulmo they can snorkel for $1,500 MXN.",
 				"**Want to get certified:** do your [Open Water certification](/experiencias/certificacion-open-water) in La Paz.",
@@ -164,7 +164,7 @@ export const buceoLaPazOCaboPulmo: BlogPost = {
 		],
 		faq: [
 			{ q: "Which is better for diving, La Paz or Cabo Pulmo?", a: "It depends on what you're after: Cabo Pulmo is a coral reef in a well-enforced no-take park [^1][^2]; from La Paz you dive Espíritu Santo's rocky reefs, with sea lions, shipwrecks and El Bajo [^4][^6]." },
-			{ q: "Is diving cheaper in La Paz or Cabo Pulmo?", a: "With Keabelmet, two certified dives cost $3,200 MXN in Cabo Pulmo and $3,800 MXN in La Paz; Discovery is $3,800 MXN and $4,200 MXN. For Cabo Pulmo, add the trip there: it's about 163 km from La Paz [^13]." },
+			{ q: "Is diving cheaper in La Paz or Cabo Pulmo?", a: "With Keabelmet, two certified dives cost $3,200 MXN in Cabo Pulmo and from $3,900 MXN in La Paz; Discovery is $3,800 MXN and $4,200 MXN. For Cabo Pulmo, add the trip there: it's about 163 km from La Paz [^13]." },
 			{ q: "Can I dive Cabo Pulmo if I haven't dived in a long time?", a: "Yes, but if you're certified and haven't dived in the last 6 months, the refresher is mandatory and costs $600 MXN per person." },
 			{ q: "When can't you dive with sea lions in La Paz?", a: "From 1 June to 31 August, during the breeding season at Los Islotes [^7][^8]." },
 			{ q: "When are bull sharks in Cabo Pulmo?", a: "They're not guaranteed; in a telemetry study, bull sharks were generally absent from September to November [^11]." },

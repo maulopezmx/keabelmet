@@ -1102,10 +1102,11 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Plongée certifiée",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ personne",
 						desc: "Deux plongées pour plongeurs avec certification Open Water ou supérieure.",
 						items: [
+							"1 ou 2 personnes : 4 500 MXN par personne",
 							"Deux plongées dans le parc",
 							"Certification Open Water ou supérieure requise",
 							"Équipement complet de plongée",

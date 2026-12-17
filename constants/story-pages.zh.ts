@@ -1101,10 +1101,11 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 					},
 					{
 						name: "认证潜水",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ 人",
 						desc: "为拥有开放水域或更高认证的潜水员安排两次潜水。",
 						items: [
+							"1或2人：每人$4,500",
 							"公园内的两次潜水",
 							"需要开放水域或更高级别认证",
 							"全套潜水装备",

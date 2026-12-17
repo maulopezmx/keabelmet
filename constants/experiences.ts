@@ -479,7 +479,7 @@ export const experiences: Experience[] = [
 		image: "/buceo-espiritu-santo-lobo-buzo.jpg",
 		rating: 5.0,
 		reviews: 134,
-		fromMxn: 3800,
+		fromMxn: 3900,
 		days: 1,
 		difficulty: "moderate",
 		capacity: { min: 2, max: 6 },

@@ -693,9 +693,10 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "持证潜水员",
-					amountMxn: 3800,
+					amountMxn: 3900,
 					amountNote: "/ 每人",
 					items: [
+						"1或2人：每人$4,500",
 						"在群岛进行2-3次潜水",
 						"持证潜水长",
 						"含午餐和饮品",

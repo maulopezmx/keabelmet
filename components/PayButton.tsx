@@ -14,6 +14,7 @@ import { getStripeClient } from "@/lib/stripe-client"
 import { getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
 import { formatMxn } from "@/lib/reservation"
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
+import { groupUnitPrice, smallGroupRule } from "@/lib/group-pricing"
 import Voucher from "@/components/Voucher"
 import ParticipantInfoPrompt from "@/components/ParticipantInfoPrompt"
 
@@ -43,6 +44,8 @@ interface UI {
 	errDate: string; errPast: string; errSeason: string; errName: string; errEmail: string; errPhone: string; errGeneric: string
 	namePh: string; phonePh: string
 	rideQuestion: string; rideNote: string; rideLine: string
+	/** Precio según el grupo: {group} con {min} o más personas; {small} con menos. */
+	groupHint: string
 }
 
 const copy: Record<string, UI> = {
@@ -54,6 +57,7 @@ const copy: Record<string, UI> = {
 		errDate: "Elige una fecha.", errPast: "Elige una fecha futura.", errSeason: "Esa fecha está fuera de temporada.", errName: "Escribe tu nombre.", errEmail: "Correo inválido.", errPhone: "Teléfono inválido.", errGeneric: "No pudimos iniciar el pago. Intenta de nuevo o escríbenos por WhatsApp.",
 		namePh: "Tu nombre", phonePh: "+52 …",
 		rideQuestion: "¿Necesitas transporte {route}?", rideNote: "Transporte redondo · +{price} MXN {unit}", rideLine: "Transporte {route}",
+		groupHint: "{group} MXN por persona con {min} o más personas; con 1 o 2, {small} MXN por persona.",
 	},
 	en: {
 		detailsTitle: "Your reservation details", date: "Preferred date", people: "People", name: "Full name", email: "Email", phone: "Phone / WhatsApp",
@@ -63,6 +67,7 @@ const copy: Record<string, UI> = {
 		errDate: "Choose a date.", errPast: "Choose a future date.", errSeason: "That date is out of season.", errName: "Enter your name.", errEmail: "Invalid email.", errPhone: "Invalid phone.", errGeneric: "We couldn't start the payment. Try again or message us on WhatsApp.",
 		namePh: "Your name", phonePh: "+1 …",
 		rideQuestion: "Need transport {route}?", rideNote: "Round-trip transport · +{price} MXN {unit}", rideLine: "Transport {route}",
+		groupHint: "{group} MXN per person for groups of {min} or more; for 1 or 2 people, {small} MXN per person.",
 	},
 	fr: {
 		detailsTitle: "Détails de votre réservation", date: "Date souhaitée", people: "Personnes", name: "Nom complet", email: "E-mail", phone: "Téléphone / WhatsApp",
@@ -72,6 +77,7 @@ const copy: Record<string, UI> = {
 		errDate: "Choisissez une date.", errPast: "Choisissez une date future.", errSeason: "Cette date est hors saison.", errName: "Indiquez votre nom.", errEmail: "E-mail invalide.", errPhone: "Téléphone invalide.", errGeneric: "Nous n'avons pas pu démarrer le paiement. Réessayez ou écrivez-nous sur WhatsApp.",
 		namePh: "Votre nom", phonePh: "+33 …",
 		rideQuestion: "Besoin d'un transfert {route} ?", rideNote: "Transport aller-retour · +{price} MXN {unit}", rideLine: "Transfert {route}",
+		groupHint: "{group} MXN par personne à partir de {min} personnes ; pour 1 ou 2 personnes, {small} MXN par personne.",
 	},
 	zh: {
 		detailsTitle: "您的预订详情", date: "希望的日期", people: "人数", name: "全名", email: "电子邮箱", phone: "电话 / WhatsApp",
@@ -81,6 +87,7 @@ const copy: Record<string, UI> = {
 		errDate: "请选择日期。", errPast: "请选择未来的日期。", errSeason: "该日期不在季节内。", errName: "请输入您的姓名。", errEmail: "邮箱无效。", errPhone: "电话无效。", errGeneric: "无法开始付款。请重试或通过 WhatsApp 联系我们。",
 		namePh: "您的姓名", phonePh: "+86 …",
 		rideQuestion: "需要{route}的接送吗？", rideNote: "往返接送 · {unit} +{price} MXN", rideLine: "接送 {route}",
+		groupHint: "{min}人及以上每人 {group} MXN；1或2人每人 {small} MXN。",
 	},
 	ca: {
 		detailsTitle: "Detalls de la teva reserva", date: "Data desitjada", people: "Persones", name: "Nom complet", email: "Correu electrònic", phone: "Telèfon / WhatsApp",
@@ -90,6 +97,7 @@ const copy: Record<string, UI> = {
 		errDate: "Tria una data.", errPast: "Tria una data futura.", errSeason: "Aquesta data és fora de temporada.", errName: "Escriu el teu nom.", errEmail: "Correu no vàlid.", errPhone: "Telèfon no vàlid.", errGeneric: "No hem pogut iniciar el pagament. Torna-ho a provar o escriu-nos per WhatsApp.",
 		namePh: "El teu nom", phonePh: "+34 …",
 		rideQuestion: "Necessites transport {route}?", rideNote: "Transport d'anada i tornada · +{price} MXN {unit}", rideLine: "Transport {route}",
+		groupHint: "{group} MXN per persona amb {min} o més persones; amb 1 o 2, {small} MXN per persona.",
 	},
 	de: {
 		detailsTitle: "Details deiner Buchung", date: "Wunschdatum", people: "Personen", name: "Vollständiger Name", email: "E-Mail", phone: "Telefon / WhatsApp",
@@ -99,6 +107,7 @@ const copy: Record<string, UI> = {
 		errDate: "Wähle ein Datum.", errPast: "Wähle ein Datum in der Zukunft.", errSeason: "Dieses Datum liegt außerhalb der Saison.", errName: "Gib deinen Namen ein.", errEmail: "Ungültige E-Mail.", errPhone: "Ungültige Telefonnummer.", errGeneric: "Wir konnten die Zahlung nicht starten. Versuch es noch einmal oder schreib uns per WhatsApp.",
 		namePh: "Dein Name", phonePh: "+49 …",
 		rideQuestion: "Brauchst du Transport {route}?", rideNote: "Hin- und Rücktransport · +{price} MXN {unit}", rideLine: "Transport {route}",
+		groupHint: "{group} MXN pro Person ab {min} Personen; bei 1 oder 2 Personen {small} MXN pro Person.",
 	},
 	it: {
 		detailsTitle: "Dettagli della tua prenotazione", date: "Data preferita", people: "Persone", name: "Nome e cognome", email: "E-mail", phone: "Telefono / WhatsApp",
@@ -108,6 +117,7 @@ const copy: Record<string, UI> = {
 		errDate: "Scegli una data.", errPast: "Scegli una data futura.", errSeason: "Questa data è fuori stagione.", errName: "Inserisci il tuo nome.", errEmail: "E-mail non valida.", errPhone: "Telefono non valido.", errGeneric: "Non siamo riusciti ad avviare il pagamento. Riprova o scrivici su WhatsApp.",
 		namePh: "Il tuo nome", phonePh: "+39 …",
 		rideQuestion: "Ti serve il trasporto {route}?", rideNote: "Trasporto andata e ritorno · +{price} MXN {unit}", rideLine: "Trasporto {route}",
+		groupHint: "{group} MXN a persona con {min} o più persone; con 1 o 2, {small} MXN a persona.",
 	},
 }
 
@@ -183,7 +193,10 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 	const rideMxn = ride && rideEligible ? rideCost : 0
 	const fillRide = (txt: string) =>
 		txt.replace("{route}", rideRoute(slug, locale)).replace("{price}", formatMxn(rideAddonMxn(slug, 1))).replace("{unit}", rideUnitLabel(slug, locale))
-	const totalMxn = unitAmountMxn * quantity + rideMxn
+	// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas); el servidor cobra lo mismo.
+	const unitMxn = perPerson ? groupUnitPrice(slug, unitAmountMxn, people) : unitAmountMxn
+	const groupRule = perPerson ? smallGroupRule(slug, unitAmountMxn) : undefined
+	const totalMxn = unitMxn * quantity + rideMxn
 
 	useEffect(() => {
 		function onKey(e: KeyboardEvent) { if (e.key === "Escape") onClose() }
@@ -259,7 +272,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 					<h3>{cardName}</h3>
 					<div className="checkout-amount">{formatMxn(totalMxn)} <span>MXN</span></div>
 					{perPerson && people > 1 && (
-						<div className="checkout-breakdown">{people} × {formatMxn(unitAmountMxn)} {t.perPerson}</div>
+						<div className="checkout-breakdown">{people} × {formatMxn(unitMxn)} {t.perPerson}</div>
 					)}
 					{!perPerson && <div className="checkout-breakdown">{t.perBoat}</div>}
 				</div>
@@ -288,6 +301,11 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 								<input type="number" min={1} max={maxHead} value={people} onChange={(e) => setPeople(clamp(Number(e.target.value) || 1))} />
 								<button type="button" onClick={() => setPeople((p) => clamp(p + 1))} aria-label="+">+</button>
 							</div>
+							{groupRule && (
+								<em className="res-hint">
+									{t.groupHint.replace("{group}", formatMxn(groupRule.groupMxn)).replace("{small}", formatMxn(groupRule.smallMxn)).replace("{min}", String(groupRule.minPeople))}
+								</em>
+							)}
 						</div>
 
 						<label className="res-field">

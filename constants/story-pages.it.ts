@@ -1101,10 +1101,11 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Immersioni con brevetto",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ persona",
 						desc: "Due immersioni per subacquei con brevetto Open Water o superiore.",
 						items: [
+							"1 o 2 persone: $4.500 a persona",
 							"Due immersioni nel parco",
 							"Richiede brevetto Open Water o superiore",
 							"Attrezzatura subacquea completa",
