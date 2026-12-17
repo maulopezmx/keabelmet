@@ -1086,7 +1086,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "体验潜水(Scuba Discovery)",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ 人",
 						desc: "非常适合想要第一次在水下呼吸的人,全程由教练陪伴。",
 						items: [
@@ -1105,7 +1105,6 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 						amountNote: "/ 人",
 						desc: "为拥有开放水域或更高认证的潜水员安排两次潜水。",
 						items: [
-							"1或2人：每人$4,500",
 							"公园内的两次潜水",
 							"需要开放水域或更高级别认证",
 							"全套潜水装备",

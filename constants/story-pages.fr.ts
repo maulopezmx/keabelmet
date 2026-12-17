@@ -1087,7 +1087,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Scuba Discovery",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ personne",
 						desc: "Idéal pour ceux qui veulent respirer sous l'eau pour la première fois, accompagnés à tout moment par un instructeur.",
 						items: [
@@ -1106,7 +1106,6 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 						amountNote: "/ personne",
 						desc: "Deux plongées pour plongeurs avec certification Open Water ou supérieure.",
 						items: [
-							"1 ou 2 personnes : 4 500 MXN par personne",
 							"Deux plongées dans le parc",
 							"Certification Open Water ou supérieure requise",
 							"Équipement complet de plongée",

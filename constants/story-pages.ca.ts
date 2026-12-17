@@ -1295,7 +1295,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Scuba Discovery",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ persona",
 						desc: "Ideal per a qui vol respirar sota l'aigua per primera vegada, acompanyat en tot moment per un instructor.",
 						items: [
@@ -1314,7 +1314,6 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 						amountNote: "/ persona",
 						desc: "Dues immersions per a bussejadors amb certificació Open Water o superior.",
 						items: [
-							"1 o 2 persones: $4.500 per persona",
 							"Dues immersions al parc",
 							"Requereix certificació Open Water o superior",
 							"Equip complet de busseig",

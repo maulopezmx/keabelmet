@@ -696,7 +696,6 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 					amountMxn: 3900,
 					amountNote: "/ person",
 					items: [
-						"1 or 2 people: $4,500 per person",
 						"2-3 dives in the archipelago",
 						"Certified dive master",
 						"Lunch and drinks included",
@@ -706,7 +705,7 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Discovery Scuba Diver",
-					amountMxn: 4200,
+					amountMxn: 4400,
 					amountNote: "/ person",
 					items: [
 						"For beginners with no experience",

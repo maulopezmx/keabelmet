@@ -696,7 +696,6 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 					amountMxn: 3900,
 					amountNote: "/ personne",
 					items: [
-						"1 ou 2 personnes : 4 500 MXN par personne",
 						"2-3 plongées dans l'archipel",
 						"Dive master certifié",
 						"Déjeuner et boissons inclus",
@@ -706,7 +705,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Baptême de plongée",
-					amountMxn: 4200,
+					amountMxn: 4400,
 					amountNote: "/ personne",
 					items: [
 						"Pour débutants sans expérience",

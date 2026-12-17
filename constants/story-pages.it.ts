@@ -1086,7 +1086,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Scuba Discovery",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ persona",
 						desc: "Ideale per chi vuole respirare sott'acqua per la prima volta, sempre accompagnato da un istruttore.",
 						items: [
@@ -1105,7 +1105,6 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 						amountNote: "/ persona",
 						desc: "Due immersioni per subacquei con brevetto Open Water o superiore.",
 						items: [
-							"1 o 2 persone: $4.500 a persona",
 							"Due immersioni nel parco",
 							"Richiede brevetto Open Water o superiore",
 							"Attrezzatura subacquea completa",

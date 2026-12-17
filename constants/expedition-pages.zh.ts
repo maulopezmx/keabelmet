@@ -696,7 +696,6 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 					amountMxn: 3900,
 					amountNote: "/ 每人",
 					items: [
-						"1或2人：每人$4,500",
 						"在群岛进行2-3次潜水",
 						"持证潜水长",
 						"含午餐和饮品",
@@ -706,7 +705,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "体验潜水",
-					amountMxn: 4200,
+					amountMxn: 4400,
 					amountNote: "/ 每人",
 					items: [
 						"适合无经验的初学者",

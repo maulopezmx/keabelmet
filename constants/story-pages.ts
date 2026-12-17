@@ -1192,7 +1192,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Scuba Discovery",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ persona",
 						desc: "Ideal para quienes quieren respirar bajo el agua por primera vez, acompañados en todo momento por un instructor.",
 						items: [
@@ -1211,7 +1211,6 @@ export const storyPages: Record<string, StoryPageData> = {
 						amountNote: "/ persona",
 						desc: "Dos inmersiones para buzos con certificación Open Water o superior.",
 						items: [
-							"1 o 2 personas: $4,500 por persona",
 							"Dos inmersiones en el parque",
 							"Requiere certificación Open Water o superior",
 							"Equipo completo de buceo",

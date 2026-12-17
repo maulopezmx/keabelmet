@@ -21,13 +21,13 @@ export const centroBuceoLaPaz: BlogPost = {
 		description: "Qué ofrece un buen centro de buceo en La Paz: inmersiones en Espíritu Santo y Los Islotes, buceo para principiantes desde la playa y la certificación Open Water. Precios, puntos de salida y qué preguntar antes de reservar.",
 		excerpt: "Inmersiones con lobos marinos, tu primer buceo desde la playa o tu certificación Open Water: qué hay en La Paz y cómo elegir con quién bucear.",
 		coverAlt: "Buzo junto a un lobo marino en Isla Espíritu Santo",
-		answer: "En La Paz, **Keabelmet Expeditions** ofrece las tres formas de bucear: **inmersiones en el Parque Nacional Espíritu Santo** (2 inmersiones desde **$3,900 MXN** certificado o **$4,200 MXN** sin experiencia), **Scuba Discovery desde Playa El Saltito** para tu primera vez (**$1,500 MXN**, máximo 6 m) y la **certificación PADI Open Water** (**$10,000 MXN** con eLearning incluido). Al elegir centro de buceo, revisa que respete los límites de la NOM-09-TUR-2002: máximo **2 buzos sin certificación** o **8 certificados** por guía [^1].",
+		answer: "En La Paz, **Keabelmet Expeditions** ofrece las tres formas de bucear: **inmersiones en el Parque Nacional Espíritu Santo** (2 inmersiones desde **$3,900 MXN** certificado o **$4,400 MXN** sin experiencia), **Scuba Discovery desde Playa El Saltito** para tu primera vez (**$1,500 MXN**, máximo 6 m) y la **certificación PADI Open Water** (**$10,000 MXN** con eLearning incluido). Al elegir centro de buceo, revisa que respete los límites de la NOM-09-TUR-2002: máximo **2 buzos sin certificación** o **8 certificados** por guía [^1].",
 		blocks: [
 			{ type: "p", text: "La Paz es uno de los mejores lugares de México para bucear: lobos marinos, arrecifes rocosos, montes submarinos y agua tibia gran parte del año. Esto es lo que puedes hacer, según tu experiencia." },
 			{ type: "h2", text: "Qué ofrece Keabelmet en La Paz" },
 			{ type: "table", head: ["Opción", "Para quién", "Precio por persona", "Sale de"], rows: [
 				["Scuba Discovery desde la playa", "Nunca has buceado; máx. 6 m", "$1,500 MXN", "Playa El Saltito"],
-				["Buceo en Espíritu Santo (2 inmersiones), Discovery", "Sin certificación, con instructor", "$4,200 MXN", "Muelle Fiscal"],
+				["Buceo en Espíritu Santo (2 inmersiones), Discovery", "Sin certificación, con instructor", "Desde $4,400 MXN", "Muelle Fiscal"],
 				["Buceo en Espíritu Santo (2 inmersiones), certificado", "Open Water o superior", "Desde $3,900 MXN", "Muelle Fiscal"],
 				["Certificación PADI Open Water", "Quieres tu licencia de por vida", "$10,000 MXN", "Muelle Fiscal"],
 			] },
@@ -56,7 +56,7 @@ export const centroBuceoLaPaz: BlogPost = {
 			{ q: "¿Puedo bucear en La Paz sin certificación?", a: "Sí, con un instructor: Scuba Discovery desde la playa (máximo 6 m) o buceo Discovery en Espíritu Santo. Con curso introductorio no se pasa de 12 metros [^1]." },
 			{ q: "¿Se puede bucear con lobos marinos todo el año?", a: "No en Los Islotes: del 1 de junio al 31 de agosto se restringe por la temporada reproductiva [^3]." },
 			{ q: "¿Dónde bucear en La Paz, BCS?", a: "En Los Islotes con lobos marinos, en El Bajo de Espíritu Santo [^4] y en los arrecifes del archipiélago. Keabelmet sale del Muelle Fiscal a las 8:00 a. m. con 2 inmersiones." },
-			{ q: "¿Cuánto cuesta bucear en La Paz?", a: "Con Keabelmet: desde $3,900 MXN dos inmersiones certificado, $4,200 MXN Discovery en Espíritu Santo y $1,500 MXN el Scuba Discovery desde la playa." },
+			{ q: "¿Cuánto cuesta bucear en La Paz?", a: "Con Keabelmet: desde $3,900 MXN dos inmersiones certificado, desde $4,400 MXN Discovery en Espíritu Santo y $1,500 MXN el Scuba Discovery desde la playa." },
 		],
 	},
 	en: {
@@ -66,13 +66,13 @@ export const centroBuceoLaPaz: BlogPost = {
 		description: "What a good dive shop in La Paz offers: dives at Espíritu Santo and Los Islotes, beginner diving from the beach and the Open Water certification. Prices, departure points and what to ask before booking.",
 		excerpt: "Diving with sea lions, your first dive from the beach or your Open Water certification: what's on offer in La Paz and how to choose who to dive with.",
 		coverAlt: "Diver next to a sea lion at Espíritu Santo Island",
-		answer: "In La Paz, **Keabelmet Expeditions** offers all three ways to dive: **dives in Espíritu Santo National Park** (2 dives from **$3,900 MXN** certified or **$4,200 MXN** with no experience), **Scuba Discovery from Playa El Saltito** for your first time (**$1,500 MXN**, 6 m max) and the **PADI Open Water certification** (**$10,000 MXN** with eLearning included). When choosing a dive shop, check it follows Mexico's NOM-09-TUR-2002 limits: no more than **2 uncertified** or **8 certified divers** per guide [^1].",
+		answer: "In La Paz, **Keabelmet Expeditions** offers all three ways to dive: **dives in Espíritu Santo National Park** (2 dives from **$3,900 MXN** certified or **$4,400 MXN** with no experience), **Scuba Discovery from Playa El Saltito** for your first time (**$1,500 MXN**, 6 m max) and the **PADI Open Water certification** (**$10,000 MXN** with eLearning included). When choosing a dive shop, check it follows Mexico's NOM-09-TUR-2002 limits: no more than **2 uncertified** or **8 certified divers** per guide [^1].",
 		blocks: [
 			{ type: "p", text: "La Paz is one of Mexico's best places to dive: sea lions, rocky reefs, seamounts and warm water much of the year. Here's what you can do depending on your experience." },
 			{ type: "h2", text: "What Keabelmet offers in La Paz" },
 			{ type: "table", head: ["Option", "For whom", "Price per person", "Departs from"], rows: [
 				["Scuba Discovery from the beach", "Never dived; 6 m max", "$1,500 MXN", "Playa El Saltito"],
-				["Espíritu Santo dive (2 dives), Discovery", "Uncertified, with an instructor", "$4,200 MXN", "Muelle Fiscal"],
+				["Espíritu Santo dive (2 dives), Discovery", "Uncertified, with an instructor", "From $4,400 MXN", "Muelle Fiscal"],
 				["Espíritu Santo dive (2 dives), certified", "Open Water or higher", "From $3,900 MXN", "Muelle Fiscal"],
 				["PADI Open Water certification", "You want a lifetime license", "$10,000 MXN", "Muelle Fiscal"],
 			] },
@@ -101,7 +101,7 @@ export const centroBuceoLaPaz: BlogPost = {
 			{ q: "Can I dive in La Paz without a certification?", a: "Yes, with an instructor: Scuba Discovery from the beach (6 m max) or a Discovery dive at Espíritu Santo. With an introductory course you don't go below 12 meters [^1]." },
 			{ q: "Can you dive with sea lions year-round?", a: "Not at Los Islotes: from June 1 to August 31 it's restricted during the breeding season [^3]." },
 			{ q: "Where can I scuba dive in La Paz, Mexico?", a: "At Los Islotes with sea lions, El Bajo de Espíritu Santo [^4] and the archipelago reefs. Keabelmet leaves the Muelle Fiscal at 8:00 a.m. for 2 dives." },
-			{ q: "How much does scuba diving in La Paz cost?", a: "With Keabelmet: from $3,900 MXN for two certified dives, $4,200 MXN for a Discovery dive at Espíritu Santo and $1,500 MXN for Scuba Discovery from the beach." },
+			{ q: "How much does scuba diving in La Paz cost?", a: "With Keabelmet: from $3,900 MXN for two certified dives, from $4,400 MXN for a Discovery dive at Espíritu Santo and $1,500 MXN for Scuba Discovery from the beach." },
 		],
 	},
 }

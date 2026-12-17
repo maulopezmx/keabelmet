@@ -18,8 +18,12 @@ export interface SmallGroupRule {
 }
 
 export const SMALL_GROUP_RULES: Record<string, SmallGroupRule[]> = {
-	// Buceo certificado en Isla Espíritu Santo: $3,900 con 3 o más; $4,500 con 1 o 2.
-	"buceo-la-paz": [{ groupMxn: 3900, smallMxn: 4500, minPeople: 3 }],
+	// Buceo en Isla Espíritu Santo, con 3 o más / con 1 o 2 personas:
+	// certificado $3,900 / $4,500; Scuba Discovery $4,400 / $5,000.
+	"buceo-la-paz": [
+		{ groupMxn: 3900, smallMxn: 4500, minPeople: 3 },
+		{ groupMxn: 4400, smallMxn: 5000, minPeople: 3 },
+	],
 }
 
 function ruleFor(slug: string, cardMxn: number): SmallGroupRule | undefined {
