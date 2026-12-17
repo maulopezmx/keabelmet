@@ -19,7 +19,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 		description: "Un turista internacional que llega en avión gasta en promedio US$1,270 en México por viaje (INEGI, agosto 2026). Te damos los precios reales de los tours en La Paz, en pesos y en dólares, y ejemplos de presupuesto.",
 		excerpt: "Precios reales de los tours en pesos y dólares, cuánto gasta en promedio un turista internacional y ejemplos de presupuesto para 3 a 7 días.",
 		coverAlt: "Comida en la playa durante un tour a Isla Espíritu Santo",
-		answer: "Según el INEGI, en agosto de 2026 un turista internacional que llegó a México **en avión** gastó en promedio **US$1,269.6** durante su viaje [^1]. En La Paz, los tours van de **$1,500 a $4,200 MXN por persona** (≈ US$79 a US$221 al tipo de cambio de Banxico [^2]). Un plan de tres tours clave (tiburón ballena, Espíritu Santo y La Ventana) cuesta **$6,035 MXN** por persona con el descuento de paquete, unos **US$317**.",
+		answer: "Según el INEGI, en agosto de 2026 un turista internacional que llegó a México **en avión** gastó en promedio **US$1,269.6** durante su viaje [^1]. En La Paz, los tours van de **$1,500 a $4,500 MXN por persona** (≈ US$79 a US$236 al tipo de cambio de Banxico [^2]). Un plan de tres tours clave (tiburón ballena, Espíritu Santo y La Ventana) cuesta **$6,035 MXN** por persona con el descuento de paquete, unos **US$317**.",
 		blocks: [
 			{ type: "p", text: "La pregunta más común antes de reservar un viaje: ¿cuánto voy a gastar? Hospedaje y comida varían mucho según tu estilo, así que aquí te damos datos firmes: lo que gastan en promedio los turistas internacionales y lo que cuestan los tours." },
 			{ type: "h2", text: "¿Cuánto gasta un turista internacional en México?" },
@@ -34,7 +34,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 				["Safari La Ventana (compartido)", "$3,000", "$158"],
 				["Buceo Cabo Pulmo (certificado)", "$3,200", "$168"],
 				["Sardine Run en Bahía Magdalena (con transporte desde La Paz)", "$4,500", "$236"],
-				["Buceo La Paz (certificado / Discovery)", "$3,900 / $4,200", "$205 / $221"],
+				["Buceo La Paz (certificado / Discovery)", "$3,900 / $4,400", "$205 / $231"],
 			] },
 			{ type: "h2", text: "Paquetes con descuento" },
 			{ type: "table", head: ["Paquete", "Incluye", "Precio por persona", "≈ USD"], rows: [
@@ -69,7 +69,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 		description: "International tourists arriving by air spend an average of US$1,270 in Mexico per trip (INEGI, August 2026). Here are real La Paz tour prices in pesos and dollars, plus sample budgets.",
 		excerpt: "Real tour prices in pesos and dollars, what international tourists spend on average, and sample budgets for 3 to 7 days.",
 		coverAlt: "Beach lunch during an Espíritu Santo Island tour",
-		answer: "According to INEGI, in August 2026 international tourists who arrived in Mexico **by air** spent an average of **US$1,269.6** during their trip [^1]. In La Paz, tours range from **$1,500 to $4,200 MXN per person** (≈ US$79 to US$221 at Banxico's exchange rate [^2]). A plan with three key tours (whale sharks, Espíritu Santo and La Ventana) costs **$6,035 MXN** per person with the package discount, about **US$317**.",
+		answer: "According to INEGI, in August 2026 international tourists who arrived in Mexico **by air** spent an average of **US$1,269.6** during their trip [^1]. In La Paz, tours range from **$1,500 to $4,500 MXN per person** (≈ US$79 to US$236 at Banxico's exchange rate [^2]). A plan with three key tours (whale sharks, Espíritu Santo and La Ventana) costs **$6,035 MXN** per person with the package discount, about **US$317**.",
 		blocks: [
 			{ type: "p", text: "The most common question before booking a trip: how much will I spend? Lodging and food vary a lot with your travel style, so here are firm numbers: what international tourists spend on average and what the tours cost." },
 			{ type: "h2", text: "How much does an international tourist spend in Mexico?" },
@@ -84,7 +84,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 				["La Ventana safari (shared)", "$3,000", "$158"],
 				["Cabo Pulmo diving (certified)", "$3,200", "$168"],
 				["Sardine Run in Magdalena Bay (transport from La Paz included)", "$4,500", "$236"],
-				["La Paz diving (certified / Discovery)", "$3,900 / $4,200", "$205 / $221"],
+				["La Paz diving (certified / Discovery)", "$3,900 / $4,400", "$205 / $231"],
 			] },
 			{ type: "h2", text: "Discount packages" },
 			{ type: "table", head: ["Package", "Includes", "Price per person", "≈ USD"], rows: [

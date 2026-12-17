@@ -494,7 +494,7 @@ export const experiences: Experience[] = [
 				highlights: [
 					"Lobos marinos",
 					"Barcos hundidos",
-					"Discovery $4,200",
+					"Discovery $4,400",
 					"2 inmersiones",
 				],
 				badge: "Archipiélago Espíritu Santo",
@@ -529,11 +529,11 @@ export const experiences: Experience[] = [
 				description: "Busseig amb lleons marins i vaixells enfonsats a l'arxipèlag. 7-8 hores.",
 				durationLabel: "Dia complet (7-8 h)",
 				capacityLabel: "2-6 persones",
-				highlights: ["Lleons marins", "Vaixells enfonsats", "Discovery $4.200", "2 immersions"],
+				highlights: ["Lleons marins", "Vaixells enfonsats", "Discovery $4.400", "2 immersions"],
 				badge: "Arxipèlag Espíritu Santo",
 			},
-			de: { title: "Tauchen Insel Espíritu Santo", description: "Tauchen mit Seelöwen und an Wracks im Archipel. 7–8 Stunden.", durationLabel: "Ganzer Tag (7–8 Std.)", capacityLabel: "2–6 Personen", highlights: ["Seelöwen","Wracks","Discovery $4.200","2 Tauchgänge"], badge: "Archipel Espíritu Santo" },
-			it: { title: "Immersioni all'Isola Espíritu Santo", description: "Immersioni con i leoni marini e sui relitti dell'arcipelago. 7-8 ore.", durationLabel: "Giornata intera (7-8 h)", capacityLabel: "2-6 persone", highlights: ["Leoni marini","Relitti","Discovery $4.200","2 immersioni"], badge: "Arcipelago di Espíritu Santo" },
+			de: { title: "Tauchen Insel Espíritu Santo", description: "Tauchen mit Seelöwen und an Wracks im Archipel. 7–8 Stunden.", durationLabel: "Ganzer Tag (7–8 Std.)", capacityLabel: "2–6 Personen", highlights: ["Seelöwen","Wracks","Discovery $4.400","2 Tauchgänge"], badge: "Archipel Espíritu Santo" },
+			it: { title: "Immersioni all'Isola Espíritu Santo", description: "Immersioni con i leoni marini e sui relitti dell'arcipelago. 7-8 ore.", durationLabel: "Giornata intera (7-8 h)", capacityLabel: "2-6 persone", highlights: ["Leoni marini","Relitti","Discovery $4.400","2 immersioni"], badge: "Arcipelago di Espíritu Santo" },
 		},
 	},
 	{

@@ -1086,7 +1086,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Scuba Discovery",
-						amountMxn: 4200,
+						amountMxn: 4400,
 						amountNote: "/ Person",
 						desc: "Ideal für alle, die zum ersten Mal unter Wasser atmen möchten, immer begleitet von einem Tauchlehrer.",
 						items: [
@@ -1105,7 +1105,6 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 						amountNote: "/ Person",
 						desc: "Zwei Tauchgänge für Taucher mit Open Water oder höher.",
 						items: [
-							"1 oder 2 Personen: $4.500 pro Person",
 							"Zwei Tauchgänge im Park",
 							"Open Water oder höher erforderlich",
 							"Komplette Tauchausrüstung",

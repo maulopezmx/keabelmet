@@ -9,6 +9,7 @@ import MeetingPointMap from "@/components/MeetingPointMap"
 import { EXPEDITION_MAP } from "@/lib/expedition-map"
 import { WHATSAPP_NUMBER } from "@/config/whatsapp"
 import PayButton from "@/components/PayButton"
+import { smallGroupRule } from "@/lib/group-pricing"
 import StickyBookBar from "@/components/StickyBookBar"
 import { faunaSeasons, faunaNames, monthsShort, faunaLegend, type FaunaIcon } from "@/lib/fauna-calendar"
 
@@ -39,6 +40,17 @@ const payLabel: Record<string, string> = { es: "Pagar ahora", en: "Pay now", fr:
 const modalImageBySlug: Record<string, string> = {
   "safari-la-ventana": "/images/especies/orcalaventana.jpeg",
 }
+/** Precio según el grupo (lib/group-pricing): "3 o más personas" / "1 o 2 personas" / "por persona". */
+const groupLabels: Record<string, { big: string; small: string; per: string }> = {
+  es: { big: "{min} o más personas", small: "1 o 2 personas", per: "por persona" },
+  en: { big: "{min} or more people", small: "1 or 2 people", per: "per person" },
+  fr: { big: "{min} personnes ou plus", small: "1 ou 2 personnes", per: "par personne" },
+  zh: { big: "{min}人及以上", small: "1或2人", per: "每人" },
+  ca: { big: "{min} o més persones", small: "1 o 2 persones", per: "per persona" },
+  de: { big: "Ab {min} Personen", small: "1 oder 2 Personen", per: "pro Person" },
+  it: { big: "{min} o più persone", small: "1 o 2 persone", per: "a persona" },
+}
+
 const waAskLabel: Record<string, string> = { es: "¿Dudas? Escríbenos", en: "Questions? Message us", fr: "Des questions ? Écrivez-nous", zh: "有疑问?联系我们", ca: "Dubtes? Escriu-nos", de: "Fragen? Schreib uns", it: "Domande? Scrivici" }
 
 /** Imagen o video real; si no hay `src`, muestra un placeholder intencional
@@ -515,6 +527,17 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
                         {typeof c.amountMxn === "number" ? <Price amount={c.amountMxn} /> : c.amountText}
                         {c.amountNote ? <> <span>{c.amountNote}</span></> : null}
                       </div>
+                      {(() => {
+                        const g = typeof c.amountMxn === "number" ? smallGroupRule(slug, c.amountMxn) : undefined
+                        if (!g) return null
+                        const L = groupLabels[locale] ?? groupLabels.es
+                        return (
+                          <div className="price-group">
+                            <div className="price-group-row is-main"><span>{L.big.replace("{min}", String(g.minPeople))}</span><strong><Price amount={g.groupMxn} /> <em>{L.per}</em></strong></div>
+                            <div className="price-group-row"><span>{L.small}</span><strong><Price amount={g.smallMxn} /> <em>{L.per}</em></strong></div>
+                          </div>
+                        )
+                      })()}
                       {c.desc && <p className="sp-price-desc">{c.desc}</p>}
                       {c.items && (
                         <ul>{c.items.map((it) => <li key={it} className={it.startsWith("🚐") ? "price-item-warn" : undefined}>{it}</li>)}</ul>

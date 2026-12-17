@@ -705,7 +705,6 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 					amountMxn: 3900,
 					amountNote: "/ persona",
 					items: [
-						"1 o 2 personas: $4,500 por persona",
 						"2-3 inmersiones en el archipiélago",
 						"Dive master certificado",
 						"Lunch y bebidas incluidas",
@@ -715,7 +714,7 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Discovery Scuba Diver",
-					amountMxn: 4200,
+					amountMxn: 4400,
 					amountNote: "/ persona",
 					items: [
 						"Para principiantes sin experiencia",

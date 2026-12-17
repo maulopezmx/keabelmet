@@ -905,6 +905,14 @@ nav.links a:hover { opacity: 1; color: var(--teal); }
 .price-card .amount { font-family: var(--font-poppins), 'Poppins', sans-serif; font-weight: 800; font-size: 44px; color: var(--sand); margin-bottom: 26px; }
 .price-card .amount span { font-size: 14px; color: var(--sand-dim); font-family: var(--font-poppins), 'Poppins', sans-serif; }
 .price-card ul { list-style: none; margin: 0 0 30px; padding: 0; flex: 1; width: 100%; }
+/* Precio según el grupo (buceo): debajo del monto grande */
+.price-group { width: 100%; margin: -12px 0 22px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.price-group-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; font-size: 14px; color: var(--sand-dim); }
+.price-group-row + .price-group-row { border-top: 1px solid var(--line); }
+.price-group-row strong { color: var(--sand); font-weight: 700; white-space: nowrap; }
+.price-group-row strong em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--sand-dim); }
+.price-group-row.is-main { background: rgba(40, 194, 160, 0.1); }
+.price-group-row.is-main strong { color: var(--teal, #28c2a0); }
 .price-card li { font-size: 14.5px; color: var(--sand-dim); padding: 10px 0; border-top: 1px solid var(--line); }
 .price-card li:first-child { border-top: none; }
 .price-card .price-ctas { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: auto; }
