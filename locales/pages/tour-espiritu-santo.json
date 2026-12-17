@@ -61,7 +61,7 @@
       "standard": {
         "name": "Tour Estandar",
         "type": "Experiencia compartida en panga",
-        "price": "$1,800",
+        "price": "$2,200",
         "currency": "MXN",
         "per": "por persona",
         "features": [
@@ -199,7 +199,7 @@
       "standard": {
         "name": "Standard Tour",
         "type": "Shared panga experience",
-        "price": "$1,800",
+        "price": "$2,200",
         "currency": "MXN",
         "per": "per person",
         "features": [
@@ -337,7 +337,7 @@
       "standard": {
         "name": "Tour Standard",
         "type": "Experience partagee en panga",
-        "price": "$1,800",
+        "price": "$2,200",
         "currency": "MXN",
         "per": "par personne",
         "features": [
@@ -475,7 +475,7 @@
       "standard": {
         "name": "标准旅游",
         "type": "共享快艇体验",
-        "price": "$1,800",
+        "price": "$2,200",
         "currency": "MXN",
         "per": "每人",
         "features": [

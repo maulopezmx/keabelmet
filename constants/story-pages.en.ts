@@ -1541,7 +1541,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Duration", value: "6 hours." },
 					{ label: "Meeting point", value: "Muelle Fiscal (La Paz pier). Check-in at 10:30 AM; we leave at 11:00." },
-					{ label: "Price", value: "$1,800 MXN per person. Under 3: free; ages 3 to 6: half price." },
+					{ label: "Price", value: "$2,200 MXN per person. Under 3: free; ages 3 to 6: half price." },
 					{ label: "Park access", value: "National Park wristbands included." },
 					{ label: "Sea lion season", value: "Between June and August they're observed from the boat due to their breeding season." },
 					{ label: "Restroom", value: "The boat has no restroom; please use the facilities before leaving." },
@@ -1555,7 +1555,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Shared",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ person",
 						desc: "A full day of snorkeling, beaches and islands in the Sea of Cortez. Under 3 free, ages 3 to 6 half price.",
 						items: [

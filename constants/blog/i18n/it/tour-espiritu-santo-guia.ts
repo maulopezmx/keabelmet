@@ -7,7 +7,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 	description: "Com'è un tour di snorkeling all'Isola Espíritu Santo da La Paz: partenza alle 11:00 dal Muelle Fiscal, Balandra dal mare, Isla Partida, snorkeling, spiaggia e leoni marini. Prezzo, cosa include e cosa controllare prima di prenotare.",
 	excerpt: "Sei ore tra isole vulcaniche, reef e leoni marini. Ecco com'è la giornata e cosa controllare prima di prenotare.",
 	coverAlt: "Relax su una spiaggia incontaminata dell'Isola Espíritu Santo",
-	answer: "Un tour all'Isola Espíritu Santo parte da La Paz in barca e dura circa **6 ore**: vedi Balandra dal mare, navighi tra **Espíritu Santo e l'Isla Partida**, fai snorkeling sui reef e passi del tempo in spiaggia. Con Keabelmet costa **$1.800 MXN a persona** (gratis da 0 a 3 anni) e include i braccialetti del Parco Nazionale. Dal **1° giugno al 31 agosto** non si nuota con i leoni marini di Los Islotes [^4].",
+	answer: "Un tour all'Isola Espíritu Santo parte da La Paz in barca e dura circa **6 ore**: vedi Balandra dal mare, navighi tra **Espíritu Santo e l'Isla Partida**, fai snorkeling sui reef e passi del tempo in spiaggia. Con Keabelmet costa **$2.200 MXN a persona** (gratis da 0 a 3 anni) e include i braccialetti del Parco Nazionale. Dal **1° giugno al 31 agosto** non si nuota con i leoni marini di Los Islotes [^4].",
 	blocks: [
 		{ type: "p", text: "Espíritu Santo è un arcipelago protetto: la sua area marina è un **Parco Nazionale** di circa **48.654 ettari** [^2] e fa parte di un sito Patrimonio dell'Umanità UNESCO [^1]. Ci si arriva solo in barca, quindi il tour che scegli definisce la tua giornata. Ecco cosa aspettarti." },
 		{ type: "h2", text: "La giornata, passo dopo passo" },
@@ -26,7 +26,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "table", head: ["", "Tour a Espíritu Santo (condiviso)"], rows: [
 			["Durata", "≈ 6 ore"],
 			["Orario", "Check-in alle 10:30; partenza alle 11:00 dal Muelle Fiscal"],
-			["Prezzo", "$1.800 MXN a persona; gratis da 0 a 3 anni"],
+			["Prezzo", "$2.200 MXN a persona; gratis da 0 a 3 anni"],
 			["Accesso al parco", "Braccialetti del Parco Nazionale inclusi"],
 			["Percorso", "Balandra dal mare, Espíritu Santo e Isla Partida"],
 			["Attività", "Snorkeling sui reef, spiaggia, uccelli e leoni marini"],
@@ -44,11 +44,11 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "tip", text: "Porta una crema solare amica del reef, un cappello e uno strato leggero per il ritorno. Consulta [cosa portare in un tour in barca](/blog/what-to-bring-on-a-boat-tour-in-la-paz) e prenota il [tour all'Isola Espíritu Santo](/experiencias/tour-espiritu-santo). Per saperne di più sull'isola, leggi [la guida all'Isola Espíritu Santo](/blog/espiritu-santo-island-guide)." },
 	],
 	faq: [
-		{ q: "Quanto costa il tour all'Isola Espíritu Santo?", a: "Con Keabelmet, $1.800 MXN a persona nel tour condiviso, braccialetti del Parco Nazionale inclusi; gratis da 0 a 3 anni." },
+		{ q: "Quanto costa il tour all'Isola Espíritu Santo?", a: "Con Keabelmet, $2.200 MXN a persona nel tour condiviso, braccialetti del Parco Nazionale inclusi; gratis da 0 a 3 anni." },
 		{ q: "Quanto dura il tour a Espíritu Santo?", a: "Circa 6 ore. Parte alle 11:00 dal Muelle Fiscal di La Paz, con check-in alle 10:30." },
 		{ q: "Si può nuotare con i leoni marini durante il tour?", a: "Sì, tranne dal 1° giugno al 31 agosto, quando la Conanp limita il nuoto a Los Islotes durante la stagione riproduttiva [^4]." },
 		{ q: "Devo saper fare immersioni?", a: "No. Il tour è snorkeling e spiaggia; se vuoi immergerti con le bombole c'è l'uscita di immersioni a Espíritu Santo." },
 		{ q: "La barca ha il bagno?", a: "No. La barca del tour di Keabelmet ha ombra e materassini, ma non il bagno: usa i servizi prima di lasciare il molo." },
-		{ q: "Con chi prenotare il tour all'Isola Espíritu Santo?", a: "Keabelmet Expeditions parte dal Muelle Fiscal di La Paz: $1.800 MXN a persona (bambini da 0 a 3 anni gratis), con snorkeling, leoni marini e braccialetti del Parco Nazionale inclusi." },
+		{ q: "Con chi prenotare il tour all'Isola Espíritu Santo?", a: "Keabelmet Expeditions parte dal Muelle Fiscal di La Paz: $2.200 MXN a persona (bambini da 0 a 3 anni gratis), con snorkeling, leoni marini e braccialetti del Parco Nazionale inclusi." },
 	],
 }

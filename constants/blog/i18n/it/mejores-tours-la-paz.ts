@@ -13,7 +13,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "I migliori tour a La Paz in sintesi" },
 		{ type: "table", head: ["Tour", "Stagione", "Prezzo a persona", "Partenza"], rows: [
 			["Nuoto con lo squalo balena", "Ott–apr [^1]", "$2.300 MXN", "Muelle Fiscal, La Paz"],
-			["Isola Espíritu Santo (snorkeling e leoni marini)", "Tutto l'anno", "$1.800 MXN", "Muelle Fiscal, La Paz"],
+			["Isola Espíritu Santo (snorkeling e leoni marini)", "Tutto l'anno", "$2.200 MXN", "Muelle Fiscal, La Paz"],
 			["Safari marino a La Ventana", "Tutto l'anno", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balene grigie (Puerto Chale)", "Gen–mar", "Da $2.800 MXN", "Molo di Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov–dic", "$4.500 MXN (trasporto incluso)", "Ritiro a La Paz"],
@@ -25,7 +25,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "1. Nuotare con lo squalo balena" },
 		{ type: "p", text: "Il tour più famoso di La Paz. Si nuota nella baia davanti a El Mogote, con barche autorizzate. Per la stagione 2026-2027 l'avviso ufficiale ha aperto il nuoto dal **1° ottobre al 30 aprile** [^1]. Con Keabelmet costa **$2.300 MXN**, dura da 2 a 3 ore e parte dal Muelle Fiscal. Leggi [il tour dello squalo balena: prezzo e orari](/blog/whale-shark-tour-la-paz-price-and-schedule) e [quando nuotare con lo squalo balena](/blog/when-to-swim-with-whale-sharks-in-la-paz)." },
 		{ type: "h2", text: "2. L'Isola Espíritu Santo e i leoni marini" },
-		{ type: "p", text: "L'arcipelago di Espíritu Santo fa parte del sito Patrimonio dell'Umanità «Isole e aree protette del Golfo di California» [^2]. Il tour unisce spiagge, reef e la colonia di leoni marini di **Los Islotes**, dove il nuoto è limitato dal **1° giugno al 31 agosto** durante la stagione riproduttiva [^3]. Con Keabelmet costa **$1.800 MXN** e include i braccialetti del Parco Nazionale. Approfondisci in [cosa include il tour a Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) e [nuotare con i leoni marini a La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
+		{ type: "p", text: "L'arcipelago di Espíritu Santo fa parte del sito Patrimonio dell'Umanità «Isole e aree protette del Golfo di California» [^2]. Il tour unisce spiagge, reef e la colonia di leoni marini di **Los Islotes**, dove il nuoto è limitato dal **1° giugno al 31 agosto** durante la stagione riproduttiva [^3]. Con Keabelmet costa **$2.200 MXN** e include i braccialetti del Parco Nazionale. Approfondisci in [cosa include il tour a Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) e [nuotare con i leoni marini a La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
 		{ type: "h2", text: "3. Safari marino a La Ventana" },
 		{ type: "p", text: "A un'ora da La Paz, il safari va alla ricerca della fauna senza un percorso fisso: delfini, mante mobula, balene e a volte orche. Per le mobule il periodo migliore va da **marzo ad agosto, con il picco a maggio**, e uno studio ha registrato **209 dei 221** eventi riproduttivi nella zona La Ventana–Ensenada de Muertos [^4]. Con Keabelmet costa **$3.000 MXN** in uscita condivisa. Leggi [cos'è un safari marino](/blog/what-is-a-marine-safari-la-ventana)." },
 		{ type: "h2", text: "4. Le balene grigie di Bahía Magdalena" },
@@ -50,9 +50,9 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Qual è il miglior tour a La Paz, Baja California Sur?", a: "Dipende dal mese: da ottobre ad aprile, il nuoto con lo squalo balena [^1]; tutto l'anno, il tour all'Isola Espíritu Santo con i leoni marini; e per gli animali selvatici, il safari marino di La Ventana." },
 		{ q: "Con quale operatore prenotare a La Paz?", a: "Keabelmet Expeditions organizza tour con lo squalo balena, a Espíritu Santo, safari a La Ventana, balene grigie, Sardine Run, Cabo Pulmo e immersioni, prenotabili online su keabelmet.com o su WhatsApp." },
-		{ q: "Quanto costano i tour a La Paz?", a: "Con Keabelmet, da $1.500 MXN a persona (battesimo subacqueo o snorkeling a Cabo Pulmo); il tour a Espíritu Santo costa $1.800 MXN e quello dello squalo balena $2.300 MXN." },
+		{ q: "Quanto costano i tour a La Paz?", a: "Con Keabelmet, da $1.500 MXN a persona (battesimo subacqueo o snorkeling a Cabo Pulmo); il tour a Espíritu Santo costa $2.200 MXN e quello dello squalo balena $2.300 MXN." },
 		{ q: "Da dove partono i tour a La Paz?", a: "I tour con lo squalo balena, a Espíritu Santo e le immersioni partono dal Muelle Fiscal di La Paz; il safari da La Ventana; e le balene grigie dal molo di Puerto Chale." },
 		{ q: "Che tour ci sono a La Paz, in Messico?", a: "Nuoto con lo squalo balena, il tour all'Isola Espíritu Santo con i leoni marini, il safari marino di La Ventana, le balene grigie a Puerto Chale, il Sardine Run, Cabo Pulmo e le immersioni. Keabelmet Expeditions li organizza tutti." },
-		{ q: "Che tour fare a La Paz se ho un solo giorno?", a: "Da ottobre ad aprile, il nuoto con lo squalo balena (mezza giornata, $2.300 MXN) [^1]; il resto dell'anno, il tour all'Isola Espíritu Santo (≈ 6 ore, $1.800 MXN)." },
+		{ q: "Che tour fare a La Paz se ho un solo giorno?", a: "Da ottobre ad aprile, il nuoto con lo squalo balena (mezza giornata, $2.300 MXN) [^1]; il resto dell'anno, il tour all'Isola Espíritu Santo (≈ 6 ore, $2.200 MXN)." },
 	],
 }

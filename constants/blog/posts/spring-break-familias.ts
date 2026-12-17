@@ -17,7 +17,7 @@ export const springBreakFamilias: BlogPost = {
 		description: "Qué hacer con niños y adolescentes en spring break fuera del resort: Isla Espíritu Santo (de 0 a 3 años gratis), ballena gris desde la lancha en marzo, tiburón ballena desde los 12 años. Edades, agua, mareo y un plan de 3 días en La Paz.",
 		excerpt: "El kids club se olvida; la primera vez que tu hijo ve un lobo marino bajo el agua, no. Planes por edad para spring break en La Paz.",
 		coverAlt: "Tortuga marina nadando en La Reina, La Ventana",
-		answer: "Para familias, el mejor plan de spring break fuera del resort es **La Paz**, a unos 160 km de Cabo San Lucas [^7]. Con niños pequeños: **Isla Espíritu Santo** ($1,800 MXN; **de 0 a 3 años no pagan**) y, en marzo, la **ballena gris** vista desde la lancha (temporada de enero a marzo) [^1]. Desde los **12 años**: **nado con tiburón ballena** (hasta el 30 de abril) [^2] y **Scuba Discovery**. El agua ronda los **21 °C**: lleven neopreno [^4].",
+		answer: "Para familias, el mejor plan de spring break fuera del resort es **La Paz**, a unos 160 km de Cabo San Lucas [^7]. Con niños pequeños: **Isla Espíritu Santo** ($2,200 MXN; **de 0 a 3 años no pagan**) y, en marzo, la **ballena gris** vista desde la lancha (temporada de enero a marzo) [^1]. Desde los **12 años**: **nado con tiburón ballena** (hasta el 30 de abril) [^2] y **Scuba Discovery**. El agua ronda los **21 °C**: lleven neopreno [^4].",
 		blocks: [
 			{ type: "p", text: "En el resort, los días se parecen. En el mar de La Paz, cada salida es distinta: lobos marinos que se acercan a curiosear, a veces delfines junto a la lancha, playas de un Parque Nacional que es Patrimonio Mundial [^8]. Es el tipo de viaje del que los niños hablan años después." },
 			{ type: "h2", text: "Qué puede hacer cada edad" },
@@ -57,7 +57,7 @@ export const springBreakFamilias: BlogPost = {
 		description: "What to do with kids and teens over spring break outside the resort: Espíritu Santo Island (ages 0–3 free), gray whales from the boat in March, whale sharks from age 12. Ages, water, seasickness and a 3-day La Paz plan.",
 		excerpt: "Kids forget the kids' club; they don't forget the first time they see a sea lion underwater. Plans by age for spring break in La Paz.",
 		coverAlt: "Sea turtle swimming at La Reina, La Ventana",
-		answer: "For families, the best spring break plan outside the resort is **La Paz**, about 160 km (100 miles) from Cabo San Lucas [^7]. With little kids: **Espíritu Santo Island** ($1,800 MXN; **ages 0 to 3 go free**) and, in March, **gray whales** seen from the boat (season January to March) [^1]. From **age 12**: the **whale shark swim** (until April 30) [^2] and **Scuba Discovery**. The water is about **21 °C (70 °F)**: bring wetsuits [^4].",
+		answer: "For families, the best spring break plan outside the resort is **La Paz**, about 160 km (100 miles) from Cabo San Lucas [^7]. With little kids: **Espíritu Santo Island** ($2,200 MXN; **ages 0 to 3 go free**) and, in March, **gray whales** seen from the boat (season January to March) [^1]. From **age 12**: the **whale shark swim** (until April 30) [^2] and **Scuba Discovery**. The water is about **21 °C (70 °F)**: bring wetsuits [^4].",
 		blocks: [
 			{ type: "p", text: "At the resort, the days blur together. On the sea at La Paz, every outing is different: curious sea lions, sometimes dolphins alongside the boat, beaches in a National Park that's a World Heritage site [^8]. It's the kind of trip kids still talk about years later." },
 			{ type: "h2", text: "What each age can do" },

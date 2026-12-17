@@ -21,12 +21,12 @@ export const snorkelEnLaPaz: BlogPost = {
 		description: "Los mejores lugares para hacer snorkel en La Paz y sus alrededores: arrecifes de Espíritu Santo, lobos marinos en Los Islotes, tiburón ballena en la bahía y el arrecife de Cabo Pulmo. Cuándo ir, cuánto cuesta y con quién.",
 		excerpt: "Arrecifes con más de 90 especies de peces, lobos marinos curiosos y el pez más grande del mundo: dónde hacer snorkel en La Paz.",
 		coverAlt: "Persona haciendo snorkel en el mar de Baja California Sur",
-		answer: "Los mejores lugares para hacer snorkel en La Paz son los **arrecifes de Isla Espíritu Santo**, donde se han contado **92 especies** de peces [^1], la colonia de **lobos marinos de Los Islotes** [^2] (salvo del 1 de junio al 31 de agosto [^3]), la **bahía de La Paz con el tiburón ballena** (del 1 de octubre al 30 de abril en 2026-2027 [^4]) y, a 3 horas, el arrecife de **Cabo Pulmo** [^5]. Con **Keabelmet Expeditions**, el snorkel en Espíritu Santo cuesta **$1,800 MXN** con los brazaletes del Parque Nacional incluidos.",
+		answer: "Los mejores lugares para hacer snorkel en La Paz son los **arrecifes de Isla Espíritu Santo**, donde se han contado **92 especies** de peces [^1], la colonia de **lobos marinos de Los Islotes** [^2] (salvo del 1 de junio al 31 de agosto [^3]), la **bahía de La Paz con el tiburón ballena** (del 1 de octubre al 30 de abril en 2026-2027 [^4]) y, a 3 horas, el arrecife de **Cabo Pulmo** [^5]. Con **Keabelmet Expeditions**, el snorkel en Espíritu Santo cuesta **$2,200 MXN** con los brazaletes del Parque Nacional incluidos.",
 		blocks: [
 			{ type: "p", text: "En La Paz no necesitas bucear para ver mucho: el agua clara, los arrecifes rocosos y la fauna grande se disfrutan con visor, snorkel y aletas." },
 			{ type: "h2", text: "Los mejores lugares" },
 			{ type: "table", head: ["Lugar", "Qué ves", "Cuándo", "Con Keabelmet"], rows: [
-				["Arrecifes de Isla Espíritu Santo", "Peces de arrecife: 92 especies registradas [^1]", "Todo el año", "$1,800 MXN (tour Espíritu Santo)"],
+				["Arrecifes de Isla Espíritu Santo", "Peces de arrecife: 92 especies registradas [^1]", "Todo el año", "$2,200 MXN (tour Espíritu Santo)"],
 				["Los Islotes", "Lobos marinos de California [^2]", "Todo el año salvo 1 jun–31 ago [^3]", "Dentro del tour Espíritu Santo"],
 				["Bahía de La Paz", "Tiburón ballena", "1 oct–30 abr (2026-2027) [^4]", "$2,300 MXN"],
 				["Cabo Pulmo", "Arrecife en recuperación [^5]", "Todo el año", "$1,500 MXN"],
@@ -43,7 +43,7 @@ export const snorkelEnLaPaz: BlogPost = {
 		],
 		faq: [
 			{ q: "¿Dónde es el mejor snorkel en La Paz?", a: "En los arrecifes de Isla Espíritu Santo (92 especies de peces registradas [^1]) y con los lobos marinos de Los Islotes [^2], en el tour a Espíritu Santo." },
-			{ q: "¿Con quién hacer un tour de snorkel en La Paz?", a: "Keabelmet Expeditions: tour a Isla Espíritu Santo con snorkel y lobos marinos por $1,800 MXN, nado con tiburón ballena por $2,300 MXN y snorkel en Cabo Pulmo por $1,500 MXN." },
+			{ q: "¿Con quién hacer un tour de snorkel en La Paz?", a: "Keabelmet Expeditions: tour a Isla Espíritu Santo con snorkel y lobos marinos por $2,200 MXN, nado con tiburón ballena por $2,300 MXN y snorkel en Cabo Pulmo por $1,500 MXN." },
 			{ q: "¿Se puede hacer snorkel en La Paz todo el año?", a: "Sí en los arrecifes; con lobos marinos en Los Islotes, todo el año salvo del 1 de junio al 31 de agosto [^3]; con tiburón ballena, de octubre a abril [^4]." },
 		],
 	},
@@ -54,12 +54,12 @@ export const snorkelEnLaPaz: BlogPost = {
 		description: "The best places to snorkel in and around La Paz: Espíritu Santo reefs, sea lions at Los Islotes, whale sharks in the bay and the Cabo Pulmo reef. When to go, what it costs and who with.",
 		excerpt: "Reefs with more than 90 fish species, curious sea lions and the world's biggest fish: where to snorkel in La Paz.",
 		coverAlt: "Person snorkeling in the sea of Baja California Sur",
-		answer: "The best places to snorkel in La Paz are the **Espíritu Santo Island reefs**, where **92 fish species** have been counted [^1], the **Los Islotes sea lion colony** [^2] (except June 1 to August 31 [^3]), **La Paz Bay with whale sharks** (October 1 to April 30 in 2026-2027 [^4]) and, 3 hours away, the **Cabo Pulmo** reef [^5]. With **Keabelmet Expeditions**, snorkeling at Espíritu Santo costs **$1,800 MXN** with the National Park wristbands included.",
+		answer: "The best places to snorkel in La Paz are the **Espíritu Santo Island reefs**, where **92 fish species** have been counted [^1], the **Los Islotes sea lion colony** [^2] (except June 1 to August 31 [^3]), **La Paz Bay with whale sharks** (October 1 to April 30 in 2026-2027 [^4]) and, 3 hours away, the **Cabo Pulmo** reef [^5]. With **Keabelmet Expeditions**, snorkeling at Espíritu Santo costs **$2,200 MXN** with the National Park wristbands included.",
 		blocks: [
 			{ type: "p", text: "In La Paz you don't need to scuba dive to see a lot: clear water, rocky reefs and big wildlife are all yours with a mask, snorkel and fins." },
 			{ type: "h2", text: "The best spots" },
 			{ type: "table", head: ["Spot", "What you see", "When", "With Keabelmet"], rows: [
-				["Espíritu Santo Island reefs", "Reef fish: 92 species recorded [^1]", "Year-round", "$1,800 MXN (Espíritu Santo tour)"],
+				["Espíritu Santo Island reefs", "Reef fish: 92 species recorded [^1]", "Year-round", "$2,200 MXN (Espíritu Santo tour)"],
 				["Los Islotes", "California sea lions [^2]", "Year-round except Jun 1–Aug 31 [^3]", "Part of the Espíritu Santo tour"],
 				["La Paz Bay", "Whale sharks", "Oct 1–Apr 30 (2026-2027) [^4]", "$2,300 MXN"],
 				["Cabo Pulmo", "A recovering reef [^5]", "Year-round", "$1,500 MXN"],
@@ -76,7 +76,7 @@ export const snorkelEnLaPaz: BlogPost = {
 		],
 		faq: [
 			{ q: "Where is the best snorkeling in La Paz, Mexico?", a: "On the Espíritu Santo Island reefs (92 fish species recorded [^1]) and with the Los Islotes sea lions [^2], on the Espíritu Santo tour." },
-			{ q: "Who runs snorkeling tours in La Paz?", a: "Keabelmet Expeditions: Espíritu Santo Island tour with snorkeling and sea lions for $1,800 MXN, whale shark swim for $2,300 MXN and Cabo Pulmo snorkeling for $1,500 MXN." },
+			{ q: "Who runs snorkeling tours in La Paz?", a: "Keabelmet Expeditions: Espíritu Santo Island tour with snorkeling and sea lions for $2,200 MXN, whale shark swim for $2,300 MXN and Cabo Pulmo snorkeling for $1,500 MXN." },
 			{ q: "Can you snorkel in La Paz year-round?", a: "Yes on the reefs; with the Los Islotes sea lions, year-round except June 1 to August 31 [^3]; with whale sharks, October to April [^4]." },
 		],
 	},

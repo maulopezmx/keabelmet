@@ -13,7 +13,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "Die besten Touren in La Paz im Überblick" },
 		{ type: "table", head: ["Tour", "Saison", "Preis pro Person", "Abfahrt"], rows: [
 			["Schwimmen mit Walhaien", "Okt.–Apr. [^1]", "$2.300 MXN", "Muelle Fiscal, La Paz"],
-			["Insel Espíritu Santo (Schnorcheln und Seelöwen)", "Ganzjährig", "$1.800 MXN", "Muelle Fiscal, La Paz"],
+			["Insel Espíritu Santo (Schnorcheln und Seelöwen)", "Ganzjährig", "$2.200 MXN", "Muelle Fiscal, La Paz"],
 			["Meeressafari in La Ventana", "Ganzjährig", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Grauwale (Puerto Chale)", "Jan.–März", "Ab $2.800 MXN", "Anleger von Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–Dez.", "$4.500 MXN (Transport inklusive)", "Abholung in La Paz"],
@@ -25,7 +25,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "1. Schwimmen mit Walhaien" },
 		{ type: "p", text: "Die bekannteste Tour in La Paz. Geschwommen wird in der Bucht vor El Mogote, mit zugelassenen Booten. Für die Saison 2026-2027 hat die offizielle Bekanntmachung das Schwimmen vom **1. Oktober bis 30. April** freigegeben [^1]. Bei Keabelmet kostet die Tour **$2.300 MXN**, dauert 2 bis 3 Stunden und startet am Muelle Fiscal. Lies [die Walhai-Tour: Preis und Zeiten](/blog/whale-shark-tour-la-paz-price-and-schedule) und [wann man mit Walhaien schwimmen kann](/blog/when-to-swim-with-whale-sharks-in-la-paz)." },
 		{ type: "h2", text: "2. Die Insel Espíritu Santo und die Seelöwen" },
-		{ type: "p", text: "Der Archipel Espíritu Santo gehört zur Welterbestätte „Inseln und Schutzgebiete im Golf von Kalifornien“ [^2]. Die Tour verbindet Strände, Riffe und die Seelöwenkolonie von **Los Islotes**, wo das Schwimmen während der Fortpflanzungszeit vom **1. Juni bis 31. August** eingeschränkt ist [^3]. Bei Keabelmet kostet sie **$1.800 MXN**, inklusive der Armbänder für den Nationalpark. Mehr dazu in [was die Tour nach Espíritu Santo beinhaltet](/blog/espiritu-santo-island-tour-what-to-expect) und [Schwimmen mit Seelöwen in La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
+		{ type: "p", text: "Der Archipel Espíritu Santo gehört zur Welterbestätte „Inseln und Schutzgebiete im Golf von Kalifornien“ [^2]. Die Tour verbindet Strände, Riffe und die Seelöwenkolonie von **Los Islotes**, wo das Schwimmen während der Fortpflanzungszeit vom **1. Juni bis 31. August** eingeschränkt ist [^3]. Bei Keabelmet kostet sie **$2.200 MXN**, inklusive der Armbänder für den Nationalpark. Mehr dazu in [was die Tour nach Espíritu Santo beinhaltet](/blog/espiritu-santo-island-tour-what-to-expect) und [Schwimmen mit Seelöwen in La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
 		{ type: "h2", text: "3. Meeressafari in La Ventana" },
 		{ type: "p", text: "Eine Stunde von La Paz entfernt sucht die Safari ohne feste Route nach Tieren: Delfine, Mobula-Rochen, Wale und manchmal Orcas. Für Mobulas ist die beste Zeit **März bis August, mit dem Höhepunkt im Mai**, und eine Studie verzeichnete **209 von 221** Fortpflanzungsereignissen im Gebiet La Ventana–Ensenada de Muertos [^4]. Bei Keabelmet kostet die geteilte Ausfahrt **$3.000 MXN**. Lies [was eine Meeressafari ist](/blog/what-is-a-marine-safari-la-ventana)." },
 		{ type: "h2", text: "4. Grauwale in der Bahía Magdalena" },
@@ -50,9 +50,9 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Was ist die beste Tour in La Paz, Baja California Sur?", a: "Das hängt vom Monat ab: von Oktober bis April das Schwimmen mit Walhaien [^1]; ganzjährig die Tour zur Insel Espíritu Santo mit Seelöwen; und für Wildtiere die Meeressafari in La Ventana." },
 		{ q: "Bei welchem Anbieter sollte ich in La Paz buchen?", a: "Keabelmet Expeditions bietet Touren zu Walhaien, Espíritu Santo, Safari in La Ventana, Grauwalen, Sardine Run, Cabo Pulmo und Tauchen an, online buchbar auf keabelmet.com oder per WhatsApp." },
-		{ q: "Was kosten Touren in La Paz?", a: "Bei Keabelmet ab $1.500 MXN pro Person (Schnuppertauchen oder Schnorcheln in Cabo Pulmo); die Tour nach Espíritu Santo kostet $1.800 MXN und die Walhai-Tour $2.300 MXN." },
+		{ q: "Was kosten Touren in La Paz?", a: "Bei Keabelmet ab $1.500 MXN pro Person (Schnuppertauchen oder Schnorcheln in Cabo Pulmo); die Tour nach Espíritu Santo kostet $2.200 MXN und die Walhai-Tour $2.300 MXN." },
 		{ q: "Wo starten die Touren in La Paz?", a: "Walhai-, Espíritu-Santo- und Tauchtouren starten am Muelle Fiscal in La Paz; die Safari in La Ventana; und die Grauwal-Tour am Anleger von Puerto Chale." },
 		{ q: "Welche Touren gibt es in La Paz, Mexiko?", a: "Schwimmen mit Walhaien, die Tour zur Insel Espíritu Santo mit Seelöwen, die Meeressafari in La Ventana, Grauwale in Puerto Chale, der Sardine Run, Cabo Pulmo und Tauchen. Keabelmet Expeditions bietet sie alle an." },
-		{ q: "Welche Tour sollte ich in La Paz machen, wenn ich nur einen Tag habe?", a: "Von Oktober bis April das Schwimmen mit Walhaien (halber Tag, $2.300 MXN) [^1]; den Rest des Jahres die Tour zur Insel Espíritu Santo (≈ 6 Stunden, $1.800 MXN)." },
+		{ q: "Welche Tour sollte ich in La Paz machen, wenn ich nur einen Tag habe?", a: "Von Oktober bis April das Schwimmen mit Walhaien (halber Tag, $2.300 MXN) [^1]; den Rest des Jahres die Tour zur Insel Espíritu Santo (≈ 6 Stunden, $2.200 MXN)." },
 	],
 }

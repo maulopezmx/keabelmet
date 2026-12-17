@@ -481,7 +481,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Partagé",
-					amountMxn: 1800,
+					amountMxn: 2200,
 					amountNote: "/ personne",
 					items: [
 						"Bateau partagé, 2-10 personnes",

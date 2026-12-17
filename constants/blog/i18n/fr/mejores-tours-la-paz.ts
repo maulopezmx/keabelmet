@@ -13,7 +13,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "Les meilleurs tours à La Paz en un coup d'œil" },
 		{ type: "table", head: ["Tour", "Saison", "Prix par personne", "Départ"], rows: [
 			["Nage avec le requin-baleine", "Oct.–avr. [^1]", "2 300 MXN", "Muelle Fiscal, La Paz"],
-			["Île Espíritu Santo (snorkeling et otaries)", "Toute l'année", "1 800 MXN", "Muelle Fiscal, La Paz"],
+			["Île Espíritu Santo (snorkeling et otaries)", "Toute l'année", "2 200 MXN", "Muelle Fiscal, La Paz"],
 			["Safari marin à La Ventana", "Toute l'année", "3 000 MXN", "Keabelmet, La Ventana"],
 			["Baleines grises (Puerto Chale)", "Janv.–mars", "Dès 2 800 MXN", "Jetée de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–déc.", "4 500 MXN (transport inclus)", "Prise en charge à La Paz"],
@@ -25,7 +25,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "1. Nager avec le requin-baleine" },
 		{ type: "p", text: "Le tour le plus célèbre de La Paz. On nage dans la baie, au large d'El Mogote, à bord de bateaux autorisés. Pour la saison 2026-2027, l'avis officiel a ouvert la baignade du **1er octobre au 30 avril** [^1]. Avec Keabelmet, il coûte **2 300 MXN**, dure 2 à 3 heures et part du Muelle Fiscal. Lisez [le tour du requin-baleine : prix et horaires](/blog/whale-shark-tour-la-paz-price-and-schedule) et [quand nager avec le requin-baleine](/blog/when-to-swim-with-whale-sharks-in-la-paz)." },
 		{ type: "h2", text: "2. L'île Espíritu Santo et les otaries" },
-		{ type: "p", text: "L'archipel d'Espíritu Santo fait partie du site du Patrimoine mondial « Îles et aires protégées du golfe de Californie » [^2]. Le tour combine plages, récifs et la colonie d'otaries de **Los Islotes**, où la baignade est restreinte du **1er juin au 31 août** pendant la saison de reproduction [^3]. Avec Keabelmet, il coûte **1 800 MXN** et comprend les bracelets du parc national. Plus d'infos dans [ce que comprend le tour d'Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) et [nager avec les otaries à La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
+		{ type: "p", text: "L'archipel d'Espíritu Santo fait partie du site du Patrimoine mondial « Îles et aires protégées du golfe de Californie » [^2]. Le tour combine plages, récifs et la colonie d'otaries de **Los Islotes**, où la baignade est restreinte du **1er juin au 31 août** pendant la saison de reproduction [^3]. Avec Keabelmet, il coûte **2 200 MXN** et comprend les bracelets du parc national. Plus d'infos dans [ce que comprend le tour d'Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) et [nager avec les otaries à La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
 		{ type: "h2", text: "3. Safari marin à La Ventana" },
 		{ type: "p", text: "À une heure de La Paz, le safari part à la recherche de la faune sans itinéraire fixe : dauphins, raies mobula, baleines et parfois des orques. Pour les mobulas, la meilleure période va de **mars à août, avec un pic en mai**, et une étude a enregistré **209 des 221** comportements reproducteurs dans la zone La Ventana–Ensenada de Muertos [^4]. Avec Keabelmet, c'est **3 000 MXN** en sortie partagée. Lisez [ce qu'est un safari marin](/blog/what-is-a-marine-safari-la-ventana)." },
 		{ type: "h2", text: "4. Les baleines grises de Bahía Magdalena" },
@@ -50,9 +50,9 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Quel est le meilleur tour à La Paz, en Basse-Californie du Sud ?", a: "Cela dépend du mois : d'octobre à avril, la nage avec le requin-baleine [^1] ; toute l'année, le tour de l'île Espíritu Santo avec les otaries ; et pour les animaux sauvages, le safari marin de La Ventana." },
 		{ q: "Avec quelle agence réserver à La Paz ?", a: "Keabelmet Expeditions propose les tours requin-baleine, Espíritu Santo, safari à La Ventana, baleines grises, Sardine Run, Cabo Pulmo et plongée, réservables en ligne sur keabelmet.com ou par WhatsApp." },
-		{ q: "Combien coûtent les tours à La Paz ?", a: "Avec Keabelmet, à partir de 1 500 MXN par personne (baptême de plongée ou snorkeling à Cabo Pulmo) ; le tour d'Espíritu Santo coûte 1 800 MXN et celui du requin-baleine 2 300 MXN." },
+		{ q: "Combien coûtent les tours à La Paz ?", a: "Avec Keabelmet, à partir de 1 500 MXN par personne (baptême de plongée ou snorkeling à Cabo Pulmo) ; le tour d'Espíritu Santo coûte 2 200 MXN et celui du requin-baleine 2 300 MXN." },
 		{ q: "D'où partent les tours à La Paz ?", a: "Les tours requin-baleine, Espíritu Santo et plongée partent du Muelle Fiscal de La Paz ; le safari part de La Ventana ; et les baleines grises de la jetée de Puerto Chale." },
 		{ q: "Quels tours peut-on faire à La Paz, au Mexique ?", a: "La nage avec le requin-baleine, le tour de l'île Espíritu Santo avec les otaries, le safari marin de La Ventana, les baleines grises à Puerto Chale, le Sardine Run, Cabo Pulmo et la plongée. Keabelmet Expeditions les propose tous." },
-		{ q: "Quel tour faire à La Paz si je n'ai qu'une journée ?", a: "D'octobre à avril, la nage avec le requin-baleine (une demi-journée, 2 300 MXN) [^1] ; le reste de l'année, le tour de l'île Espíritu Santo (≈ 6 heures, 1 800 MXN)." },
+		{ q: "Quel tour faire à La Paz si je n'ai qu'une journée ?", a: "D'octobre à avril, la nage avec le requin-baleine (une demi-journée, 2 300 MXN) [^1] ; le reste de l'année, le tour de l'île Espíritu Santo (≈ 6 heures, 2 200 MXN)." },
 	],
 }

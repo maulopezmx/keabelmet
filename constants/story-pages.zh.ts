@@ -1540,7 +1540,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				items: [
 					{ label: "时长", value: "6小时。" },
 					{ label: "集合点", value: "拉巴斯Muelle Fiscal码头。上午10:30签到,11:00出发。" },
-					{ label: "价格", value: "每人1,800墨西哥比索。3岁以下儿童免费，3至6岁半价。" },
+					{ label: "价格", value: "每人2,200墨西哥比索。3岁以下儿童免费，3至6岁半价。" },
 					{ label: "公园门票", value: "包含国家公园门票手环。" },
 					{ label: "海狮季节", value: "6月至8月期间,由于繁殖季节,会从船上观察它们。" },
 					{ label: "洗手间", value: "船上没有洗手间,请在出发前使用卫生设施。" },
@@ -1554,7 +1554,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "拼团",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ 人",
 						desc: "在科尔特斯海度过充满浮潜、海滩和岛屿的完整一天。3岁以下儿童免费，3至6岁半价。",
 						items: [

@@ -1054,7 +1054,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Durada", value: "6 hores." },
 					{ label: "Punt de trobada", value: "Muelle Fiscal de La Paz. Check-in a les 10:30 h; sortim a les 11:00 h." },
-					{ label: "Preu", value: "$1.800 MXN per persona. Menors de 3 anys: gratis; de 3 a 6 anys: meitat de preu." },
+					{ label: "Preu", value: "$2.200 MXN per persona. Menors de 3 anys: gratis; de 3 a 6 anys: meitat de preu." },
 					{ label: "Accés al parc", value: "Polseres del Parc Nacional incloses." },
 					{ label: "Temporada de lleons", value: "Entre juny i agost s'observen des de l'embarcació per la seva temporada reproductiva." },
 					{ label: "Bany", value: "L'embarcació no té bany; fes servir el lavabo abans de sortir." },
@@ -1068,7 +1068,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Compartit",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ persona",
 						desc: "Un dia complet de snorkel, platja i illes al Mar de Cortés. Menors de 3 anys gratis i de 3 a 6, meitat de preu.",
 						items: [

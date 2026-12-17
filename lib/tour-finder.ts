@@ -61,7 +61,7 @@ export const TOURS: FinderTour[] = [
 		id: "tour-espiritu-santo",
 		href: "/experiencias/tour-espiritu-santo",
 		image: "/lobo-marino-espiritu-card.jpg",
-		modes: { snorkel: { mxn: 1800 } },
+		modes: { snorkel: { mxn: 2200 } },
 		months: ALL,
 		time: "medium",
 		minAge: 0,

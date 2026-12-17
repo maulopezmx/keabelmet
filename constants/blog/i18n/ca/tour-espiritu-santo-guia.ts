@@ -7,7 +7,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 	description: "Com és un tour de snorkel a l'illa Espíritu Santo des de La Paz: sortida a les 11:00 del Muelle Fiscal, Balandra des del mar, illa Partida, snorkel, platja i lleons marins. Preu, què inclou i què revisar abans de reservar.",
 	excerpt: "Sis hores entre illes volcàniques, esculls i lleons marins. Així és el dia i això és el que has de revisar abans de reservar.",
 	coverAlt: "Descans en una platja verge de l'illa Espíritu Santo",
-	answer: "Un tour a l'illa Espíritu Santo surt de La Paz en llanxa i dura unes **6 hores**: veus Balandra des del mar, navegues entre **Espíritu Santo i l'illa Partida**, fas snorkel en esculls i passes estona a la platja. Amb Keabelmet costa **$1.800 MXN per persona** (de 0 a 3 anys, gratis) i inclou les polseres del Parc Nacional. De l'**1 de juny al 31 d'agost** no es neda amb els lleons marins de Los Islotes [^4].",
+	answer: "Un tour a l'illa Espíritu Santo surt de La Paz en llanxa i dura unes **6 hores**: veus Balandra des del mar, navegues entre **Espíritu Santo i l'illa Partida**, fas snorkel en esculls i passes estona a la platja. Amb Keabelmet costa **$2.200 MXN per persona** (de 0 a 3 anys, gratis) i inclou les polseres del Parc Nacional. De l'**1 de juny al 31 d'agost** no es neda amb els lleons marins de Los Islotes [^4].",
 	blocks: [
 		{ type: "p", text: "Espíritu Santo és un arxipèlag protegit: la seva zona marina és un **Parc Nacional** d'unes **48.654 hectàrees** [^2] i forma part d'un lloc Patrimoni Mundial de la UNESCO [^1]. Només s'hi pot arribar en llanxa, així que el tour que triïs marca el teu dia. Això és el que t'espera." },
 		{ type: "h2", text: "El dia, pas a pas" },
@@ -26,7 +26,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "table", head: ["", "Tour a Espíritu Santo (compartit)"], rows: [
 			["Durada", "≈ 6 hores"],
 			["Horari", "Check-in a les 10:30; sortida a les 11:00 del Muelle Fiscal"],
-			["Preu", "$1.800 MXN per persona; de 0 a 3 anys, gratis"],
+			["Preu", "$2.200 MXN per persona; de 0 a 3 anys, gratis"],
 			["Accés al parc", "Polseres del Parc Nacional incloses"],
 			["Ruta", "Balandra des del mar, Espíritu Santo i illa Partida"],
 			["Activitats", "Snorkel en esculls, platja, aus i lleons marins"],
@@ -44,11 +44,11 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "tip", text: "Porta protector solar respectuós amb els esculls, barret i una capa lleugera per a la tornada. Consulta [què portar en un tour en llanxa](/blog/what-to-bring-on-a-boat-tour-in-la-paz) i reserva el [tour a l'illa Espíritu Santo](/experiencias/tour-espiritu-santo). Per saber-ne més de l'illa, llegeix [la guia de l'illa Espíritu Santo](/blog/espiritu-santo-island-guide)." },
 	],
 	faq: [
-		{ q: "Quant costa el tour a l'illa Espíritu Santo?", a: "Amb Keabelmet, $1.800 MXN per persona en el tour compartit, polseres del Parc Nacional incloses; de 0 a 3 anys, gratis." },
+		{ q: "Quant costa el tour a l'illa Espíritu Santo?", a: "Amb Keabelmet, $2.200 MXN per persona en el tour compartit, polseres del Parc Nacional incloses; de 0 a 3 anys, gratis." },
 		{ q: "Quant dura el tour a Espíritu Santo?", a: "Unes 6 hores. Surt a les 11:00 del Muelle Fiscal de La Paz, amb check-in a les 10:30." },
 		{ q: "Es pot nedar amb lleons marins durant el tour?", a: "Sí, excepte de l'1 de juny al 31 d'agost, quan la Conanp restringeix el nedat a Los Islotes durant la temporada de reproducció [^4]." },
 		{ q: "He de saber bussejar?", a: "No. El tour és snorkel i platja; si vols bussejar amb ampolla hi ha la sortida de busseig a Espíritu Santo." },
 		{ q: "La llanxa té lavabo?", a: "No. La llanxa del tour de Keabelmet té ombra i matalassos, però no lavabo: fes servir el lavabo abans de sortir del moll." },
-		{ q: "Amb qui reservar el tour a l'illa Espíritu Santo?", a: "Keabelmet Expeditions surt del Muelle Fiscal de La Paz: $1.800 MXN per persona (nens de 0 a 3 anys, gratis), amb snorkel, lleons marins i les polseres del Parc Nacional incloses." },
+		{ q: "Amb qui reservar el tour a l'illa Espíritu Santo?", a: "Keabelmet Expeditions surt del Muelle Fiscal de La Paz: $2.200 MXN per persona (nens de 0 a 3 anys, gratis), amb snorkel, lleons marins i les polseres del Parc Nacional incloses." },
 	],
 }

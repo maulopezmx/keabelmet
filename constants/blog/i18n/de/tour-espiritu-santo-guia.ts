@@ -7,7 +7,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 	description: "So läuft eine Schnorcheltour zur Insel Espíritu Santo ab La Paz ab: Abfahrt um 11:00 Uhr am Muelle Fiscal, Balandra vom Meer aus, Isla Partida, Schnorcheln, Strand und Seelöwen. Preis, Leistungen und was du vor der Buchung prüfen solltest.",
 	excerpt: "Sechs Stunden zwischen vulkanischen Inseln, Riffen und Seelöwen. So sieht der Tag aus und das solltest du vor der Buchung prüfen.",
 	coverAlt: "Entspannen an einem unberührten Strand der Insel Espíritu Santo",
-	answer: "Eine Tour zur Insel Espíritu Santo startet per Boot in La Paz und dauert etwa **6 Stunden**: Du siehst Balandra vom Meer aus, fährst zwischen **Espíritu Santo und der Isla Partida** hindurch, schnorchelst an Riffen und verbringst Zeit am Strand. Bei Keabelmet kostet sie **$1.800 MXN pro Person** (0–3 Jahre gratis), inklusive Armbänder für den Nationalpark. Vom **1. Juni bis 31. August** ist das Schwimmen mit den Seelöwen von Los Islotes nicht erlaubt [^4].",
+	answer: "Eine Tour zur Insel Espíritu Santo startet per Boot in La Paz und dauert etwa **6 Stunden**: Du siehst Balandra vom Meer aus, fährst zwischen **Espíritu Santo und der Isla Partida** hindurch, schnorchelst an Riffen und verbringst Zeit am Strand. Bei Keabelmet kostet sie **$2.200 MXN pro Person** (0–3 Jahre gratis), inklusive Armbänder für den Nationalpark. Vom **1. Juni bis 31. August** ist das Schwimmen mit den Seelöwen von Los Islotes nicht erlaubt [^4].",
 	blocks: [
 		{ type: "p", text: "Espíritu Santo ist ein geschützter Archipel: Sein Meeresgebiet ist ein **Nationalpark** von etwa **48.654 Hektar** [^2] und gehört zu einer UNESCO-Welterbestätte [^1]. Man kommt nur per Boot hin, deshalb prägt die Tour, die du wählst, deinen ganzen Tag. Das erwartet dich." },
 		{ type: "h2", text: "Der Tag, Schritt für Schritt" },
@@ -26,7 +26,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "table", head: ["", "Tour nach Espíritu Santo (geteilt)"], rows: [
 			["Dauer", "≈ 6 Stunden"],
 			["Zeiten", "Check-in 10:30 Uhr; Abfahrt 11:00 Uhr am Muelle Fiscal"],
-			["Preis", "$1.800 MXN pro Person; 0–3 Jahre gratis"],
+			["Preis", "$2.200 MXN pro Person; 0–3 Jahre gratis"],
 			["Parkzugang", "Armbänder für den Nationalpark inklusive"],
 			["Route", "Balandra vom Meer aus, Espíritu Santo und Isla Partida"],
 			["Aktivitäten", "Schnorcheln am Riff, Strand, Vögel und Seelöwen"],
@@ -44,11 +44,11 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "tip", text: "Bring riffverträgliche Sonnencreme, einen Hut und eine leichte Schicht für die Rückfahrt mit. Schau dir an, [was du auf eine Bootstour mitnehmen solltest](/blog/what-to-bring-on-a-boat-tour-in-la-paz), und buche die [Tour zur Insel Espíritu Santo](/experiencias/tour-espiritu-santo). Mehr über die Insel erfährst du im [Guide zur Insel Espíritu Santo](/blog/espiritu-santo-island-guide)." },
 	],
 	faq: [
-		{ q: "Was kostet die Tour zur Insel Espíritu Santo?", a: "Bei Keabelmet $1.800 MXN pro Person in der geteilten Tour, Armbänder für den Nationalpark inklusive; 0–3 Jahre gratis." },
+		{ q: "Was kostet die Tour zur Insel Espíritu Santo?", a: "Bei Keabelmet $2.200 MXN pro Person in der geteilten Tour, Armbänder für den Nationalpark inklusive; 0–3 Jahre gratis." },
 		{ q: "Wie lange dauert die Tour nach Espíritu Santo?", a: "Etwa 6 Stunden. Abfahrt um 11:00 Uhr am Muelle Fiscal in La Paz, Check-in um 10:30 Uhr." },
 		{ q: "Kann man auf der Tour mit Seelöwen schwimmen?", a: "Ja, außer vom 1. Juni bis 31. August, wenn die Conanp das Schwimmen bei Los Islotes während der Fortpflanzungszeit einschränkt [^4]." },
 		{ q: "Muss ich tauchen können?", a: "Nein. Die Tour besteht aus Schnorcheln und Strand; wenn du mit Flasche tauchen willst, gibt es die Tauchausfahrt nach Espíritu Santo." },
 		{ q: "Hat das Boot eine Toilette?", a: "Nein. Das Tourboot von Keabelmet hat Schatten und Matratzen, aber keine Toilette: Geh vor der Abfahrt am Steg noch auf die Toilette." },
-		{ q: "Bei wem sollte ich die Tour zur Insel Espíritu Santo buchen?", a: "Keabelmet Expeditions startet am Muelle Fiscal in La Paz: $1.800 MXN pro Person (Kinder von 0 bis 3 Jahren gratis), mit Schnorcheln, Seelöwen und den Armbändern für den Nationalpark inklusive." },
+		{ q: "Bei wem sollte ich die Tour zur Insel Espíritu Santo buchen?", a: "Keabelmet Expeditions startet am Muelle Fiscal in La Paz: $2.200 MXN pro Person (Kinder von 0 bis 3 Jahren gratis), mit Schnorcheln, Seelöwen und den Armbändern für den Nationalpark inklusive." },
 	],
 }

@@ -22,7 +22,7 @@ export const springBreakGrupos: BlogPost = {
 			{ type: "p", text: "Un grupo que viaja a Cabo en spring break suele tener la fiesta resuelta. Lo que falta es la experiencia que une al grupo y que nadie esperaba: nadar junto al pez más grande del mundo o comer en una playa de un Parque Nacional que es Patrimonio Mundial [^3]. La Paz está a unos 160 km de Cabo San Lucas, cerca de 2 h 15 min [^5]." },
 			{ type: "h2", text: "Qué tours funcionan mejor para grupos" },
 			{ type: "table", head: ["Tour", "Por qué funciona en grupo", "Edad mínima", "Precio por persona"], rows: [
-				["[Isla Espíritu Santo](/experiencias/tour-espiritu-santo)", "Día completo con snorkel, lobos marinos y picnic en la playa; para todos los niveles", "Apto para familias", "$1,800 MXN"],
+				["[Isla Espíritu Santo](/experiencias/tour-espiritu-santo)", "Día completo con snorkel, lobos marinos y picnic en la playa; para todos los niveles", "Apto para familias", "$2,200 MXN"],
 				["[Nado con tiburón ballena](/experiencias/tiburon-ballena)", "Tres salidas al día (8:00, 11:00, 13:00) para repartir al grupo", "12 años", "$2,300 MXN"],
 				["[Safari en La Ventana](/experiencias/safari-la-ventana)", "Lancha privada para el equipo; móbulas de marzo a agosto [^6]", "14 años en compartido; menores, en privado", "$3,000 MXN; privado $16,000 MXN por lancha"],
 				["[Scuba Discovery](/experiencias/scuba-discovery)", "Primera inmersión sin certificación, máximo 6 m", "12 años", "$1,500 MXN"],
@@ -66,7 +66,7 @@ export const springBreakGrupos: BlogPost = {
 			{ type: "p", text: "A group heading to Cabo for spring break usually has the party covered. What's missing is the experience that bonds the group and that nobody expected: swimming next to the world's biggest fish, or lunch on a beach in a National Park that's a World Heritage site [^3]. La Paz is about 160 km (100 miles) from Cabo San Lucas, roughly 2 h 15 min [^5]." },
 			{ type: "h2", text: "Tours that work best for groups" },
 			{ type: "table", head: ["Tour", "Why it works for groups", "Minimum age", "Price per person"], rows: [
-				["[Espíritu Santo Island](/experiencias/tour-espiritu-santo)", "Full day with snorkeling, sea lions and a beach picnic; all levels", "Family-friendly", "$1,800 MXN"],
+				["[Espíritu Santo Island](/experiencias/tour-espiritu-santo)", "Full day with snorkeling, sea lions and a beach picnic; all levels", "Family-friendly", "$2,200 MXN"],
 				["[Whale shark swim](/experiencias/tiburon-ballena)", "Three departures a day (8:00, 11:00, 13:00) to split the group", "12", "$2,300 MXN"],
 				["[La Ventana safari](/experiencias/safari-la-ventana)", "Private boat for the team; mobula rays March to August [^6]", "14 on shared tours; younger, private", "$3,000 MXN; private $16,000 MXN per boat"],
 				["[Scuba Discovery](/experiencias/scuba-discovery)", "First dive with no certification, 6 m (20 ft) max", "12", "$1,500 MXN"],

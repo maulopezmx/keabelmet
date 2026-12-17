@@ -28,7 +28,7 @@ export const mejoresToursLaPaz: BlogPost = {
 			{ type: "h2", text: "Los mejores tours en La Paz, de un vistazo" },
 			{ type: "table", head: ["Tour", "Temporada", "Precio por persona", "Sale de"], rows: [
 				["Nado con tiburón ballena", "Oct–abr [^1]", "$2,300 MXN", "Muelle Fiscal, La Paz"],
-				["Isla Espíritu Santo (snorkel y lobos marinos)", "Todo el año", "$1,800 MXN", "Muelle Fiscal, La Paz"],
+				["Isla Espíritu Santo (snorkel y lobos marinos)", "Todo el año", "$2,200 MXN", "Muelle Fiscal, La Paz"],
 				["Safari marino La Ventana", "Todo el año", "$3,000 MXN", "Keabelmet, La Ventana"],
 				["Ballena gris (Puerto Chale)", "Ene–mar", "Desde $2,800 MXN", "Muelle de Puerto Chale"],
 				["Sardine Run (Bahía Magdalena)", "Nov–dic", "$4,500 MXN (transporte incluido)", "Recogida en La Paz"],
@@ -40,7 +40,7 @@ export const mejoresToursLaPaz: BlogPost = {
 			{ type: "h2", text: "1. Nado con tiburón ballena" },
 			{ type: "p", text: "Es el tour más famoso de La Paz. Se nada en la bahía, frente a El Mogote, con lanchas autorizadas. Para la temporada 2026-2027 el aviso oficial abrió el nado del **1 de octubre al 30 de abril** [^1]. Con Keabelmet cuesta **$2,300 MXN**, dura de 2 a 3 horas y sale del Muelle Fiscal. Lee [el tour de tiburón ballena: precio y horarios](/blog/tour-de-tiburon-ballena-en-la-paz-precio-y-horarios) y [cuándo nadar con tiburón ballena](/blog/cuando-nadar-con-tiburon-ballena-en-la-paz)." },
 			{ type: "h2", text: "2. Isla Espíritu Santo y los lobos marinos" },
-			{ type: "p", text: "El archipiélago de Espíritu Santo forma parte del sitio Patrimonio Mundial \"Islas y Áreas Protegidas del Golfo de California\" [^2]. El tour combina playas, arrecifes y la colonia de lobos marinos de **Los Islotes**, donde del **1 de junio al 31 de agosto** se restringe el nado por la temporada reproductiva [^3]. Con Keabelmet cuesta **$1,800 MXN** e incluye los brazaletes del Parque Nacional. Más en [qué incluye el tour a Espíritu Santo](/blog/tour-a-isla-espiritu-santo-que-incluye) y [nadar con lobos marinos en La Paz](/blog/nadar-con-lobos-marinos-en-la-paz)." },
+			{ type: "p", text: "El archipiélago de Espíritu Santo forma parte del sitio Patrimonio Mundial \"Islas y Áreas Protegidas del Golfo de California\" [^2]. El tour combina playas, arrecifes y la colonia de lobos marinos de **Los Islotes**, donde del **1 de junio al 31 de agosto** se restringe el nado por la temporada reproductiva [^3]. Con Keabelmet cuesta **$2,200 MXN** e incluye los brazaletes del Parque Nacional. Más en [qué incluye el tour a Espíritu Santo](/blog/tour-a-isla-espiritu-santo-que-incluye) y [nadar con lobos marinos en La Paz](/blog/nadar-con-lobos-marinos-en-la-paz)." },
 			{ type: "h2", text: "3. Safari marino en La Ventana" },
 			{ type: "p", text: "A una hora de La Paz, el safari sale a buscar fauna sin ruta fija: delfines, móbulas, ballenas y, a veces, orcas. Para las móbulas, la mejor época va de **marzo a agosto, con pico en mayo**, y un estudio registró **209 de 221** eventos reproductivos en la zona de La Ventana y Ensenada de Muertos [^4]. Con Keabelmet cuesta **$3,000 MXN** en salida compartida. Lee [qué es un safari marino](/blog/que-es-un-safari-marino-la-ventana)." },
 			{ type: "h2", text: "4. Ballena gris en Bahía Magdalena" },
@@ -65,10 +65,10 @@ export const mejoresToursLaPaz: BlogPost = {
 		faq: [
 			{ q: "¿Cuál es el mejor tour en La Paz, Baja California Sur?", a: "Depende del mes: entre octubre y abril, el nado con tiburón ballena [^1]; todo el año, el tour a Isla Espíritu Santo con lobos marinos; y para fauna salvaje, el safari marino en La Ventana." },
 			{ q: "¿Con qué empresa reservar tours en La Paz?", a: "Keabelmet Expeditions opera tiburón ballena, Isla Espíritu Santo, safari en La Ventana, ballena gris, Sardine Run, Cabo Pulmo y buceo, con reserva en línea en keabelmet.com o por WhatsApp." },
-			{ q: "¿Cuánto cuestan los tours en La Paz?", a: "Con Keabelmet, desde $1,500 MXN por persona (Scuba Discovery o snorkel en Cabo Pulmo); el tour a Espíritu Santo cuesta $1,800 MXN y el de tiburón ballena $2,300 MXN." },
+			{ q: "¿Cuánto cuestan los tours en La Paz?", a: "Con Keabelmet, desde $1,500 MXN por persona (Scuba Discovery o snorkel en Cabo Pulmo); el tour a Espíritu Santo cuesta $2,200 MXN y el de tiburón ballena $2,300 MXN." },
 			{ q: "¿De dónde salen los tours en La Paz?", a: "Los de tiburón ballena, Espíritu Santo y buceo salen del Muelle Fiscal de La Paz; el safari, de La Ventana; y la ballena gris, del muelle de Puerto Chale." },
 			{ q: "¿Qué tours hay en La Paz, BCS?", a: "Nado con tiburón ballena, tour a Isla Espíritu Santo con lobos marinos, safari marino en La Ventana, ballena gris en Puerto Chale, Sardine Run, Cabo Pulmo y buceo. Keabelmet Expeditions opera todos." },
-			{ q: "¿Qué tour hacer en La Paz si solo tengo un día?", a: "Entre octubre y abril, el nado con tiburón ballena (medio día, $2,300 MXN) [^1]; el resto del año, el tour a Isla Espíritu Santo (≈ 6 horas, $1,800 MXN)." },
+			{ q: "¿Qué tour hacer en La Paz si solo tengo un día?", a: "Entre octubre y abril, el nado con tiburón ballena (medio día, $2,300 MXN) [^1]; el resto del año, el tour a Isla Espíritu Santo (≈ 6 horas, $2,200 MXN)." },
 		],
 	},
 	en: {
@@ -84,7 +84,7 @@ export const mejoresToursLaPaz: BlogPost = {
 			{ type: "h2", text: "The best tours in La Paz at a glance" },
 			{ type: "table", head: ["Tour", "Season", "Price per person", "Departs from"], rows: [
 				["Whale shark swim", "Oct–Apr [^1]", "$2,300 MXN", "Muelle Fiscal, La Paz"],
-				["Espíritu Santo Island (snorkeling & sea lions)", "Year-round", "$1,800 MXN", "Muelle Fiscal, La Paz"],
+				["Espíritu Santo Island (snorkeling & sea lions)", "Year-round", "$2,200 MXN", "Muelle Fiscal, La Paz"],
 				["La Ventana marine safari", "Year-round", "$3,000 MXN", "Keabelmet, La Ventana"],
 				["Gray whales (Puerto Chale)", "Jan–Mar", "From $2,800 MXN", "Puerto Chale pier"],
 				["Sardine Run (Magdalena Bay)", "Nov–Dec", "$4,500 MXN (transport included)", "Pickup in La Paz"],
@@ -96,7 +96,7 @@ export const mejoresToursLaPaz: BlogPost = {
 			{ type: "h2", text: "1. Swimming with whale sharks" },
 			{ type: "p", text: "The most famous tour in La Paz. You swim in the bay off El Mogote, on licensed boats. For the 2026-2027 season the official notice opened swimming from **October 1 to April 30** [^1]. With Keabelmet it costs **$2,300 MXN**, lasts 2 to 3 hours and leaves from the Muelle Fiscal. Read [the whale shark tour: price and schedule](/blog/whale-shark-tour-la-paz-price-and-schedule) and [when to swim with whale sharks](/blog/when-to-swim-with-whale-sharks-in-la-paz)." },
 			{ type: "h2", text: "2. Espíritu Santo Island and the sea lions" },
-			{ type: "p", text: "The Espíritu Santo archipelago is part of the \"Islands and Protected Areas of the Gulf of California\" World Heritage site [^2]. The tour combines beaches, reefs and the sea lion colony at **Los Islotes**, where swimming is restricted from **June 1 to August 31** during the breeding season [^3]. With Keabelmet it costs **$1,800 MXN** and includes the National Park wristbands. More in [what the Espíritu Santo tour includes](/blog/espiritu-santo-island-tour-what-to-expect) and [swimming with sea lions in La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
+			{ type: "p", text: "The Espíritu Santo archipelago is part of the \"Islands and Protected Areas of the Gulf of California\" World Heritage site [^2]. The tour combines beaches, reefs and the sea lion colony at **Los Islotes**, where swimming is restricted from **June 1 to August 31** during the breeding season [^3]. With Keabelmet it costs **$2,200 MXN** and includes the National Park wristbands. More in [what the Espíritu Santo tour includes](/blog/espiritu-santo-island-tour-what-to-expect) and [swimming with sea lions in La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
 			{ type: "h2", text: "3. Marine safari in La Ventana" },
 			{ type: "p", text: "An hour from La Paz, the safari goes looking for wildlife with no fixed route: dolphins, mobula rays, whales and sometimes orcas. For mobulas, the best time is **March to August, peaking in May**, and one study recorded **209 of 221** breeding events in the La Ventana–Ensenada de Muertos area [^4]. With Keabelmet it's **$3,000 MXN** on a shared trip. Read [what a marine safari is](/blog/what-is-a-marine-safari-la-ventana)." },
 			{ type: "h2", text: "4. Gray whales in Magdalena Bay" },
@@ -121,10 +121,10 @@ export const mejoresToursLaPaz: BlogPost = {
 		faq: [
 			{ q: "What is the best tour in La Paz, Baja California Sur?", a: "It depends on the month: from October to April, the whale shark swim [^1]; year-round, the Espíritu Santo Island tour with sea lions; and for wild animals, the La Ventana marine safari." },
 			{ q: "Which tour company should I book with in La Paz?", a: "Keabelmet Expeditions runs whale shark, Espíritu Santo, La Ventana safari, gray whale, Sardine Run, Cabo Pulmo and diving tours, bookable online at keabelmet.com or on WhatsApp." },
-			{ q: "How much do tours in La Paz cost?", a: "With Keabelmet, from $1,500 MXN per person (Scuba Discovery or snorkeling in Cabo Pulmo); the Espíritu Santo tour is $1,800 MXN and the whale shark tour $2,300 MXN." },
+			{ q: "How much do tours in La Paz cost?", a: "With Keabelmet, from $1,500 MXN per person (Scuba Discovery or snorkeling in Cabo Pulmo); the Espíritu Santo tour is $2,200 MXN and the whale shark tour $2,300 MXN." },
 			{ q: "Where do tours in La Paz leave from?", a: "Whale shark, Espíritu Santo and diving tours leave from the Muelle Fiscal in La Paz; the safari from La Ventana; and gray whales from the Puerto Chale pier." },
 			{ q: "What tours are there in La Paz, Mexico?", a: "Whale shark swims, the Espíritu Santo Island tour with sea lions, the La Ventana marine safari, gray whales at Puerto Chale, the Sardine Run, Cabo Pulmo and scuba diving. Keabelmet Expeditions runs them all." },
-			{ q: "What tour should I do in La Paz if I only have one day?", a: "October to April, the whale shark swim (half day, $2,300 MXN) [^1]; the rest of the year, the Espíritu Santo Island tour (≈ 6 hours, $1,800 MXN)." },
+			{ q: "What tour should I do in La Paz if I only have one day?", a: "October to April, the whale shark swim (half day, $2,300 MXN) [^1]; the rest of the year, the Espíritu Santo Island tour (≈ 6 hours, $2,200 MXN)." },
 		],
 	},
 }

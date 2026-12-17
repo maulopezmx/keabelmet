@@ -1541,7 +1541,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Durée", value: "6 heures." },
 					{ label: "Point de rendez-vous", value: "Muelle Fiscal de La Paz. Enregistrement à 10h30 ; départ à 11h00." },
-					{ label: "Prix", value: "1 800 MXN par personne. Moins de 3 ans : gratuit ; de 3 à 6 ans : demi-tarif." },
+					{ label: "Prix", value: "2 200 MXN par personne. Moins de 3 ans : gratuit ; de 3 à 6 ans : demi-tarif." },
 					{ label: "Accès au parc", value: "Bracelets du parc national inclus." },
 					{ label: "Saison des otaries", value: "Entre juin et août, elles sont observées depuis le bateau en raison de leur période de reproduction." },
 					{ label: "Toilettes", value: "Le bateau n'a pas de toilettes ; utilisez les sanitaires avant de partir." },
@@ -1555,7 +1555,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Partagé",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ personne",
 						desc: "Une journée complète de snorkeling, plage et îles dans la mer de Cortez. Gratuit pour les moins de 3 ans, demi-tarif de 3 à 6 ans.",
 						items: [
