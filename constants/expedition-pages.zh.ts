@@ -497,10 +497,11 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 					amountMxn: 16000,
 					amountNote: "/ 船",
 					items: [
-						"专属于你团体的船只",
+						"专属船只，最多12人",
 						"当天时间灵活",
 						"相同行程与含装备",
 						"向导，含照片/视频",
+						"超过12人：根据档期询价",
 					],
 					waText: "我想咨询包船圣灵岛的报价",
 					featured: true,

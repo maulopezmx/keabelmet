@@ -497,10 +497,11 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 					amountMxn: 16000,
 					amountNote: "/ boat",
 					items: [
-						"Boat exclusively for your group",
+						"Exclusive boat, up to 12 people",
 						"Flexible schedule within the day",
 						"Same itinerary and gear included",
 						"Guide, photo/video included",
+						"More than 12 people: quote based on availability",
 					],
 					waText: "I want a quote for private Espiritu Santo Island",
 					featured: true,

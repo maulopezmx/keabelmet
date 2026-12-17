@@ -506,10 +506,11 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 					amountMxn: 16000,
 					amountNote: "/ embarcación",
 					items: [
-						"Lancha exclusiva para tu grupo",
+						"Lancha exclusiva, hasta 12 personas",
 						"Horario flexible dentro del día",
 						"Mismo itinerario y equipo incluido",
 						"Guía y foto/video incluidos",
+						"Más de 12 personas: cotiza según disponibilidad",
 					],
 					waText: "Quiero cotizar Isla Espíritu Santo privado",
 					featured: true,
