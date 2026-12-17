@@ -181,7 +181,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 					waText: "我想预订鲸鲨行程",
 				},
 			],
-			note: "官方季节：11月至3月，其中12月至2月为旺季。适合所有年龄——未成年人须在成人监护下参加。",
+			note: "季节：10月至4月。适合所有年龄——未成年人须在成人监护下参加。",
 		},
 		finalCta: {
 			image: "/manta-ray-swimming.png",

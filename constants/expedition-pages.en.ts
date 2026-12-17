@@ -181,7 +181,7 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 					waText: "I want to book the Whale Shark tour",
 				},
 			],
-			note: "Official season: November to March, with peak season from December to February. Accessible for all ages — minors participate under adult supervision.",
+			note: "Season: October to April. Accessible for all ages — minors participate under adult supervision.",
 		},
 		finalCta: {
 			image: "/manta-ray-swimming.png",

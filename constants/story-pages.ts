@@ -702,6 +702,19 @@ export const storyPages: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Preguntas frecuentes",
+				title: "Todo lo que sueles querer saber",
+				items: [
+					{ q: "¿Cuánto cuesta bucear en Cabo Pulmo?", a: ["Discovery: $3,800 MXN por persona. Buceo certificado: $3,200 MXN por persona. Snorkel: $1,500 MXN por persona. Si estás certificado pero no has buceado en los últimos 6 meses, el refresher es obligatorio y cuesta $600 MXN adicionales por persona."] },
+					{ q: "¿Necesito estar certificado para bucear?", a: ["No. En la modalidad Discovery no necesitas experiencia previa: haces dos inmersiones acompañado por un instructor certificado. Para buceo certificado necesitas Open Water o superior. La edad mínima es de 12 años."] },
+					{ q: "¿Cuánto dura y a qué hora sale?", a: ["Unas 5 horas, con salidas a las 8 a. m. y a las 12 p. m. Nos encontramos en el centro de buceo en Cabo Pulmo."] },
+					{ q: "¿Incluye transporte desde La Paz?", a: ["No. No contamos con transporte desde La Paz hacia Cabo Pulmo."] },
+					{ q: "¿Podemos elegir el sitio de buceo?", a: ["No. Cada mañana el Parque Nacional asigna los sitios mediante rotación y sorteo entre los operadores autorizados. Este manejo reduce la presión sobre el arrecife y es una de las razones por las que Cabo Pulmo sigue tan sano."] },
+					{ q: "¿Qué pasa si hay mal clima o necesito cancelar?", a: ["Si el clima no permite salir de forma segura, eliges entre reprogramar o recibir el reembolso completo. Si cancelas con más de 24 horas de anticipación, puedes pedir el reembolso o dejar tu pago como saldo a favor."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Precios",
@@ -954,6 +967,19 @@ export const storyPages: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Preguntas frecuentes",
+				title: "Todo lo que sueles querer saber",
+				items: [
+					{ q: "¿Cuándo es la temporada de tiburón ballena en La Paz?", a: ["De octubre a abril. Hay tres salidas al día: 8:00 a. m., 11:00 a. m. y 1:00 p. m. La de la mañana es la más larga (unas 3 horas) y la que más recomendamos; las otras duran unas 2 horas."] },
+					{ q: "¿Cuánto cuesta nadar con el tiburón ballena?", a: ["$2,300 MXN por persona en el tour compartido. La lancha privada cuesta $16,000 MXN por embarcación, para hasta 12 personas, con fotos y videos del encuentro incluidos. Menores de 3 años, gratis; de 3 a 6 años, mitad de precio."] },
+					{ q: "¿Necesito experiencia en snorkel?", a: ["No necesitas experiencia previa en snorkel. Incluimos visor, snorkel, aletas, traje de neopreno y chaleco de flotación, y antes de entrar al agua te damos un briefing de seguridad."] },
+					{ q: "¿Pueden ir niños?", a: ["Sí, siempre que sepan nadar. Menores de 3 años van gratis y de 3 a 6 años pagan la mitad. Los bebés solo pueden ir en lancha privada."] },
+					{ q: "¿Dónde es el punto de encuentro?", a: ["En el Muelle Fiscal de La Paz. El check-in es una hora antes de la salida y el turno se confirma un día antes."] },
+					{ q: "¿Está garantizado ver al tiburón ballena?", a: ["No. Son animales libres y ningún encuentro está garantizado. La actividad está regulada por autoridades ambientales, que limitan el tiempo de observación, el número de embarcaciones y la forma de acercarse."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Precio",
@@ -1183,6 +1209,19 @@ export const storyPages: Record<string, StoryPageData> = {
 					{ label: "Modalidades", value: "Scuba Discovery o buceo certificado (Open Water o superior)." },
 					{ label: "Temporada de lobos", value: "Entre junio y agosto no se entra al agua con los lobos marinos por su temporada reproductiva; se observan desde la embarcación." },
 					{ label: "Fotografía y video", value: "Esta experiencia no incluye fotografía ni video." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Preguntas frecuentes",
+				title: "Todo lo que sueles querer saber",
+				items: [
+					{ q: "¿Cuánto cuesta bucear en Isla Espíritu Santo desde La Paz?", a: ["Scuba Discovery: $4,400 MXN por persona. Buceo certificado: $3,900 MXN por persona. Ambas incluyen dos inmersiones guiadas, equipo completo, instructor o divemaster certificado, lancha, capitán, snacks y agua."] },
+					{ q: "¿Necesito estar certificado?", a: ["No. Con Scuba Discovery no necesitas experiencia previa y vas acompañado en todo momento por un instructor. Para buceo certificado necesitas Open Water o superior. La edad mínima es de 12 años."] },
+					{ q: "¿Cuánto dura y de dónde sale?", a: ["Unas 7 horas. Salimos a las 8:00 a. m. del Muelle Fiscal de La Paz. La salida se confirma con un mínimo de 3 personas."] },
+					{ q: "¿Se bucea con lobos marinos?", a: ["Algunos pasan a la distancia y otros se acercan; depende de ellos: nunca los llamamos, alimentamos ni perseguimos. Entre junio y agosto no entramos al agua con ellos por su temporada reproductiva; los observamos desde la embarcación."] },
+					{ q: "¿Visitamos barcos hundidos?", a: ["Cuando las condiciones lo permiten. Elegimos los sitios según las condiciones del día, la visibilidad y la actividad marina: arrecifes, paredes o barcos hundidos."] },
+					{ q: "¿Incluye fotos o video?", a: ["No. Esta experiencia no incluye fotografía ni video."] },
 				],
 			},
 			{
@@ -1651,6 +1690,19 @@ export const storyPages: Record<string, StoryPageData> = {
 					{ label: "Acceso al parque", value: "Brazaletes del Parque Nacional incluidos." },
 					{ label: "Temporada de lobos", value: "Entre junio y agosto se observan desde la embarcación por su temporada reproductiva." },
 					{ label: "Baño", value: "La embarcación no tiene baño; usa el sanitario antes de salir." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Preguntas frecuentes",
+				title: "Todo lo que sueles querer saber",
+				items: [
+					{ q: "¿Cuánto cuesta el tour a Isla Espíritu Santo?", a: ["$2,200 MXN por persona, con los brazaletes del Parque Nacional incluidos. Menores de 3 años, gratis; de 3 a 6 años, mitad de precio. La lancha privada cuesta $16,000 MXN por embarcación, para hasta 12 personas."] },
+					{ q: "¿Cuánto dura y a qué hora sale?", a: ["Unas 6 horas. El check-in es a las 10:30 a. m. en el Muelle Fiscal de La Paz y salimos a las 11:00."] },
+					{ q: "¿Qué incluye el tour?", a: ["Balandra desde el mar, Isla Espíritu Santo, Isla Partida y playa en Ensenada Grande; snorkel en arrecifes con equipo de playa; ceviche, sándwich, fruta y bebidas; embarcación con toldo, capitán certificado y guía."] },
+					{ q: "¿Se puede nadar con los lobos marinos?", a: ["Entre junio y agosto no: es su temporada reproductiva y los observamos desde la embarcación. El resto del año, el encuentro depende de las condiciones del día; con fauna silvestre nada está garantizado."] },
+					{ q: "¿Necesito saber bucear?", a: ["No. Es un tour de snorkel y playa, sin tanque. Es una experiencia relajada, ideal para parejas, amigos y familias."] },
+					{ q: "¿La lancha tiene baño?", a: ["No. Te recomendamos usar el sanitario antes de salir."] },
 				],
 			},
 			{

@@ -591,6 +591,19 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Preguntes freqüents",
+				title: "Tot el que sols voler saber",
+				items: [
+					{ q: "Quan és la temporada del tauró balena a La Paz?", a: ["D'octubre a abril. Hi ha tres sortides al dia: 8:00, 11:00 i 13:00. La del matí és la més llarga (unes 3 hores) i la que més recomanem; les altres duren unes 2 hores."] },
+					{ q: "Quant costa nedar amb el tauró balena?", a: ["2.300 MXN per persona al tour compartit. La llanxa privada costa 16.000 MXN per embarcació, fins a 12 persones, amb fotos i vídeos de la trobada inclosos. Menors de 3 anys, gratis; de 3 a 6 anys, meitat de preu."] },
+					{ q: "Necessito experiència en snorkel?", a: ["No cal experiència prèvia en snorkel. Incloem ulleres, tub, aletes, vestit de neoprè i armilla de flotació, i abans d'entrar a l'aigua fem un briefing de seguretat."] },
+					{ q: "Hi poden venir nens?", a: ["Sí, sempre que sàpiguen nedar. Els menors de 3 anys van gratis i els de 3 a 6 anys paguen la meitat. Els nadons només poden anar en llanxa privada."] },
+					{ q: "On és el punt de trobada?", a: ["Al Muelle Fiscal de La Paz. El check-in és una hora abans de la sortida i el torn es confirma el dia abans."] },
+					{ q: "Està garantit veure el tauró balena?", a: ["No. Són animals lliures i cap trobada no està garantida. L'activitat està regulada per les autoritats ambientals, que limiten el temps d'observació, el nombre d'embarcacions i la manera d'acostar-s'hi."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Preu",
@@ -814,6 +827,19 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					{ label: "Fotografia i vídeo", value: "Aquesta activitat no inclou servei de fotografia ni vídeo." },
 					{ label: "Transport", value: "No tenim transport des de La Paz cap a Cabo Pulmo." },
 					{ label: "Banys", value: "El centre de busseig té banys abans de sortir. L'embarcació no disposa de lavabo, així que recomanem fer servir les instal·lacions abans d'embarcar." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Preguntes freqüents",
+				title: "Tot el que sols voler saber",
+				items: [
+					{ q: "Quant costa bussejar a Cabo Pulmo?", a: ["Discovery: 3.800 MXN per persona. Busseig certificat: 3.200 MXN per persona. Snorkel: 1.500 MXN per persona. Si estàs certificat però no has bussejat en els últims 6 mesos, el refresher és obligatori i costa 600 MXN addicionals per persona."] },
+					{ q: "Cal estar certificat per bussejar?", a: ["No. A la modalitat Discovery no cal experiència prèvia: fas dues immersions acompanyat d'un instructor certificat. Per al busseig certificat cal Open Water o superior. L'edat mínima és de 12 anys."] },
+					{ q: "Quant dura i a quina hora surt?", a: ["Unes 5 hores, amb sortides a les 8:00 i a les 12:00. Ens trobem al centre de busseig de Cabo Pulmo."] },
+					{ q: "Inclou transport des de La Paz?", a: ["No. No oferim transport des de La Paz fins a Cabo Pulmo."] },
+					{ q: "Podem triar el punt d'immersió?", a: ["No. Cada matí el Parc Nacional assigna els punts per rotació i sorteig entre els operadors autoritzats. Això redueix la pressió sobre l'escull i és una de les raons per les quals Cabo Pulmo continua tan sa."] },
+					{ q: "Què passa si fa mal temps o he de cancel·lar?", a: ["Si el temps no permet sortir amb seguretat, tries entre reprogramar o rebre el reemborsament complet. Si cancel·les amb més de 24 hores d'antelació, pots demanar el reemborsament o deixar el pagament com a saldo a favor."] },
 				],
 			},
 			{
@@ -1062,6 +1088,19 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Preguntes freqüents",
+				title: "Tot el que sols voler saber",
+				items: [
+					{ q: "Quant costa el tour a l'illa Espíritu Santo?", a: ["2.200 MXN per persona, amb les polseres del Parc Nacional incloses. Menors de 3 anys, gratis; de 3 a 6 anys, meitat de preu. La llanxa privada costa 16.000 MXN per embarcació, fins a 12 persones."] },
+					{ q: "Quant dura i a quina hora surt?", a: ["Unes 6 hores. El check-in és a les 10:30 al Muelle Fiscal de La Paz i sortim a les 11:00."] },
+					{ q: "Què inclou el tour?", a: ["Balandra des del mar, l'illa Espíritu Santo, l'illa Partida i platja a Ensenada Grande; snorkel en esculls amb equip de platja; ceviche, entrepà, fruita i begudes; embarcació amb tendal, capità certificat i guia."] },
+					{ q: "Es pot nedar amb els lleons marins?", a: ["Entre juny i agost no: és la seva temporada reproductiva i els observem des de l'embarcació. La resta de l'any, la trobada depèn de les condicions del dia; amb la fauna salvatge res no està garantit."] },
+					{ q: "Cal saber bussejar?", a: ["No. És un tour de snorkel i platja, sense ampolla. Una experiència tranquil·la, ideal per a parelles, amics i famílies."] },
+					{ q: "La llanxa té lavabo?", a: ["No. Et recomanem anar al lavabo abans de sortir."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Preus",
@@ -1288,6 +1327,19 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					{ label: "Modalitats", value: "Scuba Discovery o busseig certificat (Open Water o superior)." },
 					{ label: "Temporada de lleons", value: "Entre juny i agost no s'entra a l'aigua amb els lleons marins per la seva temporada reproductiva; s'observen des de l'embarcació." },
 					{ label: "Fotografia i vídeo", value: "Aquesta experiència no inclou fotografia ni vídeo." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Preguntes freqüents",
+				title: "Tot el que sols voler saber",
+				items: [
+					{ q: "Quant costa bussejar a l'illa Espíritu Santo des de La Paz?", a: ["Scuba Discovery: 4.400 MXN per persona. Busseig certificat: 3.900 MXN per persona. Totes dues inclouen dues immersions guiades, equip complet, instructor o divemaster certificat, llanxa, capità, snacks i aigua."] },
+					{ q: "Cal estar certificat?", a: ["No. Amb Scuba Discovery no cal experiència prèvia i t'acompanya un instructor en tot moment. Per al busseig certificat cal Open Water o superior. L'edat mínima és de 12 anys."] },
+					{ q: "Quant dura i d'on surt?", a: ["Unes 7 hores. Sortim a les 8:00 del Muelle Fiscal de La Paz. La sortida es confirma amb un mínim de 3 persones."] },
+					{ q: "Es busseja amb lleons marins?", a: ["Alguns passen a distància i d'altres s'acosten; depèn d'ells: mai no els cridem, alimentem ni perseguim. Entre juny i agost no entrem a l'aigua amb ells per la seva temporada reproductiva; els observem des de l'embarcació."] },
+					{ q: "Visitem vaixells enfonsats?", a: ["Quan les condicions ho permeten. Triem els punts segons les condicions del dia, la visibilitat i l'activitat marina: esculls, parets o vaixells enfonsats."] },
+					{ q: "Inclou fotos o vídeo?", a: ["No. Aquesta experiència no inclou fotografia ni vídeo."] },
 				],
 			},
 			{

@@ -150,7 +150,7 @@ export const experiences: Experience[] = [
 				capacityLabel: "2-8 personas",
 				highlights: [
 					"Móbulas",
-					"Abril–Junio",
+					"Todo el año",
 					"Guía experto",
 					"Fotos y videos",
 				],
@@ -158,12 +158,12 @@ export const experiences: Experience[] = [
 			},
 			en: {
 				title: "Ocean Safari La Ventana",
-				description: "Mobula ray migration. April–June (seasonal).",
+				description: "A safari with no script: guided by marine biologists, we head out in search of the unexpected, 40 minutes from La Paz.",
 				durationLabel: "Half day",
 				capacityLabel: "2-8 people",
 				highlights: [
 					"Mobula rays",
-					"Apr–Jun",
+					"Year-round",
 					"Expert guide",
 					"Photos & videos",
 				],
@@ -171,12 +171,12 @@ export const experiences: Experience[] = [
 			},
 			fr: {
 				title: "Ocean Safari La Ventana",
-				description: "Migration des mobulas. Avril–Juin (selon saison).",
+				description: "Un safari sans scénario : guidés par des biologistes marins, nous partons à la recherche de l'inattendu, à 40 minutes de La Paz.",
 				durationLabel: "Demi-journée",
 				capacityLabel: "2-8 personnes",
 				highlights: [
 					"Mobulas",
-					"Avril–Juin",
+					"Toute l'année",
 					"Guide expert",
 					"Photos & vidéos",
 				],
@@ -184,10 +184,10 @@ export const experiences: Experience[] = [
 			},
 			zh: {
 				title: "Ocean Safari La Ventana",
-				description: "蝠鲼迁徙。4–6月（视季节而定）。",
+				description: "一场没有剧本的海上之旅：由海洋生物学家带领，寻找意想不到的相遇，距拉巴斯40分钟。",
 				durationLabel: "半天",
 				capacityLabel: "2-8人",
-				highlights: ["蝠鲼", "4–6月", "专业导游", "照片和视频"],
+				highlights: ["蝠鲼", "全年", "专业导游", "照片和视频"],
 				badge: "科尔特斯海",
 			},
 			ca: {
@@ -195,11 +195,11 @@ export const experiences: Experience[] = [
 				description: "Un safari sense guió. Naveguem guiats per biòlegs marins a la recerca de l'inesperat, a 40 minuts de La Paz.",
 				durationLabel: "Mig dia",
 				capacityLabel: "2-8 persones",
-				highlights: ["Móbules", "Abril–Juny", "Guia expert", "Fotos i vídeos"],
+				highlights: ["Móbules", "Tot l'any", "Guia expert", "Fotos i vídeos"],
 				badge: "La Ventana · Illa Cerralvo",
 			},
-			de: { title: "Ocean Safari La Ventana", description: "Eine Safari ohne Drehbuch. Mit Meeresbiologen als Guides fahren wir hinaus auf der Suche nach dem Unerwarteten, 40 Minuten von La Paz entfernt.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Mobula-Rochen","April–Juni","Erfahrener Guide","Fotos und Videos"], badge: "La Ventana · Insel Cerralvo" },
-			it: { title: "Ocean Safari La Ventana", description: "Un safari senza copione. Con biologi marini come guide navighiamo alla ricerca dell'inaspettato, a 40 minuti da La Paz.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Mante mobula","Aprile–giugno","Guida esperta","Foto e video"], badge: "La Ventana · Isola Cerralvo" },
+			de: { title: "Ocean Safari La Ventana", description: "Eine Safari ohne Drehbuch. Mit Meeresbiologen als Guides fahren wir hinaus auf der Suche nach dem Unerwarteten, 40 Minuten von La Paz entfernt.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Mobula-Rochen","Ganzjährig","Erfahrener Guide","Fotos und Videos"], badge: "La Ventana · Insel Cerralvo" },
+			it: { title: "Ocean Safari La Ventana", description: "Un safari senza copione. Con biologi marini come guide navighiamo alla ricerca dell'inaspettato, a 40 minuti da La Paz.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Mante mobula","Tutto l'anno","Guida esperta","Foto e video"], badge: "La Ventana · Isola Cerralvo" },
 		},
 	},
 	{
@@ -230,7 +230,7 @@ export const experiences: Experience[] = [
 			},
 			en: {
 				title: "Gray Whale Tour in Puerto Chale",
-				description: "Ancestral encounter with gray whales in Puerto Chale.",
+				description: "Close encounter with gray whales, mothers and calves, in Puerto Chale. Jan–Mar.",
 				durationLabel: "Full day",
 				capacityLabel: "2-8 people",
 				highlights: [
@@ -244,7 +244,7 @@ export const experiences: Experience[] = [
 			fr: {
 				title: "Tour Baleine Grise à Puerto Chale",
 				description:
-					"Rencontre ancestrale avec baleines grises à Puerto Chale.",
+					"Rencontre de près avec les baleines grises, mères et baleineaux, à Puerto Chale. Janv.–mars.",
 				durationLabel: "Journée complète",
 				capacityLabel: "2-8 personnes",
 				highlights: [
@@ -257,7 +257,7 @@ export const experiences: Experience[] = [
 			},
 			zh: {
 				title: "Puerto Chale 灰鲸之旅",
-				description: "在 Puerto Chale 与灰鲸的古老相遇。",
+				description: "在 Puerto Chale 近距离邂逅灰鲸母子。1–3月。",
 				durationLabel: "全天",
 				capacityLabel: "2-8人",
 				highlights: ["Puerto Chale", "观鲸", "当地社区", "午餐"],
@@ -289,13 +289,13 @@ export const experiences: Experience[] = [
 		i18n: {
 			es: {
 				title: "Tiburón Ballena",
-				description: "Nada con el pez más grande del mundo. Nov–Mar.",
+				description: "Nada con el pez más grande del mundo. Oct–Abr.",
 				durationLabel: "Medio día",
 				capacityLabel: "2-8 personas",
 				highlights: [
 					"Tiburón ballena",
 					"Snorkel",
-					"Nov–Mar",
+					"Oct–Abr",
 					"Equipo incluido",
 				],
 				badge: "La Paz",
@@ -331,14 +331,14 @@ export const experiences: Experience[] = [
 			},
 			ca: {
 				title: "Tauró Balena",
-				description: "Neda amb el peix més gran del món. Nov–Març.",
+				description: "Neda amb el peix més gran del món. Oct–Abr.",
 				durationLabel: "Mig dia",
 				capacityLabel: "2-8 persones",
-				highlights: ["Tauró balena", "Snorkel", "Nov–Març", "Equip inclòs"],
+				highlights: ["Tauró balena", "Snorkel", "Oct–Abr", "Equip inclòs"],
 				badge: "La Paz",
 			},
-			de: { title: "Walhai", description: "Schwimm mit dem größten Fisch der Welt. Nov.–März.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Walhai","Schnorcheln","Nov.–März","Ausrüstung inklusive"], badge: "La Paz" },
-			it: { title: "Squalo balena", description: "Nuota con il pesce più grande del mondo. Nov–mar.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Squalo balena","Snorkeling","Nov–mar","Attrezzatura inclusa"], badge: "La Paz" },
+			de: { title: "Walhai", description: "Schwimm mit dem größten Fisch der Welt. Okt.–Apr.", durationLabel: "Halber Tag", capacityLabel: "2–8 Personen", highlights: ["Walhai","Schnorcheln","Okt.–Apr.","Ausrüstung inklusive"], badge: "La Paz" },
+			it: { title: "Squalo balena", description: "Nuota con il pesce più grande del mondo. Ott–apr.", durationLabel: "Mezza giornata", capacityLabel: "2-8 persone", highlights: ["Squalo balena","Snorkeling","Ott–apr","Attrezzatura inclusa"], badge: "La Paz" },
 		},
 	},
 	{
@@ -365,7 +365,7 @@ export const experiences: Experience[] = [
 			},
 			en: {
 				title: "Espíritu Santo Island",
-				description: "The world's aquarium: sea lions, beaches and kayaking.",
+				description: "Pristine beaches, crystal-clear water and one of the largest sea lion colonies in the Gulf of California.",
 				durationLabel: "Full day",
 				capacityLabel: "2-10 people",
 				highlights: ["Sea lions", "Pristine beaches", "Snorkel", "Picnic"],
@@ -373,7 +373,7 @@ export const experiences: Experience[] = [
 			},
 			fr: {
 				title: "Île Espíritu Santo",
-				description: "L'aquarium du monde : lions de mer, plages et kayak.",
+				description: "Plages vierges, eaux cristallines et l'une des plus grandes colonies de lions de mer du golfe de Californie.",
 				durationLabel: "Journée complète",
 				capacityLabel: "2-10 personnes",
 				highlights: [
@@ -386,7 +386,7 @@ export const experiences: Experience[] = [
 			},
 			zh: {
 				title: "Espíritu Santo 岛",
-				description: "世界水族馆：海狮、海滩与皮划艇。",
+				description: "原始海滩、清澈海水，以及加利福尼亚湾最大的海狮栖息地之一。",
 				durationLabel: "全天",
 				capacityLabel: "2-10人",
 				highlights: ["海狮", "原始海滩", "浮潜", "野餐"],

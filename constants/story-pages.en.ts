@@ -597,6 +597,19 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Frequently asked questions",
+				title: "Everything you usually want to know",
+				items: [
+					{ q: "How much does diving in Cabo Pulmo cost?", a: ["Discovery: $3,800 MXN per person. Certified diving: $3,200 MXN per person. Snorkeling: $1,500 MXN per person. If you're certified but haven't dived in the last 6 months, a refresher is required, at an extra $600 MXN per person."] },
+					{ q: "Do I need to be certified?", a: ["No. On the Discovery option you need no prior experience: you do two dives with a certified instructor. For certified diving you need Open Water or higher. The minimum age is 12."] },
+					{ q: "How long is it and what time does it leave?", a: ["About 5 hours, with departures at 8 a.m. and 12 p.m. We meet at the dive center in Cabo Pulmo."] },
+					{ q: "Is transport from La Paz included?", a: ["No. We don't offer transport from La Paz to Cabo Pulmo."] },
+					{ q: "Can we choose the dive site?", a: ["No. Every morning the National Park assigns dive sites through a rotation and draw among authorized operators. This reduces pressure on the reef and is one of the reasons Cabo Pulmo is still so healthy."] },
+					{ q: "What if the weather is bad or I need to cancel?", a: ["If the weather doesn't allow a safe trip, you choose between rescheduling or a full refund. If you cancel more than 24 hours in advance, you can ask for a refund or keep your payment as credit."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Prices",
@@ -849,6 +862,19 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "faq",
+				kicker: "Frequently asked questions",
+				title: "Everything you usually want to know",
+				items: [
+					{ q: "When is whale shark season in La Paz?", a: ["From October to April. There are three trips a day: 8:00 a.m., 11:00 a.m. and 1:00 p.m. The morning trip is the longest (about 3 hours) and the one we recommend most; the others last about 2 hours."] },
+					{ q: "How much does it cost to swim with whale sharks?", a: ["$2,300 MXN per person on the shared tour. A private boat costs $16,000 MXN per boat, for up to 12 people, with photos and videos of your encounter included. Children under 3 go free; ages 3 to 6 pay half price."] },
+					{ q: "Do I need snorkeling experience?", a: ["You don't need any snorkeling experience. We provide mask, snorkel, fins, wetsuit and flotation vest, and give you a safety briefing before you get in the water."] },
+					{ q: "Can children come?", a: ["Yes, as long as they can swim. Children under 3 go free and ages 3 to 6 pay half price. Babies can only come on a private boat."] },
+					{ q: "Where is the meeting point?", a: ["At the Muelle Fiscal (La Paz pier). Check-in is one hour before departure, and your time slot is confirmed the day before."] },
+					{ q: "Is seeing a whale shark guaranteed?", a: ["No. They are wild animals and no encounter is guaranteed. The activity is regulated by environmental authorities, who limit the observation time, the number of boats and how boats may approach."] },
+				],
+			},
+			{
 				type: "pricing",
 				id: "precios",
 				kicker: "Price",
@@ -1078,6 +1104,19 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					{ label: "Options", value: "Scuba Discovery or certified diving (Open Water or higher)." },
 					{ label: "Sea lion season", value: "Between June and August you don't get in the water with the sea lions due to their breeding season; they're observed from the boat." },
 					{ label: "Photos and video", value: "This experience does not include photo or video service." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Frequently asked questions",
+				title: "Everything you usually want to know",
+				items: [
+					{ q: "How much does diving at Espíritu Santo Island from La Paz cost?", a: ["Scuba Discovery: $4,400 MXN per person. Certified diving: $3,900 MXN per person. Both include two guided dives, full gear, a certified instructor or divemaster, boat, captain, snacks and water."] },
+					{ q: "Do I need to be certified?", a: ["No. With Scuba Discovery you need no prior experience and an instructor is with you the whole time. For certified diving you need Open Water or higher. The minimum age is 12."] },
+					{ q: "How long is it and where does it leave from?", a: ["About 7 hours. We leave at 8:00 a.m. from the Muelle Fiscal (La Paz pier). The trip is confirmed with a minimum of 3 people."] },
+					{ q: "Do you dive with sea lions?", a: ["Some pass at a distance and others come close; it's up to them: we never call, feed or chase them. Between June and August we don't get in the water with them because it's their breeding season; we watch them from the boat."] },
+					{ q: "Do we visit shipwrecks?", a: ["When conditions allow. We choose sites based on the day's conditions, visibility and marine activity: reefs, walls or wrecks."] },
+					{ q: "Are photos or video included?", a: ["No. This experience doesn't include photos or video."] },
 				],
 			},
 			{
@@ -1546,6 +1585,19 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					{ label: "Park access", value: "National Park wristbands included." },
 					{ label: "Sea lion season", value: "Between June and August they're observed from the boat due to their breeding season." },
 					{ label: "Restroom", value: "The boat has no restroom; please use the facilities before leaving." },
+				],
+			},
+			{
+				type: "faq",
+				kicker: "Frequently asked questions",
+				title: "Everything you usually want to know",
+				items: [
+					{ q: "How much does the Espíritu Santo Island tour cost?", a: ["$2,200 MXN per person, National Park wristbands included. Children under 3 go free; ages 3 to 6 pay half price. A private boat costs $16,000 MXN per boat, for up to 12 people."] },
+					{ q: "How long is it and what time does it leave?", a: ["About 6 hours. Check-in is at 10:30 a.m. at the Muelle Fiscal (La Paz pier), and we leave at 11:00."] },
+					{ q: "What's included?", a: ["Balandra from the sea, Espíritu Santo Island, Partida Island and a beach at Ensenada Grande; reef snorkeling with beach gear; ceviche, sandwich, fruit and drinks; a boat with shade, a certified captain and a guide."] },
+					{ q: "Can we swim with the sea lions?", a: ["Not between June and August: it's their breeding season, so we watch them from the boat. The rest of the year, the encounter depends on the day's conditions; nothing is guaranteed with wildlife."] },
+					{ q: "Do I need to know how to dive?", a: ["No. It's a snorkeling and beach tour, no tanks. It's a relaxed experience, ideal for couples, friends and families."] },
+					{ q: "Is there a restroom on the boat?", a: ["No. We recommend using the restroom before we leave."] },
 				],
 			},
 			{

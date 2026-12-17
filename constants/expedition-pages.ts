@@ -190,7 +190,7 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 					waText: "Quiero reservar Tiburón Ballena",
 				},
 			],
-			note: "Temporada oficial: noviembre a marzo, con temporada alta de diciembre a febrero. Actividad accesible para todas las edades — los menores participan bajo supervisión de un adulto.",
+			note: "Temporada: de octubre a abril. Actividad accesible para todas las edades — los menores participan bajo supervisión de un adulto.",
 		},
 		finalCta: {
 			image: "/manta-ray-swimming.png",
