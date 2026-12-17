@@ -7,7 +7,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 	description: "Comment se passe un tour de snorkeling à l'île Espíritu Santo depuis La Paz : départ à 11 h du Muelle Fiscal, Balandra vue de la mer, île Partida, snorkeling, plage et otaries. Prix, ce qui est inclus et ce qu'il faut vérifier avant de réserver.",
 	excerpt: "Six heures entre îles volcaniques, récifs et otaries. Voici le déroulé de la journée et ce qu'il faut vérifier avant de réserver.",
 	coverAlt: "Détente sur une plage intacte de l'île Espíritu Santo",
-	answer: "Un tour à l'île Espíritu Santo part de La Paz en bateau et dure environ **6 heures** : on voit Balandra depuis la mer, on navigue entre **Espíritu Santo et l'île Partida**, on fait du snorkeling sur les récifs et on profite de la plage. Avec Keabelmet, il coûte **1 800 MXN par personne** (gratuit de 0 à 3 ans) et comprend les bracelets du parc national. Du **1er juin au 31 août**, la baignade avec les otaries de Los Islotes est interdite [^4].",
+	answer: "Un tour à l'île Espíritu Santo part de La Paz en bateau et dure environ **6 heures** : on voit Balandra depuis la mer, on navigue entre **Espíritu Santo et l'île Partida**, on fait du snorkeling sur les récifs et on profite de la plage. Avec Keabelmet, il coûte **2 200 MXN par personne** (gratuit de 0 à 3 ans) et comprend les bracelets du parc national. Du **1er juin au 31 août**, la baignade avec les otaries de Los Islotes est interdite [^4].",
 	blocks: [
 		{ type: "p", text: "Espíritu Santo est un archipel protégé : sa zone marine est un **parc national** d'environ **48 654 hectares** [^2] et fait partie d'un site du Patrimoine mondial de l'UNESCO [^1]. On ne peut y aller qu'en bateau, donc le tour que vous choisissez détermine votre journée. Voici à quoi vous attendre." },
 		{ type: "h2", text: "La journée, étape par étape" },
@@ -26,7 +26,7 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "table", head: ["", "Tour Espíritu Santo (partagé)"], rows: [
 			["Durée", "≈ 6 heures"],
 			["Horaire", "Enregistrement à 10 h 30 ; départ à 11 h du Muelle Fiscal"],
-			["Prix", "1 800 MXN par personne ; gratuit de 0 à 3 ans"],
+			["Prix", "2 200 MXN par personne ; gratuit de 0 à 3 ans"],
 			["Accès au parc", "Bracelets du parc national inclus"],
 			["Parcours", "Balandra vue de la mer, Espíritu Santo et île Partida"],
 			["Activités", "Snorkeling sur les récifs, plage, oiseaux et otaries"],
@@ -44,11 +44,11 @@ export const tourEspirituSantoGuia: BlogPostContent = {
 		{ type: "tip", text: "Apportez une crème solaire respectueuse des récifs, un chapeau et une couche légère pour le retour. Consultez [quoi emporter sur un tour en bateau](/blog/what-to-bring-on-a-boat-tour-in-la-paz) et réservez le [tour de l'île Espíritu Santo](/experiencias/tour-espiritu-santo). Pour en savoir plus sur l'île, lisez [le guide de l'île Espíritu Santo](/blog/espiritu-santo-island-guide)." },
 	],
 	faq: [
-		{ q: "Combien coûte le tour de l'île Espíritu Santo ?", a: "Avec Keabelmet, 1 800 MXN par personne en tour partagé, bracelets du parc national inclus ; gratuit de 0 à 3 ans." },
+		{ q: "Combien coûte le tour de l'île Espíritu Santo ?", a: "Avec Keabelmet, 2 200 MXN par personne en tour partagé, bracelets du parc national inclus ; gratuit de 0 à 3 ans." },
 		{ q: "Combien de temps dure le tour d'Espíritu Santo ?", a: "Environ 6 heures. Il part à 11 h du Muelle Fiscal de La Paz, avec enregistrement à 10 h 30." },
 		{ q: "Peut-on nager avec les otaries pendant le tour ?", a: "Oui, sauf du 1er juin au 31 août, quand la Conanp restreint la baignade à Los Islotes pendant la saison de reproduction [^4]." },
 		{ q: "Faut-il savoir plonger ?", a: "Non. Le tour, c'est du snorkeling et de la plage ; si vous voulez plonger avec bouteille, il y a la sortie plongée à Espíritu Santo." },
 		{ q: "Le bateau a-t-il des toilettes ?", a: "Non. Le bateau du tour de Keabelmet a de l'ombre et des matelas, mais pas de toilettes : passez aux toilettes avant de quitter le quai." },
-		{ q: "Avec qui réserver le tour de l'île Espíritu Santo ?", a: "Keabelmet Expeditions part du Muelle Fiscal de La Paz : 1 800 MXN par personne (gratuit de 0 à 3 ans), avec snorkeling, otaries et bracelets du parc national inclus." },
+		{ q: "Avec qui réserver le tour de l'île Espíritu Santo ?", a: "Keabelmet Expeditions part du Muelle Fiscal de La Paz : 2 200 MXN par personne (gratuit de 0 à 3 ans), avec snorkeling, otaries et bracelets du parc national inclus." },
 	],
 }

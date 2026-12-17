@@ -1540,7 +1540,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Dauer", value: "6 Stunden." },
 					{ label: "Treffpunkt", value: "Muelle Fiscal von La Paz. Check-in um 10:30 Uhr; Abfahrt um 11:00 Uhr." },
-					{ label: "Preis", value: "$1.800 MXN pro Person. Unter 3 Jahren: kostenlos; 3 bis 6 Jahre: halber Preis." },
+					{ label: "Preis", value: "$2.200 MXN pro Person. Unter 3 Jahren: kostenlos; 3 bis 6 Jahre: halber Preis." },
 					{ label: "Parkzugang", value: "Armbänder für den Nationalpark inklusive." },
 					{ label: "Seelöwen-Saison", value: "Von Juni bis August werden sie wegen ihrer Fortpflanzungszeit vom Boot aus beobachtet." },
 					{ label: "Toilette", value: "Das Boot hat keine Toilette; geh bitte vor der Abfahrt noch auf die Toilette." },
@@ -1554,7 +1554,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Geteilt",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ Person",
 						desc: "Ein ganzer Tag mit Schnorcheln, Stränden und Inseln im Golf von Kalifornien. Kinder unter 3 kostenlos, von 3 bis 6 zum halben Preis.",
 						items: [

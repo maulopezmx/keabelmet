@@ -24,7 +24,7 @@ export const springBreakLaPaz: BlogPost = {
 			{ type: "h2", text: "Qué puedes hacer en marzo y abril" },
 			{ type: "table", head: ["Experiencia", "En spring break", "Duración y salida", "Precio con Keabelmet"], rows: [
 				["[Nado con tiburón ballena](/experiencias/tiburon-ballena)", "Temporada hasta el 30 de abril [^1]", "2 a 3 h, desde el malecón de La Paz", "$2,300 MXN"],
-				["[Isla Espíritu Santo y lobos marinos](/experiencias/tour-espiritu-santo)", "Se nada con lobos marinos; solo se restringe del 1 de junio al 31 de agosto [^4]", "≈ 6 h, desde el Muelle Fiscal", "$1,800 MXN"],
+				["[Isla Espíritu Santo y lobos marinos](/experiencias/tour-espiritu-santo)", "Se nada con lobos marinos; solo se restringe del 1 de junio al 31 de agosto [^4]", "≈ 6 h, desde el Muelle Fiscal", "$2,200 MXN"],
 				["[Safari marino en La Ventana](/experiencias/safari-la-ventana)", "Móbulas de marzo a agosto, con pico en mayo [^2]", "≈ 6 h, desde Playa Central de La Ventana", "$3,000 MXN"],
 				["[Ballena gris en Puerto Chale](/experiencias/tour-ballena-gris)", "Enero a marzo [^3]", "Día completo, salida temprano desde La Paz", "Desde $2,800 MXN"],
 				["[Scuba Discovery](/experiencias/scuba-discovery)", "Todo el año, sin certificación", "Medio día, máximo 6 m de profundidad", "$1,500 MXN"],
@@ -71,7 +71,7 @@ export const springBreakLaPaz: BlogPost = {
 			{ type: "h2", text: "What you can do in March and April" },
 			{ type: "table", head: ["Experience", "During spring break", "Length and departure", "Price with Keabelmet"], rows: [
 				["[Whale shark swim](/experiencias/tiburon-ballena)", "Season runs until April 30 [^1]", "2 to 3 h, from the La Paz malecón", "$2,300 MXN"],
-				["[Espíritu Santo Island and sea lions](/experiencias/tour-espiritu-santo)", "Swimming with sea lions is allowed; it's only restricted June 1 to August 31 [^4]", "≈ 6 h, from the Muelle Fiscal", "$1,800 MXN"],
+				["[Espíritu Santo Island and sea lions](/experiencias/tour-espiritu-santo)", "Swimming with sea lions is allowed; it's only restricted June 1 to August 31 [^4]", "≈ 6 h, from the Muelle Fiscal", "$2,200 MXN"],
 				["[Marine safari at La Ventana](/experiencias/safari-la-ventana)", "Mobula rays March to August, peaking in May [^2]", "≈ 6 h, from Playa Central, La Ventana", "$3,000 MXN"],
 				["[Gray whales at Puerto Chale](/experiencias/tour-ballena-gris)", "January to March [^3]", "Full day, early departure from La Paz", "From $2,800 MXN"],
 				["[Scuba Discovery](/experiencias/scuba-discovery)", "Year-round, no certification needed", "Half day, 6 m (20 ft) max depth", "$1,500 MXN"],

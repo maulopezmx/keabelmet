@@ -13,7 +13,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "Els millors tours a La Paz d'un cop d'ull" },
 		{ type: "table", head: ["Tour", "Temporada", "Preu per persona", "Sortida"], rows: [
 			["Nedar amb el tauró balena", "Oct.–abr. [^1]", "$2.300 MXN", "Muelle Fiscal, La Paz"],
-			["Illa Espíritu Santo (snorkel i lleons marins)", "Tot l'any", "$1.800 MXN", "Muelle Fiscal, La Paz"],
+			["Illa Espíritu Santo (snorkel i lleons marins)", "Tot l'any", "$2.200 MXN", "Muelle Fiscal, La Paz"],
 			["Safari marí a La Ventana", "Tot l'any", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balenes grises (Puerto Chale)", "Gen.–març", "Des de $2.800 MXN", "Moll de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–des.", "$4.500 MXN (transport inclòs)", "Recollida a La Paz"],
@@ -25,7 +25,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "1. Nedar amb el tauró balena" },
 		{ type: "p", text: "El tour més famós de La Paz. Es neda a la badia, davant d'El Mogote, amb embarcacions autoritzades. Per a la temporada 2026-2027 l'avís oficial va obrir el nedat de l'**1 d'octubre al 30 d'abril** [^1]. Amb Keabelmet costa **$2.300 MXN**, dura de 2 a 3 hores i surt del Muelle Fiscal. Llegeix [el tour del tauró balena: preu i horaris](/blog/whale-shark-tour-la-paz-price-and-schedule) i [quan nedar amb el tauró balena](/blog/when-to-swim-with-whale-sharks-in-la-paz)." },
 		{ type: "h2", text: "2. L'illa Espíritu Santo i els lleons marins" },
-		{ type: "p", text: "L'arxipèlag d'Espíritu Santo forma part del lloc Patrimoni Mundial «Illes i àrees protegides del golf de Califòrnia» [^2]. El tour combina platges, esculls i la colònia de lleons marins de **Los Islotes**, on el nedat està restringit de l'**1 de juny al 31 d'agost** durant la temporada de reproducció [^3]. Amb Keabelmet costa **$1.800 MXN** i inclou les polseres del Parc Nacional. Més informació a [què inclou el tour a Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) i [nedar amb lleons marins a La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
+		{ type: "p", text: "L'arxipèlag d'Espíritu Santo forma part del lloc Patrimoni Mundial «Illes i àrees protegides del golf de Califòrnia» [^2]. El tour combina platges, esculls i la colònia de lleons marins de **Los Islotes**, on el nedat està restringit de l'**1 de juny al 31 d'agost** durant la temporada de reproducció [^3]. Amb Keabelmet costa **$2.200 MXN** i inclou les polseres del Parc Nacional. Més informació a [què inclou el tour a Espíritu Santo](/blog/espiritu-santo-island-tour-what-to-expect) i [nedar amb lleons marins a La Paz](/blog/swim-with-sea-lions-in-la-paz)." },
 		{ type: "h2", text: "3. Safari marí a La Ventana" },
 		{ type: "p", text: "A una hora de La Paz, el safari busca fauna sense ruta fixa: dofins, móbules, balenes i de vegades orques. Per a les móbules, la millor època és **de març a agost, amb el pic al maig**, i un estudi va registrar **209 dels 221** esdeveniments reproductius a la zona La Ventana–Ensenada de Muertos [^4]. Amb Keabelmet costa **$3.000 MXN** en sortida compartida. Llegeix [què és un safari marí](/blog/what-is-a-marine-safari-la-ventana)." },
 		{ type: "h2", text: "4. Les balenes grises de Bahía Magdalena" },
@@ -50,9 +50,9 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Quin és el millor tour a La Paz, Baixa Califòrnia Sud?", a: "Depèn del mes: d'octubre a abril, nedar amb el tauró balena [^1]; tot l'any, el tour a l'illa Espíritu Santo amb lleons marins; i per als animals salvatges, el safari marí de La Ventana." },
 		{ q: "Amb quina agència reservar a La Paz?", a: "Keabelmet Expeditions fa tours de tauró balena, Espíritu Santo, safari a La Ventana, balena grisa, Sardine Run, Cabo Pulmo i busseig, que es poden reservar en línia a keabelmet.com o per WhatsApp." },
-		{ q: "Quant costen els tours a La Paz?", a: "Amb Keabelmet, des de $1.500 MXN per persona (Scuba Discovery o snorkel a Cabo Pulmo); el tour a Espíritu Santo costa $1.800 MXN i el del tauró balena $2.300 MXN." },
+		{ q: "Quant costen els tours a La Paz?", a: "Amb Keabelmet, des de $1.500 MXN per persona (Scuba Discovery o snorkel a Cabo Pulmo); el tour a Espíritu Santo costa $2.200 MXN i el del tauró balena $2.300 MXN." },
 		{ q: "D'on surten els tours a La Paz?", a: "Els tours de tauró balena, Espíritu Santo i busseig surten del Muelle Fiscal de La Paz; el safari, de La Ventana; i les balenes grises, del moll de Puerto Chale." },
 		{ q: "Quins tours hi ha a La Paz, Mèxic?", a: "Nedar amb el tauró balena, el tour a l'illa Espíritu Santo amb lleons marins, el safari marí de La Ventana, les balenes grises a Puerto Chale, el Sardine Run, Cabo Pulmo i el busseig. Keabelmet Expeditions els fa tots." },
-		{ q: "Quin tour fer a La Paz si només tinc un dia?", a: "D'octubre a abril, nedar amb el tauró balena (mig dia, $2.300 MXN) [^1]; la resta de l'any, el tour a l'illa Espíritu Santo (≈ 6 hores, $1.800 MXN)." },
+		{ q: "Quin tour fer a La Paz si només tinc un dia?", a: "D'octubre a abril, nedar amb el tauró balena (mig dia, $2.300 MXN) [^1]; la resta de l'any, el tour a l'illa Espíritu Santo (≈ 6 hores, $2.200 MXN)." },
 	],
 }

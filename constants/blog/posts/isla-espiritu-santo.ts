@@ -47,7 +47,7 @@ export const islaEspirituSanto: BlogPost = {
 			{ type: "h2", text: "Cómo visitarla" },
 			{ type: "p", text: "Solo se llega en lancha desde La Paz. Tienes dos formas de vivirla con Keabelmet:" },
 			{ type: "table", head: ["Opción", "Qué incluye", "Precio"], rows: [
-				["[Tour de snorkel Espíritu Santo](/experiencias/tour-espiritu-santo)", "~6 horas; Playa Balandra vista desde el mar, Espíritu Santo e Isla Partida, snorkel en arrecifes, lobos marinos (según temporada), ~2 horas de playa, comida y brazaletes", "$1,800 MXN por persona (niños de 0 a 3 años gratis)"],
+				["[Tour de snorkel Espíritu Santo](/experiencias/tour-espiritu-santo)", "~6 horas; Playa Balandra vista desde el mar, Espíritu Santo e Isla Partida, snorkel en arrecifes, lobos marinos (según temporada), ~2 horas de playa, comida y brazaletes", "$2,200 MXN por persona (niños de 0 a 3 años gratis)"],
 				["[Buceo en Espíritu Santo](/experiencias/buceo-la-paz)", "~7 horas; dos inmersiones en el parque, equipo completo, snacks", "Desde $3,800 MXN (certificados) o $4,200 MXN (Discovery)"],
 			] },
 			{ type: "p", text: "Si tu sueño es nadar con lobos marinos, lee primero [cuándo se puede nadar con lobos marinos en La Paz](/blog/nadar-con-lobos-marinos-en-la-paz)." },
@@ -91,7 +91,7 @@ export const islaEspirituSanto: BlogPost = {
 			{ type: "h2", text: "How to visit" },
 			{ type: "p", text: "You can only get there by boat from La Paz. There are two ways to experience it with Keabelmet:" },
 			{ type: "table", head: ["Option", "What's included", "Price"], rows: [
-				["[Espíritu Santo snorkel tour](/experiencias/tour-espiritu-santo)", "~6 hours; Balandra Beach from the sea, Espíritu Santo and Isla Partida, reef snorkeling, sea lions (seasonal), ~2 hours of beach time, food and wristbands", "$1,800 MXN per person (kids 0–3 free)"],
+				["[Espíritu Santo snorkel tour](/experiencias/tour-espiritu-santo)", "~6 hours; Balandra Beach from the sea, Espíritu Santo and Isla Partida, reef snorkeling, sea lions (seasonal), ~2 hours of beach time, food and wristbands", "$2,200 MXN per person (kids 0–3 free)"],
 				["[Espíritu Santo diving](/experiencias/buceo-la-paz)", "~7 hours; two dives in the park, full gear, snacks", "From $3,800 MXN (certified) or $4,200 MXN (Discovery)"],
 			] },
 			{ type: "p", text: "If swimming with sea lions is your dream, first read [when you can swim with sea lions in La Paz](/blog/swim-with-sea-lions-in-la-paz)." },

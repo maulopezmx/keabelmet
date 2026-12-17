@@ -1540,7 +1540,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Durata", value: "6 ore." },
 					{ label: "Punto d'incontro", value: "Muelle Fiscal di La Paz. Check-in alle 10:30; partenza alle 11:00." },
-					{ label: "Prezzo", value: "$1.800 MXN a persona. Sotto i 3 anni: gratis; da 3 a 6 anni: metà prezzo." },
+					{ label: "Prezzo", value: "$2.200 MXN a persona. Sotto i 3 anni: gratis; da 3 a 6 anni: metà prezzo." },
 					{ label: "Accesso al parco", value: "Braccialetti del Parco Nazionale inclusi." },
 					{ label: "Stagione dei leoni marini", value: "Da giugno ad agosto si osservano dalla barca per la loro stagione riproduttiva." },
 					{ label: "Bagno", value: "La barca non ha bagno; usa i servizi prima di partire." },
@@ -1554,7 +1554,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Condiviso",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ persona",
 						desc: "Una giornata intera di snorkeling, spiagge e isole nel Mare di Cortez. Sotto i 3 anni gratis, da 3 a 6 anni metà prezzo.",
 						items: [

@@ -348,7 +348,7 @@ export const experiences: Experience[] = [
 		image: "/lobo-marino-espiritu-hero.jpg",
 		rating: 5.0,
 		reviews: 312,
-		fromMxn: 1800,
+		fromMxn: 2200,
 		days: 1,
 		difficulty: "easy",
 		capacity: { min: 2, max: 10 },

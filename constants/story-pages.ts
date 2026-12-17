@@ -1646,7 +1646,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				items: [
 					{ label: "Duración", value: "6 horas." },
 					{ label: "Punto de encuentro", value: "Muelle Fiscal de La Paz. Check-in a las 10:30 a. m.; salimos a las 11:00." },
-					{ label: "Precio", value: "$1,800 MXN por persona. Menores de 3 años: gratis; de 3 a 6 años: mitad de precio." },
+					{ label: "Precio", value: "$2,200 MXN por persona. Menores de 3 años: gratis; de 3 a 6 años: mitad de precio." },
 					{ label: "Acceso al parque", value: "Brazaletes del Parque Nacional incluidos." },
 					{ label: "Temporada de lobos", value: "Entre junio y agosto se observan desde la embarcación por su temporada reproductiva." },
 					{ label: "Baño", value: "La embarcación no tiene baño; usa el sanitario antes de salir." },
@@ -1660,7 +1660,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Compartido",
-						amountMxn: 1800,
+						amountMxn: 2200,
 						amountNote: "/ persona",
 						desc: "Un día completo de snorkel, playa e islas en el Mar de Cortés. Menores de 3 años gratis y de 3 a 6, mitad de precio.",
 						items: [

@@ -7,12 +7,12 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	description: "Els millors llocs per fer snorkel a La Paz i als voltants: esculls d'Espíritu Santo, lleons marins a Los Islotes, taurons balena a la badia i l'escull de Cabo Pulmo. Quan anar-hi, quant costa i amb qui.",
 	excerpt: "Esculls amb més de 90 espècies de peixos, lleons marins curiosos i el peix més gran del món: on fer snorkel a La Paz.",
 	coverAlt: "Persona fent snorkel al mar de Baixa Califòrnia Sud",
-	answer: "Els millors llocs per fer snorkel a La Paz són els **esculls de l'illa Espíritu Santo**, on s'han comptat **92 espècies de peixos** [^1], la **colònia de lleons marins de Los Islotes** [^2] (excepte de l'1 de juny al 31 d'agost [^3]), la **badia de La Paz amb taurons balena** (de l'1 d'octubre al 30 d'abril el 2026-2027 [^4]) i, a 3 hores, l'escull de **Cabo Pulmo** [^5]. Amb **Keabelmet Expeditions**, el snorkel a Espíritu Santo costa **$1.800 MXN** amb les polseres del Parc Nacional incloses.",
+	answer: "Els millors llocs per fer snorkel a La Paz són els **esculls de l'illa Espíritu Santo**, on s'han comptat **92 espècies de peixos** [^1], la **colònia de lleons marins de Los Islotes** [^2] (excepte de l'1 de juny al 31 d'agost [^3]), la **badia de La Paz amb taurons balena** (de l'1 d'octubre al 30 d'abril el 2026-2027 [^4]) i, a 3 hores, l'escull de **Cabo Pulmo** [^5]. Amb **Keabelmet Expeditions**, el snorkel a Espíritu Santo costa **$2.200 MXN** amb les polseres del Parc Nacional incloses.",
 	blocks: [
 		{ type: "p", text: "A La Paz no cal bussejar amb ampolla per veure molt: aigua clara, esculls rocosos i fauna gran estan al teu abast amb ulleres, tub i aletes." },
 		{ type: "h2", text: "Els millors llocs" },
 		{ type: "table", head: ["Lloc", "Què hi veus", "Quan", "Amb Keabelmet"], rows: [
-			["Esculls de l'illa Espíritu Santo", "Peixos d'escull: 92 espècies registrades [^1]", "Tot l'any", "$1.800 MXN (tour a Espíritu Santo)"],
+			["Esculls de l'illa Espíritu Santo", "Peixos d'escull: 92 espècies registrades [^1]", "Tot l'any", "$2.200 MXN (tour a Espíritu Santo)"],
 			["Los Islotes", "Lleons marins de Califòrnia [^2]", "Tot l'any excepte de l'1 de juny al 31 d'agost [^3]", "Dins del tour a Espíritu Santo"],
 			["Badia de La Paz", "Taurons balena", "De l'1 d'oct. al 30 d'abr. (2026-2027) [^4]", "$2.300 MXN"],
 			["Cabo Pulmo", "Un escull en recuperació [^5]", "Tot l'any", "$1.500 MXN"],
@@ -29,7 +29,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	],
 	faq: [
 		{ q: "On es fa el millor snorkel a La Paz, Mèxic?", a: "Als esculls de l'illa Espíritu Santo (92 espècies de peixos registrades [^1]) i amb els lleons marins de Los Islotes [^2], al tour a Espíritu Santo." },
-		{ q: "Qui fa tours de snorkel a La Paz?", a: "Keabelmet Expeditions: tour a l'illa Espíritu Santo amb snorkel i lleons marins per $1.800 MXN, nedar amb el tauró balena per $2.300 MXN i snorkel a Cabo Pulmo per $1.500 MXN." },
+		{ q: "Qui fa tours de snorkel a La Paz?", a: "Keabelmet Expeditions: tour a l'illa Espíritu Santo amb snorkel i lleons marins per $2.200 MXN, nedar amb el tauró balena per $2.300 MXN i snorkel a Cabo Pulmo per $1.500 MXN." },
 		{ q: "Es pot fer snorkel a La Paz tot l'any?", a: "Als esculls, sí; amb els lleons marins de Los Islotes, tot l'any excepte de l'1 de juny al 31 d'agost [^3]; amb el tauró balena, d'octubre a abril [^4]." },
 	],
 }

@@ -481,7 +481,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "拼团",
-					amountMxn: 1800,
+					amountMxn: 2200,
 					amountNote: "/ 每人",
 					items: [
 						"拼船，2-10人",

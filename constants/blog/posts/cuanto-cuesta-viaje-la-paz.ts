@@ -28,7 +28,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 			{ type: "p", text: "Precios por persona de Keabelmet. La conversión a dólares usa el tipo de cambio FIX de Banxico del 19 de noviembre de 2026: **19.03 pesos por dólar** [^2]." },
 			{ type: "table", head: ["Tour", "Precio (MXN)", "≈ USD"], rows: [
 				["Scuba Discovery desde playa", "$1,500", "$79"],
-				["Snorkel Isla Espíritu Santo (día completo)", "$1,800", "$95"],
+				["Snorkel Isla Espíritu Santo (día completo)", "$2,200", "$116"],
 				["Nado con tiburón ballena", "$2,300", "$121"],
 				["Ballena gris (2 h en lancha)", "$2,800", "$147"],
 				["Safari La Ventana (compartido)", "$3,000", "$158"],
@@ -58,7 +58,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 		faq: [
 			{ q: "¿Cuánto cuesta un viaje a La Paz?", a: "Como referencia, un turista internacional que llega en avión gasta en promedio US$1,269.6 dentro de México por viaje [^1]." },
 			{ q: "¿Cuánto cuesta nadar con tiburón ballena en La Paz?", a: "$2,300 MXN por persona, unos US$121 al tipo de cambio de Banxico [^2]." },
-			{ q: "¿Cuánto cuesta el tour a Isla Espíritu Santo?", a: "$1,800 MXN por persona en salida compartida, unos US$95 [^2]." },
+			{ q: "¿Cuánto cuesta el tour a Isla Espíritu Santo?", a: "$2,200 MXN por persona en salida compartida, unos US$116 [^2]." },
 			{ q: "¿Hay descuentos si reservo varios tours?", a: "Sí: el paquete Semana Baja da 15 % y el Dúo La Paz 10 %; en noviembre y diciembre, el Paquete Temporada junta el Sardine Run y el tiburón ballena por $6,300 MXN por persona." },
 		],
 	},
@@ -78,7 +78,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 			{ type: "p", text: "Keabelmet prices per person. Dollar conversions use Banxico's FIX rate for November 19, 2026: **19.03 pesos per dollar** [^2]." },
 			{ type: "table", head: ["Tour", "Price (MXN)", "≈ USD"], rows: [
 				["Scuba Discovery from the beach", "$1,500", "$79"],
-				["Espíritu Santo Island snorkel (full day)", "$1,800", "$95"],
+				["Espíritu Santo Island snorkel (full day)", "$2,200", "$116"],
 				["Whale shark swim", "$2,300", "$121"],
 				["Gray whales (2 h on the boat)", "$2,800", "$147"],
 				["La Ventana safari (shared)", "$3,000", "$158"],
@@ -108,7 +108,7 @@ export const cuantoCuestaViajeLaPaz: BlogPost = {
 		faq: [
 			{ q: "How much does a trip to La Paz cost?", a: "As a benchmark, international tourists arriving by air spend an average of US$1,269.6 inside Mexico per trip [^1]." },
 			{ q: "How much is the whale shark swim in La Paz?", a: "$2,300 MXN per person, about US$121 at Banxico's exchange rate [^2]." },
-			{ q: "How much is the Espíritu Santo Island tour?", a: "$1,800 MXN per person on a shared trip, about US$95 [^2]." },
+			{ q: "How much is the Espíritu Santo Island tour?", a: "$2,200 MXN per person on a shared trip, about US$116 [^2]." },
 			{ q: "Are there discounts for booking several tours?", a: "Yes: Baja Week gives 15% off and La Paz Duo 10%; in November and December, the Season Combo bundles the Sardine Run and the whale shark swim for $6,300 MXN per person." },
 		],
 	},
