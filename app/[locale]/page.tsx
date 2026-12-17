@@ -440,7 +440,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <SeasonPopup
         locale={locale}
         items={getBookableActivities(locale)
-          .filter((a) => a.slug === "safari-bahia-magdalena" || a.slug === "tiburon-ballena")
+          .filter((a) => ["safari-bahia-magdalena", "tiburon-ballena", "safari-la-ventana"].includes(a.slug))
           .map((a) => ({ slug: a.slug, fromMxn: a.fromAmountMxn }))}
       />
     </main>

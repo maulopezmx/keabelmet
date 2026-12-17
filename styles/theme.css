@@ -1235,6 +1235,8 @@ body.has-book-bar .wa-float { bottom: 94px; }
 .season-pop-head h3 { font-family: var(--font-poppins), 'Poppins', sans-serif; font-weight: 800; font-size: 22px; color: var(--sand); margin: 14px 0 8px; line-height: 1.2; padding-right: 30px; }
 .season-pop-head p { color: var(--sand-dim); font-size: 14.5px; line-height: 1.55; margin: 0; }
 .season-pop-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 18px 24px; }
+.season-pop-cards-one { grid-template-columns: 1fr; }
+.season-pop-cards-one .season-pop-img { height: 150px; }
 .season-pop-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(244,239,228,0.03); color: inherit; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
 .season-pop-card:hover { border-color: var(--teal); transform: translateY(-2px); }
 .season-pop-img { display: block; height: 110px; background-size: cover; background-position: center; }
