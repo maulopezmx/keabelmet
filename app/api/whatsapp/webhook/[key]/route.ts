@@ -42,6 +42,13 @@ const RESUME_MARK = /👩[🏻-🏿]?‍💻/u
 /** Espera para juntar mensajes seguidos del cliente antes de contestar. */
 const DEBOUNCE_MS = 6000
 
+/**
+ * Tiempo mínimo entre el último mensaje del cliente y la respuesta, para que no
+ * conteste al instante y se sienta más humano. Se suma un poco al azar.
+ */
+const MIN_REPLY_MS = 10_000
+const REPLY_JITTER_MS = 4_000
+
 function keyOk(key: string): boolean {
 	const expected = process.env.WHATSAPP_WEBHOOK_KEY
 	return !!expected && expected.length >= 24 && safeKeyEqual(key, expected)
@@ -189,6 +196,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** Contesta la conversación si este sigue siendo el último mensaje del cliente y el bot está activo. */
 async function answer(phone: string, messageId: string): Promise<void> {
+	const receivedAt = Date.now()
 	await sleep(DEBOUNCE_MS)
 	const latest = (await getMessages(phone, 20)).filter((m) => m.by === "customer").at(-1)
 	if (latest?.id !== messageId) return // llegó otro mensaje; ese turno contesta todo junto
@@ -211,6 +219,13 @@ async function answer(phone: string, messageId: string): Promise<void> {
 		await markReadTyping(messageId)
 		const locale = phone.startsWith("52") ? "es" : "en"
 		const reply = await runAgent(history, { phone, name: conv?.name, locale })
+
+		// Que no conteste al instante: espera hasta ~10–14 s desde que llegó el mensaje.
+		const wait = receivedAt + MIN_REPLY_MS + Math.random() * REPLY_JITTER_MS - Date.now()
+		if (wait > 0) {
+			await markReadTyping(messageId).catch(() => {})
+			await sleep(wait)
+		}
 
 		// El equipo pudo haber entrado mientras el bot pensaba.
 		const fresh = await getConversation(phone)
