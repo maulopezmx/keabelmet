@@ -190,6 +190,9 @@ import { elMogoteLaPaz } from "./posts/el-mogote-la-paz"
 import { tembloresLaPazBcs } from "./posts/temblores-la-paz-bcs"
 import { perlasDeLaPaz } from "./posts/perlas-de-la-paz"
 import { mareasLaPazBcs } from "./posts/mareas-la-paz-bcs"
+import { damianaBajaCaliforniaSur } from "./posts/damiana-baja-california-sur"
+import { oasisBajaCaliforniaSur } from "./posts/oasis-baja-california-sur"
+import { liberacionTortugasLaPaz } from "./posts/liberacion-tortugas-la-paz"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -386,6 +389,9 @@ const basePosts: BlogPost[] = [
 	tembloresLaPazBcs,
 	perlasDeLaPaz,
 	mareasLaPazBcs,
+	damianaBajaCaliforniaSur,
+	oasisBajaCaliforniaSur,
+	liberacionTortugasLaPaz,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
