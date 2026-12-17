@@ -1571,8 +1571,8 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 					},
 					{
 						name: "包船",
-						amountText: "询价",
-						amountNote: "为你的团队定制",
+						amountMxn: 16000,
+						amountNote: "/ 船",
 						desc: "同样的体验,专属于你的家人或朋友团体。",
 						items: [
 							"为你的团队提供的专属船只",

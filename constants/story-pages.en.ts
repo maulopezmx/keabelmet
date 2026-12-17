@@ -1572,8 +1572,8 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Private boat",
-						amountText: "On request",
-						amountNote: "for your group",
+						amountMxn: 16000,
+						amountNote: "/ boat",
 						desc: "The same experience, exclusively for your family or group of friends.",
 						items: [
 							"Exclusive boat for your group",

@@ -494,8 +494,8 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "包船",
-					amountText: "询价",
-					amountNote: "为你的团体",
+					amountMxn: 16000,
+					amountNote: "/ 船",
 					items: [
 						"专属于你团体的船只",
 						"当天时间灵活",

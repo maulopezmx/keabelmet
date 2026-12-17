@@ -494,8 +494,8 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Private boat",
-					amountText: "Quote",
-					amountNote: "for your group",
+					amountMxn: 16000,
+					amountNote: "/ boat",
 					items: [
 						"Boat exclusively for your group",
 						"Flexible schedule within the day",

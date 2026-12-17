@@ -1085,8 +1085,8 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Barca privada",
-						amountText: "A consultar",
-						amountNote: "per al teu grup",
+						amountMxn: 16000,
+						amountNote: "/ embarcació",
 						desc: "La mateixa experiència de forma exclusiva per a la teva família o grup d'amics.",
 						items: [
 							"Embarcació exclusiva per al teu grup",

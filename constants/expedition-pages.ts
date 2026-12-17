@@ -503,8 +503,8 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Lancha privada",
-					amountText: "A cotizar",
-					amountNote: "para tu grupo",
+					amountMxn: 16000,
+					amountNote: "/ embarcación",
 					items: [
 						"Lancha exclusiva para tu grupo",
 						"Horario flexible dentro del día",

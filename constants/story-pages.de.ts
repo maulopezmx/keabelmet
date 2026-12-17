@@ -1571,8 +1571,8 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Privates Boot",
-						amountText: "Auf Anfrage",
-						amountNote: "für deine Gruppe",
+						amountMxn: 16000,
+						amountNote: "/ Boot",
 						desc: "Das gleiche Erlebnis, exklusiv für deine Familie oder deine Freundesgruppe.",
 						items: [
 							"Exklusives Boot für deine Gruppe",
