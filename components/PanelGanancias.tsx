@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import s from "./ReservasPanel.module.css"
 import { currencyConfig, type Currency } from "@/config/currency"
 import { useCurrency } from "@/contexts/CurrencyContext"
-import { kindOf, keabelmetShare, monthDays, packageSales, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
+import { kindOf, opexSlices, monthDays, packageSales, saleOf, type Expense, type FinBooking, type StripeFee } from "@/lib/finance-calc"
 
 type GBooking = FinBooking & { name?: string; activityLabel?: string }
 
@@ -67,7 +67,9 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 	const selFuture = !!sel && sel > todayISO
 	const selDay = sel && !selFuture ? days.get(sel) : undefined
 	const selBookings = sel ? bookings.filter((b) => b.status === "active" && b.dateISO === sel && (saleFor(b) || b.cost)) : []
-	const selExpenses = sel ? expenses.filter((e) => e.dateISO.slice(0, 10) === sel && kindOf(e) === "operacion") : []
+	const selExpenses = sel
+		? expenses.flatMap((e) => (kindOf(e) === "operacion" ? opexSlices(e).filter((sl) => sl.dateISO === sel).map((sl) => ({ e, sl })) : []))
+		: []
 
 	return (
 		<div>
@@ -149,10 +151,10 @@ export default function PanelGanancias({ bookings, expenses, stripeFees }: { boo
 											<span>{typeof b.cost === "number" ? <b className={saleFor(b) - b.cost >= 0 ? s.pUp : s.pDown}>{money(saleFor(b) - b.cost)}</b> : <span className={s.muted}>{money(saleFor(b))} · sin costo</span>}</span>
 										</div>
 									))}
-									{selExpenses.map((e) => (
+									{selExpenses.map(({ e, sl }) => (
 										<div key={e.id} className={s.pLine}>
-											<span>{e.item || e.category || "Gasto"}</span>
-											<b className={s.pDown}>−{money(keabelmetShare(e))}</b>
+											<span>{e.item || e.category || "Gasto"}{sl.of > 1 ? ` (mes ${sl.n} de ${sl.of})` : ""}</span>
+											<b className={s.pDown}>−{money(sl.amount)}</b>
 										</div>
 									))}
 									{selDay.fees > 0 && (

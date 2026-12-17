@@ -532,6 +532,13 @@ function MoveEditor({ move, payers, destinos, onSave, onDelete, onClose }: { mov
 							</label>
 						</>
 					)}
+					{k === "operacion" && (
+						<label>
+							Meses que cubre
+							<input className={s.input} type="number" min={1} max={36} value={e.months ?? 1} onChange={(x) => set("months", Math.max(1, Math.min(36, Math.round(Number(x.target.value) || 1))))} />
+							<span className={s.muted}>Si pagaste varios meses por adelantado (p. ej. 6 meses de software), la utilidad lo reparte mes por mes.</span>
+						</label>
+					)}
 					<label className={s.full}>Notas<textarea className={s.input} rows={2} value={val("notes")} onChange={(x) => set("notes", x.target.value)} /></label>
 				</div>
 				<div className={s.modalFoot}>

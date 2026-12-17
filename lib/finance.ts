@@ -62,6 +62,12 @@ export async function saveFinSettings(s: unknown): Promise<FinSettings> {
 	return clean
 }
 
+/** Meses que cubre un gasto (2–36); 1 o vacío = solo el mes del pago. */
+function monthsOf(v: unknown): number | undefined {
+	const n = Math.round(Number(v))
+	return Number.isFinite(n) && n > 1 ? Math.min(36, n) : undefined
+}
+
 export function sanitizeExpense(input: Record<string, unknown>, base?: Expense | null): Expense {
 	const dateISO = str(input.dateISO, 10)
 	if (!DATE_RE.test(dateISO)) throw new Error("Fecha inválida")
@@ -79,6 +85,7 @@ export function sanitizeExpense(input: Record<string, unknown>, base?: Expense |
 		kind,
 		paidFrom: input.paidFrom !== undefined ? str(input.paidFrom, 120) : base?.paidFrom,
 		argoPct: kind === "operacion" || kind === "equipo" ? argoPct || undefined : undefined,
+		months: kind === "operacion" ? monthsOf(input.months) : undefined,
 		destino: kind === "reparto" || kind === "reembolso" ? str(input.destino, 120) : undefined,
 		id: base?.id ?? newId("g"),
 		dateISO,

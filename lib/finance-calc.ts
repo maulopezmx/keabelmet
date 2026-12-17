@@ -88,6 +88,8 @@ export interface Expense {
 	paidFrom?: string
 	/** Parte de Argo Navis en un gasto compartido (0–1). */
 	argoPct?: number
+	/** Meses que cubre un gasto de operación pagado por adelantado (p. ej. 6 meses de software). */
+	months?: number
 	/** Destino del reparto (kind = "reparto") o a quién se le devolvió (kind = "reembolso"). */
 	destino?: string
 	imported?: boolean
@@ -263,6 +265,30 @@ export const isCompanyPayer = (p: string) => /keabelmet|empresa|banregio/i.test(
 /** Parte del gasto que le toca a Keabelmet (descuenta la parte de Argo Navis). */
 export const keabelmetShare = (e: Expense) => (e.total || 0) * (1 - Math.max(0, Math.min(1, e.argoPct ?? 0)))
 
+/**
+ * Cómo se carga a las cuentas de utilidad un gasto de operación: si cubre varios
+ * meses (p. ej. 6 meses de software pagados de golpe), su parte se reparte en
+ * partes iguales, una por mes, el mismo día del mes en que se pagó (o el último
+ * día si ese mes es más corto). El saldo de las cuentas no cambia: el dinero sí
+ * salió completo el día del pago.
+ */
+export function opexSlices(e: Expense): { dateISO: string; amount: number; n: number; of: number }[] {
+	const total = keabelmetShare(e)
+	const months = Math.max(1, Math.min(36, Math.round(e.months ?? 1)))
+	const iso = e.dateISO.slice(0, 10)
+	if (months === 1) return [{ dateISO: iso, amount: total, n: 1, of: 1 }]
+	const [y, m, d] = iso.split("-").map(Number)
+	const part = Math.round((total / months) * 100) / 100
+	return Array.from({ length: months }, (_, i) => {
+		const yy = y + Math.floor((m - 1 + i) / 12)
+		const mm = ((m - 1 + i) % 12) + 1
+		const last = new Date(yy, mm, 0).getDate()
+		const dd = Math.min(d, last)
+		const amount = i === 0 ? Math.round((total - part * (months - 1)) * 100) / 100 : part
+		return { dateISO: `${yy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`, amount, n: i + 1, of: months }
+	})
+}
+
 export interface MonthFin {
 	month: number
 	bookings: number
@@ -374,6 +400,13 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 	let argoShare = 0
 	let argoPaid = 0
 	for (const e of expenses) {
+		// Los gastos de operación que cubren varios meses cuentan en cada mes que cubren.
+		if (kindOf(e) === "operacion") {
+			for (const sl of opexSlices(e)) {
+				if (!sl.dateISO.startsWith(y)) continue
+				months[Number(sl.dateISO.slice(5, 7)) - 1].opex += sl.amount
+			}
+		}
 		if (!e.dateISO.startsWith(y)) continue
 		const m = months[Number(e.dateISO.slice(5, 7)) - 1]
 		const k = kindOf(e)
@@ -395,8 +428,7 @@ export function yearSummary(bookings: FinBooking[], expenses: Expense[], setting
 		}
 		// Gasto de operación o compra de equipo
 		if (m) {
-			if (k === "operacion") m.opex += keabelmetShare(e)
-			else m.expenses += keabelmetShare(e)
+			if (k !== "operacion") m.expenses += keabelmetShare(e)
 		}
 		if (e.argoPct && isCompanyPayer(payer)) argoShare += (e.total || 0) * e.argoPct
 		if (!isCompanyPayer(payer)) contributions[payer] = (contributions[payer] ?? 0) + keabelmetShare(e)
@@ -590,8 +622,8 @@ export function monthDays(bookings: FinBooking[], expenses: Expense[], year: num
 		}
 	}
 	for (const e of expenses) {
-		if (!e.dateISO.startsWith(prefix) || kindOf(e) !== "operacion") continue
-		day(e.dateISO.slice(0, 10)).opex += keabelmetShare(e)
+		if (kindOf(e) !== "operacion") continue
+		for (const sl of opexSlices(e)) if (sl.dateISO.startsWith(prefix)) day(sl.dateISO).opex += sl.amount
 	}
 	for (const d of days.values()) d.net = d.profit - d.opex - d.fees
 	return days
