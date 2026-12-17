@@ -494,13 +494,14 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Bateau privé",
-					amountText: "Sur devis",
-					amountNote: "pour votre groupe",
+					amountMxn: 16000,
+					amountNote: "/ bateau",
 					items: [
-						"Bateau exclusivement pour votre groupe",
+						"Bateau exclusif, jusqu'à 12 personnes",
 						"Horaire flexible dans la journée",
 						"Même itinéraire et équipement inclus",
 						"Guide, photo/vidéo inclus",
+						"Plus de 12 personnes : devis selon disponibilité",
 					],
 					waText: "Je veux un devis pour l'Île Espíritu Santo privée",
 					featured: true,
