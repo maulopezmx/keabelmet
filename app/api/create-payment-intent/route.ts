@@ -4,6 +4,7 @@ import { isValidPrice, isPerPersonPrice, boatCapacity } from "@/lib/pricing-cata
 import { isDateInSeason, getSeason } from "@/lib/expedition-seasons"
 import { folioFromPaymentIntent, MAX_PEOPLE } from "@/lib/reservation"
 import { rideAddonAvailable, rideAddonMxn } from "@/lib/ride-addon"
+import { groupUnitPrice } from "@/lib/group-pricing"
 
 function bad(error: string, status = 400) {
 	return NextResponse.json({ error }, { status })
@@ -72,7 +73,9 @@ export async function POST(req: NextRequest) {
 	// Transporte opcional: por reserva o por persona según la expedición (lib/ride-addon.ts).
 	const wantsRide = rideAddon === true && rideAddonAvailable(slug)
 	const rideMxn = wantsRide ? rideAddonMxn(slug, headcount) : 0
-	const totalMxn = unitAmountMxn * qty + rideMxn
+	// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas).
+	const unitMxn = isPerPersonPrice(slug, unitAmountMxn) ? groupUnitPrice(slug, unitAmountMxn, headcount) : unitAmountMxn
+	const totalMxn = unitMxn * qty + rideMxn
 	const expedition = typeof expeditionName === "string" ? expeditionName : slug
 	const card = typeof cardName === "string" ? cardName : ""
 	const loc = typeof locale === "string" ? locale : "es"
@@ -89,7 +92,7 @@ export async function POST(req: NextRequest) {
 				slug,
 				expeditionName: expedition.slice(0, 120),
 				cardName: card.slice(0, 120),
-				unitAmountMxn: String(unitAmountMxn),
+				unitAmountMxn: String(unitMxn),
 				quantity: String(qty),
 				people: String(headcount),
 				rideAddon: String(wantsRide),

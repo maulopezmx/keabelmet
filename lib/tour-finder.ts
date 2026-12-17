@@ -110,7 +110,7 @@ export const TOURS: FinderTour[] = [
 		id: "buceo-la-paz",
 		href: "/experiencias/buceo-la-paz",
 		image: "/buceo-espiritu-santo-lobo-buzo.jpg",
-		modes: { firstDive: { mxn: 4200 }, certified: { mxn: 3800 } },
+		modes: { firstDive: { mxn: 4200 }, certified: { mxn: 3900 } },
 		months: ALL,
 		time: "medium",
 		minAge: 12,

@@ -693,9 +693,10 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Plongeurs certifiés",
-					amountMxn: 3800,
+					amountMxn: 3900,
 					amountNote: "/ personne",
 					items: [
+						"1 ou 2 personnes : 4 500 MXN par personne",
 						"2-3 plongées dans l'archipel",
 						"Dive master certifié",
 						"Déjeuner et boissons inclus",

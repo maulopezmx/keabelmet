@@ -1,6 +1,7 @@
 "use client"
 
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
+import { groupUnitPrice } from "@/lib/group-pricing"
 import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { Elements, PaymentElement, LinkAuthenticationElement, useStripe, useElements } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
@@ -68,9 +69,11 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 	const [busy, setBusy] = useState(false)
 
 	const itemRide = (it: { slug: string; people: number; ride?: boolean }) => (it.ride && rideAddonAvailable(it.slug) ? rideAddonMxn(it.slug, it.people) : 0)
-	const subtotal = useMemo(() => cart.reduce((s, it) => s + it.unitAmountMxn * it.people + itemRide(it), 0), [cart])
+	// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas); el servidor cobra lo mismo.
+	const unitOf = (it: { slug: string; unitAmountMxn: number; people: number }) => groupUnitPrice(it.slug, it.unitAmountMxn, it.people)
+	const subtotal = useMemo(() => cart.reduce((s, it) => s + unitOf(it) * it.people + itemRide(it), 0), [cart])
 	const { discountMxn: discount, applied: appliedPackages } = useMemo(
-		() => computePackageDiscount(cart.map((it) => ({ slug: it.slug, unitAmountMxn: it.unitAmountMxn, people: it.people })), locale),
+		() => computePackageDiscount(cart.map((it) => ({ slug: it.slug, unitAmountMxn: unitOf(it), people: it.people })), locale),
 		[cart, locale],
 	)
 	const total = subtotal - discount
@@ -290,7 +293,7 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 								{it.slug === "buceo-cabo-pulmo" && <p className="dep-item-hint">ℹ️ {t.refresher}</p>}
 								<div className="dep-item-foot">
 									<em>{t.season}: {seasonLabel(it.slug, locale)}</em>
-									<strong>{formatMxn(it.unitAmountMxn * it.people + itemRide(it))} MXN</strong>
+									<strong>{formatMxn(unitOf(it) * it.people + itemRide(it))} MXN</strong>
 								</div>
 							</div>
 						)

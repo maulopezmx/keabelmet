@@ -18,7 +18,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Grauwale (Puerto Chale)", "Jan.–März", "Ab $2.800 MXN", "Anleger von Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–Dez.", "$4.500 MXN (Transport inklusive)", "Abholung in La Paz"],
 			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.500 MXN", "Cabo Pulmo Watersports"],
-			["Tauchen an Espíritu Santo (2 Tauchgänge)", "Ganzjährig", "Ab $3.800 MXN", "Muelle Fiscal, La Paz"],
+			["Tauchen an Espíritu Santo (2 Tauchgänge)", "Ganzjährig", "Ab $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Schnuppertauchen vom Strand", "Ganzjährig", "$1.500 MXN", "Playa El Saltito"],
 		] },
 		{ type: "p", text: "Preise von Keabelmet Expeditions für die Saison 2026–2027. Termine und Verfügbarkeit findest du unter [Preise](/tarifas)." },

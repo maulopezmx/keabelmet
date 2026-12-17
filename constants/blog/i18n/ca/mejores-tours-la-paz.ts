@@ -18,7 +18,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Balenes grises (Puerto Chale)", "Gen.–març", "Des de $2.800 MXN", "Moll de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–des.", "$4.500 MXN (transport inclòs)", "Recollida a La Paz"],
 			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.500 MXN", "Cabo Pulmo Watersports"],
-			["Busseig a Espíritu Santo (2 immersions)", "Tot l'any", "Des de $3.800 MXN", "Muelle Fiscal, La Paz"],
+			["Busseig a Espíritu Santo (2 immersions)", "Tot l'any", "Des de $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Scuba Discovery des de la platja", "Tot l'any", "$1.500 MXN", "Playa El Saltito"],
 		] },
 		{ type: "p", text: "Preus de Keabelmet Expeditions per a la temporada 2026–2027. Consulta dates i disponibilitat a [preus](/tarifas)." },

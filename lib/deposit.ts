@@ -4,6 +4,7 @@ import { experiences } from "@/constants/experiences"
 import { defaultLocale, type Locale } from "@/lib/i18n"
 import { computePackageDiscount, type AppliedPackage } from "@/lib/packages"
 import { rideAddonAvailable, rideAddonMxn } from "@/lib/ride-addon"
+import { groupUnitPrice } from "@/lib/group-pricing"
 
 /** Anticipo: 20% del total; el resto se liquida el día del tour. */
 export const DEPOSIT_RATE = 0.2
@@ -66,7 +67,9 @@ export function validateDepositItem(raw: unknown): DepositItem {
 		typeof it.expeditionName === "string" && it.expeditionName ? it.expeditionName.slice(0, 120) : activityName(slug, defaultLocale)
 	const ride = it.ride === true && rideAddonAvailable(slug)
 	const rideMxn = ride ? rideAddonMxn(slug, people) : 0
-	return { slug, cardName, expeditionName, unitAmountMxn: unit, people, dateISO, ride, rideMxn, subtotalMxn: unit * people + rideMxn }
+	// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas).
+	const unitMxn = groupUnitPrice(slug, unit, people)
+	return { slug, cardName, expeditionName, unitAmountMxn: unitMxn, people, dateISO, ride, rideMxn, subtotalMxn: unitMxn * people + rideMxn }
 }
 
 export function computeDeposit(

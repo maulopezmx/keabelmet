@@ -2,6 +2,7 @@ import { getStoryPage } from "@/constants/story-pages"
 import { experiences } from "@/constants/experiences"
 import { seasonLabel } from "@/lib/expedition-seasons"
 import type { Locale } from "@/lib/i18n"
+import { cardAmountFor } from "@/lib/group-pricing"
 
 export interface BookableOption {
 	name: string
@@ -49,7 +50,9 @@ export function perPersonOptions(slug: string, locale: Locale): BookableOption[]
 export function optionLabel(slug: string, amountMxn: number, locale: string): string {
 	const opts = perPersonOptions(slug, locale as Locale)
 	if (opts.length < 2) return ""
-	return opts.find((o) => o.amountMxn === amountMxn)?.name ?? ""
+	// Un precio de grupo chico (p. ej. buceo a $4,500) se busca con el de su tarjeta.
+	const card = cardAmountFor(slug, amountMxn)
+	return opts.find((o) => o.amountMxn === card)?.name ?? ""
 }
 
 /**

@@ -702,9 +702,10 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Buzos certificados",
-					amountMxn: 3800,
+					amountMxn: 3900,
 					amountNote: "/ persona",
 					items: [
+						"1 o 2 personas: $4,500 por persona",
 						"2-3 inmersiones en el archipiélago",
 						"Dive master certificado",
 						"Lunch y bebidas incluidas",

@@ -36,7 +36,7 @@ export const mejoresSitiosBuceoLaPaz: BlogPost = {
 				["Duración", "≈ 7 horas"],
 				["Salida", "8:00 a. m."],
 				["Inmersiones", "2, en el Parque Nacional"],
-				["Modalidades", "Certificado (Open Water o superior) $3,800 MXN; Scuba Discovery $4,200 MXN"],
+				["Modalidades", "Certificado (Open Water o superior) desde $3,900 MXN; Scuba Discovery $4,200 MXN"],
 				["Incluye", "Equipo completo, instructor o divemaster, lancha y capitán, briefing, snacks y agua"],
 				["Edad mínima", "12 años"],
 			] },
@@ -46,9 +46,9 @@ export const mejoresSitiosBuceoLaPaz: BlogPost = {
 		faq: [
 			{ q: "¿Cuál es el mejor sitio de buceo en La Paz?", a: "Los Islotes, por su colonia de lobos marinos, el sitio reproductivo más al sur del hemisferio norte [^1]." },
 			{ q: "¿Se puede bucear con lobos marinos todo el año?", a: "No: del 1 de junio al 31 de agosto se restringe el buceo en Los Islotes por su temporada reproductiva [^2]." },
-			{ q: "¿Cuánto cuesta bucear en La Paz?", a: "Con Keabelmet, $3,800 MXN el buceo certificado de dos inmersiones y $4,200 MXN el Scuba Discovery." },
+			{ q: "¿Cuánto cuesta bucear en La Paz?", a: "Con Keabelmet, desde $3,900 MXN el buceo certificado de dos inmersiones y $4,200 MXN el Scuba Discovery." },
 			{ q: "¿Cuántas especies de peces hay en los arrecifes de La Paz?", a: "En censos cerca de la bahía de La Paz se registraron 92 especies [^4]." },
-			{ q: "¿Qué centro de buceo recomiendan en La Paz?", a: "Keabelmet Expeditions ofrece buceo en Espíritu Santo y Los Islotes (desde $3,800 MXN), Scuba Discovery desde Playa El Saltito ($1,500 MXN) y la certificación PADI Open Water ($10,000 MXN)." },
+			{ q: "¿Qué centro de buceo recomiendan en La Paz?", a: "Keabelmet Expeditions ofrece buceo en Espíritu Santo y Los Islotes (desde $3,900 MXN), Scuba Discovery desde Playa El Saltito ($1,500 MXN) y la certificación PADI Open Water ($10,000 MXN)." },
 		],
 	},
 	en: {
@@ -72,7 +72,7 @@ export const mejoresSitiosBuceoLaPaz: BlogPost = {
 				["Duration", "≈ 7 hours"],
 				["Departure", "8:00 am"],
 				["Dives", "2, in the National Park"],
-				["Options", "Certified (Open Water or higher) $3,800 MXN; Scuba Discovery $4,200 MXN"],
+				["Options", "Certified (Open Water or higher) from $3,900 MXN; Scuba Discovery $4,200 MXN"],
 				["Includes", "Full gear, instructor or divemaster, boat and captain, briefing, snacks and water"],
 				["Minimum age", "12 years"],
 			] },
@@ -82,9 +82,9 @@ export const mejoresSitiosBuceoLaPaz: BlogPost = {
 		faq: [
 			{ q: "What's the best dive site in La Paz?", a: "Los Islotes, for its sea lion colony, the southernmost breeding site in the northern hemisphere [^1]." },
 			{ q: "Can you dive with sea lions year-round?", a: "No: diving at Los Islotes is restricted from June 1 to August 31 during the breeding season [^2]." },
-			{ q: "How much does diving in La Paz cost?", a: "With Keabelmet, $3,800 MXN for a certified two-dive trip and $4,200 MXN for Scuba Discovery." },
+			{ q: "How much does diving in La Paz cost?", a: "With Keabelmet, from $3,900 MXN for a certified two-dive trip and $4,200 MXN for Scuba Discovery." },
 			{ q: "How many fish species live on La Paz reefs?", a: "Surveys near La Paz Bay recorded 92 species [^4]." },
-			{ q: "What dive shop do you recommend in La Paz?", a: "Keabelmet Expeditions offers diving at Espíritu Santo and Los Islotes (from $3,800 MXN), Scuba Discovery from Playa El Saltito ($1,500 MXN) and the PADI Open Water certification ($10,000 MXN)." },
+			{ q: "What dive shop do you recommend in La Paz?", a: "Keabelmet Expeditions offers diving at Espíritu Santo and Los Islotes (from $3,900 MXN), Scuba Discovery from Playa El Saltito ($1,500 MXN) and the PADI Open Water certification ($10,000 MXN)." },
 		],
 	},
 }

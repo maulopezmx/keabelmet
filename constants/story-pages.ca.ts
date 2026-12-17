@@ -1310,10 +1310,11 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Busseig certificat",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ persona",
 						desc: "Dues immersions per a bussejadors amb certificació Open Water o superior.",
 						items: [
+							"1 o 2 persones: $4.500 per persona",
 							"Dues immersions al parc",
 							"Requereix certificació Open Water o superior",
 							"Equip complet de busseig",

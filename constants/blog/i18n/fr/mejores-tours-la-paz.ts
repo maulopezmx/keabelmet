@@ -18,7 +18,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Baleines grises (Puerto Chale)", "Janv.–mars", "Dès 2 800 MXN", "Jetée de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–déc.", "4 500 MXN (transport inclus)", "Prise en charge à La Paz"],
 			["Snorkeling ou plongée à Cabo Pulmo", "Toute l'année", "Dès 1 500 MXN", "Cabo Pulmo Watersports"],
-			["Plongée à Espíritu Santo (2 plongées)", "Toute l'année", "Dès 3 800 MXN", "Muelle Fiscal, La Paz"],
+			["Plongée à Espíritu Santo (2 plongées)", "Toute l'année", "Dès 3 900 MXN", "Muelle Fiscal, La Paz"],
 			["Baptême de plongée depuis la plage", "Toute l'année", "1 500 MXN", "Playa El Saltito"],
 		] },
 		{ type: "p", text: "Prix de Keabelmet Expeditions pour la saison 2026–2027. Vérifiez les dates et les disponibilités sur la page des [tarifs](/tarifas)." },

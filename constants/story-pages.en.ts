@@ -1102,10 +1102,11 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Certified diving",
-						amountMxn: 3800,
+						amountMxn: 3900,
 						amountNote: "/ person",
 						desc: "Two dives for divers with Open Water certification or higher.",
 						items: [
+							"1 or 2 people: $4,500 per person",
 							"Two dives in the park",
 							"Requires Open Water certification or higher",
 							"Full diving gear",
