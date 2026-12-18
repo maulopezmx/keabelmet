@@ -57,8 +57,8 @@ interface UI {
 
 const copy: Record<string, UI> = {
 	es: {
-		heading: "Tu reserva", breakdown: "Desglose", total: "Total del grupo", deposit: "Anticipo a pagar hoy", remaining: "Restante (el día de tus tours)",
-		payNote: "El restante lo pagas en efectivo, transferencia o tarjeta el día de tus tours.",
+		heading: "Tu reserva", breakdown: "Desglose", total: "Total del grupo", deposit: "Anticipo a pagar hoy", remaining: "Restante (un día antes de tu primer tour)",
+		payNote: "El restante lo liquidas un día antes de tu primer tour, en efectivo, transferencia o tarjeta.",
 		includes: "Incluye", excludes: "No incluye",
 		name: "Nombre completo", email: "Correo electrónico", phone: "Teléfono / WhatsApp", namePh: "Tu nombre", phonePh: "+52 …",
 		payBtn: "Apartar ahora", processing: "Procesando…", secure: "Pago seguro procesado por Stripe", back: "← Volver", pay: "Pagar anticipo",
@@ -68,8 +68,8 @@ const copy: Record<string, UI> = {
 		dueToday: "Total a pagar hoy", payBtnFull: "Pagar ahora", payFull: "Pagar", okTitleFull: "¡Tu reserva está confirmada!", okTextFull: "Te enviamos un correo de bienvenida con el resumen y el calendario de tu reserva.", paidFull: "Pagado",
 	},
 	en: {
-		heading: "Your reservation", breakdown: "Breakdown", total: "Group total", deposit: "Deposit due today", remaining: "Balance (day of your tours)",
-		payNote: "You pay the balance in cash, bank transfer or card on the day of your tours.",
+		heading: "Your reservation", breakdown: "Breakdown", total: "Group total", deposit: "Deposit due today", remaining: "Balance (due the day before your first tour)",
+		payNote: "You pay the balance the day before your first tour, in cash, bank transfer or card.",
 		includes: "Included", excludes: "Not included",
 		name: "Full name", email: "Email", phone: "Phone / WhatsApp", namePh: "Your name", phonePh: "+1 …",
 		payBtn: "Reserve now", processing: "Processing…", secure: "Secure payment processed by Stripe", back: "← Back", pay: "Pay deposit",
@@ -79,8 +79,8 @@ const copy: Record<string, UI> = {
 		dueToday: "Total due today", payBtnFull: "Pay now", payFull: "Pay", okTitleFull: "Your reservation is confirmed!", okTextFull: "We've sent you a welcome email with the summary and the calendar of your reservation.", paidFull: "Paid",
 	},
 	fr: {
-		heading: "Votre réservation", breakdown: "Détail", total: "Total du groupe", deposit: "Acompte à payer aujourd'hui", remaining: "Solde (le jour de vos tours)",
-		payNote: "Vous réglez le solde en espèces, virement ou carte le jour de vos tours.",
+		heading: "Votre réservation", breakdown: "Détail", total: "Total du groupe", deposit: "Acompte à payer aujourd'hui", remaining: "Solde (la veille de votre premier tour)",
+		payNote: "Vous réglez le solde la veille de votre premier tour, en espèces, par virement ou par carte.",
 		includes: "Inclus", excludes: "Non inclus",
 		name: "Nom complet", email: "E-mail", phone: "Téléphone / WhatsApp", namePh: "Votre nom", phonePh: "+33 …",
 		payBtn: "Réserver", processing: "Traitement…", secure: "Paiement sécurisé traité par Stripe", back: "← Retour", pay: "Payer l'acompte",
@@ -90,8 +90,8 @@ const copy: Record<string, UI> = {
 		dueToday: "Total à payer aujourd'hui", payBtnFull: "Payer maintenant", payFull: "Payer", okTitleFull: "Votre réservation est confirmée !", okTextFull: "Nous vous avons envoyé un e-mail de bienvenue avec le résumé et l'agenda de votre réservation.", paidFull: "Payé",
 	},
 	zh: {
-		heading: "你的预订", breakdown: "明细", total: "团队总计", deposit: "今天支付的定金", remaining: "余额（行程当天）",
-		payNote: "余额在行程当天以现金、转账或刷卡支付。",
+		heading: "你的预订", breakdown: "明细", total: "团队总计", deposit: "今天支付的定金", remaining: "余额（第一个行程前一天）",
+		payNote: "余额请在第一个行程前一天以现金、转账或刷卡付清。",
 		includes: "包含", excludes: "不包含",
 		name: "全名", email: "电子邮箱", phone: "电话 / WhatsApp", namePh: "你的姓名", phonePh: "+86 …",
 		payBtn: "立即预订", processing: "处理中…", secure: "由 Stripe 处理的安全支付", back: "← 返回", pay: "支付定金",
@@ -101,8 +101,8 @@ const copy: Record<string, UI> = {
 		dueToday: "今天支付总额", payBtnFull: "立即支付", payFull: "支付", okTitleFull: "你的预订已确认！", okTextFull: "我们已向你发送欢迎邮件，内含预订摘要和日历。", paidFull: "已付",
 	},
 	ca: {
-		heading: "La teva reserva", breakdown: "Desglossament", total: "Total del grup", deposit: "Bestreta a pagar avui", remaining: "Pendent (el dia dels teus tours)",
-		payNote: "El pendent el pagues en efectiu, transferència o targeta el dia dels teus tours.",
+		heading: "La teva reserva", breakdown: "Desglossament", total: "Total del grup", deposit: "Bestreta a pagar avui", remaining: "Pendent (el dia abans del teu primer tour)",
+		payNote: "El pendent el liquides el dia abans del teu primer tour, en efectiu, transferència o targeta.",
 		includes: "Inclou", excludes: "No inclou",
 		name: "Nom complet", email: "Correu electrònic", phone: "Telèfon / WhatsApp", namePh: "El teu nom", phonePh: "+34 …",
 		payBtn: "Apartar ara", processing: "Processant…", secure: "Pagament segur processat per Stripe", back: "← Tornar", pay: "Pagar bestreta",
@@ -112,8 +112,8 @@ const copy: Record<string, UI> = {
 		dueToday: "Total a pagar avui", payBtnFull: "Pagar ara", payFull: "Pagar", okTitleFull: "La teva reserva està confirmada!", okTextFull: "T'hem enviat un correu de benvinguda amb el resum i el calendari de la teva reserva.", paidFull: "Pagat",
 	},
 	de: {
-		heading: "Deine Buchung", breakdown: "Aufstellung", total: "Gesamtpreis der Gruppe", deposit: "Heute fällige Anzahlung", remaining: "Restbetrag (am Tag deiner Touren)",
-		payNote: "Den Restbetrag zahlst du am Tag deiner Touren bar, per Überweisung oder mit Karte.",
+		heading: "Deine Buchung", breakdown: "Aufstellung", total: "Gesamtpreis der Gruppe", deposit: "Heute fällige Anzahlung", remaining: "Restbetrag (am Tag vor deiner ersten Tour)",
+		payNote: "Den Restbetrag zahlst du am Tag vor deiner ersten Tour, bar, per Überweisung oder mit Karte.",
 		includes: "Inklusive", excludes: "Nicht inklusive",
 		name: "Vollständiger Name", email: "E-Mail", phone: "Telefon / WhatsApp", namePh: "Dein Name", phonePh: "+49 …",
 		payBtn: "Jetzt reservieren", processing: "Wird bearbeitet…", secure: "Sichere Zahlung über Stripe", back: "← Zurück", pay: "Anzahlung bezahlen",
@@ -123,8 +123,8 @@ const copy: Record<string, UI> = {
 		dueToday: "Heute zu zahlen", payBtnFull: "Jetzt bezahlen", payFull: "Bezahlen", okTitleFull: "Deine Buchung ist bestätigt!", okTextFull: "Wir haben dir eine Willkommens-E-Mail mit der Übersicht und dem Kalender deiner Buchung geschickt.", paidFull: "Bezahlt",
 	},
 	it: {
-		heading: "La tua prenotazione", breakdown: "Dettaglio", total: "Totale del gruppo", deposit: "Acconto da pagare oggi", remaining: "Saldo (il giorno dei tour)",
-		payNote: "Il saldo lo paghi in contanti, con bonifico o con carta il giorno dei tuoi tour.",
+		heading: "La tua prenotazione", breakdown: "Dettaglio", total: "Totale del gruppo", deposit: "Acconto da pagare oggi", remaining: "Saldo (il giorno prima del primo tour)",
+		payNote: "Il saldo lo paghi il giorno prima del tuo primo tour, in contanti, con bonifico o con carta.",
 		includes: "Incluso", excludes: "Non incluso",
 		name: "Nome e cognome", email: "E-mail", phone: "Telefono / WhatsApp", namePh: "Il tuo nome", phonePh: "+39 …",
 		payBtn: "Prenota ora", processing: "Elaborazione…", secure: "Pagamento sicuro elaborato da Stripe", back: "← Indietro", pay: "Paga l'acconto",
