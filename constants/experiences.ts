@@ -411,7 +411,7 @@ export const experiences: Experience[] = [
 		image: "/cabo-pulmo-cardumen-buzo.jpg",
 		rating: 5.0,
 		reviews: 178,
-		fromMxn: 3200,
+		fromMxn: 3500,
 		days: 1,
 		difficulty: "advanced",
 		capacity: { min: 2, max: 6 },
