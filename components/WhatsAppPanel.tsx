@@ -20,7 +20,21 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number; followUpMode?: "off" | "preview" | "on"; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>>; portClosures?: PortClosure[] }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; followUpMode?: "off" | "preview" | "on"; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>>; portClosures?: PortClosure[]; weatherWatchMode?: "off" | "preview" | "on" }
+
+interface WeatherCheck {
+	mode: string
+	checked: number
+	groups: {
+		name: string
+		phone: string
+		email: string
+		locale: string
+		text: string
+		whatsappOpen: boolean
+		items: { kind: string; dateISO: string; activity: string; people: number; reason: string | null; windKn: number | null; gustKn: number | null; alternatives: string[] }[]
+	}[]
+}
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
@@ -67,6 +81,7 @@ export default function WhatsAppPanel() {
 	const [closureDraft, setClosureDraft] = useState<{ zone: PortId; from: string; to: string; note: string }>({ zone: "la-paz", from: "", to: "", note: "" })
 	const [error, setError] = useState("")
 	const [busy, setBusy] = useState(false)
+	const [weather, setWeather] = useState<WeatherCheck | null>(null)
 	const msgsRef = useRef<HTMLDivElement>(null)
 
 	const loadList = useCallback(async () => {
@@ -319,7 +334,71 @@ export default function WhatsAppPanel() {
 							</button>
 						</div>
 					))}
+					<div className={s.row} style={{ marginTop: 10 }}>
+						<strong style={{ minWidth: 150 }}>🌬️ Avisos de clima a clientes</strong>
+						<select
+							className={s.input}
+							value={settings.weatherWatchMode ?? "preview"}
+							onChange={(e) => act({ action: "settings", weatherWatchMode: e.target.value })}
+						>
+							<option value="off">Apagado</option>
+							<option value="preview">Vista previa (solo correo al equipo)</option>
+							<option value="on">Encendido (le escribe al cliente)</option>
+						</select>
+						<button
+							className={s.btn}
+							disabled={busy}
+							onClick={async () => {
+								setBusy(true)
+								setError("")
+								try {
+									setWeather((await api<{ weather: WeatherCheck }>({ method: "POST", body: { action: "weatherCheck" } })).weather)
+								} catch (e) {
+									setError((e as Error).message)
+								} finally {
+									setBusy(false)
+								}
+							}}
+						>
+							Revisar reservas ahora
+						</button>
+					</div>
+					{weather && (
+						<div style={{ margin: "4px 0 8px" }}>
+							<span className={s.muted}>
+								{weather.checked} {weather.checked === 1 ? "reserva" : "reservas"} en los próximos 5 días ·{" "}
+								{weather.groups.length ? `${weather.groups.length} por avisar` : "ninguna con riesgo nuevo"}
+							</span>
+							{weather.groups.map((g) => (
+								<div key={g.phone + g.name} className={s.row} style={{ alignItems: "flex-start", flexDirection: "column", gap: 4 }}>
+									<strong>
+										{g.name}
+										{g.phone ? ` · +${g.phone}` : ""}
+										<span className={s.muted}>
+											{" "}
+											· {g.whatsappOpen ? "WhatsApp abierto" : "sin ventana de WhatsApp"} · {g.email ? "con correo" : "sin correo"}
+										</span>
+									</strong>
+									{g.items.map((i) => (
+										<span key={i.dateISO + i.activity} className={s.muted}>
+											{i.kind === "aviso" ? "⚠️" : "✅"} {fmtDay(i.dateISO)} · {i.activity} · {i.people} pers.
+											{i.windKn != null ? ` · ${i.windKn} kn${i.gustKn != null ? `, ráfagas ${i.gustKn}` : ""}` : ""}
+											{i.reason === "cierre-previsto" ? " · cierre previsto" : i.reason === "puerto-cerrado" ? " · puerto cerrado" : ""}
+											{i.alternatives.length ? ` · mejores días: ${i.alternatives.map(fmtDay).join(", ")}` : ""}
+										</span>
+									))}
+									<pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 13, margin: 0, opacity: 0.9 }}>{g.text}</pre>
+									{g.phone && (
+										<a className={s.btn} href={`https://wa.me/${g.phone}?text=${encodeURIComponent(g.text)}`} target="_blank" rel="noreferrer">
+											Mandar por WhatsApp
+										</a>
+									)}
+								</div>
+							))}
+						</div>
+					)}
 					<span className={s.muted}>
+						Avisos de clima: dos veces al día se revisa el pronóstico de las reservas de los próximos 5 días; si puede cerrar el puerto, se le escribe al cliente una vez (WhatsApp si escribió en las últimas 24 h, y correo) ofreciendo cambiar de fecha sin costo o esperar con reembolso del 100 %, y si mejora le llega la buena noticia. Al equipo siempre le llega un correo con el texto y un link para mandarlo.{" "}
 						Un cierre previsto hace que el bot no cobre salidas de esa zona en esas fechas (avisa que se pronostica norte y ofrece otros días); se borra solo al pasar la fecha final.{" "}
 						Con un puerto cerrado el bot no cobra salidas de esa zona para hoy ni mañana y le explica al cliente. Cada tarde llega un correo si se pronostica viento fuerte o si un puerto lleva días cerrado.
 					</span>
