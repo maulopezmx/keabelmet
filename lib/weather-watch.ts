@@ -337,12 +337,19 @@ export async function runWeatherWatch(opts: { dryRun?: boolean; now?: number } =
 	return report
 }
 
+/** Clientes a los que no se les pudo mandar por WhatsApp (ventana de 24 h cerrada): el equipo se los manda. */
+function needsManualWhatsApp(r: WatchReport): WatchGroup[] {
+	return r.groups.filter((g) => !g.channels.includes("WhatsApp"))
+}
+
 function ownerSubject(r: WatchReport): string {
+	const manual = r.mode === "on" ? needsManualWhatsApp(r).length : 0
+	const tail = manual ? ` · ${manual} sin WhatsApp abierto: mándaselo tú` : ""
 	const n = r.groups.reduce((s, g) => s + g.items.filter((i) => i.kind === "aviso").length, 0)
 	const good = r.groups.reduce((s, g) => s + g.items.filter((i) => i.kind === "buena-noticia").length, 0)
 	const pre = r.mode === "preview" ? "[Vista previa] " : ""
-	if (n) return `${pre}🌬️ Clima: ${n} ${n === 1 ? "reserva" : "reservas"} con riesgo de cierre de puerto`
-	return `${pre}🌤️ Clima: ${good} ${good === 1 ? "reserva" : "reservas"} ya se ve bien`
+	if (n) return `${pre}🌬️ Clima: ${n} ${n === 1 ? "reserva" : "reservas"} con riesgo de cierre de puerto${tail}`
+	return `${pre}🌤️ Clima: ${good} ${good === 1 ? "reserva" : "reservas"} ya se ve bien${tail}`
 }
 
 function ownerBody(r: WatchReport): string {
@@ -361,7 +368,11 @@ function ownerBody(r: WatchReport): string {
 			const wind = f?.windKn != null ? ` · ${f.windKn} kn${f.gustKn != null ? `, ráfagas ${f.gustKn}` : ""}${f.waveM != null ? `, ola ${f.waveM} m` : ""}` : ""
 			return `  ${i.kind === "aviso" ? "⚠️" : "✅"} ${b.dateISO} · ${b.activityLabel || b.activity} · ${b.people} pers. — ${why}${wind}${i.alternatives.length ? ` · alternativas: ${i.alternatives.join(", ")}` : ""}`
 		})
-		const sent = r.mode === "on" ? (g.channels.length ? `Enviado por ${g.channels.join(" y ")}.` : "NO se le pudo escribir (sin ventana de WhatsApp ni correo): mándalo tú.") : "Vista previa: no se le envió nada."
+		const noWa = !g.channels.includes("WhatsApp")
+		const sent =
+			r.mode === "on"
+				? `${g.channels.length ? `Enviado por ${g.channels.join(" y ")}.` : "No se le pudo escribir por ningún medio."}${noWa ? " 👉 Sin ventana de WhatsApp de 24 h: mándaselo tú por WhatsApp con el link de abajo." : ""}`
+				: "Vista previa: no se le envió nada."
 		const wa = g.phone ? `\nMandar por WhatsApp: https://wa.me/${g.phone}?text=${encodeURIComponent(g.text)}` : ""
 		return `${g.name}${g.phone ? ` · +${g.phone}` : ""}${g.email ? ` · ${g.email}` : ""}\n${lines.join("\n")}\n${sent}${wa}\n\nMensaje (${g.locale}):\n${g.text}`
 	})
@@ -369,7 +380,13 @@ function ownerBody(r: WatchReport): string {
 		r.mode === "preview"
 			? "Vigilancia de clima en VISTA PREVIA: esto es lo que se le mandaría a cada cliente. Para que se envíe solo, enciéndela en el panel de WhatsApp (Estado de puertos)."
 			: "Vigilancia de clima: avisos a clientes con reserva."
-	return `${head}\n\n${blocks.join("\n\n────────\n\n")}${r.errors.length ? `\n\nErrores:\n${r.errors.join("\n")}` : ""}\n\nPanel de reservas: ${SITE_URL}/panel-reservas`
+	const manual = r.mode === "on" ? needsManualWhatsApp(r) : []
+	const manualHead = manual.length
+		? `\n\n👉 Sin ventana de WhatsApp abierta (${manual.length}): mándales tú el mensaje desde la app con estos links:\n${manual
+				.map((g) => `• ${g.name}${g.phone ? `: https://wa.me/${g.phone}?text=${encodeURIComponent(g.text)}` : " (sin teléfono)"}`)
+				.join("\n")}`
+		: ""
+	return `${head}${manualHead}\n\n${blocks.join("\n\n────────\n\n")}${r.errors.length ? `\n\nErrores:\n${r.errors.join("\n")}` : ""}\n\nPanel de reservas: ${SITE_URL}/panel-reservas`
 }
 
 async function sendWeatherEmail(g: WatchGroup): Promise<{ ok: boolean; error?: string }> {
