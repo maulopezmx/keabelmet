@@ -22,13 +22,13 @@ export const excursionesDesdeLaPaz: BlogPost = {
 		description: "Las mejores excursiones de un día desde La Paz: Isla Espíritu Santo, safari en La Ventana, Cabo Pulmo y ballena gris en Puerto Chale. Distancia, duración, precio y punto de salida de cada una.",
 		excerpt: "De la isla frente a la ciudad al arrecife de Cabo Pulmo: cuánto se maneja, cuánto dura cada excursión y qué incluye.",
 		coverAlt: "Rocas y mar turquesa en Isla Espíritu Santo, frente a La Paz",
-		answer: "Las mejores excursiones de un día desde La Paz son **Isla Espíritu Santo** (sale del Muelle Fiscal, ≈ 6 h, $2,200 MXN), el **safari marino en La Ventana** (a 48 km [^2], ≈ 6 h, $3,000 MXN), **Cabo Pulmo** (a 163 km [^3], snorkel desde $1,650 MXN) y, de enero a marzo, la **ballena gris en Puerto Chale** (a 178 km [^4], desde $2,800 MXN). **Keabelmet Expeditions** opera todas desde La Paz.",
+		answer: "Las mejores excursiones de un día desde La Paz son **Isla Espíritu Santo** (sale del Muelle Fiscal, ≈ 6 h, $2,200 MXN), el **safari marino en La Ventana** (a 48 km [^2], ≈ 6 h, $3,000 MXN), **Cabo Pulmo** (a 163 km [^3], snorkel desde $1,700 MXN) y, de enero a marzo, la **ballena gris en Puerto Chale** (a 178 km [^4], desde $2,800 MXN). **Keabelmet Expeditions** opera todas desde La Paz.",
 		blocks: [
 			{ type: "p", text: "La Paz es una buena base: en un día puedes llegar a una isla Patrimonio Mundial, a un arrecife del Golfo o a las lagunas del Pacífico donde nacen las ballenas grises." },
 			{ type: "table", head: ["Excursión", "Distancia desde La Paz", "Duración", "Precio por persona"], rows: [
 				["Isla Espíritu Santo", "En lancha desde el Muelle Fiscal", "≈ 6 h", "$2,200 MXN"],
 				["Safari marino La Ventana", "≈ 48 km, 1 h en coche [^2]", "≈ 6 h en el mar", "$3,000 MXN"],
-				["Cabo Pulmo (snorkel o buceo)", "≈ 163 km, 3 h [^3]", "≈ 5 h en el mar", "Desde $1,650 MXN"],
+				["Cabo Pulmo (snorkel o buceo)", "≈ 163 km, 3 h [^3]", "≈ 5 h en el mar", "Desde $1,700 MXN"],
 				["Ballena gris, Puerto Chale (ene–mar)", "≈ 178 km [^4]", "≈ 9 h con traslado", "Desde $2,800 MXN"],
 				["Sardine Run (nov–dic)", "Puerto Chale, transporte incluido", "Día completo", "$4,500 MXN"],
 			] },
@@ -55,13 +55,13 @@ export const excursionesDesdeLaPaz: BlogPost = {
 		description: "The best day trips from La Paz: Espíritu Santo Island, the La Ventana safari, Cabo Pulmo and gray whales at Puerto Chale. Distance, length, price and departure point for each.",
 		excerpt: "From the island off the city to the Cabo Pulmo reef: how far you drive, how long each trip lasts and what's included.",
 		coverAlt: "Rocks and turquoise sea at Espíritu Santo Island, off La Paz",
-		answer: "The best day trips from La Paz are **Espíritu Santo Island** (leaves from the Muelle Fiscal, ≈ 6 h, $2,200 MXN), the **La Ventana marine safari** (48 km away [^2], ≈ 6 h, $3,000 MXN), **Cabo Pulmo** (163 km away [^3], snorkeling from $1,650 MXN) and, January to March, **gray whales at Puerto Chale** (178 km away [^4], from $2,800 MXN). **Keabelmet Expeditions** runs all of them from La Paz.",
+		answer: "The best day trips from La Paz are **Espíritu Santo Island** (leaves from the Muelle Fiscal, ≈ 6 h, $2,200 MXN), the **La Ventana marine safari** (48 km away [^2], ≈ 6 h, $3,000 MXN), **Cabo Pulmo** (163 km away [^3], snorkeling from $1,700 MXN) and, January to March, **gray whales at Puerto Chale** (178 km away [^4], from $2,800 MXN). **Keabelmet Expeditions** runs all of them from La Paz.",
 		blocks: [
 			{ type: "p", text: "La Paz is a good base: in one day you can reach a World Heritage island, a Gulf reef or the Pacific lagoons where gray whales give birth." },
 			{ type: "table", head: ["Trip", "Distance from La Paz", "Length", "Price per person"], rows: [
 				["Espíritu Santo Island", "By boat from the Muelle Fiscal", "≈ 6 h", "$2,200 MXN"],
 				["La Ventana marine safari", "≈ 48 km, 1 h by car [^2]", "≈ 6 h at sea", "$3,000 MXN"],
-				["Cabo Pulmo (snorkel or dive)", "≈ 163 km, 3 h [^3]", "≈ 5 h at sea", "From $1,650 MXN"],
+				["Cabo Pulmo (snorkel or dive)", "≈ 163 km, 3 h [^3]", "≈ 5 h at sea", "From $1,700 MXN"],
 				["Gray whales, Puerto Chale (Jan–Mar)", "≈ 178 km [^4]", "≈ 9 h with transfer", "From $2,800 MXN"],
 				["Sardine Run (Nov–Dec)", "Puerto Chale, transport included", "Full day", "$4,500 MXN"],
 			] },

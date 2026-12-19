@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Meeressafari in La Ventana", "Ganzjährig", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Grauwale (Puerto Chale)", "Jan.–März", "Ab $2.800 MXN", "Anleger von Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–Dez.", "$4.500 MXN (Transport inklusive)", "Abholung in La Paz"],
-			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.650 MXN", "Cabo Pulmo Watersports"],
+			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.700 MXN", "Cabo Pulmo Watersports"],
 			["Tauchen an Espíritu Santo (2 Tauchgänge)", "Ganzjährig", "Ab $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Schnuppertauchen vom Strand", "Ganzjährig", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. Der Sardine Run in der Bahía Magdalena" },
 		{ type: "p", text: "Im November und Dezember sucht Keabelmet im Pazifik vor der Isla Margarita nach Sardinenschwärmen mit Marlinen, Seelöwen und Seevögeln. Hin- und Rücktransport ab La Paz sind inklusive. Lies [wie du am Sardine Run teilnimmst](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "Das Riff, an dem die Fischbiomasse zwischen 1999 und 2009 nach dem Fangverbot um **463 %** zunahm [^6]. Du kannst schnorcheln ($1.650 MXN) oder tauchen, auch ohne Tauchschein. Lies [den Tauchguide für Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "Das Riff, an dem die Fischbiomasse zwischen 1999 und 2009 nach dem Fangverbot um **463 %** zunahm [^6]. Du kannst schnorcheln ($1.700 MXN) oder tauchen, auch ohne Tauchschein. Lies [den Tauchguide für Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Welche Tour passt zu deiner Reise?" },
 		{ type: "ul", items: [
 			"**Nur ein Tag, Oktober bis April:** morgens Walhaie und danach ein Spaziergang am Malecón.",

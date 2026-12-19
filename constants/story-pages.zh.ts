@@ -602,7 +602,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				kicker: "常见问题",
 				title: "你通常想知道的一切",
 				items: [
-					{ q: "在卡波普尔莫潜水多少钱？", a: ["体验潜水（Discovery）：每人4,150墨西哥比索。持证潜水：每人3,500墨西哥比索。浮潜：每人1,650墨西哥比索。如果您持证但最近6个月没有潜水，必须参加复习课程，每人另加600墨西哥比索。"] },
+					{ q: "在卡波普尔莫潜水多少钱？", a: ["体验潜水（Discovery）：每人4,200墨西哥比索。持证潜水：每人3,500墨西哥比索。浮潜：每人1,700墨西哥比索。如果您持证但最近6个月没有潜水，必须参加复习课程，每人另加600墨西哥比索。"] },
 					{ q: "需要潜水证吗？", a: ["不需要。体验潜水无需任何经验：由持证教练陪同完成两次下潜。持证潜水需要开放水域（Open Water）或以上证书。最低年龄12岁。"] },
 					{ q: "行程多长时间？几点出发？", a: ["约5小时，上午8点和中午12点出发。在卡波普尔莫的潜水中心集合。"] },
 					{ q: "包含从拉巴斯出发的交通吗？", a: ["不包含。我们不提供从拉巴斯到卡波普尔莫的交通。"] },
@@ -619,7 +619,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "体验潜水(Discovery)",
-						amountMxn: 4150,
+						amountMxn: 4200,
 						amountNote: "/ 人",
 						desc: "你在水下的第一次呼吸,全程由持证教练陪伴,共进行两次潜水。",
 						items: [
@@ -651,7 +651,7 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 					},
 					{
 						name: "浮潜",
-						amountMxn: 1650,
+						amountMxn: 1700,
 						amountNote: "/ 人",
 						desc: "在向导陪同下,从水面探索珊瑚礁。",
 						items: [

@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Safari marino a La Ventana", "Tutto l'anno", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balene grigie (Puerto Chale)", "Gen–mar", "Da $2.800 MXN", "Molo di Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov–dic", "$4.500 MXN (trasporto incluso)", "Ritiro a La Paz"],
-			["Snorkeling o immersioni a Cabo Pulmo", "Tutto l'anno", "Da $1.650 MXN", "Cabo Pulmo Watersports"],
+			["Snorkeling o immersioni a Cabo Pulmo", "Tutto l'anno", "Da $1.700 MXN", "Cabo Pulmo Watersports"],
 			["Immersioni a Espíritu Santo (2 immersioni)", "Tutto l'anno", "Da $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Battesimo subacqueo dalla spiaggia", "Tutto l'anno", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. Il Sardine Run di Bahía Magdalena" },
 		{ type: "p", text: "A novembre e dicembre Keabelmet va alla ricerca di palle di sardine con marlin, leoni marini e uccelli marini nel Pacifico davanti all'Isla Margarita. Il trasporto andata e ritorno da La Paz è incluso. Leggi [come partecipare al Sardine Run](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "Il reef dove la biomassa di pesci è cresciuta del **463%** tra il 1999 e il 2009 dopo il divieto di pesca [^6]. Puoi fare snorkeling ($1.650 MXN) o immersioni, anche senza brevetto. Leggi [la guida alle immersioni a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "Il reef dove la biomassa di pesci è cresciuta del **463%** tra il 1999 e il 2009 dopo il divieto di pesca [^6]. Puoi fare snorkeling ($1.700 MXN) o immersioni, anche senza brevetto. Leggi [la guida alle immersioni a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Quale fa per il tuo viaggio?" },
 		{ type: "ul", items: [
 			"**Un solo giorno, da ottobre ad aprile:** squali balena al mattino e una passeggiata sul malecón.",

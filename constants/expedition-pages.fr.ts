@@ -601,7 +601,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Baptême de plongée",
-					amountMxn: 4150,
+					amountMxn: 4200,
 					amountNote: "/ personne",
 					items: [
 						"Pour débutants sans expérience",

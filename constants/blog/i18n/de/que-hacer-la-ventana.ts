@@ -25,7 +25,7 @@ export const queHacerLaVentana: BlogPostContent = {
 			["Meeressafari", "Ganzjährig", "$3.000 MXN, Start in La Ventana"],
 			["Mobula-Rochen", "März–Aug., Höhepunkt im Mai [^1]", "Teil der Safari"],
 			["Walhaie in La Paz", "Okt.–Apr. [^4]", "$2.300 MXN, Start in La Paz"],
-			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.650 MXN"],
+			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.700 MXN"],
 		] },
 		{ type: "tip", text: "Die Safari startet früh: Wenn du am Vortag gekitet hast, ruh dich aus. Das Boot hat keine Toilette, und wenn du zu Seekrankheit neigst, lies [unsere Tipps gegen Seekrankheit](/blog/will-i-get-seasick-on-the-boat-tips). Buche die [Safari in La Ventana](/experiencias/safari-la-ventana)." },
 	],

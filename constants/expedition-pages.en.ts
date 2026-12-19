@@ -601,7 +601,7 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Discovery Scuba Diver",
-					amountMxn: 4150,
+					amountMxn: 4200,
 					amountNote: "/ person",
 					items: [
 						"For beginners with no experience",

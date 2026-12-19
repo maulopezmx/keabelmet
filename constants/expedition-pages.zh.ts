@@ -601,7 +601,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "体验潜水",
-					amountMxn: 4150,
+					amountMxn: 4200,
 					amountNote: "/ 每人",
 					items: [
 						"适合无经验的初学者",

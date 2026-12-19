@@ -25,7 +25,7 @@ export const queHacerLaVentana: BlogPostContent = {
 			["Safari marin", "Toute l'année", "3 000 MXN, départ de La Ventana"],
 			["Raies mobula", "Mars–août, pic en mai [^1]", "Pendant le safari"],
 			["Requins-baleines à La Paz", "Oct.–avr. [^4]", "2 300 MXN, départ de La Paz"],
-			["Snorkeling ou plongée à Cabo Pulmo", "Toute l'année", "Dès 1 650 MXN"],
+			["Snorkeling ou plongée à Cabo Pulmo", "Toute l'année", "Dès 1 700 MXN"],
 		] },
 		{ type: "tip", text: "Le safari part tôt : si vous avez fait du kite la veille, reposez-vous. Le bateau n'a pas de toilettes, et si vous avez le mal de mer, lisez [nos conseils contre le mal de mer](/blog/will-i-get-seasick-on-the-boat-tips). Réservez le [safari de La Ventana](/experiencias/safari-la-ventana)." },
 	],

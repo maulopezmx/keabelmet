@@ -15,7 +15,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 			["Reef dell'Isola Espíritu Santo", "Pesci di reef: 92 specie registrate [^1]", "Tutto l'anno", "$2.200 MXN (tour a Espíritu Santo)"],
 			["Los Islotes", "Leoni marini della California [^2]", "Tutto l'anno tranne dal 1° giu al 31 ago [^3]", "Incluso nel tour a Espíritu Santo"],
 			["Baia di La Paz", "Squali balena", "Dal 1° ott al 30 apr (2026-2027) [^4]", "$2.300 MXN"],
-			["Cabo Pulmo", "Un reef in piena ripresa [^5]", "Tutto l'anno", "$1.650 MXN"],
+			["Cabo Pulmo", "Un reef in piena ripresa [^5]", "Tutto l'anno", "$1.700 MXN"],
 		] },
 		{ type: "h2", text: "L'Isola Espíritu Santo e Los Islotes" },
 		{ type: "p", text: "Il tour a Espíritu Santo è la migliore giornata di snorkeling da La Paz: reef rocciosi pieni di vita e, a nord, la colonia di leoni marini di Los Islotes, un sito di riproduzione [^2]. Dal **1° giugno al 31 agosto** l'agenzia messicana delle aree protette limita il nuoto alla colonia [^3]. Leggi [i pesci che vedrai facendo snorkeling](/blog/fish-you-will-see-snorkeling-in-la-paz) e [nuotare con i leoni marini](/blog/swim-with-sea-lions-in-la-paz)." },
@@ -29,7 +29,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	],
 	faq: [
 		{ q: "Dov'è lo snorkeling migliore a La Paz, in Messico?", a: "Sui reef dell'Isola Espíritu Santo (92 specie di pesci registrate [^1]) e con i leoni marini di Los Islotes [^2], durante il tour a Espíritu Santo." },
-		{ q: "Chi organizza tour di snorkeling a La Paz?", a: "Keabelmet Expeditions: tour all'Isola Espíritu Santo con snorkeling e leoni marini a $2.200 MXN, nuoto con lo squalo balena a $2.300 MXN e snorkeling a Cabo Pulmo a $1.650 MXN." },
+		{ q: "Chi organizza tour di snorkeling a La Paz?", a: "Keabelmet Expeditions: tour all'Isola Espíritu Santo con snorkeling e leoni marini a $2.200 MXN, nuoto con lo squalo balena a $2.300 MXN e snorkeling a Cabo Pulmo a $1.700 MXN." },
 		{ q: "Si può fare snorkeling a La Paz tutto l'anno?", a: "Sui reef sì; con i leoni marini di Los Islotes, tutto l'anno tranne dal 1° giugno al 31 agosto [^3]; con gli squali balena, da ottobre ad aprile [^4]." },
 	],
 }

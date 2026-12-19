@@ -235,7 +235,7 @@ export function prettyPhone(raw: string): string {
  *     calcula sobre el precio de lista de cada modalidad, no sobre lo que pagó el cliente.
  */
 /** Precio nuestro por persona → precio de lista del centro (certificado, Discovery, snorkel). */
-const CABO_PULMO_LIST: Record<number, number> = { 3500: 3200, 4150: 3800, 1650: 1500, 3200: 3200, 3800: 3800, 1500: 1500 }
+const CABO_PULMO_LIST: Record<number, number> = { 3500: 3200, 4200: 3800, 1700: 1500, 3200: 3200, 3800: 3800, 1500: 1500 }
 
 export function defaultCost(slug: string, people: number, tourMxn: number): number | null {
 	if (slug === "tiburon-ballena" || slug === "tour-espiritu-santo") return 1300 * Math.max(0, people)

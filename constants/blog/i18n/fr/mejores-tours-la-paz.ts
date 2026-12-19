@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Safari marin à La Ventana", "Toute l'année", "3 000 MXN", "Keabelmet, La Ventana"],
 			["Baleines grises (Puerto Chale)", "Janv.–mars", "Dès 2 800 MXN", "Jetée de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–déc.", "4 500 MXN (transport inclus)", "Prise en charge à La Paz"],
-			["Snorkeling ou plongée à Cabo Pulmo", "Toute l'année", "Dès 1 650 MXN", "Cabo Pulmo Watersports"],
+			["Snorkeling ou plongée à Cabo Pulmo", "Toute l'année", "Dès 1 700 MXN", "Cabo Pulmo Watersports"],
 			["Plongée à Espíritu Santo (2 plongées)", "Toute l'année", "Dès 3 900 MXN", "Muelle Fiscal, La Paz"],
 			["Baptême de plongée depuis la plage", "Toute l'année", "1 500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. Le Sardine Run de Bahía Magdalena" },
 		{ type: "p", text: "En novembre et décembre, Keabelmet part à la recherche des boules de sardines avec marlins, otaries et oiseaux marins dans le Pacifique, au large de l'île Margarita. Le transport aller-retour depuis La Paz est inclus. Lisez [comment participer au Sardine Run](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "Le récif où la biomasse de poissons a augmenté de **463 %** entre 1999 et 2009 après l'interdiction de la pêche [^6]. Vous pouvez y faire du snorkeling (1 650 MXN) ou plonger, même sans certification. Lisez [le guide de plongée à Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "Le récif où la biomasse de poissons a augmenté de **463 %** entre 1999 et 2009 après l'interdiction de la pêche [^6]. Vous pouvez y faire du snorkeling (1 700 MXN) ou plonger, même sans certification. Lisez [le guide de plongée à Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Lequel convient à votre voyage ?" },
 		{ type: "ul", items: [
 			"**Une seule journée, d'octobre à avril :** les requins-baleines le matin et une promenade sur le malecón.",
