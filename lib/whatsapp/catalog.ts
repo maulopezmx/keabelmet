@@ -161,7 +161,23 @@ export interface QuoteItemInput {
 	transporte?: boolean
 	/** Edades de los menores de 7 años incluidos en personas (para tarifa de niños). */
 	edadesNinos?: number[]
+	/** Safari La Ventana privado: horas en el agua (6 normal, 8 o 10 = día largo con costo extra). */
+	horas?: number
 }
+
+/**
+ * Safari La Ventana privado:
+ * - Varios días privados en la misma reserva: 10 % de descuento en cada uno con
+ *   2 o 3 días, 15 % con 4 o más.
+ * - Día largo: el día normal es de ~6 h (8:00 a ~14:00); 8 h en el agua suma
+ *   $6,000 y 10 h suma $8,000 (renglón aparte, sin descuento).
+ */
+export const MULTI_DAY_PRIVATE_SLUG = "safari-la-ventana"
+export const MULTI_DAY_PRIVATE_TIERS = [
+	{ minDays: 4, pct: 0.15 },
+	{ minDays: 2, pct: 0.1 },
+] as const
+export const LONG_DAY_EXTRA_MXN: Record<number, number> = { 8: 6000, 10: 8000 }
 
 /**
  * Tarifa de niños en los tours en lancha (precio por persona): menores de 3
@@ -251,6 +267,11 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 				return { ok: false, error: `${it.fecha} está fuera de temporada de ${opt.activity} (${seasonLabel(opt.slug, "es")}).` }
 			dateISO = it.fecha
 		}
+		const hours = Number(it.horas ?? 0)
+		if (hours && hours !== 6 && !LONG_DAY_EXTRA_MXN[hours])
+			return { ok: false, error: `Día largo: solo hay 8 o 10 horas (no ${hours}).` }
+		if (LONG_DAY_EXTRA_MXN[hours] && !(opt.perBoat && opt.slug === MULTI_DAY_PRIVATE_SLUG))
+			return { ok: false, error: "El día largo (8 o 10 horas) solo existe en el Safari La Ventana privado." }
 		const kids = opt.perBoat ? { free: 0, half: 0 } : kidsBreakdown(opt.slug, people, it.edadesNinos)
 		const fullPayers = people - kids.free - kids.half
 		// Precio por persona según el grupo (p. ej. buceo: más caro con 1 o 2 personas).
@@ -297,6 +318,41 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 			const tag = `${pkg.name} ${pkg.offLabel}`
 			line.discountLabel = line.discountLabel ? `${line.discountLabel} + ${tag}` : tag
 		}
+	}
+
+	// Varios días de Safari La Ventana privado: 10 % (2–3 días) o 15 % (4 o más) en cada día.
+	const privateDays = lines.filter((l) => l.slug === MULTI_DAY_PRIVATE_SLUG && l.perBoat && !l.extra)
+	const tier = MULTI_DAY_PRIVATE_TIERS.find((t) => privateDays.length >= t.minDays)
+	if (tier) {
+		for (const line of privateDays) {
+			const d = Math.round(line.grossMxn * tier.pct)
+			line.discountMxn += d
+			line.netMxn -= d
+			const tag = `${privateDays.length} días privados ${Math.round(tier.pct * 100)}%`
+			line.discountLabel = line.discountLabel ? `${line.discountLabel} + ${tag}` : tag
+		}
+	}
+
+	// Día largo (8 o 10 h) en Safari La Ventana privado: renglón aparte, sin descuento.
+	for (const it of items) {
+		const extraMxn = LONG_DAY_EXTRA_MXN[Number(it.horas ?? 0)]
+		if (!extraMxn) continue
+		const opt = options.get(it.opcion)
+		if (!opt) continue
+		const dateISO = it.fecha && /^\d{4}-\d{2}-\d{2}$/.test(it.fecha) ? it.fecha : undefined
+		lines.push({
+			optionId: `${opt.id}#dia-largo`,
+			slug: opt.slug,
+			label: `Día largo · ${it.horas} horas en el agua`,
+			people: Math.floor(it.personas),
+			dateISO,
+			unitMxn: extraMxn,
+			perBoat: true,
+			grossMxn: extraMxn,
+			discountMxn: 0,
+			netMxn: extraMxn,
+			extra: true,
+		})
 	}
 
 	// Transporte opcional desde La Paz: renglón aparte, sin descuento de paquete.
@@ -362,7 +418,7 @@ export function quoteSummary(q: Quote): string {
 		...rows,
 		`Total: ${mxn(q.totalMxn)}${q.discountMxn ? ` (ahorro ${mxn(q.discountMxn)})` : ""}`,
 		q.depositAllowed
-			? `Forma de pago: el total en el link, o apartar con anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% (${mxn(q.depositMxn)}) y el resto el día de la actividad (${mxn(q.remainingMxn)}). Ofrece el pago completo; el anticipo solo si el cliente lo pide.`
+			? `Forma de pago: el total en el link, o apartar con anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% (${mxn(q.depositMxn)}) y el resto un día antes de la primera actividad (${mxn(q.remainingMxn)}). Ofrece el pago completo; el anticipo solo si el cliente lo pide.`
 			: `Forma de pago: el total (${mxn(q.totalMxn)}) en el link. El anticipo del ${Math.round(DEAL_DEPOSIT_RATE * 100)}% solo aplica con ${DEPOSIT_MIN_ACTIVITIES} o más actividades o con más de ${DEPOSIT_MIN_PEOPLE - 1} personas.`,
 		...q.warnings.map((w) => `Aviso: ${w}`),
 	].join("\n")

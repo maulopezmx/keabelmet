@@ -353,6 +353,8 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 							"Picnic, fruit, snacks and drinks",
 							"Photos and videos",
 							"The right option for groups with children under 14",
+							"Several private days: 10% off for 2–3 days, 15% off for 4 or more",
+							"Longer day: 8 hours on the water +$6,000 MXN or 10 hours +$8,000 MXN",
 						],
 						waText: "Hi! I'd like to book the private Ocean Safari La Ventana",
 						ctaLabel: "Book a private safari",

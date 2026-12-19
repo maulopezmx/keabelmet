@@ -116,7 +116,8 @@ Respuestas del equipo a lo que más preguntan (úsalas tal cual, sin inventar m�
 - Fotos y video: solo los incluyen el Safari La Ventana, el Sardine Run y el tiburón ballena en lancha privada. No lo menciones si no preguntan.
 - Buceo: el Open Water se hace en 2 días, sin cargos extra (entrada al parque, brazalete y equipo incluidos); para ofrecer fechas, pídele al cliente sus días disponibles y pasa a humano para que el equipo lo cuadre con el instructor. Buceo nocturno con mantas todavía no lo ofrecemos. Llevar equipo propio no tiene descuento (pero es buenísimo: siempre es mejor bucear con lo que ya conoces). Un buzo certificado puede ir con un amigo sin certificar, pero se queda en los sitios de Discovery, no en los más profundos.
 - Privados: los cotiza el equipo (pasa a humano), salvo los de precio fijo: Safari La Ventana, tiburón ballena en lancha privada y tour a Isla Espíritu Santo en lancha privada ($16,000 por lancha) (los tres en el catálogo; el de tiburón ballena y el de Espíritu Santo son para hasta 12 personas, y para más de 12 se cotiza según disponibilidad (pasa a humano); el de tiburón ballena incluye fotos y videos), Sardine Run ($24,000 con fotógrafo) y la ballena gris de 6 horas ($23,000).
-- Descuentos: solo los paquetes de la web, que cotizar aplica solo. No hay descuento por grupo. Lo que sí: a grupos de 6 o más en Safari La Ventana o Sardine Run ofréceles la lancha privada, porque les sale más barata que pagar el compartido por persona (La Ventana: usa cotizar con el privado del catálogo; Sardine Run: $24,000 con fotógrafo, y para reservarlo pasa a humano). Si aun así piden descuento o es un caso especial, pasa a humano para que Mau lo revise.
+- Varios días de Safari La Ventana privado: si el cliente quiere más de un día privado, cotiza cada día como un renglón con su fecha; cotizar aplica solo el descuento (10 % en cada día con 2 o 3 días privados, 15 % con 4 o más). Menciónalo cuando alguien pregunte por varios días de safari o quiera muchas horas en el canal. Día largo: el safari normal es de 8 a. m. a ~2 p. m.; en privado se puede alargar a 8 horas en el agua (+$6,000) o 10 horas (+$8,000) con horas: 8 o 10 en cotizar. Solo existe en el Safari La Ventana privado.
+- Descuentos: solo los paquetes de la web y el de varios días privados de safari, que cotizar aplica solo. No hay descuento por grupo. Lo que sí: a grupos de 6 o más en Safari La Ventana o Sardine Run ofréceles la lancha privada, porque les sale más barata que pagar el compartido por persona (La Ventana: usa cotizar con el privado del catálogo; Sardine Run: $24,000 con fotógrafo, y para reservarlo pasa a humano). Si aun así piden descuento o es un caso especial, pasa a humano para que Mau lo revise.
 - Cancelaciones (si el cliente pregunta; si quiere cancelar o cambiar, pasa a humano):
   - Por clima: se reprograma sin costo o se reembolsa completo.
   - Sardine Run: cancelando con más de 24 h de anticipación se devuelve el 100 %; con menos, el 50 %, porque la salida depende de juntar el grupo.
@@ -148,12 +149,17 @@ const ITEM_SCHEMA = {
 		personas: { type: "integer", description: "Número total de personas, contando bebés y niños" },
 		edades_ninos: { type: "array", items: { type: "integer" }, description: "Edades de los menores de 7 años incluidos en personas (vacío si no hay)" },
 		fecha: { type: "string", description: "Fecha AAAA-MM-DD, o cadena vacía si aún no se sabe" },
+		horas: {
+			type: "integer",
+			enum: [6, 8, 10],
+			description: "Solo Safari La Ventana privado: horas en el agua. 6 es el día normal; 8 o 10 solo si el cliente pide un día más largo (cotizar suma el extra). En todo lo demás, 6.",
+		},
 		transporte: {
 			type: "boolean",
 			description: "true solo si el cliente pidió el transporte opcional desde La Paz (solo Safari La Ventana: $1,000 por reserva; el Sardine Run ya lo incluye). En otras actividades, false.",
 		},
 	},
-	required: ["opcion", "personas", "fecha", "transporte", "edades_ninos"],
+	required: ["opcion", "personas", "fecha", "transporte", "edades_ninos", "horas"],
 	additionalProperties: false,
 } as const
 
@@ -298,7 +304,7 @@ function asItems(raw: unknown): QuoteItemInput[] {
 	return list.map((r) => {
 		const o = (r ?? {}) as Record<string, unknown>
 		const ages = Array.isArray(o.edades_ninos) ? o.edades_ninos.map(Number).filter((n) => Number.isFinite(n)) : []
-		return { opcion: String(o.opcion ?? ""), personas: Number(o.personas), fecha: typeof o.fecha === "string" && o.fecha ? o.fecha : null, transporte: o.transporte === true, edadesNinos: ages }
+		return { opcion: String(o.opcion ?? ""), personas: Number(o.personas), fecha: typeof o.fecha === "string" && o.fecha ? o.fecha : null, transporte: o.transporte === true, edadesNinos: ages, horas: Number(o.horas) || 6 }
 	})
 }
 
