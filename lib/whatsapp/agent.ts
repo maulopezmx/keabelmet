@@ -6,7 +6,7 @@ import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FO
 import { notifyOwner } from "@/lib/whatsapp/notify"
 import { findInfoByRef, hasMissingSizes, mergeSizes, saveParticipantInfo, sizesLineMx, type SizeUpdate } from "@/lib/participants"
 import { SIGHTING_SAFARIS, SIGHTINGS_MAX_AGE_MS } from "@/lib/whatsapp/sightings"
-import { PORT_BLOCK_DAYS, PORT_ZONES, portZoneFor } from "@/lib/whatsapp/ports"
+import { closureFor, PORT_BLOCK_DAYS, PORT_ZONES, portZoneFor, upcomingClosures, zoneLabel } from "@/lib/whatsapp/ports"
 import { checkDates, confirmedDepartures, shortNoticeIssue, slugs } from "@/lib/whatsapp/dates"
 
 /**
@@ -78,7 +78,7 @@ Fechas, clima y logística:
   - MOVIDO: no lo menciones si no preguntan. Si preguntan, algo como "puede estar un poco movido; si te mareas, tómate una pastilla antes y vas a estar bien".
   - RIESGOSO: no hables de "olas muy grandes" ni de peligro. Dilo tranquilo: "ese día pinta con viento; el capitán lo revisa un día antes y, si no conviene salir, lo movemos sin costo". Si tiene flexibilidad, sugiere la fecha cercana con mejor pronóstico.
   - Más allá de ~16 días no hay pronóstico; solo si preguntan, di que el capitán revisa el clima uno o dos días antes y que si no se puede salir se reprograma sin costo.
-  - PUERTO CERRADO: si el aviso de puertos dice que la Capitanía cerró el puerto de una zona, no ofrezcas ni cobres salidas de esa zona para hoy ni mañana. Explícalo tranquilo: "con el viento, Capitanía de Puerto cerró la navegación; en cuanto abra salimos". Usa la nota del equipo (p. ej. "posiblemente abre el martes") sin prometer fecha. Propón otra zona abierta o una fecha más adelante, y si el cliente necesita certeza pasa a humano. Si no hay aviso de puertos, no menciones cierres.
+  - PUERTO CERRADO: si el aviso de puertos dice que la Capitanía cerró el puerto de una zona, no ofrezcas ni cobres salidas de esa zona para hoy ni mañana. Explícalo tranquilo: "con el viento, Capitanía de Puerto cerró la navegación; en cuanto abra salimos". Usa la nota del equipo (p. ej. "posiblemente abre el martes") sin prometer fecha. Propón otra zona abierta o una fecha más adelante, y si el cliente necesita certeza pasa a humano. Si el aviso trae un CIERRE PREVISTO de una zona para ciertas fechas, no ofrezcas ni cobres salidas de esa zona en esas fechas: explica que se pronostica un norte fuerte y lo más probable es que Capitanía cierre la navegación, y ofrece fechas antes o después del rango (o otra zona sin cierre). Si no hay aviso de puertos, no menciones cierres.
   - Comparte el link de Windy solo si el cliente pregunta por el clima. Nunca prometas buen clima ni garantices avistamientos.
 - Logística: La Paz es la base. La Ventana está a ~1 h por carretera, Cabo Pulmo a ~2.5 h y Puerto Chale (Ballena gris, Bahía Magdalena) a ~2 h; se sale de La Paz a las 5 a. m. En el Sardine Run (Bahía Magdalena) el transporte redondo desde La Paz YA está incluido en el precio: no lo cobres aparte (transporte: false). Bahía Magdalena, Ballena gris y Cabo Pulmo ocupan el día completo: no los juntes con otra actividad el mismo día. Para varias actividades, ordena los días con sentido (no dos madrugadas seguidas si se puede evitar) y respeta lo que diga cotizar en sus avisos. Si el cliente está en otra ciudad (Los Cabos, Todos Santos) o necesita traslado especial, pasa a humano para cotizarlo.
 
@@ -447,13 +447,21 @@ async function recentSightings(): Promise<string> {
 /** Aviso de puertos cerrados (lo marca el equipo en el panel). */
 async function portsNotice(): Promise<string> {
 	try {
-		const ports = (await getSettings()).ports ?? {}
+		const settings = await getSettings()
+		const ports = settings.ports ?? {}
 		const fmt = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })
 		const closed = PORT_ZONES.filter((z) => ports[z.id]?.closed).map((z) => {
 			const p = ports[z.id]!
 			return `• ${z.label}: CERRADO por Capitanía de Puerto (marcado el ${fmt.format(new Date(p.updatedAt))})${p.note ? `. Nota del equipo: ${p.note}` : ""}`
 		})
-		return closed.length ? `\n\nAviso de puertos:\n${closed.join("\n")}\nLas demás zonas están abiertas.` : ""
+		const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date())
+		const planned = upcomingClosures(settings.portClosures, today).map(
+			(c) => `• ${zoneLabel(c.zone)}: CIERRE PREVISTO del ${c.from} al ${c.to} (inclusive)${c.note ? `. Nota del equipo: ${c.note}` : ""}`,
+		)
+		const parts: string[] = []
+		if (closed.length) parts.push(`${closed.join("\n")}\nLas demás zonas están abiertas.`)
+		if (planned.length) parts.push(`Cierres previstos (por viento pronosticado o aviso de Capitanía):\n${planned.join("\n")}`)
+		return parts.length ? `\n\nAviso de puertos:\n${parts.join("\n")}` : ""
 	} catch {
 		return ""
 	}
@@ -463,7 +471,12 @@ async function portsNotice(): Promise<string> {
 async function portClosedFor(slug: string, dateISO: string): Promise<string | null> {
 	const zone = portZoneFor(slug)
 	if (!zone) return null
-	const p = (await getSettings()).ports?.[zone.id]
+	const settings = await getSettings()
+	const planned = closureFor(settings.portClosures, zone.id, dateISO)
+	if (planned) {
+		return `Hay CIERRE PREVISTO de puerto en ${zone.label} del ${planned.from} al ${planned.to}${planned.note ? ` (${planned.note})` : ""}: no se puede cobrar la salida del ${dateISO}. Propón una fecha fuera de ese rango u otra zona, o pasa a humano.`
+	}
+	const p = settings.ports?.[zone.id]
 	if (!p?.closed) return null
 	const limit = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date(Date.now() + PORT_BLOCK_DAYS * 24 * 3600 * 1000))
 	if (dateISO >= limit) return null
