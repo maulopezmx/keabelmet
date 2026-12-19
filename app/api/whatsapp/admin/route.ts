@@ -15,6 +15,7 @@ import {
 import { isSightingSafari } from "@/lib/whatsapp/sightings"
 import { ISO_DATE, isPortId, upcomingClosures } from "@/lib/whatsapp/ports"
 import { sendText } from "@/lib/whatsapp/send"
+import { runWeatherWatch } from "@/lib/weather-watch"
 import { checkPassword, isPanelRequest, PANEL_COOKIE, panelToken } from "@/lib/whatsapp/panel-auth"
 
 export const runtime = "nodejs"
@@ -96,10 +97,38 @@ export async function POST(req: NextRequest) {
 				patch.portClosures = list
 			}
 			if (typeof body.botEnabled === "boolean") patch.botEnabled = body.botEnabled
+			if (body.weatherWatchMode === "off" || body.weatherWatchMode === "preview" || body.weatherWatchMode === "on") patch.weatherWatchMode = body.weatherWatchMode
 			if (body.followUpMode === "off" || body.followUpMode === "preview" || body.followUpMode === "on") patch.followUpMode = body.followUpMode
 			const h = Number(body.ownerPauseHours)
 			if (Number.isFinite(h) && h >= 0 && h <= 24 * 30) patch.ownerPauseHours = h
 			return NextResponse.json({ settings: await saveSettings(patch) })
+		}
+		case "weatherCheck": {
+			const r = await runWeatherWatch({ dryRun: true })
+			return NextResponse.json({
+				weather: {
+					mode: r.mode,
+					checked: r.checked,
+					groups: r.groups.map((g) => ({
+						name: g.name,
+						phone: g.phone,
+						email: g.email,
+						locale: g.locale,
+						text: g.text,
+						whatsappOpen: !!g.conv?.lastCustomerAt && Date.now() - g.conv.lastCustomerAt < 23 * 3600 * 1000,
+						items: g.items.map((i) => ({
+							kind: i.kind,
+							dateISO: i.booking.dateISO,
+							activity: i.booking.activityLabel || i.booking.activity,
+							people: i.booking.people,
+							reason: i.risk?.reason ?? null,
+							windKn: i.risk?.forecast?.windKn ?? null,
+							gustKn: i.risk?.forecast?.gustKn ?? null,
+							alternatives: i.alternatives,
+						})),
+					})),
+				},
+			})
 		}
 		case "pause": {
 			const hours = Number(body.hours)

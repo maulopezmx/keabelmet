@@ -25,6 +25,14 @@
       "schedule": "0 21 * * *"
     },
     {
+      "path": "/api/cron/weather-watch",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/weather-watch",
+      "schedule": "0 1 * * *"
+    },
+    {
       "path": "/api/cron/daily-brief",
       "schedule": "0 2 * * *"
     }

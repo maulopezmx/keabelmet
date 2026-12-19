@@ -106,6 +106,8 @@ export interface Settings {
 	ports?: Partial<Record<PortId, PortStatus>>
 	/** Cierres previstos por rango de fechas (norte pronosticado, aviso de Capitanía). */
 	portClosures?: PortClosure[]
+	/** Avisos de clima a clientes con reserva: apagado, vista previa (solo correo al equipo) o encendido. Sin valor = vista previa. */
+	weatherWatchMode?: "off" | "preview" | "on"
 	followUpMode?: FollowUpMode
 }
 
