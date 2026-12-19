@@ -13,7 +13,8 @@ import { defaultLocale, type Locale } from "@/lib/i18n"
  *   - Próximas salidas compartidas al Sardine Run (SARDINE_DEPARTURES), con los
  *     lugares libres en vivo (/api/cupo). Cada una se anuncia hasta el día
  *     anterior; si se llena, pasa a la siguiente.
- *   - Cuando ya no hay salidas: Safari La Ventana + tiburón ballena.
+ *   - Cuando ya no hay salidas: de enero a marzo, ballena gris + tiburón ballena;
+ *     el resto del año, Safari La Ventana + tiburón ballena.
  * Se abre cuando la persona ya bajó por la portada (no al entrar, para no ser un
  * intersticial intrusivo en móvil) y una sola vez por sesión.
  */
@@ -23,7 +24,7 @@ export interface SeasonPopupItem {
 	fromMxn: number
 }
 
-type Mode = "sardine-next" | "sardine-last" | "ventana-shark"
+type Mode = "sardine-next" | "sardine-last" | "ventana-shark" | "gray-whale"
 
 /** Salidas compartidas al Sardine Run que se anuncian, en orden. La última del año va con "sardine-last". */
 const SARDINE_DEPARTURES: { date: string; mode: Mode }[] = [
@@ -35,6 +36,7 @@ const MODE_SLUGS: Record<Mode, string[]> = {
 	"sardine-next": ["safari-bahia-magdalena"],
 	"sardine-last": ["safari-bahia-magdalena"],
 	"ventana-shark": ["safari-la-ventana", "tiburon-ballena"],
+	"gray-whale": ["tour-ballena-gris", "tiburon-ballena"],
 }
 
 /** Hoy en La Paz (YYYY-MM-DD). */
@@ -97,8 +99,8 @@ type Copy = {
 const copy: Record<Locale, Copy> = {
 	es: {
 		see: "Ver", from: "desde", per: "persona", close: "Cerrar", wa: "Preguntar por WhatsApp",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tiburón ballena", "safari-la-ventana": "Safari La Ventana" },
-		hooks: { "safari-bahia-magdalena": "Marlines cazando sardinas en Bahía Magdalena", "tiburon-ballena": "Nado con el pez más grande del mundo", "safari-la-ventana": "Mar abierto con biólogos marinos en el canal de Cerralvo" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tiburón ballena", "safari-la-ventana": "Safari La Ventana", "tour-ballena-gris": "Ballena gris" },
+		hooks: { "safari-bahia-magdalena": "Marlines cazando sardinas en Bahía Magdalena", "tiburon-ballena": "Nado con el pez más grande del mundo", "safari-la-ventana": "Mar abierto con biólogos marinos en el canal de Cerralvo", "tour-ballena-gris": "Madres y crías en Puerto Chale, Bahía Magdalena" },
 		spots: (n) => (n === 1 ? "Queda 1 lugar" : `Quedan ${n} lugares`),
 		spotsText: (n) => (n === 1 ? ", y queda 1 lugar" : `, y quedan ${n} lugares`),
 		modes: {
@@ -123,12 +125,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "Reservar los dos",
 				waMsg: "Hola! Vi en su web el safari de La Ventana y el tiburón ballena. Quiero reservar, ¿qué fechas tienen disponibles?",
 			},
+			"gray-whale": {
+				badge: "Temporada de ballena gris",
+				title: "Ballena gris + Tiburón ballena",
+				text: "De enero a marzo las ballenas grises llegan a Bahía Magdalena con sus crías, y en La Paz sigue la temporada de tiburón ballena. Dos encuentros que solo coinciden estos meses.",
+				cta: "Reservar los dos",
+				waMsg: "Hola! Vi en su web la ballena gris y el tiburón ballena. Quiero reservar, ¿qué fechas tienen disponibles?",
+			},
 		},
 	},
 	en: {
 		see: "See", from: "from", per: "person", close: "Close", wa: "Ask on WhatsApp",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Whale sharks", "safari-la-ventana": "La Ventana Ocean Safari" },
-		hooks: { "safari-bahia-magdalena": "Marlin hunting sardines in Magdalena Bay", "tiburon-ballena": "Swim with the biggest fish in the world", "safari-la-ventana": "Open ocean with marine biologists in the Cerralvo Channel" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Whale sharks", "safari-la-ventana": "La Ventana Ocean Safari", "tour-ballena-gris": "Gray whales" },
+		hooks: { "safari-bahia-magdalena": "Marlin hunting sardines in Magdalena Bay", "tiburon-ballena": "Swim with the biggest fish in the world", "safari-la-ventana": "Open ocean with marine biologists in the Cerralvo Channel", "tour-ballena-gris": "Mothers and calves at Puerto Chale, Magdalena Bay" },
 		spots: (n) => (n === 1 ? "1 spot left" : `${n} spots left`),
 		spotsText: (n) => (n === 1 ? ", and there's 1 spot left" : `, and there are ${n} spots left`),
 		modes: {
@@ -153,12 +162,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "Book both",
 				waMsg: "Hi! I saw the La Ventana safari and the whale sharks on your website. I'd like to book. What dates do you have available?",
 			},
+			"gray-whale": {
+				badge: "Gray whale season",
+				title: "Gray whales + Whale sharks",
+				text: "From January to March gray whales arrive in Magdalena Bay with their calves, and whale shark season continues in La Paz. Two encounters that only overlap these months.",
+				cta: "Book both",
+				waMsg: "Hi! I saw the gray whale and whale shark tours on your website. I'd like to book. Which dates do you have available?",
+			},
 		},
 	},
 	fr: {
 		see: "Voir", from: "dès", per: "personne", close: "Fermer", wa: "Demander sur WhatsApp",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Requin-baleine", "safari-la-ventana": "Safari La Ventana" },
-		hooks: { "safari-bahia-magdalena": "Des marlins chassent les sardines à Bahía Magdalena", "tiburon-ballena": "Nage avec le plus grand poisson du monde", "safari-la-ventana": "Le large avec des biologistes marins dans le canal de Cerralvo" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Requin-baleine", "safari-la-ventana": "Safari La Ventana", "tour-ballena-gris": "Baleine grise" },
+		hooks: { "safari-bahia-magdalena": "Des marlins chassent les sardines à Bahía Magdalena", "tiburon-ballena": "Nage avec le plus grand poisson du monde", "safari-la-ventana": "Le large avec des biologistes marins dans le canal de Cerralvo", "tour-ballena-gris": "Mères et baleineaux à Puerto Chale, baie Magdalena" },
 		spots: (n) => (n === 1 ? "Plus qu'une place" : `Plus que ${n} places`),
 		spotsText: (n) => (n === 1 ? ", et il reste 1 place" : `, et il reste ${n} places`),
 		modes: {
@@ -183,12 +199,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "Réserver les deux",
 				waMsg: "Bonjour ! J'ai vu le safari de La Ventana et le requin-baleine sur votre site. Je voudrais réserver : quelles dates avez-vous ?",
 			},
+			"gray-whale": {
+				badge: "Saison des baleines grises",
+				title: "Baleine grise + Requin-baleine",
+				text: "De janvier à mars, les baleines grises arrivent dans la baie Magdalena avec leurs baleineaux, et la saison des requins-baleines continue à La Paz. Deux rencontres qui ne coïncident que ces mois-ci.",
+				cta: "Réserver les deux",
+				waMsg: "Bonjour ! J'ai vu la baleine grise et le requin-baleine sur votre site. Je voudrais réserver, quelles dates avez-vous ?",
+			},
 		},
 	},
 	zh: {
 		see: "查看", from: "起", per: "人", close: "关闭", wa: "通过 WhatsApp 咨询",
-		names: { "safari-bahia-magdalena": "沙丁鱼奔流", "tiburon-ballena": "鲸鲨", "safari-la-ventana": "拉文塔纳海洋之旅" },
-		hooks: { "safari-bahia-magdalena": "马林鱼在马格达莱纳湾追捕沙丁鱼", "tiburon-ballena": "与世界上最大的鱼一起游泳", "safari-la-ventana": "与海洋生物学家一起探索塞拉尔沃海峡" },
+		names: { "safari-bahia-magdalena": "沙丁鱼奔流", "tiburon-ballena": "鲸鲨", "safari-la-ventana": "拉文塔纳海洋之旅", "tour-ballena-gris": "灰鲸" },
+		hooks: { "safari-bahia-magdalena": "马林鱼在马格达莱纳湾追捕沙丁鱼", "tiburon-ballena": "与世界上最大的鱼一起游泳", "safari-la-ventana": "与海洋生物学家一起探索塞拉尔沃海峡", "tour-ballena-gris": "马格达莱纳湾普埃尔托查莱的母鲸与幼鲸" },
 		spots: (n) => `仅剩 ${n} 个名额`,
 		spotsText: (n) => `，仅剩 ${n} 个名额`,
 		modes: {
@@ -213,12 +236,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "两项一起预订",
 				waMsg: "你好！我在你们网站上看到了拉文塔纳海洋之旅和鲸鲨，想要预订。请问有哪些可用日期？",
 			},
+			"gray-whale": {
+				badge: "灰鲸季",
+				title: "灰鲸 + 鲸鲨",
+				text: "每年一月至三月，灰鲸带着幼鲸来到马格达莱纳湾，拉巴斯的鲸鲨季也仍在继续。两种相遇只在这几个月重叠。",
+				cta: "两个都预订",
+				waMsg: "你好！我在你们网站上看到了灰鲸和鲸鲨行程，想预订，请问有哪些日期？",
+			},
 		},
 	},
 	ca: {
 		see: "Veure", from: "des de", per: "persona", close: "Tancar", wa: "Pregunta per WhatsApp",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tauró balena", "safari-la-ventana": "Safari La Ventana" },
-		hooks: { "safari-bahia-magdalena": "Marlins caçant sardines a Badia Magdalena", "tiburon-ballena": "Neda amb el peix més gran del món", "safari-la-ventana": "Mar obert amb biòlegs marins al canal de Cerralvo" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Tauró balena", "safari-la-ventana": "Safari La Ventana", "tour-ballena-gris": "Balena grisa" },
+		hooks: { "safari-bahia-magdalena": "Marlins caçant sardines a Badia Magdalena", "tiburon-ballena": "Neda amb el peix més gran del món", "safari-la-ventana": "Mar obert amb biòlegs marins al canal de Cerralvo", "tour-ballena-gris": "Mares i cries a Puerto Chale, badia Magdalena" },
 		spots: (n) => (n === 1 ? "Queda 1 plaça" : `Queden ${n} places`),
 		spotsText: (n) => (n === 1 ? ", i queda 1 plaça" : `, i queden ${n} places`),
 		modes: {
@@ -243,12 +273,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "Reserva les dues",
 				waMsg: "Hola! He vist al vostre web el safari de La Ventana i el tauró balena. Vull reservar, quines dates teniu disponibles?",
 			},
+			"gray-whale": {
+				badge: "Temporada de balena grisa",
+				title: "Balena grisa + Tauró balena",
+				text: "De gener a març les balenes grises arriben a la badia Magdalena amb les seves cries, i a La Paz continua la temporada de tauró balena. Dues trobades que només coincideixen aquests mesos.",
+				cta: "Reservar-los tots dos",
+				waMsg: "Hola! He vist a la vostra web la balena grisa i el tauró balena. Vull reservar, quines dates teniu disponibles?",
+			},
 		},
 	},
 	de: {
 		see: "Ansehen", from: "ab", per: "Person", close: "Schließen", wa: "Per WhatsApp fragen",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Walhai", "safari-la-ventana": "Ocean Safari La Ventana" },
-		hooks: { "safari-bahia-magdalena": "Marline jagen Sardinen in der Bahía Magdalena", "tiburon-ballena": "Schwimm mit dem größten Fisch der Welt", "safari-la-ventana": "Offenes Meer mit Meeresbiologen im Cerralvo-Kanal" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Walhai", "safari-la-ventana": "Ocean Safari La Ventana", "tour-ballena-gris": "Grauwal" },
+		hooks: { "safari-bahia-magdalena": "Marline jagen Sardinen in der Bahía Magdalena", "tiburon-ballena": "Schwimm mit dem größten Fisch der Welt", "safari-la-ventana": "Offenes Meer mit Meeresbiologen im Cerralvo-Kanal", "tour-ballena-gris": "Mütter und Kälber in Puerto Chale, Bahía Magdalena" },
 		spots: (n) => (n === 1 ? "Noch 1 Platz frei" : `Noch ${n} Plätze frei`),
 		spotsText: (n) => (n === 1 ? ", und es ist noch 1 Platz frei" : `, und es sind noch ${n} Plätze frei`),
 		modes: {
@@ -273,12 +310,19 @@ const copy: Record<Locale, Copy> = {
 				cta: "Beides buchen",
 				waMsg: "Hallo! Ich habe auf eurer Website die Safari in La Ventana und die Walhaie gesehen. Ich möchte buchen. Welche Termine habt ihr frei?",
 			},
+			"gray-whale": {
+				badge: "Grauwal-Saison",
+				title: "Grauwal + Walhai",
+				text: "Von Januar bis März kommen die Grauwale mit ihren Kälbern in die Bahía Magdalena, und in La Paz läuft weiter die Walhai-Saison. Zwei Begegnungen, die sich nur in diesen Monaten überschneiden.",
+				cta: "Beide buchen",
+				waMsg: "Hallo! Ich habe auf eurer Website den Grauwal und den Walhai gesehen. Ich möchte buchen. Welche Termine habt ihr frei?",
+			},
 		},
 	},
 	it: {
 		see: "Vedi", from: "da", per: "persona", close: "Chiudi", wa: "Chiedi su WhatsApp",
-		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Squalo balena", "safari-la-ventana": "Safari La Ventana" },
-		hooks: { "safari-bahia-magdalena": "Marlin a caccia di sardine a Bahía Magdalena", "tiburon-ballena": "Nuota con il pesce più grande del mondo", "safari-la-ventana": "Mare aperto con biologi marini nel canale di Cerralvo" },
+		names: { "safari-bahia-magdalena": "Sardine Run", "tiburon-ballena": "Squalo balena", "safari-la-ventana": "Safari La Ventana", "tour-ballena-gris": "Balena grigia" },
+		hooks: { "safari-bahia-magdalena": "Marlin a caccia di sardine a Bahía Magdalena", "tiburon-ballena": "Nuota con il pesce più grande del mondo", "safari-la-ventana": "Mare aperto con biologi marini nel canale di Cerralvo", "tour-ballena-gris": "Madri e piccoli a Puerto Chale, Baia Magdalena" },
 		spots: (n) => (n === 1 ? "Resta 1 posto" : `Restano ${n} posti`),
 		spotsText: (n) => (n === 1 ? ", e resta 1 posto" : `, e restano ${n} posti`),
 		modes: {
@@ -303,6 +347,13 @@ const copy: Record<Locale, Copy> = {
 				cta: "Prenota entrambi",
 				waMsg: "Ciao! Ho visto sul vostro sito il safari di La Ventana e lo squalo balena. Vorrei prenotare: che date avete disponibili?",
 			},
+			"gray-whale": {
+				badge: "Stagione della balena grigia",
+				title: "Balena grigia + Squalo balena",
+				text: "Da gennaio a marzo le balene grigie arrivano nella Baia Magdalena con i loro piccoli, e a La Paz continua la stagione dello squalo balena. Due incontri che coincidono solo in questi mesi.",
+				cta: "Prenota entrambi",
+				waMsg: "Ciao! Ho visto sul vostro sito la balena grigia e lo squalo balena. Vorrei prenotare, che date avete disponibili?",
+			},
 		},
 	},
 }
@@ -319,12 +370,13 @@ const RIDE_INCLUDED: Record<string, string> = {
 	it: "Trasporto da La Paz incluso",
 }
 
-const IMAGE_POS: Record<string, string> = { "safari-bahia-magdalena": "30% 65%", "tiburon-ballena": "center", "safari-la-ventana": "center" }
+const IMAGE_POS: Record<string, string> = { "safari-bahia-magdalena": "30% 65%", "tiburon-ballena": "center", "safari-la-ventana": "center", "tour-ballena-gris": "center" }
 
 const IMAGES: Record<string, string> = {
 	"safari-bahia-magdalena": "/images/gallery/marlin-cazando.jpeg",
 	"tiburon-ballena": "/tiburon-ballena-snorkel-h.jpg",
 	"safari-la-ventana": "/images/orca-safari.jpg",
+	"tour-ballena-gris": "/ballena-gris-spyhop-drone.jpg",
 }
 
 /** Una llave por aviso: quien ya vio uno sí ve el siguiente. */
@@ -350,7 +402,10 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 		// El día de la salida ya no se puede apartar (sale de madrugada): se anuncia hasta el día anterior.
 		const today = todayLaPaz()
 		const upcoming = SARDINE_DEPARTURES.filter((d) => d.date > today)
-		let m: Mode = upcoming[0]?.mode ?? "ventana-shark"
+		// Sin salidas al Sardine Run: de enero a marzo, ballena gris + tiburón ballena; el resto del año, La Ventana + tiburón ballena.
+		const month = Number(today.slice(5, 7))
+		const fallback: Mode = month >= 1 && month <= 3 ? "gray-whale" : "ventana-shark"
+		let m: Mode = upcoming[0]?.mode ?? fallback
 		setMode(m)
 		if (upcoming[0]) setSardineDate(upcoming[0].date)
 		// Si una salida ya se llenó, se anuncia la siguiente; si ya no hay, La Ventana + tiburón ballena.
@@ -366,7 +421,7 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 					return
 				}
 			}
-			if (upcoming.length) { m = "ventana-shark"; setMode(m) }
+			if (upcoming.length) { m = fallback; setMode(m) }
 		})()
 		// Se abre cuando la persona ya bajó por la página, no con un temporizador:
 		// un modal a pantalla completa al entrar es un "intersticial intrusivo"
@@ -395,7 +450,7 @@ export default function SeasonPopup({ locale = "es", items }: { locale?: Locale;
 	if (!mounted || !open || !shown.length) return null
 	const c = copy[locale] ?? copy.es
 	const mc = c.modes[mode]
-	const isSardine = mode !== "ventana-shark" && !!sardineDate
+	const isSardine = mode.startsWith("sardine") && !!sardineDate
 	const dateText = isSardine ? prettyDate(sardineDate, locale) : ""
 	const fill = (t: string) => t.replace("{Date}", dateText.charAt(0).toUpperCase() + dateText.slice(1)).replace("{date}", dateText)
 	// El Sardine Run llega al carrito ya con la fecha de la salida.

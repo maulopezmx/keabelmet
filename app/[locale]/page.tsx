@@ -7,6 +7,7 @@ import FounderStory from "@/components/FounderStory"
 import SeasonPopup from "@/components/SeasonPopup"
 import { getBookableActivities } from "@/lib/bookable-activities"
 import { PACKAGES } from "@/lib/packages"
+import { laPazMonth, homeSeason, homePackageIds } from "@/lib/home-season"
 import TestiCarousel from "@/components/TestiCarousel"
 import { Price } from "@/contexts/CurrencyContext"
 import HomeExpeditionMap from "@/components/HomeExpeditionMap"
@@ -51,6 +52,9 @@ const instaImages = [
   "/instagram/ballena-gris-aerea.jpg",
 ]
 
+// La portada cambia sola según la temporada (lib/home-season): se regenera cada hora.
+export const revalidate = 3600
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params
   const locale: Locale = isValidLocale(loc) ? loc : defaultLocale
@@ -74,12 +78,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const packagePrice = (id: string) => {
     const pkgDef = PACKAGES.find((x) => x.id === id)
     if (!pkgDef) return 0
-    return pkgDef.slugs.reduce((sum, slug) => sum + (fromBySlug.get(slug) ?? 0) - (pkgDef.perPersonOffMxn?.[slug] ?? 0), 0)
+    return pkgDef.slugs.reduce((sum, slug) => {
+      const from = fromBySlug.get(slug) ?? 0
+      const off = pkgDef.perPersonOffMxn ? (pkgDef.perPersonOffMxn[slug] ?? 0) : Math.round(pkgDef.off * from)
+      return sum + from - off
+    }, 0)
   }
-  const comboCards = [
+  const month = laPazMonth()
+  const season = homeSeason(month)
+  const shownPackages = homePackageIds(month)
+  const allComboCards = [
     { id: "temporada", image: "/images/paquetes/lobo-marino-bola-de-sardinas-sardine-run.webp", featured: false, alt: { es: "Lobo marino nadando junto a una bola de sardinas en el Sardine Run", en: "Sea lion swimming by a sardine bait ball during the Sardine Run", fr: "Otarie nageant près d'une boule de sardines pendant le Sardine Run", zh: "沙丁鱼大迁徙中在沙丁鱼球旁游动的海狮", ca: "Lleó marí nedant al costat d'una bola de sardines durant el Sardine Run", de: "Seelöwe schwimmt beim Sardine Run neben einem Sardinenschwarm", it: "Leone marino che nuota accanto a una palla di sardine durante il Sardine Run" } as Record<string, string> },
     { id: "gran-temporada", image: "/images/paquetes/marlin-rayado-sardine-run-bahia-magdalena.webp", featured: true, alt: { es: "Marlín rayado cazando en el Sardine Run de Bahía Magdalena", en: "Striped marlin hunting during the Sardine Run in Magdalena Bay", fr: "Marlin rayé chassant pendant le Sardine Run dans la baie Magdalena", zh: "马格达莱纳湾沙丁鱼大迁徙中捕猎的条纹四鳍旗鱼", ca: "Marlí ratllat caçant durant el Sardine Run a la badia Magdalena", de: "Gestreifter Marlin jagt beim Sardine Run in der Bahía Magdalena", it: "Marlin striato a caccia durante il Sardine Run a Bahía Magdalena" } as Record<string, string> },
+    { id: "duo-la-paz", image: "/tiburon-ballena-drone.jpg", featured: false, alt: { es: "Tiburón ballena en La Paz", en: "Whale shark in La Paz", fr: "Requin-baleine à La Paz", zh: "拉巴斯的鲸鲨", ca: "Tauró balena a La Paz", de: "Walhai in La Paz", it: "Squalo balena a La Paz" } as Record<string, string> },
+    { id: "semana-baja", image: "/images/orca-safari.jpg", featured: true, alt: { es: "Safari marino en La Ventana", en: "La Ventana ocean safari", fr: "Safari marin à La Ventana", zh: "拉文塔纳海洋巡游", ca: "Safari marí a La Ventana", de: "Meeressafari in La Ventana", it: "Safari marino a La Ventana" } as Record<string, string> },
   ]
+  const comboCards = shownPackages.map((id) => allComboCards.find((c) => c.id === id)).filter((c): c is (typeof allComboCards)[number] => !!c)
   type ComboItem = { name: string; badge: string; days: string; activities: string[] }
   const packagesT: Record<string, { kicker: string; title: string; sub: string; perPerson: string; priceLabel: string; note: string; cta: string; items: Record<string, ComboItem>; customBadge: string; customTitle: string; customText: string; customCta: string }> = {
     es: {
@@ -146,7 +160,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       customBadge: "Viaggi all inclusive", customTitle: "Spedizioni di più giorni", customText: "Cerchi il viaggio completo? Con Gorra Expeditions, la nostra società sorella, organizza spedizioni all inclusive in Baja California Sur: trasporto, alloggio, pasti ed esperienze. Unisciti a un piccolo gruppo con altri viaggiatori, oppure organizziamo un viaggio privato per il tuo gruppo.", customCta: "Vedi i viaggi di Con Gorra",
     },
   }
-  const pk = packagesT[locale] ?? packagesT.es
+  type YearPk = { kicker: string; title: string; sub: string; items: Record<string, ComboItem> }
+  const yearPackagesT: Record<string, YearPk> = {
+    es: { kicker: "Paquetes con descuento", title: "Combina y ahorra", sub: "Reserva juntos el nado con tiburón ballena, la Isla Espíritu Santo y el safari en La Ventana: el descuento se aplica solo.", items: {
+      "duo-la-paz": { name: "Dúo La Paz", badge: "−10 %", days: "2 días", activities: ["Nado con tiburón ballena", "Snorkel en Isla Espíritu Santo"] },
+      "semana-baja": { name: "Semana Baja", badge: "La más completa · −15 %", days: "3 días", activities: ["Nado con tiburón ballena", "Snorkel en Isla Espíritu Santo", "Safari marino en La Ventana"] } } },
+    en: { kicker: "Discount packages", title: "Combine and save", sub: "Book the whale shark swim, Espíritu Santo Island and the La Ventana safari together and the discount applies automatically.", items: {
+      "duo-la-paz": { name: "La Paz Duo", badge: "−10%", days: "2 days", activities: ["Swim with whale sharks", "Snorkeling at Espíritu Santo Island"] },
+      "semana-baja": { name: "Baja Week", badge: "Most complete · −15%", days: "3 days", activities: ["Swim with whale sharks", "Snorkeling at Espíritu Santo Island", "La Ventana ocean safari"] } } },
+    fr: { kicker: "Forfaits à prix réduit", title: "Combinez et économisez", sub: "Réservez ensemble la nage avec les requins-baleines, l'île Espíritu Santo et le safari à La Ventana : la remise s'applique automatiquement.", items: {
+      "duo-la-paz": { name: "Duo La Paz", badge: "−10 %", days: "2 jours", activities: ["Nage avec les requins-baleines", "Snorkeling à l'île Espíritu Santo"] },
+      "semana-baja": { name: "Semaine Baja", badge: "Le plus complet · −15 %", days: "3 jours", activities: ["Nage avec les requins-baleines", "Snorkeling à l'île Espíritu Santo", "Safari marin à La Ventana"] } } },
+    zh: { kicker: "优惠套餐", title: "组合预订更省钱", sub: "同时预订与鲸鲨共游、圣灵岛浮潜和拉文塔纳海洋巡游，折扣自动生效。", items: {
+      "duo-la-paz": { name: "拉巴斯双人组合", badge: "−10%", days: "2天", activities: ["与鲸鲨共游", "圣灵岛浮潜"] },
+      "semana-baja": { name: "下加州一周", badge: "最完整 · −15%", days: "3天", activities: ["与鲸鲨共游", "圣灵岛浮潜", "拉文塔纳海洋巡游"] } } },
+    ca: { kicker: "Paquets amb descompte", title: "Combina i estalvia", sub: "Reserva junts el bany amb tauró balena, l'illa Espíritu Santo i el safari a La Ventana: el descompte s'aplica sol.", items: {
+      "duo-la-paz": { name: "Duo La Paz", badge: "−10 %", days: "2 dies", activities: ["Bany amb tauró balena", "Snorkel a l'illa Espíritu Santo"] },
+      "semana-baja": { name: "Setmana Baixa", badge: "El més complet · −15 %", days: "3 dies", activities: ["Bany amb tauró balena", "Snorkel a l'illa Espíritu Santo", "Safari marí a La Ventana"] } } },
+    de: { kicker: "Pakete mit Rabatt", title: "Kombinieren und sparen", sub: "Buche das Schwimmen mit Walhaien, die Insel Espíritu Santo und die Safari in La Ventana zusammen – der Rabatt wird automatisch abgezogen.", items: {
+      "duo-la-paz": { name: "La-Paz-Duo", badge: "−10 %", days: "2 Tage", activities: ["Schwimmen mit Walhaien", "Schnorcheln an der Insel Espíritu Santo"] },
+      "semana-baja": { name: "Baja-Woche", badge: "Das vollständigste · −15 %", days: "3 Tage", activities: ["Schwimmen mit Walhaien", "Schnorcheln an der Insel Espíritu Santo", "Meeressafari in La Ventana"] } } },
+    it: { kicker: "Pacchetti scontati", title: "Combina e risparmia", sub: "Prenota insieme la nuotata con lo squalo balena, l'Isola Espíritu Santo e il safari a La Ventana: lo sconto si applica da solo.", items: {
+      "duo-la-paz": { name: "Duo La Paz", badge: "−10%", days: "2 giorni", activities: ["Nuotata con lo squalo balena", "Snorkeling all'Isola Espíritu Santo"] },
+      "semana-baja": { name: "Settimana Baja", badge: "Il più completo · −15%", days: "3 giorni", activities: ["Nuotata con lo squalo balena", "Snorkeling all'Isola Espíritu Santo", "Safari marino a La Ventana"] } } },
+  }
+  const pkBase = packagesT[locale] ?? packagesT.es
+  const pk = season === "sardine" ? pkBase : { ...pkBase, ...(yearPackagesT[locale] ?? yearPackagesT.es) }
+
+  // Tarjetas de expediciones: en ene–mar la ballena gris va primero; fuera de nov–dic el Sardine Run va al final.
+  const tourCards = [...t.tourCards].sort((a, b) => {
+    const rank = (href: string) =>
+      season === "gray-whale" && href.endsWith("/tour-ballena-gris") ? -1 : season !== "sardine" && href.endsWith("/safari-bahia-magdalena") ? 1 : 0
+    return rank(a.href) - rank(b.href)
+  })
 
   const regionBadge: Record<string, Record<string, string>> = {
     "/experiencias/safari-la-ventana": { es: "Nuestro favorito", en: "Our favorite", fr: "Notre préféré", zh: "我们的最爱", ca: "El nostre preferit", de: "Unser Favorit", it: "Il nostro preferito" },
@@ -254,7 +300,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
 
         <div className="tour-grid">
-          {t.tourCards.map((c) => (
+          {tourCards.map((c) => (
             <Link key={c.href} className="tour-card" href={lh(c.href)}>
               <div className="tour-media">
                 <span className={`tour-tag${c.coral ? " coral" : ""}`}>{c.tag}</span>
@@ -440,7 +486,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <SeasonPopup
         locale={locale}
         items={getBookableActivities(locale)
-          .filter((a) => ["safari-bahia-magdalena", "tiburon-ballena", "safari-la-ventana"].includes(a.slug))
+          .filter((a) => ["safari-bahia-magdalena", "tiburon-ballena", "safari-la-ventana", "tour-ballena-gris"].includes(a.slug))
           .map((a) => ({ slug: a.slug, fromMxn: a.fromAmountMxn }))}
       />
     </main>
