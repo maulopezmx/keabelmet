@@ -196,6 +196,9 @@ import { liberacionTortugasLaPaz } from "./posts/liberacion-tortugas-la-paz"
 import { almejaChocolata } from "./posts/almeja-chocolata"
 import { iguanaColaEspinosaBcs } from "./posts/iguana-cola-espinosa-bcs"
 import { colibriDeXantus } from "./posts/colibri-de-xantus"
+import { animalesBajaCaliforniaSur } from "./posts/animales-baja-california-sur"
+import { plantasBajaCaliforniaSur } from "./posts/plantas-baja-california-sur"
+import { animalesEnPeligroBcs } from "./posts/animales-en-peligro-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -398,6 +401,9 @@ const basePosts: BlogPost[] = [
 	almejaChocolata,
 	iguanaColaEspinosaBcs,
 	colibriDeXantus,
+	animalesBajaCaliforniaSur,
+	plantasBajaCaliforniaSur,
+	animalesEnPeligroBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
