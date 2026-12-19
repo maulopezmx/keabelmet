@@ -20,7 +20,7 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>> }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; followUpMode?: "off" | "preview" | "on"; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>> }
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
@@ -187,6 +187,18 @@ export default function WhatsAppPanel() {
 								{[1, 3, 6, 12, 24, 48, 168].map((h) => (
 									<option key={h} value={h}>{h < 24 ? `${h} h` : `${h / 24} d`}</option>
 								))}
+							</select>
+						</label>
+						<label className={s.muted} title="Dos veces al día, a quien el bot le cotizó y no pagó le escribe un recordatorio (dentro de las 24 h que permite WhatsApp). En vista previa solo te manda por correo lo que enviaría.">
+							Seguimiento de cotizaciones:{" "}
+							<select
+								className={s.btn}
+								value={settings.followUpMode ?? "preview"}
+								onChange={(e) => act({ action: "settings", followUpMode: e.target.value })}
+							>
+								<option value="off">Apagado</option>
+								<option value="preview">Vista previa (solo correo)</option>
+								<option value="on">Encendido</option>
 							</select>
 						</label>
 						<button className={s.btn} onClick={() => act({ action: "logout" }).then(() => setAuthed(false))}>Salir</button>
