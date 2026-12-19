@@ -100,8 +100,13 @@ function activityName(slug: string, fallback: string, locale: "es" | "en"): stri
 	return (locale === "en" ? e?.i18n.en?.title : e?.i18n.es.title) ?? fallback ?? slug
 }
 
+/** "domingo 20 de diciembre" / "Sunday December 20" (sin comas, para que se lean bien en listas). */
 function fmtDate(iso: string, locale: "es" | "en"): string {
-	return new Intl.DateTimeFormat(locale === "es" ? "es-MX" : "en-US", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${iso}T12:00:00Z`))
+	const d = new Date(`${iso}T12:00:00Z`)
+	const lang = locale === "es" ? "es-MX" : "en-US"
+	const weekday = new Intl.DateTimeFormat(lang, { timeZone: "UTC", weekday: "long" }).format(d)
+	const rest = new Intl.DateTimeFormat(lang, { timeZone: "UTC", day: "numeric", month: "long" }).format(d)
+	return `${weekday} ${rest}`
 }
 
 function joinOr(list: string[], locale: "es" | "en"): string {
@@ -293,7 +298,8 @@ export async function runWeatherWatch(opts: { dryRun?: boolean; now?: number } =
 				channels: [],
 			} satisfies WatchGroup)
 		if (!g.email && b.email) g.email = b.email
-		g.items.push(it)
+		// Una reserva puede venir en varios renglones (misma actividad y fecha): se menciona una sola vez.
+		if (!g.items.some((x) => x.kind === it.kind && x.booking.activity === b.activity && x.booking.dateISO === b.dateISO)) g.items.push(it)
 		groups.set(key, g)
 	}
 
