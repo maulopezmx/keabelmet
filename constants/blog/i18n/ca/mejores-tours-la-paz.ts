@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Safari marí a La Ventana", "Tot l'any", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balenes grises (Puerto Chale)", "Gen.–març", "Des de $2.800 MXN", "Moll de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–des.", "$4.500 MXN (transport inclòs)", "Recollida a La Paz"],
-			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.500 MXN", "Cabo Pulmo Watersports"],
+			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.650 MXN", "Cabo Pulmo Watersports"],
 			["Busseig a Espíritu Santo (2 immersions)", "Tot l'any", "Des de $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Scuba Discovery des de la platja", "Tot l'any", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. El Sardine Run de Bahía Magdalena" },
 		{ type: "p", text: "Al novembre i al desembre, Keabelmet busca boles de sardines amb marlins, lleons marins i aus marines al Pacífic, davant de l'illa Margarita. El transport d'anada i tornada des de La Paz està inclòs. Llegeix [com anar al Sardine Run](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "L'escull on la biomassa de peixos va créixer un **463%** entre el 1999 i el 2009 després de prohibir-hi la pesca [^6]. Hi pots fer snorkel ($1.500 MXN) o bussejar, fins i tot sense certificació. Llegeix [la guia de busseig a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "L'escull on la biomassa de peixos va créixer un **463%** entre el 1999 i el 2009 després de prohibir-hi la pesca [^6]. Hi pots fer snorkel ($1.650 MXN) o bussejar, fins i tot sense certificació. Llegeix [la guia de busseig a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Quin encaixa amb el teu viatge?" },
 		{ type: "ul", items: [
 			"**Només un dia, d'octubre a abril:** taurons balena al matí i un passeig pel malecón.",
@@ -50,7 +50,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Quin és el millor tour a La Paz, Baixa Califòrnia Sud?", a: "Depèn del mes: d'octubre a abril, nedar amb el tauró balena [^1]; tot l'any, el tour a l'illa Espíritu Santo amb lleons marins; i per als animals salvatges, el safari marí de La Ventana." },
 		{ q: "Amb quina agència reservar a La Paz?", a: "Keabelmet Expeditions fa tours de tauró balena, Espíritu Santo, safari a La Ventana, balena grisa, Sardine Run, Cabo Pulmo i busseig, que es poden reservar en línia a keabelmet.com o per WhatsApp." },
-		{ q: "Quant costen els tours a La Paz?", a: "Amb Keabelmet, des de $1.500 MXN per persona (Scuba Discovery o snorkel a Cabo Pulmo); el tour a Espíritu Santo costa $2.200 MXN i el del tauró balena $2.300 MXN." },
+		{ q: "Quant costen els tours a La Paz?", a: "Amb Keabelmet, des de $1.500 MXN per persona (Scuba Discovery des de la platja); el tour a Espíritu Santo costa $2.200 MXN i el del tauró balena $2.300 MXN." },
 		{ q: "D'on surten els tours a La Paz?", a: "Els tours de tauró balena, Espíritu Santo i busseig surten del Muelle Fiscal de La Paz; el safari, de La Ventana; i les balenes grises, del moll de Puerto Chale." },
 		{ q: "Quins tours hi ha a La Paz, Mèxic?", a: "Nedar amb el tauró balena, el tour a l'illa Espíritu Santo amb lleons marins, el safari marí de La Ventana, les balenes grises a Puerto Chale, el Sardine Run, Cabo Pulmo i el busseig. Keabelmet Expeditions els fa tots." },
 		{ q: "Quin tour fer a La Paz si només tinc un dia?", a: "D'octubre a abril, nedar amb el tauró balena (mig dia, $2.300 MXN) [^1]; la resta de l'any, el tour a l'illa Espíritu Santo (≈ 6 hores, $2.200 MXN)." },

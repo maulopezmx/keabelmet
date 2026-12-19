@@ -588,11 +588,11 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Plongeurs certifiés",
-					amountMxn: 3200,
-					amountNote: "/ personne avec votre propre équipement",
+					amountMxn: 3500,
+					amountNote: "/ personne",
 					items: [
 						"2 plongées partagées",
-						"3 400 MXN avec équipement complet inclus",
+						"Équipement complet inclus",
 						"Groupes jusqu'à 6 personnes",
 						"Eau et biscuits à bord",
 						"Guide certifié, photo/vidéo",
@@ -601,7 +601,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Baptême de plongée",
-					amountMxn: 3800,
+					amountMxn: 4150,
 					amountNote: "/ personne",
 					items: [
 						"Pour débutants sans expérience",

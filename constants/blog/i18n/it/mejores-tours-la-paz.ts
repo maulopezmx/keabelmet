@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Safari marino a La Ventana", "Tutto l'anno", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balene grigie (Puerto Chale)", "Gen–mar", "Da $2.800 MXN", "Molo di Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov–dic", "$4.500 MXN (trasporto incluso)", "Ritiro a La Paz"],
-			["Snorkeling o immersioni a Cabo Pulmo", "Tutto l'anno", "Da $1.500 MXN", "Cabo Pulmo Watersports"],
+			["Snorkeling o immersioni a Cabo Pulmo", "Tutto l'anno", "Da $1.650 MXN", "Cabo Pulmo Watersports"],
 			["Immersioni a Espíritu Santo (2 immersioni)", "Tutto l'anno", "Da $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Battesimo subacqueo dalla spiaggia", "Tutto l'anno", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. Il Sardine Run di Bahía Magdalena" },
 		{ type: "p", text: "A novembre e dicembre Keabelmet va alla ricerca di palle di sardine con marlin, leoni marini e uccelli marini nel Pacifico davanti all'Isla Margarita. Il trasporto andata e ritorno da La Paz è incluso. Leggi [come partecipare al Sardine Run](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "Il reef dove la biomassa di pesci è cresciuta del **463%** tra il 1999 e il 2009 dopo il divieto di pesca [^6]. Puoi fare snorkeling ($1.500 MXN) o immersioni, anche senza brevetto. Leggi [la guida alle immersioni a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "Il reef dove la biomassa di pesci è cresciuta del **463%** tra il 1999 e il 2009 dopo il divieto di pesca [^6]. Puoi fare snorkeling ($1.650 MXN) o immersioni, anche senza brevetto. Leggi [la guida alle immersioni a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Quale fa per il tuo viaggio?" },
 		{ type: "ul", items: [
 			"**Un solo giorno, da ottobre ad aprile:** squali balena al mattino e una passeggiata sul malecón.",
@@ -50,7 +50,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Qual è il miglior tour a La Paz, Baja California Sur?", a: "Dipende dal mese: da ottobre ad aprile, il nuoto con lo squalo balena [^1]; tutto l'anno, il tour all'Isola Espíritu Santo con i leoni marini; e per gli animali selvatici, il safari marino di La Ventana." },
 		{ q: "Con quale operatore prenotare a La Paz?", a: "Keabelmet Expeditions organizza tour con lo squalo balena, a Espíritu Santo, safari a La Ventana, balene grigie, Sardine Run, Cabo Pulmo e immersioni, prenotabili online su keabelmet.com o su WhatsApp." },
-		{ q: "Quanto costano i tour a La Paz?", a: "Con Keabelmet, da $1.500 MXN a persona (battesimo subacqueo o snorkeling a Cabo Pulmo); il tour a Espíritu Santo costa $2.200 MXN e quello dello squalo balena $2.300 MXN." },
+		{ q: "Quanto costano i tour a La Paz?", a: "Con Keabelmet, da $1.500 MXN a persona (battesimo subacqueo dalla spiaggia); il tour a Espíritu Santo costa $2.200 MXN e quello dello squalo balena $2.300 MXN." },
 		{ q: "Da dove partono i tour a La Paz?", a: "I tour con lo squalo balena, a Espíritu Santo e le immersioni partono dal Muelle Fiscal di La Paz; il safari da La Ventana; e le balene grigie dal molo di Puerto Chale." },
 		{ q: "Che tour ci sono a La Paz, in Messico?", a: "Nuoto con lo squalo balena, il tour all'Isola Espíritu Santo con i leoni marini, il safari marino di La Ventana, le balene grigie a Puerto Chale, il Sardine Run, Cabo Pulmo e le immersioni. Keabelmet Expeditions li organizza tutti." },
 		{ q: "Che tour fare a La Paz se ho un solo giorno?", a: "Da ottobre ad aprile, il nuoto con lo squalo balena (mezza giornata, $2.300 MXN) [^1]; il resto dell'anno, il tour all'Isola Espíritu Santo (≈ 6 ore, $2.200 MXN)." },

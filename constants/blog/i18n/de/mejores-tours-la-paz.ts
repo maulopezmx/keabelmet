@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Meeressafari in La Ventana", "Ganzjährig", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Grauwale (Puerto Chale)", "Jan.–März", "Ab $2.800 MXN", "Anleger von Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–Dez.", "$4.500 MXN (Transport inklusive)", "Abholung in La Paz"],
-			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.500 MXN", "Cabo Pulmo Watersports"],
+			["Schnorcheln oder Tauchen in Cabo Pulmo", "Ganzjährig", "Ab $1.650 MXN", "Cabo Pulmo Watersports"],
 			["Tauchen an Espíritu Santo (2 Tauchgänge)", "Ganzjährig", "Ab $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Schnuppertauchen vom Strand", "Ganzjährig", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. Der Sardine Run in der Bahía Magdalena" },
 		{ type: "p", text: "Im November und Dezember sucht Keabelmet im Pazifik vor der Isla Margarita nach Sardinenschwärmen mit Marlinen, Seelöwen und Seevögeln. Hin- und Rücktransport ab La Paz sind inklusive. Lies [wie du am Sardine Run teilnimmst](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "Das Riff, an dem die Fischbiomasse zwischen 1999 und 2009 nach dem Fangverbot um **463 %** zunahm [^6]. Du kannst schnorcheln ($1.500 MXN) oder tauchen, auch ohne Tauchschein. Lies [den Tauchguide für Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "Das Riff, an dem die Fischbiomasse zwischen 1999 und 2009 nach dem Fangverbot um **463 %** zunahm [^6]. Du kannst schnorcheln ($1.650 MXN) oder tauchen, auch ohne Tauchschein. Lies [den Tauchguide für Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Welche Tour passt zu deiner Reise?" },
 		{ type: "ul", items: [
 			"**Nur ein Tag, Oktober bis April:** morgens Walhaie und danach ein Spaziergang am Malecón.",
@@ -50,7 +50,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 	faq: [
 		{ q: "Was ist die beste Tour in La Paz, Baja California Sur?", a: "Das hängt vom Monat ab: von Oktober bis April das Schwimmen mit Walhaien [^1]; ganzjährig die Tour zur Insel Espíritu Santo mit Seelöwen; und für Wildtiere die Meeressafari in La Ventana." },
 		{ q: "Bei welchem Anbieter sollte ich in La Paz buchen?", a: "Keabelmet Expeditions bietet Touren zu Walhaien, Espíritu Santo, Safari in La Ventana, Grauwalen, Sardine Run, Cabo Pulmo und Tauchen an, online buchbar auf keabelmet.com oder per WhatsApp." },
-		{ q: "Was kosten Touren in La Paz?", a: "Bei Keabelmet ab $1.500 MXN pro Person (Schnuppertauchen oder Schnorcheln in Cabo Pulmo); die Tour nach Espíritu Santo kostet $2.200 MXN und die Walhai-Tour $2.300 MXN." },
+		{ q: "Was kosten Touren in La Paz?", a: "Bei Keabelmet ab $1.500 MXN pro Person (Schnuppertauchen vom Strand); die Tour nach Espíritu Santo kostet $2.200 MXN und die Walhai-Tour $2.300 MXN." },
 		{ q: "Wo starten die Touren in La Paz?", a: "Walhai-, Espíritu-Santo- und Tauchtouren starten am Muelle Fiscal in La Paz; die Safari in La Ventana; und die Grauwal-Tour am Anleger von Puerto Chale." },
 		{ q: "Welche Touren gibt es in La Paz, Mexiko?", a: "Schwimmen mit Walhaien, die Tour zur Insel Espíritu Santo mit Seelöwen, die Meeressafari in La Ventana, Grauwale in Puerto Chale, der Sardine Run, Cabo Pulmo und Tauchen. Keabelmet Expeditions bietet sie alle an." },
 		{ q: "Welche Tour sollte ich in La Paz machen, wenn ich nur einen Tag habe?", a: "Von Oktober bis April das Schwimmen mit Walhaien (halber Tag, $2.300 MXN) [^1]; den Rest des Jahres die Tour zur Insel Espíritu Santo (≈ 6 Stunden, $2.200 MXN)." },

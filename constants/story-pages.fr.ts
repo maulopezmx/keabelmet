@@ -603,7 +603,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				kicker: "Questions fréquentes",
 				title: "Tout ce que vous voulez savoir",
 				items: [
-					{ q: "Combien coûte la plongée à Cabo Pulmo ?", a: ["Discovery : 3 800 MXN par personne. Plongée certifiée : 3 200 MXN par personne. Snorkeling : 1 500 MXN par personne. Si vous êtes certifié mais n'avez pas plongé depuis 6 mois, un refresher est obligatoire, pour 600 MXN de plus par personne."] },
+					{ q: "Combien coûte la plongée à Cabo Pulmo ?", a: ["Discovery : 4 150 MXN par personne. Plongée certifiée : 3 500 MXN par personne. Snorkeling : 1 650 MXN par personne. Si vous êtes certifié mais n'avez pas plongé depuis 6 mois, un refresher est obligatoire, pour 600 MXN de plus par personne."] },
 					{ q: "Faut-il être certifié ?", a: ["Non. En formule Discovery, aucune expérience n'est nécessaire : vous faites deux plongées accompagné d'un instructeur certifié. Pour la plongée certifiée, il faut le niveau Open Water ou supérieur. L'âge minimum est de 12 ans."] },
 					{ q: "Combien de temps dure-t-elle et à quelle heure part-elle ?", a: ["Environ 5 heures, avec des départs à 8 h et à 12 h. Rendez-vous au centre de plongée de Cabo Pulmo."] },
 					{ q: "Le transport depuis La Paz est-il inclus ?", a: ["Non. Nous ne proposons pas de transport de La Paz à Cabo Pulmo."] },
@@ -620,7 +620,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 3800,
+						amountMxn: 4150,
 						amountNote: "/ personne",
 						desc: "Votre première respiration sous l'eau, avec deux plongées accompagnées à tout moment par un instructeur certifié.",
 						items: [
@@ -635,7 +635,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Plongée certifiée",
-						amountMxn: 3200,
+						amountMxn: 3500,
 						amountNote: "/ personne",
 						desc: "Deux plongées pour plongeurs Open Water ou supérieur, adaptées à l'expérience du groupe.",
 						items: [
@@ -652,7 +652,7 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Snorkeling",
-						amountMxn: 1500,
+						amountMxn: 1650,
 						amountNote: "/ personne",
 						desc: "Explorez le récif depuis la surface accompagné d'un guide.",
 						items: [

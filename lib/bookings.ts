@@ -230,11 +230,21 @@ export function prettyPhone(raw: string): string {
  * costo fijo; las demás (La Ventana, Sardine Run, buceo en La Paz…) varían y
  * se capturan a mano en el panel. Editar la reserva siempre manda.
  *   - Tiburón ballena y snorkel en Espíritu Santo: $1,300 por persona.
- *   - Cabo Pulmo: el centro de buceo nos da 10% de comisión → costo = 90% del precio.
+ *   - Cabo Pulmo: el centro de buceo cobra su precio de lista menos 10% de comisión.
+ *     Desde dic 2026 nuestro precio es mayor que el de lista, así que el costo se
+ *     calcula sobre el precio de lista de cada modalidad, no sobre lo que pagó el cliente.
  */
+/** Precio nuestro por persona → precio de lista del centro (certificado, Discovery, snorkel). */
+const CABO_PULMO_LIST: Record<number, number> = { 3500: 3200, 4150: 3800, 1650: 1500, 3200: 3200, 3800: 3800, 1500: 1500 }
+
 export function defaultCost(slug: string, people: number, tourMxn: number): number | null {
 	if (slug === "tiburon-ballena" || slug === "tour-espiritu-santo") return 1300 * Math.max(0, people)
-	if (slug === "buceo-cabo-pulmo") return tourMxn > 0 ? Math.round(tourMxn * 0.9) : null
+	if (slug === "buceo-cabo-pulmo") {
+		if (!(tourMxn > 0)) return null
+		const unit = people > 0 ? Math.round(tourMxn / people) : 0
+		const list = CABO_PULMO_LIST[unit]
+		return list ? Math.round(list * 0.9) * people : Math.round(tourMxn * 0.9)
+	}
 	return null
 }
 
