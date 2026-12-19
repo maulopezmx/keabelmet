@@ -79,6 +79,7 @@ export async function POST(req: NextRequest) {
 				patch.ports = { ...current, [port.id]: { closed: port.closed, note, updatedAt: Date.now() } }
 			}
 			if (typeof body.botEnabled === "boolean") patch.botEnabled = body.botEnabled
+			if (body.followUpMode === "off" || body.followUpMode === "preview" || body.followUpMode === "on") patch.followUpMode = body.followUpMode
 			const h = Number(body.ownerPauseHours)
 			if (Number.isFinite(h) && h >= 0 && h <= 24 * 30) patch.ownerPauseHours = h
 			return NextResponse.json({ settings: await saveSettings(patch) })

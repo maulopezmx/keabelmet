@@ -87,7 +87,14 @@ export interface Conversation {
 	needsHuman?: boolean
 	handoffSummary?: string
 	unread: number
+	/** Último recordatorio de cotización enviado (o propuesto en vista previa) por el seguimiento automático. */
+	followUpAt?: number
+	/** Último aviso al equipo de que la ventana de 24 h se cerró sin pago. */
+	coldNotifiedAt?: number
 }
+
+/** Seguimiento de cotizaciones: apagado, vista previa (solo correo al equipo) o encendido (le escribe al cliente). */
+export type FollowUpMode = "off" | "preview" | "on"
 
 export interface Settings {
 	botEnabled: boolean
@@ -97,9 +104,10 @@ export interface Settings {
 	safariSightings?: Partial<Record<SightingSafari, SightingReport>>
 	/** Estado del puerto de cada zona (Capitanía cierra con viento fuerte); lo marca el equipo en el panel. */
 	ports?: Partial<Record<PortId, PortStatus>>
+	followUpMode?: FollowUpMode
 }
 
-const DEFAULT_SETTINGS: Settings = { botEnabled: true, ownerPauseHours: 12 }
+const DEFAULT_SETTINGS: Settings = { botEnabled: true, ownerPauseHours: 12, followUpMode: "preview" }
 
 // ── Configuración ──────────────────────────────────────────────────────────
 
