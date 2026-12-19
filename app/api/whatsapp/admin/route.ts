@@ -13,7 +13,7 @@ import {
 	type Settings,
 } from "@/lib/whatsapp/store"
 import { isSightingSafari } from "@/lib/whatsapp/sightings"
-import { isPortId } from "@/lib/whatsapp/ports"
+import { ISO_DATE, isPortId, upcomingClosures } from "@/lib/whatsapp/ports"
 import { sendText } from "@/lib/whatsapp/send"
 import { checkPassword, isPanelRequest, PANEL_COOKIE, panelToken } from "@/lib/whatsapp/panel-auth"
 
@@ -77,6 +77,23 @@ export async function POST(req: NextRequest) {
 				const current = (await getSettings()).ports ?? {}
 				const note = typeof port.note === "string" ? port.note.trim().slice(0, 500) : ""
 				patch.ports = { ...current, [port.id]: { closed: port.closed, note, updatedAt: Date.now() } }
+			}
+			const add = body.addPortClosure as { zone?: unknown; from?: unknown; to?: unknown; note?: unknown } | undefined
+			const removeId = typeof body.removePortClosure === "string" ? body.removePortClosure : null
+			if (add || removeId) {
+				const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date())
+				let list = upcomingClosures((await getSettings()).portClosures, today)
+				if (removeId) list = list.filter((c) => c.id !== removeId)
+				if (add) {
+					const from = String(add.from ?? "")
+					const to = String(add.to ?? "")
+					if (!isPortId(add.zone) || !ISO_DATE.test(from) || !ISO_DATE.test(to) || to < from || to < today) {
+						return err("Cierre inválido: elige zona y fechas (la final no puede ser antes de la inicial ni ya pasada)")
+					}
+					const note = typeof add.note === "string" ? add.note.trim().slice(0, 300) : ""
+					list = [...list, { id: Math.random().toString(36).slice(2, 10), zone: add.zone, from, to, note, createdAt: Date.now() }].slice(-30)
+				}
+				patch.portClosures = list
 			}
 			if (typeof body.botEnabled === "boolean") patch.botEnabled = body.botEnabled
 			if (body.followUpMode === "off" || body.followUpMode === "preview" || body.followUpMode === "on") patch.followUpMode = body.followUpMode

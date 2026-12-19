@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import s from "./WhatsAppPanel.module.css"
 import { SIGHTING_SAFARIS, type SightingReport, type SightingSafari } from "@/lib/whatsapp/sightings"
-import { PORT_ZONES, type PortId, type PortStatus } from "@/lib/whatsapp/ports"
+import { PORT_ZONES, upcomingClosures, zoneLabel, type PortClosure, type PortId, type PortStatus } from "@/lib/whatsapp/ports"
 
 type MsgBy = "customer" | "bot" | "owner"
 interface Msg { id: string; by: MsgBy; text: string; at: number; note?: string }
@@ -20,10 +20,17 @@ interface Conv {
 	handoffSummary?: string
 	unread: number
 }
-interface Settings { botEnabled: boolean; ownerPauseHours: number; followUpMode?: "off" | "preview" | "on"; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>> }
+interface Settings { botEnabled: boolean; ownerPauseHours: number; followUpMode?: "off" | "preview" | "on"; safariSightings?: Partial<Record<SightingSafari, SightingReport>>; ports?: Partial<Record<PortId, PortStatus>>; portClosures?: PortClosure[] }
 
 const fmtTime = (ms: number) =>
 	new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mazatlan", dateStyle: "short", timeStyle: "short" }).format(ms)
+
+/** Hoy en La Paz, AAAA-MM-DD. */
+const todayLocal = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date())
+
+/** "2026-12-23" → "mar 23 dic". */
+const fmtDay = (iso: string) =>
+	new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(new Date(`${iso}T12:00:00Z`))
 
 async function api<T>(init?: { method: "POST"; body: unknown }, query = ""): Promise<T> {
 	const res = await fetch(`/api/whatsapp/admin${query}`, {
@@ -56,6 +63,8 @@ export default function WhatsAppPanel() {
 	/** Borradores de los reportes de avistamientos por safari; sin entrada = sin cambios (muestra lo guardado). */
 	const [sightDrafts, setSightDrafts] = useState<Partial<Record<SightingSafari, string>>>({})
 	const [portNotes, setPortNotes] = useState<Partial<Record<PortId, string>>>({})
+	/** Formulario de cierre previsto por rango de fechas. */
+	const [closureDraft, setClosureDraft] = useState<{ zone: PortId; from: string; to: string; note: string }>({ zone: "la-paz", from: "", to: "", note: "" })
 	const [error, setError] = useState("")
 	const [busy, setBusy] = useState(false)
 	const msgsRef = useRef<HTMLDivElement>(null)
@@ -206,13 +215,18 @@ export default function WhatsAppPanel() {
 				)}
 			</div>
 			{settings && (
-				<details className={s.sightings} open={PORT_ZONES.some((z) => settings.ports?.[z.id]?.closed)}>
+				<details
+					className={s.sightings}
+					open={PORT_ZONES.some((z) => settings.ports?.[z.id]?.closed) || upcomingClosures(settings.portClosures, todayLocal()).length > 0}
+				>
 					<summary>
 						⚓ Estado de puertos
 						<span className={s.muted}>
 							{PORT_ZONES.some((z) => settings.ports?.[z.id]?.closed)
 								? ` · cerrado: ${PORT_ZONES.filter((z) => settings.ports?.[z.id]?.closed).map((z) => z.label.split(" (")[0]).join(", ")}`
 								: " · todos abiertos"}
+							{upcomingClosures(settings.portClosures, todayLocal()).length > 0 &&
+								` · ${upcomingClosures(settings.portClosures, todayLocal()).length} cierre(s) previsto(s)`}
 						</span>
 					</summary>
 					{PORT_ZONES.map((zone) => {
@@ -259,7 +273,54 @@ export default function WhatsAppPanel() {
 							</div>
 						)
 					})}
+					<div className={s.row} style={{ marginTop: 8 }}>
+						<strong style={{ minWidth: 150 }}>📅 Cierre previsto</strong>
+						<select className={s.input} value={closureDraft.zone} onChange={(e) => setClosureDraft((d) => ({ ...d, zone: e.target.value as PortId }))}>
+							{PORT_ZONES.map((z) => (
+								<option key={z.id} value={z.id}>
+									{z.label}
+								</option>
+							))}
+						</select>
+						<label className={s.muted}>
+							del{" "}
+							<input type="date" className={s.input} value={closureDraft.from} min={todayLocal()} onChange={(e) => setClosureDraft((d) => ({ ...d, from: e.target.value, to: d.to && d.to >= e.target.value ? d.to : e.target.value }))} />
+						</label>
+						<label className={s.muted}>
+							al{" "}
+							<input type="date" className={s.input} value={closureDraft.to} min={closureDraft.from || todayLocal()} onChange={(e) => setClosureDraft((d) => ({ ...d, to: e.target.value }))} />
+						</label>
+						<input
+							className={s.input}
+							style={{ flex: 1, minWidth: 140 }}
+							placeholder="Nota: p. ej. norte fuerte pronosticado"
+							value={closureDraft.note}
+							maxLength={300}
+							onChange={(e) => setClosureDraft((d) => ({ ...d, note: e.target.value }))}
+						/>
+						<button
+							className={s.btn}
+							disabled={busy || !closureDraft.from || !closureDraft.to}
+							onClick={() =>
+								act({ action: "settings", addPortClosure: closureDraft }).then(() => setClosureDraft((d) => ({ ...d, from: "", to: "", note: "" })))
+							}
+						>
+							Agregar cierre
+						</button>
+					</div>
+					{upcomingClosures(settings.portClosures, todayLocal()).map((c) => (
+						<div key={c.id} className={s.row}>
+							<span>
+								🟠 {zoneLabel(c.zone)}: del {fmtDay(c.from)} al {fmtDay(c.to)}
+								{c.note ? ` · ${c.note}` : ""}
+							</span>
+							<button className={s.btn} disabled={busy} onClick={() => act({ action: "settings", removePortClosure: c.id })}>
+								Quitar
+							</button>
+						</div>
+					))}
 					<span className={s.muted}>
+						Un cierre previsto hace que el bot no cobre salidas de esa zona en esas fechas (avisa que se pronostica norte y ofrece otros días); se borra solo al pasar la fecha final.{" "}
 						Con un puerto cerrado el bot no cobra salidas de esa zona para hoy ni mañana y le explica al cliente. Cada tarde llega un correo si se pronostica viento fuerte o si un puerto lleva días cerrado.
 					</span>
 				</details>

@@ -2,7 +2,7 @@ import { experiences } from "@/constants/experiences"
 import { isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
 import { availabilityFor, departuresWithRoom, describeAvailability } from "@/lib/whatsapp/availability"
 import { describeForecast, forecastFor, FORECAST_DAYS, windyUrl } from "@/lib/whatsapp/weather"
-import { portZoneFor } from "@/lib/whatsapp/ports"
+import { closureFor, portZoneFor } from "@/lib/whatsapp/ports"
 import { getSettings } from "@/lib/whatsapp/store"
 
 /** Herramienta revisar_fechas: temporada + calendario + clima en un solo paso. */
@@ -70,7 +70,8 @@ export async function checkDates(slug: string, rawDates: unknown, people: number
 
 	const lines = [`${exp.i18n.es.title} · ${people} ${people === 1 ? "persona" : "personas"}`]
 	const zone = portZoneFor(slug)
-	const port = zone ? (await getSettings().catch(() => null))?.ports?.[zone.id] : undefined
+	const settings = zone ? await getSettings().catch(() => null) : null
+	const port = zone ? settings?.ports?.[zone.id] : undefined
 	if (zone && port?.closed) lines.push(`⚠️ PUERTO CERRADO: Capitanía cerró ${zone.label}${port.note ? ` (nota del equipo: ${port.note})` : ""}. No se sale hasta que abra.`)
 	for (const d of past) lines.push(`• ${d}: ya pasó.`)
 	for (const d of dates) {
@@ -86,6 +87,11 @@ export async function checkDates(slug: string, rawDates: unknown, people: number
 				? "aún sin pronóstico (muy lejano; el capitán lo revisa 1–2 días antes)"
 				: "pronóstico no disponible por ahora"
 		const rush = await shortNoticeIssue(slug, d, people)
+		const planned = zone ? closureFor(settings?.portClosures, zone.id, d) : undefined
+		if (planned) {
+			lines.push(`• ${weekday(d)} (${d}): ⚠️ CIERRE PREVISTO de puerto en ${zone!.label} del ${planned.from} al ${planned.to}${planned.note ? ` (${planned.note})` : ""}. No ofrecer ni cobrar esta fecha. Clima: ${clima}.`)
+			continue
+		}
 		lines.push(`• ${weekday(d)} (${d}): ${a ? describeAvailability(a, people) : "sin dato de calendario"}. Clima: ${clima}.${rush ? ` ${rush}` : ""}`)
 	}
 	const windy = windyUrl(slug)
