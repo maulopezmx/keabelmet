@@ -352,6 +352,8 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 							"Picknick, Obst, Snacks und Getränke",
 							"Fotos und Videos",
 							"Die richtige Option für Gruppen mit Kindern unter 14",
+							"Mehrere private Tage: 10 % Rabatt bei 2–3 Tagen, 15 % ab 4 Tagen",
+							"Langer Tag: 8 Stunden auf dem Wasser +$6.000 MXN oder 10 Stunden +$8.000 MXN",
 						],
 						waText: "Hallo! Ich möchte die private Ocean Safari La Ventana buchen",
 						ctaLabel: "Private Safari buchen",

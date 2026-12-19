@@ -353,6 +353,8 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 							"Pícnic, fruita, snacks i begudes",
 							"Fotografies i vídeos",
 							"Modalitat indicada per a grups amb menors de 14 anys",
+							"Diversos dies privats: un 10% menys amb 2 o 3 dies, un 15% amb 4 o més",
+							"Dia llarg: 8 hores a l'aigua +$6.000 MXN o 10 hores +$8.000 MXN",
 						],
 						waText: "Hola! vull reservar l'Ocean Safari La Ventana privat",
 						ctaLabel: "Reservar un safari privat",
