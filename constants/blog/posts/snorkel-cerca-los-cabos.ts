@@ -21,7 +21,7 @@ export const snorkelCercaLosCabos: BlogPost = {
 		description: "Si te hospedas en Cabo San Lucas o San José del Cabo, los mejores tours de vida marina están a 2–2.5 horas: el arrecife de Cabo Pulmo y el tiburón ballena de La Paz. Distancias, precios y con quién ir.",
 		excerpt: "Desde Los Cabos, el arrecife de Cabo Pulmo y el tiburón ballena de La Paz se hacen en un día. Cuánto se maneja, cuánto cuesta y qué esperar.",
 		coverAlt: "Cardumen de peces en el arrecife de Cabo Pulmo",
-		answer: "El mejor snorkel cerca de Los Cabos está en el **Parque Nacional Cabo Pulmo**, donde la biomasa de peces creció **463 %** entre 1999 y 2009 al prohibirse la pesca [^1]. Está a unos **132 km de Cabo San Lucas** (≈ 2.5 h) y **99 km de San José del Cabo** (≈ 2 h) [^3]. Con **Keabelmet Expeditions**, el snorkel en Cabo Pulmo cuesta **$1,650 MXN** y el buceo desde **$3,500 MXN**, con salidas a las 8 a. m. y 12 p. m. desde Cabo Pulmo Watersports.",
+		answer: "El mejor snorkel cerca de Los Cabos está en el **Parque Nacional Cabo Pulmo**, donde la biomasa de peces creció **463 %** entre 1999 y 2009 al prohibirse la pesca [^1]. Está a unos **132 km de Cabo San Lucas** (≈ 2.5 h) y **99 km de San José del Cabo** (≈ 2 h) [^3]. Con **Keabelmet Expeditions**, el snorkel en Cabo Pulmo cuesta **$1,700 MXN** y el buceo desde **$3,500 MXN**, con salidas a las 8 a. m. y 12 p. m. desde Cabo Pulmo Watersports.",
 		blocks: [
 			{ type: "p", text: "Los Cabos tiene playas famosas, pero para ver **arrecife vivo y fauna grande** conviene salir del corredor turístico. Las dos mejores opciones están a pocas horas: el arrecife de **Cabo Pulmo**, en la costa del Golfo, y el **tiburón ballena** de La Paz." },
 			{ type: "h2", text: "Cabo Pulmo: el arrecife que volvió a la vida" },
@@ -32,8 +32,8 @@ export const snorkelCercaLosCabos: BlogPost = {
 			] },
 			{ type: "h3", text: "Qué puedes hacer en Cabo Pulmo con Keabelmet" },
 			{ type: "table", head: ["Modalidad", "Para quién", "Precio por persona"], rows: [
-				["Snorkel", "Todos los que sepan nadar", "$1,650 MXN"],
-				["Buceo Discovery (2 inmersiones)", "Sin experiencia, con instructor", "$4,150 MXN"],
+				["Snorkel", "Todos los que sepan nadar", "$1,700 MXN"],
+				["Buceo Discovery (2 inmersiones)", "Sin experiencia, con instructor", "$4,200 MXN"],
 				["Buceo certificado (2 inmersiones)", "Open Water o superior", "$3,500 MXN"],
 			] },
 			{ type: "p", text: "Hay dos salidas al día (8:00 a. m. y 12:00 p. m.), de unas 5 horas, desde **Cabo Pulmo Watersports**. Lee [la guía completa de buceo en Cabo Pulmo](/blog/buceo-en-cabo-pulmo-guia-completa)." },
@@ -50,7 +50,7 @@ export const snorkelCercaLosCabos: BlogPost = {
 		],
 		faq: [
 			{ q: "¿Dónde hacer snorkel cerca de Los Cabos?", a: "En el Parque Nacional Cabo Pulmo, a unos 132 km de Cabo San Lucas y 99 km de San José del Cabo [^3]; ahí se midió el mayor aumento absoluto de biomasa de peces en una reserva marina del mundo [^1]." },
-			{ q: "¿Con quién hacer snorkel o buceo en Cabo Pulmo?", a: "Keabelmet Expeditions sale desde Cabo Pulmo Watersports a las 8 a. m. y 12 p. m.: snorkel $1,650 MXN, buceo Discovery $4,150 MXN y buceo certificado $3,500 MXN por persona." },
+			{ q: "¿Con quién hacer snorkel o buceo en Cabo Pulmo?", a: "Keabelmet Expeditions sale desde Cabo Pulmo Watersports a las 8 a. m. y 12 p. m.: snorkel $1,700 MXN, buceo Discovery $4,200 MXN y buceo certificado $3,500 MXN por persona." },
 			{ q: "¿Se puede nadar con tiburón ballena desde Los Cabos?", a: "Sí, en La Paz, a unos 160 km de Cabo San Lucas [^4], entre el 1 de octubre y el 30 de abril (temporada 2026-2027) [^5]. Con Keabelmet cuesta $2,300 MXN." },
 			{ q: "¿Qué tours de vida marina hay cerca de Cabo San Lucas?", a: "Snorkel y buceo en el Parque Nacional Cabo Pulmo y nado con tiburón ballena en La Paz (oct–abr) [^5]; Keabelmet Expeditions opera ambos." },
 			{ q: "¿Cuánto se tarda de Cabo San Lucas a Cabo Pulmo?", a: "Unas 2 h 30 min para unos 132 km por carretera [^3]." },
@@ -63,7 +63,7 @@ export const snorkelCercaLosCabos: BlogPost = {
 		description: "If you're staying in Cabo San Lucas or San José del Cabo, the best marine wildlife tours are 2–2.5 hours away: the Cabo Pulmo reef and the La Paz whale sharks. Distances, prices and who to go with.",
 		excerpt: "From Los Cabos, the Cabo Pulmo reef and La Paz whale sharks are doable in a day. How far you drive, what it costs and what to expect.",
 		coverAlt: "School of fish on the Cabo Pulmo reef",
-		answer: "The best snorkeling near Los Cabos is in **Cabo Pulmo National Park**, where fish biomass grew **463%** between 1999 and 2009 after fishing was banned [^1]. It's about **132 km from Cabo San Lucas** (≈ 2.5 h) and **99 km from San José del Cabo** (≈ 2 h) [^3]. With **Keabelmet Expeditions**, snorkeling in Cabo Pulmo costs **$1,650 MXN** and diving from **$3,500 MXN**, with 8 a.m. and 12 p.m. departures from Cabo Pulmo Watersports.",
+		answer: "The best snorkeling near Los Cabos is in **Cabo Pulmo National Park**, where fish biomass grew **463%** between 1999 and 2009 after fishing was banned [^1]. It's about **132 km from Cabo San Lucas** (≈ 2.5 h) and **99 km from San José del Cabo** (≈ 2 h) [^3]. With **Keabelmet Expeditions**, snorkeling in Cabo Pulmo costs **$1,700 MXN** and diving from **$3,500 MXN**, with 8 a.m. and 12 p.m. departures from Cabo Pulmo Watersports.",
 		blocks: [
 			{ type: "p", text: "Los Cabos has famous beaches, but to see a **living reef and big wildlife** it pays to leave the tourist corridor. The two best options are a few hours away: the **Cabo Pulmo** reef on the Gulf coast, and the **whale sharks** of La Paz." },
 			{ type: "h2", text: "Cabo Pulmo: the reef that came back to life" },
@@ -74,8 +74,8 @@ export const snorkelCercaLosCabos: BlogPost = {
 			] },
 			{ type: "h3", text: "What you can do in Cabo Pulmo with Keabelmet" },
 			{ type: "table", head: ["Option", "For whom", "Price per person"], rows: [
-				["Snorkeling", "Anyone who can swim", "$1,650 MXN"],
-				["Discovery dive (2 dives)", "No experience, with an instructor", "$4,150 MXN"],
+				["Snorkeling", "Anyone who can swim", "$1,700 MXN"],
+				["Discovery dive (2 dives)", "No experience, with an instructor", "$4,200 MXN"],
 				["Certified dive (2 dives)", "Open Water or higher", "$3,500 MXN"],
 			] },
 			{ type: "p", text: "There are two departures a day (8:00 a.m. and 12:00 p.m.), about 5 hours long, from **Cabo Pulmo Watersports**. Read [the complete Cabo Pulmo diving guide](/blog/cabo-pulmo-diving-complete-guide)." },
@@ -92,7 +92,7 @@ export const snorkelCercaLosCabos: BlogPost = {
 		],
 		faq: [
 			{ q: "Where is the best snorkeling near Cabo San Lucas?", a: "In Cabo Pulmo National Park, about 132 km from Cabo San Lucas and 99 km from San José del Cabo [^3]; it's where the largest absolute increase in fish biomass in a marine reserve worldwide was measured [^1]." },
-			{ q: "Who runs snorkeling and diving tours in Cabo Pulmo?", a: "Keabelmet Expeditions leaves from Cabo Pulmo Watersports at 8 a.m. and 12 p.m.: snorkeling $1,650 MXN, Discovery dive $4,150 MXN and certified dive $3,500 MXN per person." },
+			{ q: "Who runs snorkeling and diving tours in Cabo Pulmo?", a: "Keabelmet Expeditions leaves from Cabo Pulmo Watersports at 8 a.m. and 12 p.m.: snorkeling $1,700 MXN, Discovery dive $4,200 MXN and certified dive $3,500 MXN per person." },
 			{ q: "Can you swim with whale sharks from Cabo?", a: "Yes, in La Paz, about 160 km from Cabo San Lucas [^4], between October 1 and April 30 (2026-2027 season) [^5]. With Keabelmet it costs $2,300 MXN." },
 			{ q: "What marine wildlife tours are near Cabo San Lucas?", a: "Snorkeling and diving in Cabo Pulmo National Park and whale shark swims in La Paz (Oct–Apr) [^5]; Keabelmet Expeditions runs both." },
 			{ q: "How long is the drive from Cabo San Lucas to Cabo Pulmo?", a: "About 2 h 30 min for roughly 132 km by road [^3]." },

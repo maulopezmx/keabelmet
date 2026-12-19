@@ -15,7 +15,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 			["Récifs de l'île Espíritu Santo", "Poissons de récif : 92 espèces recensées [^1]", "Toute l'année", "2 200 MXN (tour Espíritu Santo)"],
 			["Los Islotes", "Otaries de Californie [^2]", "Toute l'année sauf du 1er juin au 31 août [^3]", "Inclus dans le tour Espíritu Santo"],
 			["Baie de La Paz", "Requins-baleines", "Du 1er oct. au 30 avr. (2026-2027) [^4]", "2 300 MXN"],
-			["Cabo Pulmo", "Un récif en pleine récupération [^5]", "Toute l'année", "1 650 MXN"],
+			["Cabo Pulmo", "Un récif en pleine récupération [^5]", "Toute l'année", "1 700 MXN"],
 		] },
 		{ type: "h2", text: "L'île Espíritu Santo et Los Islotes" },
 		{ type: "p", text: "Le tour d'Espíritu Santo est la meilleure journée de snorkeling depuis La Paz : des récifs rocheux pleins de vie et, au nord, la colonie d'otaries de Los Islotes, un site de reproduction [^2]. Du **1er juin au 31 août**, l'agence mexicaine des aires protégées restreint la baignade près de la colonie [^3]. Lisez [les poissons que vous verrez en snorkeling](/blog/fish-you-will-see-snorkeling-in-la-paz) et [nager avec les otaries](/blog/swim-with-sea-lions-in-la-paz)." },
@@ -29,7 +29,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	],
 	faq: [
 		{ q: "Où faire le meilleur snorkeling à La Paz, au Mexique ?", a: "Sur les récifs de l'île Espíritu Santo (92 espèces de poissons recensées [^1]) et avec les otaries de Los Islotes [^2], pendant le tour d'Espíritu Santo." },
-		{ q: "Qui propose des tours de snorkeling à La Paz ?", a: "Keabelmet Expeditions : le tour de l'île Espíritu Santo avec snorkeling et otaries à 2 200 MXN, la nage avec le requin-baleine à 2 300 MXN et le snorkeling à Cabo Pulmo à 1 650 MXN." },
+		{ q: "Qui propose des tours de snorkeling à La Paz ?", a: "Keabelmet Expeditions : le tour de l'île Espíritu Santo avec snorkeling et otaries à 2 200 MXN, la nage avec le requin-baleine à 2 300 MXN et le snorkeling à Cabo Pulmo à 1 700 MXN." },
 		{ q: "Peut-on faire du snorkeling à La Paz toute l'année ?", a: "Oui sur les récifs ; avec les otaries de Los Islotes, toute l'année sauf du 1er juin au 31 août [^3] ; avec les requins-baleines, d'octobre à avril [^4]." },
 	],
 }

@@ -120,7 +120,7 @@ export const TOURS: FinderTour[] = [
 		href: "/experiencias/buceo-cabo-pulmo",
 		image: "/cabo-pulmo-cardumen-buzo.jpg",
 		imageByMode: { snorkel: "/snorkeling-coral-reef.jpg" },
-		modes: { snorkel: { mxn: 1650 }, firstDive: { mxn: 4150 }, certified: { mxn: 3500 } },
+		modes: { snorkel: { mxn: 1700 }, firstDive: { mxn: 4200 }, certified: { mxn: 3500 } },
 		months: ALL,
 		// ~5 h de actividad, pero sin transporte desde La Paz: en la práctica es el día.
 		time: "full",

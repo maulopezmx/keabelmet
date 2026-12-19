@@ -602,7 +602,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				kicker: "Häufige Fragen",
 				title: "Alles, was man meistens wissen will",
 				items: [
-					{ q: "Was kostet Tauchen in Cabo Pulmo?", a: ["Discovery: 4.150 MXN pro Person. Tauchen für Zertifizierte: 3.500 MXN pro Person. Schnorcheln: 1.650 MXN pro Person. Wer zertifiziert ist, aber in den letzten 6 Monaten nicht getaucht ist, muss einen Refresher machen; er kostet 600 MXN zusätzlich pro Person."] },
+					{ q: "Was kostet Tauchen in Cabo Pulmo?", a: ["Discovery: 4.200 MXN pro Person. Tauchen für Zertifizierte: 3.500 MXN pro Person. Schnorcheln: 1.700 MXN pro Person. Wer zertifiziert ist, aber in den letzten 6 Monaten nicht getaucht ist, muss einen Refresher machen; er kostet 600 MXN zusätzlich pro Person."] },
 					{ q: "Muss ich zertifiziert sein?", a: ["Nein. Bei Discovery brauchst du keine Vorkenntnisse: Du machst zwei Tauchgänge mit einem zertifizierten Instructor. Für das Tauchen als Zertifizierter brauchst du Open Water oder höher. Das Mindestalter ist 12 Jahre."] },
 					{ q: "Wie lange dauert es und wann geht es los?", a: ["Etwa 5 Stunden, Abfahrten um 8 und um 12 Uhr. Treffpunkt ist das Tauchzentrum in Cabo Pulmo."] },
 					{ q: "Ist der Transport ab La Paz inklusive?", a: ["Nein. Wir bieten keinen Transport von La Paz nach Cabo Pulmo an."] },
@@ -619,7 +619,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 4150,
+						amountMxn: 4200,
 						amountNote: "/ Person",
 						desc: "Dein erster Atemzug unter Wasser, mit zwei Tauchgängen, immer begleitet von einem zertifizierten Tauchlehrer.",
 						items: [
@@ -651,7 +651,7 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Schnorcheln",
-						amountMxn: 1650,
+						amountMxn: 1700,
 						amountNote: "/ Person",
 						desc: "Erkunde das Riff von der Oberfläche aus, begleitet von einem Guide.",
 						items: [

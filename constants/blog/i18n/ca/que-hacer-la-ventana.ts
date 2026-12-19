@@ -25,7 +25,7 @@ export const queHacerLaVentana: BlogPostContent = {
 			["Safari marí", "Tot l'any", "$3.000 MXN, surt de La Ventana"],
 			["Móbules", "Març–ag., pic al maig [^1]", "Durant el safari"],
 			["Taurons balena a La Paz", "Oct.–abr. [^4]", "$2.300 MXN, surt de La Paz"],
-			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.650 MXN"],
+			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.700 MXN"],
 		] },
 		{ type: "tip", text: "El safari surt d'hora: si el dia abans vas fer kite, descansa. La llanxa no té lavabo, i si et marejes llegeix [els consells contra el mareig](/blog/will-i-get-seasick-on-the-boat-tips). Reserva el [safari de La Ventana](/experiencias/safari-la-ventana)." },
 	],

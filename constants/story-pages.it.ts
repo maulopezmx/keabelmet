@@ -602,7 +602,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				kicker: "Domande frequenti",
 				title: "Tutto ciò che di solito si vuole sapere",
 				items: [
-					{ q: "Quanto costa immergersi a Cabo Pulmo?", a: ["Discovery: 4.150 MXN a persona. Immersioni per brevettati: 3.500 MXN a persona. Snorkeling: 1.650 MXN a persona. Se sei brevettato ma non ti immergi da 6 mesi, il refresher è obbligatorio e costa 600 MXN in più a persona."] },
+					{ q: "Quanto costa immergersi a Cabo Pulmo?", a: ["Discovery: 4.200 MXN a persona. Immersioni per brevettati: 3.500 MXN a persona. Snorkeling: 1.700 MXN a persona. Se sei brevettato ma non ti immergi da 6 mesi, il refresher è obbligatorio e costa 600 MXN in più a persona."] },
 					{ q: "Serve il brevetto?", a: ["No. Con la formula Discovery non serve esperienza: fai due immersioni accompagnato da un istruttore certificato. Per le immersioni da brevettato serve l'Open Water o superiore. L'età minima è 12 anni."] },
 					{ q: "Quanto dura e a che ora parte?", a: ["Circa 5 ore, con partenze alle 8:00 e alle 12:00. Ci incontriamo al diving center di Cabo Pulmo."] },
 					{ q: "Il trasporto da La Paz è incluso?", a: ["No. Non offriamo trasporto da La Paz a Cabo Pulmo."] },
@@ -619,7 +619,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 4150,
+						amountMxn: 4200,
 						amountNote: "/ persona",
 						desc: "Il tuo primo respiro sott'acqua, con due immersioni sempre accompagnato da un istruttore certificato.",
 						items: [
@@ -651,7 +651,7 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Snorkeling",
-						amountMxn: 1650,
+						amountMxn: 1700,
 						amountNote: "/ persona",
 						desc: "Esplora il reef dalla superficie accompagnato da una guida.",
 						items: [

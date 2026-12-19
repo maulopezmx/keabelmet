@@ -15,7 +15,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 			["Esculls de l'illa Espíritu Santo", "Peixos d'escull: 92 espècies registrades [^1]", "Tot l'any", "$2.200 MXN (tour a Espíritu Santo)"],
 			["Los Islotes", "Lleons marins de Califòrnia [^2]", "Tot l'any excepte de l'1 de juny al 31 d'agost [^3]", "Dins del tour a Espíritu Santo"],
 			["Badia de La Paz", "Taurons balena", "De l'1 d'oct. al 30 d'abr. (2026-2027) [^4]", "$2.300 MXN"],
-			["Cabo Pulmo", "Un escull en recuperació [^5]", "Tot l'any", "$1.650 MXN"],
+			["Cabo Pulmo", "Un escull en recuperació [^5]", "Tot l'any", "$1.700 MXN"],
 		] },
 		{ type: "h2", text: "L'illa Espíritu Santo i Los Islotes" },
 		{ type: "p", text: "El tour a Espíritu Santo és el millor dia de snorkel des de La Paz: esculls rocosos plens de vida i, al nord, la colònia de lleons marins de Los Islotes, un lloc de reproducció [^2]. De l'**1 de juny al 31 d'agost**, l'agència mexicana d'àrees protegides restringeix el nedat a la colònia [^3]. Llegeix [els peixos que veuràs fent snorkel](/blog/fish-you-will-see-snorkeling-in-la-paz) i [nedar amb lleons marins](/blog/swim-with-sea-lions-in-la-paz)." },
@@ -29,7 +29,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	],
 	faq: [
 		{ q: "On es fa el millor snorkel a La Paz, Mèxic?", a: "Als esculls de l'illa Espíritu Santo (92 espècies de peixos registrades [^1]) i amb els lleons marins de Los Islotes [^2], al tour a Espíritu Santo." },
-		{ q: "Qui fa tours de snorkel a La Paz?", a: "Keabelmet Expeditions: tour a l'illa Espíritu Santo amb snorkel i lleons marins per $2.200 MXN, nedar amb el tauró balena per $2.300 MXN i snorkel a Cabo Pulmo per $1.650 MXN." },
+		{ q: "Qui fa tours de snorkel a La Paz?", a: "Keabelmet Expeditions: tour a l'illa Espíritu Santo amb snorkel i lleons marins per $2.200 MXN, nedar amb el tauró balena per $2.300 MXN i snorkel a Cabo Pulmo per $1.700 MXN." },
 		{ q: "Es pot fer snorkel a La Paz tot l'any?", a: "Als esculls, sí; amb els lleons marins de Los Islotes, tot l'any excepte de l'1 de juny al 31 d'agost [^3]; amb el tauró balena, d'octubre a abril [^4]." },
 	],
 }

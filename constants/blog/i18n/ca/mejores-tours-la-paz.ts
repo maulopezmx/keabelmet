@@ -17,7 +17,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 			["Safari marí a La Ventana", "Tot l'any", "$3.000 MXN", "Keabelmet, La Ventana"],
 			["Balenes grises (Puerto Chale)", "Gen.–març", "Des de $2.800 MXN", "Moll de Puerto Chale"],
 			["Sardine Run (Bahía Magdalena)", "Nov.–des.", "$4.500 MXN (transport inclòs)", "Recollida a La Paz"],
-			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.650 MXN", "Cabo Pulmo Watersports"],
+			["Snorkel o busseig a Cabo Pulmo", "Tot l'any", "Des de $1.700 MXN", "Cabo Pulmo Watersports"],
 			["Busseig a Espíritu Santo (2 immersions)", "Tot l'any", "Des de $3.900 MXN", "Muelle Fiscal, La Paz"],
 			["Scuba Discovery des de la platja", "Tot l'any", "$1.500 MXN", "Playa El Saltito"],
 		] },
@@ -33,7 +33,7 @@ export const mejoresToursLaPaz: BlogPostContent = {
 		{ type: "h2", text: "5. El Sardine Run de Bahía Magdalena" },
 		{ type: "p", text: "Al novembre i al desembre, Keabelmet busca boles de sardines amb marlins, lleons marins i aus marines al Pacífic, davant de l'illa Margarita. El transport d'anada i tornada des de La Paz està inclòs. Llegeix [com anar al Sardine Run](/blog/how-to-join-the-sardine-run-magdalena-bay)." },
 		{ type: "h2", text: "6. Cabo Pulmo" },
-		{ type: "p", text: "L'escull on la biomassa de peixos va créixer un **463%** entre el 1999 i el 2009 després de prohibir-hi la pesca [^6]. Hi pots fer snorkel ($1.650 MXN) o bussejar, fins i tot sense certificació. Llegeix [la guia de busseig a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
+		{ type: "p", text: "L'escull on la biomassa de peixos va créixer un **463%** entre el 1999 i el 2009 després de prohibir-hi la pesca [^6]. Hi pots fer snorkel ($1.700 MXN) o bussejar, fins i tot sense certificació. Llegeix [la guia de busseig a Cabo Pulmo](/blog/cabo-pulmo-diving-complete-guide)." },
 		{ type: "h2", text: "Quin encaixa amb el teu viatge?" },
 		{ type: "ul", items: [
 			"**Només un dia, d'octubre a abril:** taurons balena al matí i un passeig pel malecón.",
