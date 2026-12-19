@@ -425,7 +425,7 @@ export const experiences: Experience[] = [
 				capacityLabel: "2-6 personas",
 				highlights: [
 					"Parque Nacional",
-					"Discovery $3,800",
+					"Discovery $4,150",
 					"2 inmersiones",
 					"Todo el año",
 				],
@@ -465,11 +465,11 @@ export const experiences: Experience[] = [
 				description: "25.000 anys de coral, taurons toro, bancs massius. Una de les reserves marines més exitoses del món.",
 				durationLabel: "Dia complet",
 				capacityLabel: "2-6 persones",
-				highlights: ["Parc Nacional", "Discovery $3.800", "2 immersions", "Tot l'any"],
+				highlights: ["Parc Nacional", "Discovery $4.150", "2 immersions", "Tot l'any"],
 				badge: "Cabo Pulmo · Parc Nacional",
 			},
-			de: { title: "Tauchen Cabo Pulmo", description: "25.000 Jahre Korallen, Bullenhaie, riesige Fischschwärme. Eines der erfolgreichsten Meeresschutzgebiete der Welt.", durationLabel: "Ganzer Tag", capacityLabel: "2–6 Personen", highlights: ["Nationalpark","Discovery $3.800","2 Tauchgänge","Ganzjährig"], badge: "Cabo Pulmo · Nationalpark" },
-			it: { title: "Immersioni a Cabo Pulmo", description: "25.000 anni di corallo, squali leuca, enormi banchi di pesci. Una delle riserve marine di maggior successo al mondo.", durationLabel: "Giornata intera", capacityLabel: "2-6 persone", highlights: ["Parco Nazionale","Discovery $3.800","2 immersioni","Tutto l'anno"], badge: "Cabo Pulmo · Parco Nazionale" },
+			de: { title: "Tauchen Cabo Pulmo", description: "25.000 Jahre Korallen, Bullenhaie, riesige Fischschwärme. Eines der erfolgreichsten Meeresschutzgebiete der Welt.", durationLabel: "Ganzer Tag", capacityLabel: "2–6 Personen", highlights: ["Nationalpark","Discovery $4.150","2 Tauchgänge","Ganzjährig"], badge: "Cabo Pulmo · Nationalpark" },
+			it: { title: "Immersioni a Cabo Pulmo", description: "25.000 anni di corallo, squali leuca, enormi banchi di pesci. Una delle riserve marine di maggior successo al mondo.", durationLabel: "Giornata intera", capacityLabel: "2-6 persone", highlights: ["Parco Nazionale","Discovery $4.150","2 immersioni","Tutto l'anno"], badge: "Cabo Pulmo · Parco Nazionale" },
 		},
 	},
 	{

@@ -836,7 +836,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				kicker: "Preguntes freqüents",
 				title: "Tot el que sols voler saber",
 				items: [
-					{ q: "Quant costa bussejar a Cabo Pulmo?", a: ["Discovery: 3.800 MXN per persona. Busseig certificat: 3.200 MXN per persona. Snorkel: 1.500 MXN per persona. Si estàs certificat però no has bussejat en els últims 6 mesos, el refresher és obligatori i costa 600 MXN addicionals per persona."] },
+					{ q: "Quant costa bussejar a Cabo Pulmo?", a: ["Discovery: 4.150 MXN per persona. Busseig certificat: 3.500 MXN per persona. Snorkel: 1.650 MXN per persona. Si estàs certificat però no has bussejat en els últims 6 mesos, el refresher és obligatori i costa 600 MXN addicionals per persona."] },
 					{ q: "Cal estar certificat per bussejar?", a: ["No. A la modalitat Discovery no cal experiència prèvia: fas dues immersions acompanyat d'un instructor certificat. Per al busseig certificat cal Open Water o superior. L'edat mínima és de 12 anys."] },
 					{ q: "Quant dura i a quina hora surt?", a: ["Unes 5 hores, amb sortides a les 8:00 i a les 12:00. Ens trobem al centre de busseig de Cabo Pulmo."] },
 					{ q: "Inclou transport des de La Paz?", a: ["No. No oferim transport des de La Paz fins a Cabo Pulmo."] },
@@ -853,7 +853,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 3800,
+						amountMxn: 4150,
 						amountNote: "/ persona",
 						desc: "El teu primer respir sota l'aigua, amb dues immersions acompanyat en tot moment per un instructor certificat.",
 						items: [
@@ -868,7 +868,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Busseig certificat",
-						amountMxn: 3200,
+						amountMxn: 3500,
 						amountNote: "/ persona",
 						desc: "Dues immersions per a bussejadors Open Water o superior, adaptades a l'experiència del grup.",
 						items: [
@@ -885,7 +885,7 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Snorkel",
-						amountMxn: 1500,
+						amountMxn: 1650,
 						amountNote: "/ persona",
 						desc: "Explora l'escull des de la superfície acompanyat per un guia.",
 						items: [

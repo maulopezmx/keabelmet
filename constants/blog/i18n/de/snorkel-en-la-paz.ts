@@ -15,7 +15,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 			["Riffe der Insel Espíritu Santo", "Rifffische: 92 erfasste Arten [^1]", "Ganzjährig", "$2.200 MXN (Tour nach Espíritu Santo)"],
 			["Los Islotes", "Kalifornische Seelöwen [^2]", "Ganzjährig außer 1. Juni–31. Aug. [^3]", "Teil der Tour nach Espíritu Santo"],
 			["Bucht von La Paz", "Walhaie", "1. Okt.–30. Apr. (2026-2027) [^4]", "$2.300 MXN"],
-			["Cabo Pulmo", "Ein Riff, das sich erholt [^5]", "Ganzjährig", "$1.500 MXN"],
+			["Cabo Pulmo", "Ein Riff, das sich erholt [^5]", "Ganzjährig", "$1.650 MXN"],
 		] },
 		{ type: "h2", text: "Die Insel Espíritu Santo und Los Islotes" },
 		{ type: "p", text: "Die Tour nach Espíritu Santo ist der beste Schnorcheltag ab La Paz: Felsriffe voller Leben und im Norden die Seelöwenkolonie von Los Islotes, ein Fortpflanzungsort [^2]. Vom **1. Juni bis 31. August** schränkt die mexikanische Behörde für Schutzgebiete das Schwimmen an der Kolonie ein [^3]. Lies [welche Fische du beim Schnorcheln siehst](/blog/fish-you-will-see-snorkeling-in-la-paz) und [Schwimmen mit Seelöwen](/blog/swim-with-sea-lions-in-la-paz)." },
@@ -29,7 +29,7 @@ export const snorkelEnLaPaz: BlogPostContent = {
 	],
 	faq: [
 		{ q: "Wo kann man in La Paz, Mexiko, am besten schnorcheln?", a: "An den Riffen der Insel Espíritu Santo (92 erfasste Fischarten [^1]) und mit den Seelöwen von Los Islotes [^2], auf der Tour nach Espíritu Santo." },
-		{ q: "Wer bietet Schnorcheltouren in La Paz an?", a: "Keabelmet Expeditions: die Tour zur Insel Espíritu Santo mit Schnorcheln und Seelöwen für $2.200 MXN, Schwimmen mit Walhaien für $2.300 MXN und Schnorcheln in Cabo Pulmo für $1.500 MXN." },
+		{ q: "Wer bietet Schnorcheltouren in La Paz an?", a: "Keabelmet Expeditions: die Tour zur Insel Espíritu Santo mit Schnorcheln und Seelöwen für $2.200 MXN, Schwimmen mit Walhaien für $2.300 MXN und Schnorcheln in Cabo Pulmo für $1.650 MXN." },
 		{ q: "Kann man in La Paz das ganze Jahr schnorcheln?", a: "An den Riffen ja; mit den Seelöwen von Los Islotes ganzjährig außer vom 1. Juni bis 31. August [^3]; mit Walhaien von Oktober bis April [^4]." },
 	],
 }

@@ -597,11 +597,11 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "Buzos certificados",
-					amountMxn: 3200,
-					amountNote: "/ persona con tu equipo",
+					amountMxn: 3500,
+					amountNote: "/ persona",
 					items: [
 						"2 inmersiones compartidas",
-						"$3,400 MXN con equipo completo incluido",
+						"Equipo completo incluido",
 						"Grupos de hasta 6 personas",
 						"Agua y galletas a bordo",
 						"Guía certificado y foto/video",
@@ -610,7 +610,7 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "Discovery Scuba Diver",
-					amountMxn: 3800,
+					amountMxn: 4150,
 					amountNote: "/ persona",
 					items: [
 						"Para principiantes sin experiencia",

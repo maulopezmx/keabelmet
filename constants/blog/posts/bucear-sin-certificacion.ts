@@ -28,7 +28,7 @@ export const bucearSinCertificacion: BlogPost = {
 			{ type: "table", head: ["Opción", "Para quién", "Detalles", "Precio"], rows: [
 				["[Scuba Discovery desde playa](/experiencias/scuba-discovery)", "Tu primer buceo", "1 inmersión de ~50 min, máximo 6 m, en Playa El Saltito o Cueva de León; ~4 horas en total", "$1,500 MXN"],
 				["[Discovery en Espíritu Santo](/experiencias/buceo-la-paz)", "Primer buceo en un Parque Nacional", "2 inmersiones guiadas, ~7 horas", "Desde $4,400 MXN"],
-				["[Discovery en Cabo Pulmo](/experiencias/buceo-cabo-pulmo)", "Primer buceo en un arrecife icónico", "2 inmersiones con instructor, ~5 horas", "$3,800 MXN"],
+				["[Discovery en Cabo Pulmo](/experiencias/buceo-cabo-pulmo)", "Primer buceo en un arrecife icónico", "2 inmersiones con instructor, ~5 horas", "$4,150 MXN"],
 				["[Certificación Open Water](/experiencias/certificacion-open-water)", "Quieres ser buzo", "eLearning + 4 inmersiones (2 en playa y 2 en barco); licencia internacional de por vida", "$10,000 MXN"],
 			] },
 			{ type: "fact", text: "Si haces tu Discovery en Cabo Pulmo, vas a bucear en la reserva marina donde la biomasa de peces aumentó 463% en una década, el mayor aumento absoluto medido en una reserva en el mundo [^2]. Y Espíritu Santo forma parte de un sitio Patrimonio Mundial de la UNESCO [^3]." },
@@ -70,7 +70,7 @@ export const bucearSinCertificacion: BlogPost = {
 			{ type: "table", head: ["Option", "For whom", "Details", "Price"], rows: [
 				["[Scuba Discovery from the beach](/experiencias/scuba-discovery)", "Your first dive", "1 dive of ~50 min, max 6 m (20 ft), at El Saltito or Cueva de León; ~4 hours total", "$1,500 MXN"],
 				["[Discovery at Espíritu Santo](/experiencias/buceo-la-paz)", "First dive in a National Park", "2 guided dives, ~7 hours", "From $4,400 MXN"],
-				["[Discovery at Cabo Pulmo](/experiencias/buceo-cabo-pulmo)", "First dive on an iconic reef", "2 dives with instructor, ~5 hours", "$3,800 MXN"],
+				["[Discovery at Cabo Pulmo](/experiencias/buceo-cabo-pulmo)", "First dive on an iconic reef", "2 dives with instructor, ~5 hours", "$4,150 MXN"],
 				["[Open Water certification](/experiencias/certificacion-open-water)", "You want to become a diver", "eLearning + 4 dives (2 beach, 2 boat); lifetime international license", "$10,000 MXN"],
 			] },
 			{ type: "fact", text: "If you do your Discovery at Cabo Pulmo, you'll be diving the marine reserve where fish biomass grew 463% in a decade, the largest absolute increase measured in a reserve anywhere [^2]. And Espíritu Santo is part of a UNESCO World Heritage Site [^3]." },

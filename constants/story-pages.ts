@@ -708,7 +708,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				kicker: "Preguntas frecuentes",
 				title: "Todo lo que sueles querer saber",
 				items: [
-					{ q: "¿Cuánto cuesta bucear en Cabo Pulmo?", a: ["Discovery: $3,800 MXN por persona. Buceo certificado: $3,200 MXN por persona. Snorkel: $1,500 MXN por persona. Si estás certificado pero no has buceado en los últimos 6 meses, el refresher es obligatorio y cuesta $600 MXN adicionales por persona."] },
+					{ q: "¿Cuánto cuesta bucear en Cabo Pulmo?", a: ["Discovery: $4,150 MXN por persona. Buceo certificado: $3,500 MXN por persona. Snorkel: $1,650 MXN por persona. Si estás certificado pero no has buceado en los últimos 6 meses, el refresher es obligatorio y cuesta $600 MXN adicionales por persona."] },
 					{ q: "¿Necesito estar certificado para bucear?", a: ["No. En la modalidad Discovery no necesitas experiencia previa: haces dos inmersiones acompañado por un instructor certificado. Para buceo certificado necesitas Open Water o superior. La edad mínima es de 12 años."] },
 					{ q: "¿Cuánto dura y a qué hora sale?", a: ["Unas 5 horas, con salidas a las 8 a. m. y a las 12 p. m. Nos encontramos en el centro de buceo en Cabo Pulmo."] },
 					{ q: "¿Incluye transporte desde La Paz?", a: ["No. No contamos con transporte desde La Paz hacia Cabo Pulmo."] },
@@ -725,7 +725,7 @@ export const storyPages: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 3800,
+						amountMxn: 4150,
 						amountNote: "/ persona",
 						desc: "Tu primer respiro bajo el agua, con dos inmersiones acompañado en todo momento por un instructor certificado.",
 						items: [
@@ -740,7 +740,7 @@ export const storyPages: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Buceo certificado",
-						amountMxn: 3200,
+						amountMxn: 3500,
 						amountNote: "/ persona",
 						desc: "Dos inmersiones para buzos Open Water o superior, adaptadas a la experiencia del grupo.",
 						items: [
@@ -757,7 +757,7 @@ export const storyPages: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Snorkel",
-						amountMxn: 1500,
+						amountMxn: 1650,
 						amountNote: "/ persona",
 						desc: "Explora el arrecife desde la superficie acompañado por un guía.",
 						items: [

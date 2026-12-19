@@ -588,11 +588,11 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 			cards: [
 				{
 					name: "持证潜水员",
-					amountMxn: 3200,
-					amountNote: "/ 每人（自带装备）",
+					amountMxn: 3500,
+					amountNote: "/ 每人",
 					items: [
 						"2次拼团潜水",
-						"含全套装备3,400墨西哥比索",
+						"含全套装备",
 						"最多6人成团",
 						"船上提供水和饼干",
 						"持证向导，含照片/视频",
@@ -601,7 +601,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 				},
 				{
 					name: "体验潜水",
-					amountMxn: 3800,
+					amountMxn: 4150,
 					amountNote: "/ 每人",
 					items: [
 						"适合无经验的初学者",

@@ -603,7 +603,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				kicker: "Frequently asked questions",
 				title: "Everything you usually want to know",
 				items: [
-					{ q: "How much does diving in Cabo Pulmo cost?", a: ["Discovery: $3,800 MXN per person. Certified diving: $3,200 MXN per person. Snorkeling: $1,500 MXN per person. If you're certified but haven't dived in the last 6 months, a refresher is required, at an extra $600 MXN per person."] },
+					{ q: "How much does diving in Cabo Pulmo cost?", a: ["Discovery: $4,150 MXN per person. Certified diving: $3,500 MXN per person. Snorkeling: $1,650 MXN per person. If you're certified but haven't dived in the last 6 months, a refresher is required, at an extra $600 MXN per person."] },
 					{ q: "Do I need to be certified?", a: ["No. On the Discovery option you need no prior experience: you do two dives with a certified instructor. For certified diving you need Open Water or higher. The minimum age is 12."] },
 					{ q: "How long is it and what time does it leave?", a: ["About 5 hours, with departures at 8 a.m. and 12 p.m. We meet at the dive center in Cabo Pulmo."] },
 					{ q: "Is transport from La Paz included?", a: ["No. We don't offer transport from La Paz to Cabo Pulmo."] },
@@ -620,7 +620,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				cards: [
 					{
 						name: "Discovery",
-						amountMxn: 3800,
+						amountMxn: 4150,
 						amountNote: "/ person",
 						desc: "Your first breath underwater, with two dives accompanied at all times by a certified instructor.",
 						items: [
@@ -635,7 +635,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Certified diving",
-						amountMxn: 3200,
+						amountMxn: 3500,
 						amountNote: "/ person",
 						desc: "Two dives for Open Water divers or higher, adapted to the group's experience.",
 						items: [
@@ -652,7 +652,7 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 					},
 					{
 						name: "Snorkel",
-						amountMxn: 1500,
+						amountMxn: 1650,
 						amountNote: "/ person",
 						desc: "Explore the reef from the surface accompanied by a guide.",
 						items: [
