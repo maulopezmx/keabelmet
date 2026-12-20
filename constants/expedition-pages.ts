@@ -408,7 +408,7 @@ export const expeditionPages: Record<string, ExpeditionPageData> = {
 					featuredTag: "Más tiempo",
 				},
 			],
-			note: "¿Van en grupo? Lancha privada premium por $14,000 MXN (hasta 6 personas, 3 horas en el agua). Temporada oficial: enero a marzo únicamente.",
+			note: "¿Van en grupo? Lancha privada premium por $14,000 MXN (hasta 6 personas, 3 horas en el agua). Temporada: de mediados de enero a marzo.",
 		},
 		finalCta: {
 			image: "/gray-whale-breaching-sunset-sea-of-cortez.jpg",

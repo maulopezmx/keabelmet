@@ -6,6 +6,8 @@
 export interface SeasonInfo {
 	months: number[] | null
 	maxPeople: number
+	/** Primer día (MM-DD) en que se vende dentro de la temporada, si no es el día 1 del primer mes. */
+	opens?: string
 	/** Etiqueta legible por idioma para mostrar la temporada. */
 	label: Record<string, string>
 }
@@ -34,7 +36,9 @@ export const SEASONS: Record<string, SeasonInfo> = {
 	"tour-ballena-gris": {
 		months: [1, 2, 3],
 		maxPeople: 8,
-		label: { es: "Enero – marzo", en: "January – March", fr: "Janvier – mars", zh: "1月至3月", de: "Januar – März", it: "Gennaio – marzo" },
+		// Las ballenas empiezan a llegar a mediados de enero: antes no se vende.
+		opens: "01-15",
+		label: { es: "Mediados de enero – marzo", en: "Mid-January – March", fr: "Mi-janvier – mars", zh: "1月中旬至3月", ca: "Mitjan gener – març", de: "Mitte Januar – März", it: "Metà gennaio – marzo" },
 	},
 	"safari-bahia-magdalena": {
 		months: [11, 12],
@@ -49,12 +53,56 @@ export function getSeason(slug: string): SeasonInfo {
 	return SEASONS[slug] ?? FALLBACK
 }
 
-/** Valida que una fecha ISO (yyyy-mm-dd) caiga dentro de la temporada del tour. */
+/**
+ * Cierre de temporada: entre from y to solo se venden lugares compartidos en las
+ * fechas de `dates` (la lancha privada la arma el equipo aparte). Fuera de ese
+ * rango la actividad se vende normal, así que la próxima temporada abre sola.
+ */
+const SHARED_ONLY_ON: Record<string, { from: string; to: string; dates: string[]; note: Record<string, string> }> = {
+	"safari-bahia-magdalena": {
+		from: "2026-12-19",
+		to: "2026-12-31",
+		dates: ["2026-12-30"],
+		note: {
+			es: "Última salida compartida del año: 30 de diciembre de 2026.",
+			en: "Last shared departure of the year: December 30, 2026.",
+			fr: "Dernière sortie partagée de l'année : 30 décembre 2026.",
+			zh: "今年最后一次拼船出发：2026年12月30日。",
+			ca: "Última sortida compartida de l'any: 30 de desembre de 2026.",
+			de: "Letzte Gruppenfahrt des Jahres: 30. Dezember 2026.",
+			it: "Ultima uscita condivisa dell'anno: 30 dicembre 2026.",
+		},
+	},
+}
+
+/** La fecha está en temporada, pero ese día ya no se venden lugares compartidos. */
+export function isSharedClosed(slug: string, dateISO: string): boolean {
+	const rule = SHARED_ONLY_ON[slug]
+	return !!rule && dateISO >= rule.from && dateISO <= rule.to && !rule.dates.includes(dateISO)
+}
+
+/** Valida que una fecha ISO (yyyy-mm-dd) caiga en temporada y esté a la venta. */
 export function isDateInSeason(slug: string, dateISO: string): boolean {
+	if (isSharedClosed(slug, dateISO)) return false
 	const season = getSeason(slug)
 	if (!season.months) return true
 	const month = Number(dateISO.slice(5, 7))
-	return season.months.includes(month)
+	if (!season.months.includes(month)) return false
+	return !(season.opens && month === Number(season.opens.slice(0, 2)) && dateISO.slice(5) < season.opens)
+}
+
+/** Aviso de fechas para el formulario (p. ej. la última salida del año) mientras quede alguna; si no, "". */
+export function dateNote(slug: string, locale: string, todayISO = new Date().toISOString().slice(0, 10)): string {
+	const rule = SHARED_ONLY_ON[slug]
+	if (!rule || todayISO < rule.from || !rule.dates.some((d) => d > todayISO)) return ""
+	return rule.note[locale] ?? rule.note.es
+}
+
+/** Por qué no se vende esa fecha, en español (para el bot). */
+export function closedReason(slug: string, dateISO: string): string {
+	if (isSharedClosed(slug, dateISO))
+		return `YA NO HAY SALIDA COMPARTIDA ese día. Única fecha compartida que queda este año: ${SHARED_ONLY_ON[slug].dates.join(", ")}. La lancha privada la revisa el equipo (pasar_a_humano)`
+	return `FUERA DE TEMPORADA (${seasonLabel(slug, "es")})`
 }
 
 export function seasonLabel(slug: string, locale: string): string {

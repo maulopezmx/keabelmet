@@ -399,7 +399,7 @@ export const expeditionPagesEn: Record<string, ExpeditionPageData> = {
 					featuredTag: "More time",
 				},
 			],
-			note: "Traveling as a group? Premium private boat for $14,000 MXN (up to 6 people, 3 hours on the water). Official season: January to March only.",
+			note: "Traveling as a group? Premium private boat for $14,000 MXN (up to 6 people, 3 hours on the water). Season: mid-January to March.",
 		},
 		finalCta: {
 			image: "/gray-whale-breaching-sunset-sea-of-cortez.jpg",

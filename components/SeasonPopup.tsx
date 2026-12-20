@@ -28,7 +28,6 @@ type Mode = "sardine-next" | "sardine-last" | "ventana-shark" | "gray-whale"
 
 /** Salidas compartidas al Sardine Run que se anuncian, en orden. La última del año va con "sardine-last". */
 const SARDINE_DEPARTURES: { date: string; mode: Mode }[] = [
-	{ date: "2026-12-20", mode: "sardine-next" },
 	{ date: "2026-12-30", mode: "sardine-last" },
 ]
 
@@ -128,7 +127,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Temporada de ballena gris",
 				title: "Ballena gris + Tiburón ballena",
-				text: "De enero a marzo las ballenas grises llegan a Bahía Magdalena con sus crías, y en La Paz sigue la temporada de tiburón ballena. Dos encuentros que solo coinciden estos meses.",
+				text: "De mediados de enero a marzo las ballenas grises llegan a Bahía Magdalena con sus crías, y en La Paz sigue la temporada de tiburón ballena. Dos encuentros que solo coinciden estos meses.",
 				cta: "Reservar los dos",
 				waMsg: "Hola! Vi en su web la ballena gris y el tiburón ballena. Quiero reservar, ¿qué fechas tienen disponibles?",
 			},
@@ -165,7 +164,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Gray whale season",
 				title: "Gray whales + Whale sharks",
-				text: "From January to March gray whales arrive in Magdalena Bay with their calves, and whale shark season continues in La Paz. Two encounters that only overlap these months.",
+				text: "From mid-January to March gray whales arrive in Magdalena Bay with their calves, and whale shark season continues in La Paz. Two encounters that only overlap these months.",
 				cta: "Book both",
 				waMsg: "Hi! I saw the gray whale and whale shark tours on your website. I'd like to book. Which dates do you have available?",
 			},
@@ -202,7 +201,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Saison des baleines grises",
 				title: "Baleine grise + Requin-baleine",
-				text: "De janvier à mars, les baleines grises arrivent dans la baie Magdalena avec leurs baleineaux, et la saison des requins-baleines continue à La Paz. Deux rencontres qui ne coïncident que ces mois-ci.",
+				text: "De mi-janvier à mars, les baleines grises arrivent dans la baie Magdalena avec leurs baleineaux, et la saison des requins-baleines continue à La Paz. Deux rencontres qui ne coïncident que ces mois-ci.",
 				cta: "Réserver les deux",
 				waMsg: "Bonjour ! J'ai vu la baleine grise et le requin-baleine sur votre site. Je voudrais réserver, quelles dates avez-vous ?",
 			},
@@ -239,7 +238,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "灰鲸季",
 				title: "灰鲸 + 鲸鲨",
-				text: "每年一月至三月，灰鲸带着幼鲸来到马格达莱纳湾，拉巴斯的鲸鲨季也仍在继续。两种相遇只在这几个月重叠。",
+				text: "每年一月中旬至三月，灰鲸带着幼鲸来到马格达莱纳湾，拉巴斯的鲸鲨季也仍在继续。两种相遇只在这几个月重叠。",
 				cta: "两个都预订",
 				waMsg: "你好！我在你们网站上看到了灰鲸和鲸鲨行程，想预订，请问有哪些日期？",
 			},
@@ -276,7 +275,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Temporada de balena grisa",
 				title: "Balena grisa + Tauró balena",
-				text: "De gener a març les balenes grises arriben a la badia Magdalena amb les seves cries, i a La Paz continua la temporada de tauró balena. Dues trobades que només coincideixen aquests mesos.",
+				text: "De mitjan gener a març les balenes grises arriben a la badia Magdalena amb les seves cries, i a La Paz continua la temporada de tauró balena. Dues trobades que només coincideixen aquests mesos.",
 				cta: "Reservar-los tots dos",
 				waMsg: "Hola! He vist a la vostra web la balena grisa i el tauró balena. Vull reservar, quines dates teniu disponibles?",
 			},
@@ -313,7 +312,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Grauwal-Saison",
 				title: "Grauwal + Walhai",
-				text: "Von Januar bis März kommen die Grauwale mit ihren Kälbern in die Bahía Magdalena, und in La Paz läuft weiter die Walhai-Saison. Zwei Begegnungen, die sich nur in diesen Monaten überschneiden.",
+				text: "Von Mitte Januar bis März kommen die Grauwale mit ihren Kälbern in die Bahía Magdalena, und in La Paz läuft weiter die Walhai-Saison. Zwei Begegnungen, die sich nur in diesen Monaten überschneiden.",
 				cta: "Beide buchen",
 				waMsg: "Hallo! Ich habe auf eurer Website den Grauwal und den Walhai gesehen. Ich möchte buchen. Welche Termine habt ihr frei?",
 			},
@@ -350,7 +349,7 @@ const copy: Record<Locale, Copy> = {
 			"gray-whale": {
 				badge: "Stagione della balena grigia",
 				title: "Balena grigia + Squalo balena",
-				text: "Da gennaio a marzo le balene grigie arrivano nella Baia Magdalena con i loro piccoli, e a La Paz continua la stagione dello squalo balena. Due incontri che coincidono solo in questi mesi.",
+				text: "Da metà gennaio a marzo le balene grigie arrivano nella Baia Magdalena con i loro piccoli, e a La Paz continua la stagione dello squalo balena. Due incontri che coincidono solo in questi mesi.",
 				cta: "Prenota entrambi",
 				waMsg: "Ciao! Ho visto sul vostro sito la balena grigia e lo squalo balena. Vorrei prenotare, che date avete disponibili?",
 			},

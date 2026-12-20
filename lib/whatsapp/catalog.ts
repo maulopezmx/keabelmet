@@ -1,6 +1,6 @@
 import { experiences } from "@/constants/experiences"
 import { getStoryPage } from "@/constants/story-pages"
-import { getSeason, isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
+import { closedReason, getSeason, isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
 import { computePackageDiscount, PACKAGES } from "@/lib/packages"
 import { isValidPrice, boatCapacity } from "@/lib/pricing-catalog"
 import { groupUnitPrice, smallGroupRule } from "@/lib/group-pricing"
@@ -264,7 +264,7 @@ export function buildQuote(items: QuoteItemInput[], locale: Locale = "es"): Quot
 				return { ok: false, error: `Fecha inválida: ${it.fecha} (usa AAAA-MM-DD).` }
 			if (it.fecha < todayISO()) return { ok: false, error: `La fecha ${it.fecha} ya pasó.` }
 			if (!isDateInSeason(opt.slug, it.fecha))
-				return { ok: false, error: `${it.fecha} está fuera de temporada de ${opt.activity} (${seasonLabel(opt.slug, "es")}).` }
+				return { ok: false, error: `${opt.activity}, ${it.fecha}: ${closedReason(opt.slug, it.fecha)}.` }
 			dateISO = it.fecha
 		}
 		const hours = Number(it.horas ?? 0)

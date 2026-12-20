@@ -11,7 +11,7 @@ import {
 } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
-import { getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
+import { dateNote, getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
 import { formatMxn } from "@/lib/reservation"
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
 import { groupUnitPrice, smallGroupRule } from "@/lib/group-pricing"
@@ -210,7 +210,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 		e.preventDefault()
 		if (!dateISO) return setErr(t.errDate)
 		if (dateISO <= new Date().toISOString().slice(0, 10)) return setErr(t.errPast)
-		if (!isDateInSeason(slug, dateISO)) return setErr(t.errSeason)
+		if (!isDateInSeason(slug, dateISO)) return setErr(dateNote(slug, locale) || t.errSeason)
 		if (name.trim().length < 2) return setErr(t.errName)
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr(t.errEmail)
 		if (phone.trim().length < 7) return setErr(t.errPhone)
@@ -291,7 +291,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 						<label className="res-field">
 							<span>{t.date}</span>
 							<input type="date" required value={dateISO} min={tomorrowISO()} onChange={(e) => setDateISO(e.target.value)} />
-							<em className="res-hint">{t.season}: {seasonLabel(slug, locale)}</em>
+							<em className="res-hint">{dateNote(slug, locale) || `${t.season}: ${seasonLabel(slug, locale)}`}</em>
 						</label>
 
 						<div className="res-field">

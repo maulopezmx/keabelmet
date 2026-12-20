@@ -1,5 +1,5 @@
 import { experiences } from "@/constants/experiences"
-import { isDateInSeason, seasonLabel } from "@/lib/expedition-seasons"
+import { closedReason, isDateInSeason } from "@/lib/expedition-seasons"
 import { availabilityFor, departuresWithRoom, describeAvailability } from "@/lib/whatsapp/availability"
 import { describeForecast, forecastFor, FORECAST_DAYS, windyUrl } from "@/lib/whatsapp/weather"
 import { closureFor, portZoneFor } from "@/lib/whatsapp/ports"
@@ -76,7 +76,7 @@ export async function checkDates(slug: string, rawDates: unknown, people: number
 	for (const d of past) lines.push(`• ${d}: ya pasó.`)
 	for (const d of dates) {
 		if (!isDateInSeason(slug, d)) {
-			lines.push(`• ${weekday(d)} (${d}): FUERA DE TEMPORADA (${seasonLabel(slug, "es")}).`)
+			lines.push(`• ${weekday(d)} (${d}): ${closedReason(slug, d)}.`)
 			continue
 		}
 		const a = avail.find((x) => x.date === d)
