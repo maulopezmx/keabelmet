@@ -199,6 +199,9 @@ import { colibriDeXantus } from "./posts/colibri-de-xantus"
 import { animalesBajaCaliforniaSur } from "./posts/animales-baja-california-sur"
 import { plantasBajaCaliforniaSur } from "./posts/plantas-baja-california-sur"
 import { animalesEnPeligroBcs } from "./posts/animales-en-peligro-bcs"
+import { volcanesBajaCaliforniaSur } from "./posts/volcanes-baja-california-sur"
+import { calloDeHachaBcs } from "./posts/callo-de-hacha-bcs"
+import { langostaBajaCaliforniaSur } from "./posts/langosta-baja-california-sur"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -404,6 +407,9 @@ const basePosts: BlogPost[] = [
 	animalesBajaCaliforniaSur,
 	plantasBajaCaliforniaSur,
 	animalesEnPeligroBcs,
+	volcanesBajaCaliforniaSur,
+	calloDeHachaBcs,
+	langostaBajaCaliforniaSur,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
