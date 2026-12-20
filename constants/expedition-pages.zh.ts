@@ -399,7 +399,7 @@ export const expeditionPagesZh: Record<string, ExpeditionPageData> = {
 					featuredTag: "更长时间",
 				},
 			],
-			note: "团体出行？高端包船14,000墨西哥比索（最多6人，海上3小时）。官方季节：仅限1月至3月。",
+			note: "团体出行？高端包船14,000墨西哥比索（最多6人，海上3小时）。季节：1月中旬至3月。",
 		},
 		finalCta: {
 			image: "/gray-whale-breaching-sunset-sea-of-cortez.jpg",

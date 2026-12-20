@@ -399,7 +399,7 @@ export const expeditionPagesFr: Record<string, ExpeditionPageData> = {
 					featuredTag: "Plus de temps",
 				},
 			],
-			note: "Vous voyagez en groupe ? Bateau privé premium à 14 000 MXN (jusqu'à 6 personnes, 3 heures sur l'eau). Saison officielle : de janvier à mars uniquement.",
+			note: "Vous voyagez en groupe ? Bateau privé premium à 14 000 MXN (jusqu'à 6 personnes, 3 heures sur l'eau). Saison : de mi-janvier à mars.",
 		},
 		finalCta: {
 			image: "/gray-whale-breaching-sunset-sea-of-cortez.jpg",

@@ -255,8 +255,8 @@ export const pageSeoMap = {
       it: "Tour delle balene grigie a Bahía Magdalena",
     },
     description: {
-      es: "Ve ballenas grises y sus crías de cerca en Puerto Chale, Bahía Magdalena, de enero a marzo. Día completo desde La Paz con guías biólogos marinos.",
-      en: "See gray whales and their calves up close in Puerto Chale, Magdalena Bay, from January to March. Full-day trip from La Paz with marine biologist guides.",
+      es: "Ve ballenas grises y sus crías de cerca en Puerto Chale, Bahía Magdalena, de mediados de enero a marzo. Día completo desde La Paz con guías biólogos marinos.",
+      en: "See gray whales and their calves up close in Puerto Chale, Magdalena Bay, from mid-January to March. Full-day trip from La Paz with marine biologist guides.",
       fr: "Observez les baleines grises et leurs petits de près à Puerto Chale, Bahía Magdalena, de janvier à mars. Journée complète depuis La Paz.",
       zh: "1月至3月在马格达莱纳湾普埃尔托查莱近距离观赏灰鲸母子。由海洋生物学家向导带领，从拉巴斯出发的一日游。",
       ca: "Veu balenes grises i les seves cries de prop a Puerto Chale, Bahía Magdalena, de gener a març. Dia complet des de La Paz amb guies biòlegs marins.",
