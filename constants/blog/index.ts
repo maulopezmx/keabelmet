@@ -202,6 +202,9 @@ import { animalesEnPeligroBcs } from "./posts/animales-en-peligro-bcs"
 import { volcanesBajaCaliforniaSur } from "./posts/volcanes-baja-california-sur"
 import { calloDeHachaBcs } from "./posts/callo-de-hacha-bcs"
 import { langostaBajaCaliforniaSur } from "./posts/langosta-baja-california-sur"
+import { puestaDeSolLaPazBcs } from "./posts/puesta-de-sol-la-paz-bcs"
+import { borregoCimarronBcs } from "./posts/borrego-cimarron-bcs"
+import { avesDeLaPazBcs } from "./posts/aves-de-la-paz-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -410,6 +413,9 @@ const basePosts: BlogPost[] = [
 	volcanesBajaCaliforniaSur,
 	calloDeHachaBcs,
 	langostaBajaCaliforniaSur,
+	puestaDeSolLaPazBcs,
+	borregoCimarronBcs,
+	avesDeLaPazBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
