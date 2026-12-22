@@ -371,7 +371,12 @@ export const COUNTRY_NAMES: Record<string, string> = {
 	CU: "Cuba", AU: "Australia", NZ: "Nueva Zelanda", JP: "Japón", KR: "Corea del Sur", CN: "China", TW: "Taiwán", HK: "Hong Kong",
 	SG: "Singapur", PH: "Filipinas", TH: "Tailandia", IN: "India", IL: "Israel", AE: "Emiratos Árabes", TR: "Turquía", ZA: "Sudáfrica",
 	LU: "Luxemburgo", IS: "Islandia", HR: "Croacia", SI: "Eslovenia", SK: "Eslovaquia", BG: "Bulgaria", RS: "Serbia", EE: "Estonia",
-	LT: "Lituania", LV: "Letonia", MA: "Marruecos", EG: "Egipto",
+	LT: "Lituania", LV: "Letonia", MA: "Marruecos", EG: "Egipto", MY: "Malasia", ID: "Indonesia", VN: "Vietnam",
+	PK: "Pakistán", IR: "Irán", TN: "Túnez", NG: "Nigeria", KE: "Kenia", GI: "Gibraltar", MT: "Malta", CY: "Chipre", MD: "Moldavia",
+	BY: "Bielorrusia", AD: "Andorra", MC: "Mónaco", ME: "Montenegro", BA: "Bosnia", MK: "Macedonia del Norte", LI: "Liechtenstein",
+	BZ: "Belice", SV: "El Salvador", HN: "Honduras", NI: "Nicaragua", HT: "Haití", BO: "Bolivia", PY: "Paraguay", MO: "Macao",
+	KH: "Camboya", BD: "Bangladés", MV: "Maldivas", LB: "Líbano", JO: "Jordania", KW: "Kuwait", SA: "Arabia Saudita", OM: "Omán",
+	BH: "Baréin", QA: "Catar", NP: "Nepal", AZ: "Azerbaiyán", GE: "Georgia",
 }
 
 export const flag = (iso: string) =>
