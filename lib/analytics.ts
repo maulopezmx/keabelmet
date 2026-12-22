@@ -63,8 +63,12 @@ export interface Row {
 
 export function activityKey(b: AnBooking) {
 	const priv = isPrivate(b)
-	const slug = b.activity || "otro"
-	const base = ACTIVITY_NAMES[slug] ?? (b.activityLabel?.trim() || "Otro")
+	const act = b.activity ?? ""
+	const known = !!ACTIVITY_NAMES[act]
+	// Las actividades fuera del catálogo ("otro") se separan por su nombre (Shark Safari Cabo, Buceo La Ventana…).
+	const own = (b.activityLabel ?? "").replace(/\b(privad[oa]s?|private)\b/gi, "").replace(/\s+/g, " ").trim() || "Otro"
+	const slug = known ? act : `otro:${own.toLowerCase()}`
+	const base = known ? ACTIVITY_NAMES[act] : own
 	return { priv, key: `${slug}${priv ? ":p" : ""}`, label: `${base}${priv ? " · privado" : ""}` }
 }
 
