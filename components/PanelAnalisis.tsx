@@ -340,6 +340,8 @@ function buildIdeas(acts: ReturnType<typeof activityStats>, goal: number, money:
 function Markets({ m, money }: { m: ReturnType<typeof countryStats>; money: (n: number) => string }) {
 	const known = m.countries.filter((c) => c.iso !== "??")
 	const totalTrav = m.countries.reduce((a, c) => a + c.travelers, 0)
+	// Los porcentajes por país se sacan solo de los viajeros con país conocido.
+	const knownTrav = known.reduce((a, c) => a + c.travelers, 0)
 	const maxTrav = Math.max(1, ...known.map((c) => c.travelers))
 	const top = known.slice(0, 8)
 	const slugs = Object.keys(ACTIVITY_NAMES).filter((sl) => top.some((c) => c.acts[sl]))
@@ -364,11 +366,11 @@ function Markets({ m, money }: { m: ReturnType<typeof countryStats>; money: (n: 
 							<div key={c.iso} className={s.anCountry} title={`${c.customers} cliente(s) · ${c.bookings} reserva(s) · ${money(c.sale)}`}>
 								<span className={s.anCName}><Flag iso={c.iso} /> {c.name}</span>
 								<span className={s.anCBar}><i style={{ width: `${(c.travelers / maxTrav) * 100}%` }} /></span>
-								<span className={s.anCNum}><b>{c.travelers}</b> · {Math.round((c.travelers / Math.max(1, totalTrav)) * 100)} %</span>
+								<span className={s.anCNum}><b>{c.travelers}</b> · {Math.round((c.travelers / Math.max(1, knownTrav)) * 100)} %</span>
 							</div>
 						))}
 					</div>
-					{unknown && <p className={s.muted}>Sin dato de país: {unknown.customers} cliente(s) ({unknown.travelers} viajeros), casi todos del Excel sin teléfono.</p>}
+					{unknown && <p className={s.muted}>Sin dato de país: {unknown.customers} cliente(s) ({unknown.travelers} viajeros), casi todos del Excel sin teléfono. Los porcentajes son sobre los {knownTrav} viajeros con país conocido.</p>}
 				</div>
 
 				<div className={s.chartBox}>
