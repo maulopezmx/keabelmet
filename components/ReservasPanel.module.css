@@ -272,3 +272,4 @@
 .anHeat td { text-align: center; }
 .anHeat td:first-child { text-align: left; }
 @media (max-width: 640px) { .anBars { height: 180px; } .anVal { font-size: 0.62rem; } .anTick { font-size: 0.62rem; } }
+.anFlag { display: inline-block; width: 21px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(244, 239, 228, 0.18); object-fit: cover; }

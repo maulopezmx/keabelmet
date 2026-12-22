@@ -12,7 +12,6 @@ import {
 	buildRows,
 	countryStats,
 	departures,
-	flag,
 	periodKeys,
 	periodLabel,
 	periodTotals,
@@ -363,7 +362,7 @@ function Markets({ m, money }: { m: ReturnType<typeof countryStats>; money: (n: 
 					<div className={s.anCountries}>
 						{known.map((c) => (
 							<div key={c.iso} className={s.anCountry} title={`${c.customers} cliente(s) · ${c.bookings} reserva(s) · ${money(c.sale)}`}>
-								<span className={s.anCName}>{flag(c.iso)} {c.name}</span>
+								<span className={s.anCName}><Flag iso={c.iso} /> {c.name}</span>
 								<span className={s.anCBar}><i style={{ width: `${(c.travelers / maxTrav) * 100}%` }} /></span>
 								<span className={s.anCNum}><b>{c.travelers}</b> · {Math.round((c.travelers / Math.max(1, totalTrav)) * 100)} %</span>
 							</div>
@@ -399,7 +398,7 @@ function Markets({ m, money }: { m: ReturnType<typeof countryStats>; money: (n: 
 						<tbody>
 							{top.map((c) => (
 								<tr key={c.iso}>
-									<td>{flag(c.iso)} {c.name}</td>
+									<td><Flag iso={c.iso} /> {c.name}</td>
 									{slugs.map((sl) => {
 										const v = c.acts[sl] ?? 0
 										return <td key={sl} style={v ? { background: `rgba(40, 194, 160, ${0.12 + 0.6 * (v / maxCell)})` } : undefined}>{v || ""}</td>
@@ -416,4 +415,11 @@ function Markets({ m, money }: { m: ReturnType<typeof countryStats>; money: (n: 
 			</div>
 		</>
 	)
+}
+
+/** Bandera como imagen (Windows no dibuja las banderas en emoji). Las SVG están en /public/flags (country-flag-icons, MIT). */
+function Flag({ iso }: { iso: string }) {
+	if (!/^[A-Z]{2}$/.test(iso)) return <span className={s.anFlag} aria-hidden="true" />
+	// eslint-disable-next-line @next/next/no-img-element
+	return <img className={s.anFlag} src={`/flags/${iso}.svg`} alt="" width={21} height={14} style={{ width: 21, height: 14, maxWidth: "none", display: "inline-block" }} loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden" }} />
 }
