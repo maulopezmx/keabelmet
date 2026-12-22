@@ -1,5 +1,5 @@
 import { getSeason } from "@/lib/expedition-seasons"
-import { kvConfigured, listBookings } from "@/lib/bookings"
+import { isPrivateBooking, kvConfigured, listBookings } from "@/lib/bookings"
 
 /**
  * Disponibilidad desde Google Calendar, leída por la "dirección secreta en
@@ -151,13 +151,17 @@ export function availabilityFrom(events: CalEvent[] | null, slug: string, dates:
 	})
 }
 
-/** Personas reservadas por día en el panel de reservas (Stripe + capturadas a mano). */
+/**
+ * Personas reservadas por día en la salida compartida, según el panel de reservas
+ * (Stripe + capturadas a mano). Los privados no cuentan: van en su propia lancha
+ * y nadie se suma a ellos.
+ */
 async function panelPeople(slug: string): Promise<Map<string, number> | null> {
 	try {
 		if (!kvConfigured()) return null
 		const out = new Map<string, number>()
 		for (const b of await listBookings()) {
-			if (b.status !== "active" || b.activity !== slug || !b.people) continue
+			if (b.status !== "active" || b.activity !== slug || !b.people || isPrivateBooking(b)) continue
 			out.set(b.dateISO, (out.get(b.dateISO) ?? 0) + b.people)
 		}
 		return out

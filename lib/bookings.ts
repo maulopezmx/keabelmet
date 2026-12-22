@@ -98,6 +98,14 @@ export function guessActivity(text: string): string {
 	return "otro"
 }
 
+/**
+ * Reserva de lancha privada: nadie más se suma, así que no le quita lugares a la
+ * salida compartida de ese día (si alguien más reserva, va en otra lancha).
+ */
+export function isPrivateBooking(b: { activityLabel?: string }): boolean {
+	return /\b(privad[oa]s?|private)\b/i.test(b.activityLabel ?? "")
+}
+
 export function newId(prefix = "m"): string {
 	return `${prefix}_${crypto.randomBytes(6).toString("hex")}`
 }
@@ -310,7 +318,7 @@ export function bookingsFromPaymentIntent(pi: Stripe.PaymentIntent): Booking[] {
 				id: `${pi.id}#${i}`,
 				dateISO: p.dateISO,
 				activity: p.slug,
-				activityLabel: activityLabel(p.slug),
+				activityLabel: activityLabel(p.slug) + (isPrivateBooking({ activityLabel: p.label }) ? " privado" : ""),
 				people: p.people,
 				paidFull: full ? p.amountMxn : null,
 				deposit: full ? "nd" : deposits[i],

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { listBookings } from "@/lib/bookings"
+import { isPrivateBooking, listBookings } from "@/lib/bookings"
 import { kvConfigured } from "@/lib/kv"
 import { getSeason } from "@/lib/expedition-seasons"
 import { getExperience } from "@/constants/experiences"
@@ -11,7 +11,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
 /**
  * Lugares libres de una salida compartida (p. ej. el aviso de la portada):
- * cupo de la expedición menos las personas de las reservas activas de ese día.
+ * cupo de la expedición menos las personas de las reservas compartidas activas de ese día.
  * Solo devuelve números, nunca datos de clientes.
  */
 export async function GET(req: NextRequest) {
@@ -20,8 +20,9 @@ export async function GET(req: NextRequest) {
 	if (!getExperience(slug) || !DATE_RE.test(date)) return NextResponse.json({ error: "Parámetros inválidos" }, { status: 400 })
 	if (!kvConfigured()) return NextResponse.json({ error: "Sin datos" }, { status: 503 })
 	const capacity = getSeason(slug).maxPeople
+	// Los privados van en su propia lancha: no ocupan lugares del compartido.
 	const booked = (await listBookings())
-		.filter((b) => b.status === "active" && b.activity === slug && b.dateISO === date)
+		.filter((b) => b.status === "active" && b.activity === slug && b.dateISO === date && !isPrivateBooking(b))
 		.reduce((a, b) => a + Math.max(0, b.people || 0), 0)
 	return NextResponse.json(
 		{ capacity, booked, left: Math.max(0, capacity - booked) },
