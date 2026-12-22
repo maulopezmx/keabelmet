@@ -205,6 +205,9 @@ import { langostaBajaCaliforniaSur } from "./posts/langosta-baja-california-sur"
 import { puestaDeSolLaPazBcs } from "./posts/puesta-de-sol-la-paz-bcs"
 import { borregoCimarronBcs } from "./posts/borrego-cimarron-bcs"
 import { avesDeLaPazBcs } from "./posts/aves-de-la-paz-bcs"
+import { erizosDeMarLaPaz } from "./posts/erizos-de-mar-la-paz"
+import { pepinoDeMarBcs } from "./posts/pepino-de-mar-bcs"
+import { cactusBajaCaliforniaSur } from "./posts/cactus-baja-california-sur"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -416,6 +419,9 @@ const basePosts: BlogPost[] = [
 	puestaDeSolLaPazBcs,
 	borregoCimarronBcs,
 	avesDeLaPazBcs,
+	erizosDeMarLaPaz,
+	pepinoDeMarBcs,
+	cactusBajaCaliforniaSur,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
