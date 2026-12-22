@@ -218,3 +218,57 @@
 	.pWarnTxt { display: none; }
 }
 .pDay .dnum { align-self: center; font-weight: 600; }
+
+/* Análisis */
+.anControls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.anSelect { background: var(--ink-2); color: var(--sand); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 0.85rem; }
+.anH, .chartBox h3.anH { margin: 0 0 8px; font-size: 1rem; text-transform: none; letter-spacing: 0; }
+.anHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.anGood { color: var(--teal); }
+.anLow { color: var(--coral); }
+.anNeg { color: #ff8a8a; }
+.anSplit { display: flex; gap: 2px; height: 34px; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+.anSeg { display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--ink); min-width: 0; }
+.anSegCost { background: #338ced; }
+.anSegFee { background: #e76624; }
+.anSegOpex { background: #9887ef; }
+.anSegProfit { background: #00a888; }
+.anLegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--sand-dim); }
+.anLegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.anLegend b { color: var(--sand); }
+.anBarsWrap { display: flex; flex-direction: column; gap: 8px; }
+.anBars { position: relative; height: 220px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 22px 0 22px; border-bottom: 1px solid var(--line); }
+.anCol { position: relative; cursor: pointer; border-radius: 6px; }
+.anCol:hover { background: rgba(244, 239, 228, 0.05); }
+.anBar { position: absolute; left: 18%; right: 18%; border-radius: 4px; }
+.anBarGood { background: var(--teal); }
+.anBarLow { background: var(--coral); }
+.anBarNeg { background: #ff8a8a; }
+.anVal { position: absolute; left: 0; right: 0; z-index: 2; text-align: center; text-shadow: 0 0 3px var(--ink-2), 0 0 3px var(--ink-2); font-size: 0.72rem; color: var(--sand); white-space: nowrap; }
+.anTick { position: absolute; left: 0; right: 0; bottom: -20px; text-align: center; font-size: 0.72rem; color: var(--sand-dim); white-space: nowrap; overflow: hidden; }
+.anGoal { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(244, 239, 228, 0.5); z-index: 1; pointer-events: none; }
+.anGoalKey { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--sand-dim); }
+.anGoalKey i { display: inline-block; width: 22px; border-top: 2px dashed rgba(244, 239, 228, 0.6); }
+.anZero { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); pointer-events: none; }
+.anTip { min-height: 22px; font-size: 0.82rem; color: var(--sand-dim); }
+.anTip b { color: var(--sand); }
+.anActs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.anAct { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); background: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; }
+.anActTop { display: flex; justify-content: space-between; gap: 8px; }
+.anActTop span { font-weight: 700; }
+.anFacts { display: flex; flex-direction: column; gap: 2px; color: var(--sand-dim); font-size: 0.8rem; }
+.anFacts b { color: var(--sand); }
+.anMBar { position: relative; height: 10px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--line); overflow: hidden; }
+.anMFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.anMGoal { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--sand); }
+.anTable tbody tr { cursor: default; }
+.anCountries { display: flex; flex-direction: column; gap: 6px; }
+.anCountry { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(0, 2fr) auto; gap: 10px; align-items: center; font-size: 0.85rem; }
+.anCName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.anCBar { height: 10px; background: var(--ink); border-radius: 999px; overflow: hidden; }
+.anCBar i { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+.anCNum { font-size: 0.8rem; color: var(--sand-dim); white-space: nowrap; }
+.anCNum b { color: var(--sand); }
+.anHeat td { text-align: center; }
+.anHeat td:first-child { text-align: left; }
+@media (max-width: 640px) { .anBars { height: 180px; } .anVal { font-size: 0.62rem; } .anTick { font-size: 0.62rem; } }
