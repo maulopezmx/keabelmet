@@ -32,6 +32,21 @@ export const PACKAGES: ActivityPackage[] = [
 		name: { es: "Semana Baja", en: "Baja Week", fr: "Semaine Baja", zh: "下加州一周", ca: "Setmana Baixa", de: "Baja-Woche", it: "Settimana Baja" },
 	},
 	{
+		// Temporada de ballena gris (ene–mar): ballena gris + tiburón ballena + Espíritu Santo, 10 %.
+		// Va antes que "ballenas" y "duo-la-paz" (subconjuntos) para que se aplique primero.
+		id: "gran-ballenas",
+		off: 0.1,
+		slugs: ["tour-ballena-gris", "tiburon-ballena", "tour-espiritu-santo"],
+		name: { es: "Temporada de Gigantes", en: "Giants Season", fr: "Saison des Géants", zh: "巨兽季", ca: "Temporada de Gegants", de: "Riesensaison", it: "Stagione dei Giganti" },
+	},
+	{
+		// Ballena gris + tiburón ballena (ene–mar), 10 %.
+		id: "ballenas",
+		off: 0.1,
+		slugs: ["tour-ballena-gris", "tiburon-ballena"],
+		name: { es: "Dos Gigantes", en: "Two Giants", fr: "Deux Géants", zh: "双巨之旅", ca: "Dos Gegants", de: "Zwei Riesen", it: "Due Giganti" },
+	},
+	{
 		id: "duo-la-paz",
 		off: 0.1,
 		slugs: ["tiburon-ballena", "tour-espiritu-santo"],
