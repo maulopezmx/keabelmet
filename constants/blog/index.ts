@@ -208,6 +208,9 @@ import { avesDeLaPazBcs } from "./posts/aves-de-la-paz-bcs"
 import { erizosDeMarLaPaz } from "./posts/erizos-de-mar-la-paz"
 import { pepinoDeMarBcs } from "./posts/pepino-de-mar-bcs"
 import { cactusBajaCaliforniaSur } from "./posts/cactus-baja-california-sur"
+import { ballenaDeAletaGolfoDeCalifornia } from "./posts/ballena-de-aleta-golfo-de-california"
+import { totoabaGolfoDeCalifornia } from "./posts/totoaba-golfo-de-california"
+import { murcielagoPescador } from "./posts/murcielago-pescador"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -422,6 +425,9 @@ const basePosts: BlogPost[] = [
 	erizosDeMarLaPaz,
 	pepinoDeMarBcs,
 	cactusBajaCaliforniaSur,
+	ballenaDeAletaGolfoDeCalifornia,
+	totoabaGolfoDeCalifornia,
+	murcielagoPescador,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
