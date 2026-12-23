@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   }
   const hc = homeCta[locale] ?? homeCta.es
 
-  // Paquetes de temporada (nov–dic). El precio sale del catálogo menos el descuento del
+  // Paquetes de temporada (ver lib/home-season). El precio sale del catálogo menos el descuento del
   // paquete en lib/packages, así que siempre coincide con lo que cobra el carrito.
   const fromBySlug = new Map(getBookableActivities(locale).map((a) => [a.slug, a.fromAmountMxn]))
   const packagePrice = (id: string) => {
@@ -90,6 +90,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const allComboCards = [
     { id: "temporada", image: "/images/paquetes/lobo-marino-bola-de-sardinas-sardine-run.webp", featured: false, alt: { es: "Lobo marino nadando junto a una bola de sardinas en el Sardine Run", en: "Sea lion swimming by a sardine bait ball during the Sardine Run", fr: "Otarie nageant près d'une boule de sardines pendant le Sardine Run", zh: "沙丁鱼大迁徙中在沙丁鱼球旁游动的海狮", ca: "Lleó marí nedant al costat d'una bola de sardines durant el Sardine Run", de: "Seelöwe schwimmt beim Sardine Run neben einem Sardinenschwarm", it: "Leone marino che nuota accanto a una palla di sardine durante il Sardine Run" } as Record<string, string> },
     { id: "gran-temporada", image: "/images/paquetes/marlin-rayado-sardine-run-bahia-magdalena.webp", featured: true, alt: { es: "Marlín rayado cazando en el Sardine Run de Bahía Magdalena", en: "Striped marlin hunting during the Sardine Run in Magdalena Bay", fr: "Marlin rayé chassant pendant le Sardine Run dans la baie Magdalena", zh: "马格达莱纳湾沙丁鱼大迁徙中捕猎的条纹四鳍旗鱼", ca: "Marlí ratllat caçant durant el Sardine Run a la badia Magdalena", de: "Gestreifter Marlin jagt beim Sardine Run in der Bahía Magdalena", it: "Marlin striato a caccia durante il Sardine Run a Bahía Magdalena" } as Record<string, string> },
+    { id: "ballenas", image: "/tiburon-ballena-drone.jpg", featured: false, alt: { es: "Tiburón ballena en La Paz", en: "Whale shark in La Paz", fr: "Requin-baleine à La Paz", zh: "拉巴斯的鲸鲨", ca: "Tauró balena a La Paz", de: "Walhai in La Paz", it: "Squalo balena a La Paz" } as Record<string, string> },
+    { id: "gran-ballenas", image: "/ballena-gris-spyhop-drone.jpg", featured: true, alt: { es: "Ballena gris sacando la cabeza del agua en Bahía Magdalena", en: "Gray whale lifting its head out of the water in Magdalena Bay", fr: "Baleine grise sortant la tête de l'eau dans la baie Magdalena", zh: "马格达莱纳湾探出水面的灰鲸", ca: "Balena grisa traient el cap fora de l'aigua a la badia Magdalena", de: "Grauwal streckt in der Bahía Magdalena den Kopf aus dem Wasser", it: "Balena grigia che solleva la testa fuori dall'acqua a Bahía Magdalena" } as Record<string, string> },
     { id: "duo-la-paz", image: "/tiburon-ballena-drone.jpg", featured: false, alt: { es: "Tiburón ballena en La Paz", en: "Whale shark in La Paz", fr: "Requin-baleine à La Paz", zh: "拉巴斯的鲸鲨", ca: "Tauró balena a La Paz", de: "Walhai in La Paz", it: "Squalo balena a La Paz" } as Record<string, string> },
     { id: "semana-baja", image: "/images/orca-safari.jpg", featured: true, alt: { es: "Safari marino en La Ventana", en: "La Ventana ocean safari", fr: "Safari marin à La Ventana", zh: "拉文塔纳海洋巡游", ca: "Safari marí a La Ventana", de: "Meeressafari in La Ventana", it: "Safari marino a La Ventana" } as Record<string, string> },
   ]
@@ -184,8 +186,36 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       "duo-la-paz": { name: "Duo La Paz", badge: "−10%", days: "2 giorni", activities: ["Nuotata con lo squalo balena", "Snorkeling all'Isola Espíritu Santo"] },
       "semana-baja": { name: "Settimana Baja", badge: "Il più completo · −15%", days: "3 giorni", activities: ["Nuotata con lo squalo balena", "Snorkeling all'Isola Espíritu Santo", "Safari marino a La Ventana"] } } },
   }
+  // Temporada de ballena gris (ene–mar, o desde que acaba el Sardine Run).
+  const whalePackagesT: Record<string, YearPk> = {
+    es: { kicker: "Temporada ene – mar", title: "Dos gigantes en un mismo viaje", sub: "De mediados de enero a marzo las ballenas grises llegan con sus crías a Bahía Magdalena, y en La Paz sigue la temporada de tiburón ballena. Júntalos en un mismo viaje.", items: {
+      ballenas: { name: "Dos Gigantes", badge: "Ene – mar", days: "2 días", activities: ["Ballena gris en Puerto Chale, Bahía Magdalena", "Nado con tiburón ballena"] },
+      "gran-ballenas": { name: "Temporada de Gigantes", badge: "La más completa", days: "3 días", activities: ["Ballena gris en Puerto Chale, Bahía Magdalena", "Nado con tiburón ballena", "Snorkel en Isla Espíritu Santo"] } } },
+    en: { kicker: "Season · Jan – Mar", title: "Two giants, one trip", sub: "From mid-January to March gray whales arrive in Magdalena Bay with their calves, and whale shark season continues in La Paz. Do both on the same trip.", items: {
+      ballenas: { name: "Two Giants", badge: "Jan – Mar", days: "2 days", activities: ["Gray whales at Puerto Chale, Magdalena Bay", "Swim with whale sharks"] },
+      "gran-ballenas": { name: "Giants Season", badge: "Most complete", days: "3 days", activities: ["Gray whales at Puerto Chale, Magdalena Bay", "Swim with whale sharks", "Snorkeling at Espíritu Santo Island"] } } },
+    fr: { kicker: "Saison · janv. – mars", title: "Deux géants, un seul voyage", sub: "De mi-janvier à mars, les baleines grises arrivent dans la baie Magdalena avec leurs petits, et la saison des requins-baleines continue à La Paz. Faites les deux pendant le même voyage.", items: {
+      ballenas: { name: "Deux Géants", badge: "Janv. – mars", days: "2 jours", activities: ["Baleines grises à Puerto Chale, baie Magdalena", "Nage avec les requins-baleines"] },
+      "gran-ballenas": { name: "Saison des Géants", badge: "Le plus complet", days: "3 jours", activities: ["Baleines grises à Puerto Chale, baie Magdalena", "Nage avec les requins-baleines", "Snorkeling à l'île Espíritu Santo"] } } },
+    zh: { kicker: "季节 · 1月–3月", title: "一次旅行，两大巨兽", sub: "每年1月中旬至3月，灰鲸带着幼鲸来到马格达莱纳湾，拉巴斯的鲸鲨季也仍在继续。在同一次旅行中体验两者。", items: {
+      ballenas: { name: "双巨之旅", badge: "1月–3月", days: "2天", activities: ["马格达莱纳湾查莱港观灰鲸", "与鲸鲨共游"] },
+      "gran-ballenas": { name: "巨兽季", badge: "最完整", days: "3天", activities: ["马格达莱纳湾查莱港观灰鲸", "与鲸鲨共游", "圣灵岛浮潜"] } } },
+    ca: { kicker: "Temporada · gen – març", title: "Dos gegants en un mateix viatge", sub: "De mitjan gener a març les balenes grises arriben amb les seves cries a la badia Magdalena, i a La Paz continua la temporada del tauró balena. Fes els dos en un mateix viatge.", items: {
+      ballenas: { name: "Dos Gegants", badge: "Gen – març", days: "2 dies", activities: ["Balena grisa a Puerto Chale, badia Magdalena", "Bany amb tauró balena"] },
+      "gran-ballenas": { name: "Temporada de Gegants", badge: "El més complet", days: "3 dies", activities: ["Balena grisa a Puerto Chale, badia Magdalena", "Bany amb tauró balena", "Snorkel a l'illa Espíritu Santo"] } } },
+    de: { kicker: "Saison · Jan. – März", title: "Zwei Riesen, eine Reise", sub: "Von Mitte Januar bis März kommen die Grauwale mit ihren Kälbern in die Bahía Magdalena, und in La Paz läuft die Walhai-Saison weiter. Erlebe beides auf derselben Reise.", items: {
+      ballenas: { name: "Zwei Riesen", badge: "Jan. – März", days: "2 Tage", activities: ["Grauwale in Puerto Chale, Bahía Magdalena", "Schwimmen mit Walhaien"] },
+      "gran-ballenas": { name: "Riesensaison", badge: "Das vollständigste", days: "3 Tage", activities: ["Grauwale in Puerto Chale, Bahía Magdalena", "Schwimmen mit Walhaien", "Schnorcheln an der Insel Espíritu Santo"] } } },
+    it: { kicker: "Stagione · gen – mar", title: "Due giganti in un solo viaggio", sub: "Da metà gennaio a marzo le balene grigie arrivano con i loro piccoli a Bahía Magdalena, e a La Paz continua la stagione dello squalo balena. Vivili entrambi nello stesso viaggio.", items: {
+      ballenas: { name: "Due Giganti", badge: "Gen – mar", days: "2 giorni", activities: ["Balene grigie a Puerto Chale, Bahía Magdalena", "Nuotata con lo squalo balena"] },
+      "gran-ballenas": { name: "Stagione dei Giganti", badge: "Il più completo", days: "3 giorni", activities: ["Balene grigie a Puerto Chale, Bahía Magdalena", "Nuotata con lo squalo balena", "Snorkeling all'Isola Espíritu Santo"] } } },
+  }
   const pkBase = packagesT[locale] ?? packagesT.es
-  const pk = season === "sardine" ? pkBase : { ...pkBase, ...(yearPackagesT[locale] ?? yearPackagesT.es) }
+  const pk = shownPackages.includes("temporada")
+    ? pkBase
+    : shownPackages.includes("ballenas")
+      ? { ...pkBase, ...(whalePackagesT[locale] ?? whalePackagesT.es) }
+      : { ...pkBase, ...(yearPackagesT[locale] ?? yearPackagesT.es) }
 
   // Tarjetas de expediciones: en ene–mar la ballena gris va primero; fuera de nov–dic el Sardine Run va al final.
   const tourCards = [...t.tourCards].sort((a, b) => {
