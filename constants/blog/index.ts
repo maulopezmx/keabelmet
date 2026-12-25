@@ -214,6 +214,9 @@ import { murcielagoPescador } from "./posts/murcielago-pescador"
 import { doradoPezBcs } from "./posts/dorado-pez-bcs"
 import { pezVelaGolfoDeCalifornia } from "./posts/pez-vela-golfo-de-california"
 import { pezSierraGolfoDeCalifornia } from "./posts/pez-sierra-golfo-de-california"
+import { ballenaGrisExtintaAtlantico } from "./posts/ballena-gris-extinta-atlantico"
+import { piqueroPatasAzules } from "./posts/piquero-patas-azules"
+import { abulonBajaCaliforniaSur } from "./posts/abulon-baja-california-sur"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -434,6 +437,9 @@ const basePosts: BlogPost[] = [
 	doradoPezBcs,
 	pezVelaGolfoDeCalifornia,
 	pezSierraGolfoDeCalifornia,
+	ballenaGrisExtintaAtlantico,
+	piqueroPatasAzules,
+	abulonBajaCaliforniaSur,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
