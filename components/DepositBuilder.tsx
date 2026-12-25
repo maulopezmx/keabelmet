@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { Elements, PaymentElement, LinkAuthenticationElement, useStripe, useElements } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
-import { dateNote, getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
+import { dateNote, getSeason, noDeparturesNote, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
 import { formatMxn } from "@/lib/reservation"
 import type { BookableActivity } from "@/lib/bookable-activities"
 import { computePackageDiscount } from "@/lib/packages"
@@ -133,7 +133,7 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 		e.preventDefault()
 		if (cart.length === 0) return setErr(t.errItems)
 		for (const it of cart) {
-			if (!it.dateISO || it.dateISO < tomorrowISO() || !isDateInSeason(it.slug, it.dateISO)) return setErr([t.errDate, dateNote(it.slug, locale)].filter(Boolean).join(" "))
+			if (!it.dateISO || it.dateISO < tomorrowISO() || !isDateInSeason(it.slug, it.dateISO)) return setErr(noDeparturesNote(it.dateISO, locale) || [t.errDate, dateNote(it.slug, locale)].filter(Boolean).join(" "))
 		}
 		if (name.trim().length < 2) return setErr(t.errName)
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr(t.errEmail)

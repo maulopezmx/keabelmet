@@ -1,4 +1,4 @@
-import { getSeason } from "@/lib/expedition-seasons"
+import { departureCapacity } from "@/lib/expedition-seasons"
 import { isPrivateBooking, kvConfigured, listBookings } from "@/lib/bookings"
 
 /**
@@ -132,8 +132,8 @@ function mentionsAnyActivity(text: string): boolean {
 }
 
 export function availabilityFrom(events: CalEvent[] | null, slug: string, dates: string[]): DayAvailability[] {
-	const maxPeople = getSeason(slug).maxPeople
 	return dates.map((date) => {
+		const maxPeople = departureCapacity(slug, date)
 		if (!events) return { date, known: false, blocked: false, full: false, bookedPeople: 0, maxPeople }
 		let blocked = false
 		let full = false

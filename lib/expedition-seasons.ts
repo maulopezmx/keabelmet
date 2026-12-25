@@ -75,6 +75,35 @@ const SHARED_ONLY_ON: Record<string, { from: string; to: string; dates: string[]
 	},
 }
 
+/** Días sin ninguna salida por clima: no se venden en la web, el carrito ni el bot. */
+const NO_DEPARTURES: Record<string, Record<string, string>> = {
+	"2026-12-27": {
+		es: "El 27 de diciembre no hay salidas por el clima. Elige otra fecha.",
+		en: "There are no departures on December 27 because of the weather. Please choose another date.",
+		fr: "Pas de sortie le 27 décembre en raison de la météo. Choisissez une autre date.",
+		zh: "因天气原因，12月27日没有出海行程。请选择其他日期。",
+		ca: "El 27 de desembre no hi ha sortides per la meteorologia. Tria una altra data.",
+		de: "Am 27. Dezember gibt es wegen des Wetters keine Ausfahrten. Bitte wähle ein anderes Datum.",
+		it: "Il 27 dicembre non ci sono uscite a causa del meteo. Scegli un'altra data.",
+	},
+}
+
+/** Aviso para el formulario si esa fecha no tiene salidas por clima; si no, "". */
+export function noDeparturesNote(dateISO: string, locale: string): string {
+	const note = NO_DEPARTURES[dateISO]
+	return note ? (note[locale] ?? note.es) : ""
+}
+
+/** Salidas compartidas en una lancha más grande o más chica que la de siempre: lugares de ese día. */
+const DEPARTURE_CAPACITY: Record<string, Record<string, number>> = {
+	"tiburon-ballena": { "2026-12-28": 13 },
+}
+
+/** Lugares de la salida compartida de ese día (el máximo por reserva sigue siendo maxPeople). */
+export function departureCapacity(slug: string, dateISO: string): number {
+	return DEPARTURE_CAPACITY[slug]?.[dateISO] ?? getSeason(slug).maxPeople
+}
+
 /** La fecha está en temporada, pero ese día ya no se venden lugares compartidos. */
 export function isSharedClosed(slug: string, dateISO: string): boolean {
 	const rule = SHARED_ONLY_ON[slug]
@@ -83,7 +112,7 @@ export function isSharedClosed(slug: string, dateISO: string): boolean {
 
 /** Valida que una fecha ISO (yyyy-mm-dd) caiga en temporada y esté a la venta. */
 export function isDateInSeason(slug: string, dateISO: string): boolean {
-	if (isSharedClosed(slug, dateISO)) return false
+	if (NO_DEPARTURES[dateISO] || isSharedClosed(slug, dateISO)) return false
 	const season = getSeason(slug)
 	if (!season.months) return true
 	const month = Number(dateISO.slice(5, 7))
@@ -100,6 +129,7 @@ export function dateNote(slug: string, locale: string, todayISO = new Date().toI
 
 /** Por qué no se vende esa fecha, en español (para el bot). */
 export function closedReason(slug: string, dateISO: string): string {
+	if (NO_DEPARTURES[dateISO]) return "NO HAY NINGUNA SALIDA ese día por el clima. Ofrece otra fecha"
 	if (isSharedClosed(slug, dateISO))
 		return `YA NO HAY SALIDA COMPARTIDA ese día. Única fecha compartida que queda este año: ${SHARED_ONLY_ON[slug].dates.join(", ")}. La lancha privada la revisa el equipo (pasar_a_humano)`
 	return `FUERA DE TEMPORADA (${seasonLabel(slug, "es")})`

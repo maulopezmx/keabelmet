@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { isPrivateBooking, listBookings } from "@/lib/bookings"
 import { kvConfigured } from "@/lib/kv"
-import { getSeason } from "@/lib/expedition-seasons"
+import { departureCapacity } from "@/lib/expedition-seasons"
 import { getExperience } from "@/constants/experiences"
 
 export const runtime = "nodejs"
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 	const date = req.nextUrl.searchParams.get("date") ?? ""
 	if (!getExperience(slug) || !DATE_RE.test(date)) return NextResponse.json({ error: "Parámetros inválidos" }, { status: 400 })
 	if (!kvConfigured()) return NextResponse.json({ error: "Sin datos" }, { status: 503 })
-	const capacity = getSeason(slug).maxPeople
+	const capacity = departureCapacity(slug, date)
 	// Los privados van en su propia lancha: no ocupan lugares del compartido.
 	const booked = (await listBookings())
 		.filter((b) => b.status === "active" && b.activity === slug && b.dateISO === date && !isPrivateBooking(b))
