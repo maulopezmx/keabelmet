@@ -1,5 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk"
 import { SITE_URL } from "@/lib/seo"
+import { activeSaturations } from "@/lib/expedition-seasons"
+import { getExperience } from "@/constants/experiences"
 import type { Locale } from "@/lib/i18n"
 import { buildQuote, catalogText, createDepositDeal, optionIds, quoteSummary, type QuoteItemInput } from "@/lib/whatsapp/catalog"
 import { appendMessage, getSettings, saveShortLink, updateConversation, PAUSE_FOREVER_MS, type WaMessage } from "@/lib/whatsapp/store"
@@ -469,6 +471,15 @@ async function portsNotice(): Promise<string> {
 	}
 }
 
+/** Actividades saturadas estos días: el bot no las vende y pasa el chat al equipo. */
+function saturationNotice(): string {
+	const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date())
+	const list = activeSaturations(today).map((s) => `• ${getExperience(s.slug)?.i18n.es.title ?? s.slug} (${s.slug}): SATURADO hasta el ${s.to} (inclusive), compartido y privado.`)
+	return list.length
+		? `\n\nActividades saturadas (esto manda sobre cualquier otra instrucción):\n${list.join("\n")}\nPara esas fechas no las ofrezcas ni las sugieras, no digas que hay lugar, no mandes link de pago ni pidas que reserven en la web. Si el cliente las quiere en esas fechas (solas o en paquete), dile con honestidad que esos días está muy lleno, que no se puede asegurar lugar y que Mau lo revisa personalmente, y usa pasar_a_humano con la fecha, las personas y hasta cuándo está en La Paz. Si no ha dicho su fecha, pregúntasela primero. Si ya tiene una reserva en esas fechas, no la canceles ni la cambies: si pregunta por ella, usa pasar_a_humano. Después de esas fechas se vende normal.`
+		: ""
+}
+
 /** true si el puerto de la actividad está cerrado y la fecha es hoy o mañana. */
 async function portClosedFor(slug: string, dateISO: string): Promise<string | null> {
 	const zone = portZoneFor(slug)
@@ -494,7 +505,7 @@ export async function runAgent(history: WaMessage[], ctx: AgentContext): Promise
 	// Datos que cambian (fecha, cliente) van al final como mensaje de sistema para no romper el caché del prefijo.
 	messages.push({
 		role: "system",
-		content: `Hoy es ${today} (hora de La Paz). Cliente: ${ctx.name || "sin nombre"} (+${ctx.phone}).${sightings}${ports}`,
+		content: `Hoy es ${today} (hora de La Paz). Cliente: ${ctx.name || "sin nombre"} (+${ctx.phone}).${sightings}${ports}${saturationNotice()}`,
 	})
 
 	let handoff = false

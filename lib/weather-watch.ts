@@ -1,3 +1,4 @@
+import { isSaturated } from "@/lib/expedition-seasons"
 import { Resend } from "resend"
 import { experiences } from "@/constants/experiences"
 import { listBookings, type Booking } from "@/lib/bookings"
@@ -209,6 +210,7 @@ function alternativesFor(b: Booking, byDate: Map<string, DayForecast>, settings:
 		const d = new Date(Date.parse(`${b.dateISO}T12:00:00Z`) + k * DAY).toISOString().slice(0, 10)
 		if (d < tomorrow) continue
 		if (zone && closureFor(settings.portClosures, zone.id, d)) continue
+		if (isSaturated(b.activity, d)) continue
 		if (byDate.get(d)?.outlook !== "bueno") continue
 		out.push({ d, dist: Math.abs(k) })
 	}
