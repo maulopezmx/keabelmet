@@ -9,6 +9,17 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 - **Lista:** las mismas columnas del Excel (pago completo, anticipo, liquidado, por liquidar, guía, capitán, transporte).
 - **Descargar Excel:** el mismo formato del archivo del equipo, 3 meses a partir del mes que estás viendo.
 
+## Checklist por reserva
+
+Cada reserva tiene su checklist. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
+
+- **Se marca solo** lo que el panel ya sabe: capitán y guía escritos, horario puesto, tallas completas que llenó el cliente, saldo en ceros y proveedores pagados.
+- **Se marca a mano:** horario enviado al cliente, teléfono de quien lo lleva, tallas y alergias pasadas al proveedor, transporte. Lo que no haga falta se pone en "No aplica".
+- **Cliente:** muestra cuánto falta. "Ya me pagó el resto" pone la reserva como liquidada.
+- **Proveedores:** un renglón por capitán, guía, lancha u otro, con monto y si ya se pagó. Si no hay desglose, usa el **Costo** de la reserva. Si el desglose no coincide con el costo, un botón lo pasa a Finanzas.
+- **Pestaña Checklist:** próximas salidas en orden con lo que falta, y las que ya pasaron (últimos 60 días) con dinero pendiente.
+- Al reimportar el Excel, el checklist sigue a su reserva por actividad, nombre y fecha. Si hay dos iguales no adivina y ese checklist queda en blanco.
+
 ## Finanzas e inventario
 
 - **Costo por reserva:** cada reserva lleva **Costo** (lo que se le paga al proveedor o capitán). La lista muestra costo y utilidad.
@@ -50,6 +61,7 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 |---|---|
 | `lib/bookings.ts` | Modelo, Redis, conversión de pagos de Stripe y sincronización |
 | `lib/bookings-excel.ts` | Importar y exportar el Excel con el formato del equipo |
+| `lib/checklist.ts`, `components/PanelChecklist.tsx` | Checklist de cada reserva |
 | `lib/kv.ts` | Cliente REST de Upstash |
 | `lib/reservas-auth.ts` | Contraseña y cookie del panel |
 | `app/api/reservas/*` | API del panel (lista y edición, importar, descargar Excel) |

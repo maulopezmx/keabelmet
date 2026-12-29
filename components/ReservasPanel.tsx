@@ -7,6 +7,8 @@ import PanelGanancias from "./PanelGanancias"
 import PanelAnalisis from "./PanelAnalisis"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
+import PanelChecklist, { CheckPill, ChecklistModal, type SaveCheck } from "./PanelChecklist"
+import { EMPTY_CHECK, checkItems, progress, type Checklist } from "@/lib/checklist"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
 import type { StripeRefund } from "@/lib/stripe-fees"
@@ -54,6 +56,7 @@ interface State {
 	stripeFees?: Record<string, StripeFee>
 	stripeRefunds?: Record<string, StripeRefund>
 	participantInfo?: Record<string, ParticipantInfo>
+	checks?: Record<string, Checklist>
 	feeSync?: { saved: number; skipped?: string; error?: string }
 }
 
@@ -130,9 +133,10 @@ export default function ReservasPanel() {
 	const [y, setY] = useState(t0.y)
 	const [m, setM] = useState(t0.m)
 	const [view, setView] = useState<"cal" | "list">("cal")
-	const [tab, setTab] = useState<"res" | "gan" | "an" | "fin" | "inv" | "ia">("res")
+	const [tab, setTab] = useState<"res" | "check" | "gan" | "an" | "fin" | "inv" | "ia">("res")
 	const [day, setDay] = useState<string>(t0.iso)
 	const [edit, setEdit] = useState<Booking | null>(null)
+	const [checkId, setCheckId] = useState<string | null>(null)
 	const [showCancelled, setShowCancelled] = useState(false)
 	const [importOpen, setImportOpen] = useState(false)
 	const [pickSignal, setPickSignal] = useState(0)
@@ -232,6 +236,17 @@ export default function ReservasPanel() {
 			await load()
 		}
 	}
+	// Checklist: guarda solo lo que cambió y actualiza esa reserva sin recargar todo.
+	const saveCheck: SaveCheck = async (id, check, booking) => {
+		const res = await fetch("/api/reservas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "saveCheck", id, check, booking }) })
+		const j = await res.json().catch(() => ({}))
+		if (!res.ok) throw new Error(j.error || "No se pudo guardar")
+		setState((st) => st && { ...st, bookings: st.bookings?.map((b) => (b.id === id ? j.booking : b)), checks: { ...st.checks, [id]: j.check } })
+	}
+	const checks = state?.checks ?? {}
+	const progressOf = (b: Booking) => progress(checkItems(b, checks[b.id] ?? EMPTY_CHECK, infoOf(b, state?.participantInfo), all))
+	const checking = checkId ? all.find((b) => b.id === checkId) ?? null : null
+
 	async function remove(b: Booking) {
 		const msg = b.source === "web" ? "¿Marcar esta reserva como cancelada? (No reembolsa nada en Stripe.)" : "¿Borrar esta reserva? No se puede deshacer."
 		if (!confirm(msg)) return
@@ -296,6 +311,7 @@ export default function ReservasPanel() {
 					<h1 className={s.title}>Panel</h1>
 					<div className={s.tabs}>
 						<button className={tab === "res" ? s.tabOn : ""} onClick={() => setTab("res")}>Reservas</button>
+						<button className={tab === "check" ? s.tabOn : ""} onClick={() => setTab("check")}>Checklist</button>
 						<button className={tab === "gan" ? s.tabOn : ""} onClick={() => setTab("gan")}>Ganancias</button>
 						<button className={tab === "an" ? s.tabOn : ""} onClick={() => setTab("an")}>Análisis</button>
 						<button className={tab === "fin" ? s.tabOn : ""} onClick={() => setTab("fin")}>Finanzas</button>
@@ -334,6 +350,7 @@ export default function ReservasPanel() {
 			{tab === "gan" && <PanelGanancias bookings={all} expenses={state.expenses ?? []} stripeFees={state.stripeFees ?? {}} />}
 			{tab === "an" && <PanelAnalisis bookings={all} expenses={state.expenses ?? []} stripeFees={state.stripeFees ?? {}} />}
 			{tab === "ia" && <PanelRadarIA />}
+			{tab === "check" && <PanelChecklist bookings={all} checks={checks} infoOf={(b) => infoOf(b as Booking, state.participantInfo)} today={t0.iso} onOpen={setCheckId} />}
 			{tab === "inv" && <PanelInventario items={state.inventory ?? []} post={post} reload={() => load()} />}
 
 			{tab === "res" && (<>
@@ -393,18 +410,18 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} progressOf={progressOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
 					<table className={s.table}>
 						<thead>
 							<tr>
-								<th>Día</th><th>Nombre</th><th>Actividad</th><th>Pers.</th><th>Pago completo</th><th>Anticipo</th><th>Liquidado</th><th>Por liquidar</th><th>Teléfono</th><th>Guía</th><th>Capitán / proveedor</th><th>Transp.</th><th>Costo</th><th>Utilidad</th>
+								<th>Día</th><th>Nombre</th><th>Actividad</th><th>Pers.</th><th>Pago completo</th><th>Anticipo</th><th>Liquidado</th><th>Por liquidar</th><th>Teléfono</th><th>Guía</th><th>Capitán / proveedor</th><th>Transp.</th><th>Costo</th><th>Utilidad</th><th>Checklist</th>
 							</tr>
 						</thead>
 						<tbody>
-							{daysWithBookings.length === 0 && <tr><td colSpan={14} className={s.muted}>Sin reservas este mes.</td></tr>}
+							{daysWithBookings.length === 0 && <tr><td colSpan={15} className={s.muted}>Sin reservas este mes.</td></tr>}
 							{daysWithBookings.flatMap((iso) =>
 								inMonth.filter((b) => b.dateISO === iso).map((b) => (
 									<tr key={b.id} className={b.status === "cancelled" ? s.cancelled : ""} onClick={() => setEdit(b)}>
@@ -422,6 +439,7 @@ export default function ReservasPanel() {
 										<td>{b.transport}</td>
 										<td>{typeof b.cost === "number" ? money(b.cost) : ""}</td>
 										<td>{typeof b.cost === "number" ? money(saleOf(b) - b.cost) : ""}</td>
+										<td onClick={(e) => e.stopPropagation()}>{b.status === "active" && <CheckPill p={progressOf(b)} onClick={() => setCheckId(b.id)} />}</td>
 									</tr>
 								)),
 							)}
@@ -431,6 +449,7 @@ export default function ReservasPanel() {
 			)}
 			</>)}
 
+			{checking && <ChecklistModal key={checking.id} booking={checking} check={checks[checking.id] ?? EMPTY_CHECK} info={infoOf(checking, state.participantInfo)} all={all} today={t0.iso} onSave={saveCheck} onClose={() => setCheckId(null)} onEdit={() => { setEdit(checking); setCheckId(null) }} />}
 			{edit && <Editor booking={edit} info={infoOf(edit, state.participantInfo)} activities={activities} busy={busy} onSave={save} onDelete={remove} onClose={() => setEdit(null)} />}
 		</main>
 	)
@@ -552,7 +571,7 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 	)
 }
 
-function DayDetail({ iso, list, groups, info, refundOf, onEdit, onAdd }: { iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function DayDetail({ iso, list, groups, info, refundOf, progressOf, onCheck, onEdit, onAdd }: { progressOf: (b: Booking) => ReturnType<typeof progress>; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
 	return (
 		<aside className={s.detail}>
@@ -574,7 +593,8 @@ function DayDetail({ iso, list, groups, info, refundOf, onEdit, onAdd }: { iso: 
 						{transportCount(g.items) > 0 && <span className={s.muted}>Transporte: {transportCount(g.items)} reserva(s)</span>}
 					</div>
 					{g.items.map((b) => (
-						<button key={b.id} className={`${s.item} ${b.status === "cancelled" ? s.cancelled : ""}`} onClick={() => onEdit(b)}>
+						<div key={b.id} className={s.itemWrap}>
+						<button className={`${s.item} ${b.status === "cancelled" ? s.cancelled : ""}`} onClick={() => onEdit(b)}>
 							<span className={s.itemTop}>
 								<b>{b.name || "(sin nombre)"}</b>
 								<span>{b.people} pers.</span>
@@ -592,6 +612,8 @@ function DayDetail({ iso, list, groups, info, refundOf, onEdit, onAdd }: { iso: 
 							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
 							{refundOf(b) && <span className={s.refundTag}>↩ Stripe reembolsó {money(refundOf(b)!.amount)} de este pago ({fmtDay(refundOf(b)!.created)})</span>}
 						</button>
+						{b.status === "active" && <CheckPill p={progressOf(b)} detail onClick={() => onCheck(b.id)} />}
+						</div>
 					))}
 				</div>
 			))}

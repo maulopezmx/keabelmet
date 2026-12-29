@@ -273,3 +273,36 @@
 .anHeat td:first-child { text-align: left; }
 @media (max-width: 640px) { .anBars { height: 180px; } .anVal { font-size: 0.62rem; } .anTick { font-size: 0.62rem; } }
 .anFlag { display: inline-block; width: 21px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(244, 239, 228, 0.18); object-fit: cover; }
+
+/* Checklist por reserva */
+.itemWrap { margin-bottom: 10px; }
+.itemWrap .item { margin-bottom: 4px; }
+.ckPill { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 1px solid var(--coral); background: transparent; color: var(--sand); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 0.8rem; cursor: pointer; }
+.ckPill:hover { background: rgba(244, 239, 228, 0.06); }
+.ckPill b { white-space: nowrap; color: var(--coral); }
+.ckPill span { color: var(--sand-dim); }
+.ckDone { border-color: var(--teal-dim); }
+.ckDone b { color: var(--teal); }
+.ckHead { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.ckHead h3 { margin: 0; font-size: 1.1rem; text-transform: none; letter-spacing: 0; }
+.ckSec { margin: 16px 0 6px; font-size: 0.8rem; color: var(--sand-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.ckItem { border-bottom: 1px solid var(--line); padding: 8px 0; display: flex; flex-direction: column; gap: 8px; }
+.ckLine { display: flex; align-items: center; gap: 10px; }
+.ckLine label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; font-size: 0.92rem; }
+.ckLine input[type="checkbox"], .ckPay input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--teal); }
+.ckLine small { display: block; color: var(--sand-dim); font-size: 0.8rem; overflow-wrap: anywhere; }
+.ckNa label { opacity: 0.5; text-decoration: line-through; }
+.ckFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: 30px; }
+.ckPay { display: grid; grid-template-columns: 160px minmax(0, 1fr) 90px 170px 16px; gap: 8px; align-items: center; padding: 6px 0; }
+.ckPay label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+.ckMoney { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--ink); font-size: 0.9rem; }
+.ckCard { border: 1px solid var(--line); border-radius: 12px; background: var(--ink-2); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ckCardTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.92rem; }
+.ckList { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.ckOwe { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--coral); }
+@media (max-width: 600px) {
+  .tabs { max-width: 100%; overflow-x: auto; margin-left: 0; }
+  .ckList { grid-template-columns: minmax(0, 1fr); }
+  .ckFields { padding-left: 0; }
+  .ckPay { grid-template-columns: 1fr 1fr; border-bottom: 1px dashed var(--line); }
+}

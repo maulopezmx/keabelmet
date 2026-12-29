@@ -28,6 +28,7 @@ import {
 	saveItems,
 } from "@/lib/finance"
 import { listStripeFees, listStripeRefunds, syncStripeFees } from "@/lib/stripe-fees"
+import { deleteCheck, listChecks, patchCheck } from "@/lib/checklist"
 import { RESERVAS_COOKIE, checkReservasPassword, isReservasRequest, reservasToken } from "@/lib/reservas-auth"
 
 export const runtime = "nodejs"
@@ -53,8 +54,8 @@ export async function GET(req: NextRequest) {
 	} catch (err) {
 		feeSync = { saved: 0, error: err instanceof Error ? err.message : "error" }
 	}
-	const [bookings, since, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({})), listStripeRefunds().catch(() => ({})), listParticipantInfo().catch(() => ({}))])
-	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo }, { headers: noStore })
+	const [bookings, since, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo, checks] = await Promise.all([listBookings(), getSince(), listExpenses(), listInventory(), getFinSettings(), listStripeFees().catch(() => ({})), listStripeRefunds().catch(() => ({})), listParticipantInfo().catch(() => ({})), listChecks()])
+	return NextResponse.json({ auth: true, configured: true, since, sync, feeSync, bookings, activities: ACTIVITIES, expenses, inventory, fin, stripeFees, stripeRefunds, participantInfo, checks }, { headers: noStore })
 }
 
 export async function POST(req: NextRequest) {
@@ -96,6 +97,20 @@ export async function POST(req: NextRequest) {
 			await saveBookings([booking])
 			return NextResponse.json({ ok: true, booking })
 		}
+		// Checklist: solo llega lo que cambió. De la reserva solo se tocan estos campos.
+		if (action === "saveCheck") {
+			const id = String(body.id ?? "")
+			let booking = await getBooking(id)
+			if (!booking) return NextResponse.json({ error: "No encontré esa reserva" }, { status: 404 })
+			const patch = (body.booking ?? {}) as Record<string, unknown>
+			const fields = ["captain", "guide", "cost", "settled"].filter((k) => k in patch)
+			if (fields.length) {
+				booking = sanitizeBooking({ ...booking, ...Object.fromEntries(fields.map((k) => [k, patch[k]])) }, booking)
+				await saveBookings([booking])
+			}
+			const check = await patchCheck(id, body.check)
+			return NextResponse.json({ ok: true, booking, check })
+		}
 		if (action === "saveExpense") {
 			const input = (body.expense ?? {}) as Record<string, unknown>
 			const id = typeof input.id === "string" ? input.id : ""
@@ -133,6 +148,7 @@ export async function POST(req: NextRequest) {
 				await saveBookings([{ ...b, status: "cancelled", updatedAt: Date.now() }])
 			} else {
 				await deleteBooking(id)
+				await deleteCheck(id)
 			}
 			return NextResponse.json({ ok: true })
 		}
