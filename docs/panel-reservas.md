@@ -40,6 +40,7 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 
 1. **Base de datos:** si ya conectaste Upstash para el bot de WhatsApp, no hay que hacer nada. Si no: Vercel → Storage → Marketplace → Upstash for Redis → conectar al proyecto → redeploy.
 2. **Contraseña:** es `DEAL_ADMIN_KEY`, la misma de /arma-deal. Para una distinta, define `RESERVAS_PANEL_KEY` en Vercel.
+   - Acceso sin pantalla de entrada (para Claude): la API acepta `Authorization: Bearer <llave>`. La llave es `RESERVAS_API_KEY` si está definida en Vercel; si no, la misma contraseña del panel. Para cortar el acceso, define o cambia `RESERVAS_API_KEY`.
 3. **Importar el Excel:** entra al panel e importa el Excel de actividades.
    - Los pagos de la página anteriores a la última vez que guardaste el archivo se toman del Excel; los posteriores entran desde Stripe.
    - Volver a importar reemplaza solo lo importado antes.

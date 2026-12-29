@@ -22,7 +22,23 @@ export function checkReservasPassword(password: string): boolean {
 	return !!k && safeKeyEqual(password, k)
 }
 
+/**
+ * Además de la cookie, acepta la llave en el encabezado
+ * `Authorization: Bearer <llave>` para que un asistente pueda leer y
+ * capturar en el panel sin ver la contraseña (la inyecta un proxy).
+ * La llave es RESERVAS_API_KEY si existe (se puede cambiar sin tocar la
+ * contraseña); si no, la misma contraseña del panel.
+ */
+function bearerOk(req: NextRequest): boolean {
+	const apiKey = process.env.RESERVAS_API_KEY || key()
+	if (!apiKey) return false
+	const auth = req.headers.get("authorization") || ""
+	const m = /^Bearer\s+(.+)$/i.exec(auth.trim())
+	return !!m && safeKeyEqual(m[1].trim(), apiKey)
+}
+
 export function isReservasRequest(req: NextRequest): boolean {
+	if (bearerOk(req)) return true
 	const token = reservasToken()
 	const cookie = req.cookies.get(RESERVAS_COOKIE)?.value
 	return !!token && !!cookie && safeKeyEqual(cookie, token)
