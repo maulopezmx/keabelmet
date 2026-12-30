@@ -229,6 +229,9 @@ import { tiburonSedosoBcs } from "./posts/tiburon-sedoso-bcs"
 import { estrellaCoronaDeEspinas } from "./posts/estrella-corona-de-espinas"
 import { pezLunaGolfoDeCalifornia } from "./posts/pez-luna-golfo-de-california"
 import { tiburonZorroBcs } from "./posts/tiburon-zorro-bcs"
+import { tiburonBlancoBcs } from "./posts/tiburon-blanco-bcs"
+import { tiburonMakoBcs } from "./posts/tiburon-mako-bcs"
+import { langostillaRojaBcs } from "./posts/langostilla-roja-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -464,6 +467,9 @@ const basePosts: BlogPost[] = [
 	estrellaCoronaDeEspinas,
 	pezLunaGolfoDeCalifornia,
 	tiburonZorroBcs,
+	tiburonBlancoBcs,
+	tiburonMakoBcs,
+	langostillaRojaBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
