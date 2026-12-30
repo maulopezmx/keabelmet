@@ -1,10 +1,12 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
-import { Elements, PaymentElement, LinkAuthenticationElement, useStripe, useElements } from "@stripe/react-stripe-js"
+import { useEffect, useState, type FormEvent } from "react"
+import { Elements, PaymentElement, LinkAuthenticationElement } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
-import { formatMxn } from "@/lib/reservation"
+import { folioFromPaymentIntent, formatMxn } from "@/lib/reservation"
+import { checkPayment, isPaid, paymentCopy, savePending, useConfirmPayment, useResumePayment } from "@/lib/payment-check"
+import PaymentResumeNotice from "@/components/PaymentResumeNotice"
 import ParticipantInfoPrompt from "@/components/ParticipantInfoPrompt"
 
 export interface DealView {
@@ -157,6 +159,24 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 	const [err, setErr] = useState<string | null>(null)
 	const [busy, setBusy] = useState(false)
 
+	// Si este link ya se pagó desde este dispositivo, enseñamos la confirmación en vez de volver a cobrar.
+	const pendingKey = `deal:${token.slice(-24)}`
+	const resume = useResumePayment<null>({
+		storageKey: pendingKey,
+		maxDays: 30,
+		onPaid: ({ cs, id }) => {
+			savePending(pendingKey, cs, null)
+			setClientSecret(cs)
+			setFolio(folioFromPaymentIntent(id))
+			setStep("result")
+		},
+	})
+
+	// La confirmación es más corta que el formulario: sin esto la pantalla se queda en el pie de página.
+	useEffect(() => {
+		if (step === "result") window.scrollTo({ top: 0, behavior: "instant" })
+	}, [step])
+
 	async function startPayment(e: FormEvent) {
 		e.preventDefault()
 		if (name.trim().length < 2) return setErr(t.errName)
@@ -165,6 +185,12 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 		setErr(null)
 		setBusy(true)
 		try {
+			// Volvió del formulario de tarjeta: antes de crear otro cobro, ver si el anterior ya entró.
+			if (clientSecret) {
+				const prev = await checkPayment(clientSecret, 2)
+				if (isPaid(prev)) return setStep("result")
+				if (prev.status === "unknown") return setErr(paymentCopy(locale).unknown)
+			}
 			const res = await fetch("/api/create-deal-intent", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
@@ -172,6 +198,7 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 			})
 			const data = await res.json()
 			if (!res.ok) throw new Error(data.error || "init")
+			savePending(pendingKey, data.clientSecret, null)
 			setClientSecret(data.clientSecret)
 			setFolio(data.folio)
 			setStep("pay")
@@ -197,6 +224,10 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 	const photos = deal.photos ?? []
 	const cover = photos[0]
 	const gallery = photos.slice(1)
+
+	if (resume.state === "checking" || resume.state === "unknown") {
+		return <div className="deal-wrap"><PaymentResumeNotice state={resume.state} locale={locale} onRetry={resume.retry} /></div>
+	}
 
 	if (step === "result") {
 		return (
@@ -229,7 +260,7 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 						<div className="dep-pay-amount"><span>{full ? t.dueToday : t.deposit}</span><strong>{formatMxn(deal.depositMxn)} MXN</strong></div>
 					</div>
 					<Elements stripe={getStripeClient()} options={options}>
-						<DealPaymentForm locale={locale} full={full} emailDefault={email} returnUrl={window.location.href.split("#")[0]} onDone={() => setStep("result")} />
+						<DealPaymentForm clientSecret={clientSecret} locale={locale} full={full} emailDefault={email} returnUrl={window.location.href.split("#")[0]} onDone={() => setStep("result")} />
 					</Elements>
 				</div>
 			</div>
@@ -308,7 +339,7 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 					<label className="res-field"><span>{t.name}</span><input type="text" value={name} placeholder={t.namePh} onChange={(e) => setName(e.target.value)} /></label>
 					<label className="res-field"><span>{t.email}</span><input type="email" value={email} placeholder="tu@correo.com" onChange={(e) => setEmail(e.target.value)} /></label>
 					<label className="res-field"><span>{t.phone}</span><input type="tel" value={phone} placeholder={t.phonePh} onChange={(e) => setPhone(e.target.value)} /></label>
-					{err && <p className="checkout-error">⚠️ {err}</p>}
+					{(err || resume.state === "unpaid") && <p className="checkout-error">⚠️ {err ?? paymentCopy(locale).notPaid}</p>}
 					<button type="submit" className="btn btn-teal dep-pay-btn" disabled={busy}>{busy ? t.processing : `${full ? t.payBtnFull : t.payBtn} · ${formatMxn(deal.depositMxn)} MXN`}</button>
 				</form>
 			</div>
@@ -316,31 +347,17 @@ export default function DealCheckout({ deal, token, locale = "es" }: { deal: Dea
 	)
 }
 
-function DealPaymentForm({ locale, full, emailDefault, returnUrl, onDone }: { locale: string; full: boolean; emailDefault: string; returnUrl: string; onDone: () => void }) {
+function DealPaymentForm({ clientSecret, locale, full, emailDefault, returnUrl, onDone }: { clientSecret: string; locale: string; full: boolean; emailDefault: string; returnUrl: string; onDone: () => void }) {
 	const t = copy[locale] ?? copy.es
-	const stripe = useStripe()
-	const elements = useElements()
 	const [email, setEmail] = useState(emailDefault)
-	const [submitting, setSubmitting] = useState(false)
-	const [message, setMessage] = useState<string | null>(null)
-
-	async function handleSubmit(e: FormEvent) {
-		e.preventDefault()
-		if (!stripe || !elements) return
-		setSubmitting(true)
-		setMessage(null)
-		const { error, paymentIntent } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: returnUrl, receipt_email: email || undefined } })
-		setSubmitting(false)
-		if (error) { setMessage(error.message ?? "error"); return }
-		if (paymentIntent && (paymentIntent.status === "succeeded" || paymentIntent.status === "processing")) onDone()
-	}
+	const { submit, submitting, message, ready, checkLabel } = useConfirmPayment({ clientSecret, returnUrl, email, locale, onDone })
 
 	return (
-		<form onSubmit={handleSubmit} className="checkout-form">
+		<form onSubmit={submit} className="checkout-form">
 			<LinkAuthenticationElement options={{ defaultValues: { email: emailDefault } }} onChange={(e) => setEmail(e.value.email)} />
 			<PaymentElement options={{ layout: "tabs" }} />
 			{message && <p className="checkout-error">⚠️ {message}</p>}
-			<button type="submit" className="btn btn-teal checkout-submit" disabled={!stripe || submitting}>{submitting ? t.processing : full ? t.payFull : t.pay}</button>
+			<button type="submit" className="btn btn-teal checkout-submit" disabled={!ready || submitting}>{submitting ? t.processing : checkLabel ?? (full ? t.payFull : t.pay)}</button>
 			<p className="checkout-secure">🔒 {t.secure}</p>
 		</form>
 	)
