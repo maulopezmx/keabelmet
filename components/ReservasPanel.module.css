@@ -380,6 +380,49 @@
 .ckPayWho small { color: var(--sand-dim); font-size: 0.8rem; }
 .ckPaid { min-height: 40px; font-size: 0.82rem; }
 .ckFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ckKnows { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.ckKnow { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1.5px dashed var(--coral); border-radius: 12px; color: var(--coral); }
+.ckKnow > span { flex: 1; min-width: 0; }
+.ckKnow svg { flex: none; }
+.ckKnow b { display: block; font-size: 0.84rem; color: var(--sand); }
+.ckKnow small { display: block; font-size: 0.74rem; line-height: 1.25; }
+.ckKnow.ckKnowMid { border: 1.5px solid var(--teal-dim); color: var(--teal); }
+.ckKnow.ckKnowOk { border: 1.5px solid var(--teal); background: var(--teal); color: var(--ink); }
+.ckKnow.ckKnowOk b { color: var(--ink); }
+.ckIcon.ckKnowMid { background: rgba(40, 194, 160, 0.16); color: var(--teal); }
+.ckIcon.ckKnowOk { background: var(--teal); color: var(--ink); }
+.ckKnowBtn { display: block; width: 100%; padding: 4px; border: 0; background: none; color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckReady { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 12px; background: var(--teal); color: var(--ink); font-weight: 700; }
+.ckAlert { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--coral); color: var(--ink); font-size: 0.86rem; font-weight: 700; }
+.ckAlert svg { flex: none; }
+.ckUrgent { display: grid; gap: 8px; padding: 14px; border: 1.5px solid var(--coral); border-radius: 16px; background: var(--ink-2); }
+.ckUrgent h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; color: var(--coral); }
+.ckUrgent button { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckUrgent b { display: block; font-size: 0.9rem; }
+.ckUrgent small { color: var(--sand-dim); font-size: 0.82rem; }
+.ckTell { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink); }
+.ckTell .ckTellName { display: block; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ckTellState { display: flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 600; color: var(--coral); }
+.ckTellState.ckKnowMid, .ckTellState.ckKnowOk { color: var(--teal); }
+.ckBlocked { color: var(--coral); font-size: 0.84rem; }
+.ckTell a.ckBig { text-decoration: none; }
+.ckMsg summary { cursor: pointer; font-size: 0.84rem; color: var(--sand-dim); }
+.ckMsg pre { margin: 8px 0 0; padding: 12px; border-radius: 12px; background: var(--ink-2); font: inherit; font-size: 0.84rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ckVias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ckVias button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 2px; border: 1.5px solid var(--teal-dim); border-radius: 12px; background: var(--ink-2); color: var(--sand); font: inherit; cursor: pointer; }
+.ckVias small { font-size: 0.72rem; }
+.ckRows { display: grid; gap: 10px; }
+.ckRow { display: flex; align-items: center; gap: 12px; }
+.ckRow > svg { flex: none; color: var(--teal); }
+.ckRow label { flex: 1; min-width: 0; }
+.ckRow small { display: block; margin-bottom: 3px; font-size: 0.78rem; color: var(--sand-dim); }
+.ckSeat { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--ink-2); }
+.ckSeat > span { flex: 1; min-width: 0; }
+.ckSeat svg { flex: none; color: var(--teal); }
+.ckSeat button { display: grid; place-items: center; width: 38px; height: 38px; border: 0; background: none; cursor: pointer; }
+.ckSeatAdd { display: grid; grid-template-columns: 44px 30px 44px 1fr; align-items: center; gap: 8px; }
+.ckSeatAdd output { text-align: center; font-size: 1.3rem; font-weight: 700; }
+.ckSeatAdd > button:not(.ckBig) { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--ink-2); color: var(--sand); cursor: pointer; }
 .ckAddT { display: flex; align-items: center; gap: 5px; font-size: 0.86rem; }
 .ckAdd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .ckAdd button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1.5px dashed var(--line); border-radius: 12px; background: none; color: var(--sand); font: inherit; cursor: pointer; }
@@ -394,6 +437,6 @@
   .ckTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 350px) {
-  .ckTiles, .ckModes3, .ckAdd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ckTiles, .ckModes3, .ckAdd, .ckVias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ckModes { grid-template-columns: minmax(0, 1fr); }
 }

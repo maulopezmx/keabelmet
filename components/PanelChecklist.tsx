@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRef, useState } from "react"
-import { Backpack, Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, Ticket, User, UserCheck, Users, Utensils, Wallet, X, type LucideIcon } from "lucide-react"
+import { Backpack, Banknote, CalendarDays, Car, Check, AlertTriangle, Compass, HandCoins, ListChecks, MapPin, MessageCircle, Package, Plus, Ruler, Send, Ship, Ticket, User, UserCheck, Users, Utensils, Wallet, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import {
 	EMPTY_CHECK,
@@ -23,6 +23,7 @@ import {
 	type PayRole,
 	type ProviderPay,
 } from "@/lib/checklist"
+import { CommsSection, TripStatus, seatsAlert } from "./PanelComms"
 import { GearDays, GearSection } from "./PanelGear"
 import { pendingOf, type InventoryItem } from "@/lib/finance-calc"
 import type { ParticipantInfo } from "@/lib/participants"
@@ -41,22 +42,19 @@ const META: Record<CheckKey, { icon: LucideIcon; short: string }> = {
 	gear: { icon: Backpack, short: "Equipo" },
 	captain: { icon: Ship, short: "Capitán" },
 	guide: { icon: Compass, short: "Guía" },
-	time: { icon: Clock, short: "Horario" },
 	transport: { icon: Car, short: "Transporte" },
-	timeSent: { icon: MapPin, short: "Hora y lugar" },
-	contactSent: { icon: Phone, short: "Contacto" },
+	seats: { icon: Ticket, short: "Lugares" },
+	time: { icon: MapPin, short: "Hora y lugar" },
+	clientKnows: { icon: MessageCircle, short: "Cliente sabe" },
+	crewKnows: { icon: Send, short: "Quien recibe sabe" },
 	sizes: { icon: Ruler, short: "Tallas" },
-	sizesSent: { icon: Shirt, short: "Pasar tallas" },
-	dietSent: { icon: Salad, short: "Comida y alergias" },
 	clientPaid: { icon: HandCoins, short: "Cliente pagó" },
 	providersPaid: { icon: Wallet, short: "Proveedores pagados" },
 }
 const ROLE_ICON: Record<PayRole, LucideIcon> = { lugar: Ticket, lancha: Ship, capitan: User, guia: Compass, transporte: Car, comida: Utensils, otro: Package }
 const ROLE_SHORT: Record<PayRole, string> = { ...PAY_ROLE_LABEL, lugar: "Su lugar", comida: "Comida", otro: "Otro" }
 const GROUPS: { title: string; icon: LucideIcon; keys: CheckKey[] }[] = [
-	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "time", "transport"] },
-	{ title: "Avisar al cliente", icon: Send, keys: ["timeSent", "contactSent"] },
-	{ title: "Tallas y comida", icon: Shirt, keys: ["sizes", "sizesSent", "dietSent"] },
+	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "transport", "sizes"] },
 ]
 
 /** Fotos reales que ya usa la web. */
@@ -128,6 +126,13 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, invent
 	const shown = next.filter((r) => !onlyTodo || r.p.todo.length > 0)
 	const sum = (k: "client" | "prov") => [...next, ...past].reduce((a, r) => a + r[k], 0)
 
+	// Lo que no puede esperar: lugares que no cuadran, y hoy o mañana alguien que todavía no sabe.
+	const urgent = next.flatMap((r) => {
+		const near = r.b.dateISO <= addDays(today, 1)
+		const knows = (k: CheckKey) => r.items.find((i) => i.key === k)?.state === "ok"
+		const why = [seatsAlert(r.b, r.c), near && !knows("clientKnows") && "el cliente no ha confirmado", near && !knows("crewKnows") && "quien recibe no ha confirmado"].filter(Boolean)
+		return why.length ? [{ b: r.b, why: why.join(" · ") }] : []
+	})
 	const soon = next.filter((r) => r.b.dateISO <= addDays(today, 14))
 
 	const card = (r: (typeof rows)[number], onlyMoney = false) => (
@@ -139,7 +144,7 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, invent
 				<span className={s.ckWho}><b>{r.b.name || "(sin nombre)"}</b><span>{r.b.activityLabel} · <Users size={14} /> {r.b.people}</span></span>
 			</span>
 			<span className={s.ckBody}>
-				{!onlyMoney && <Dots items={r.items} />}
+				{!onlyMoney && <><TripStatus items={r.items} b={r.b} c={r.c} info={infoOf(r.b)} />{r.p.todo.length > 0 && <Dots items={r.items} />}</>}
 				{(r.client > 0 || r.prov > 0) && (
 					<span className={s.ckOwe}>
 						{r.client > 0 && <span><HandCoins size={18} /><small>Te deben</small><b>{money(r.client)}</b></span>}
@@ -161,6 +166,12 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, invent
 				{kpi(HandCoins, "Te deben", money(sum("client")))}
 				{kpi(Wallet, "Debes", money(sum("prov")))}
 			</div>
+			{urgent.length > 0 && (
+				<div className={s.ckUrgent}>
+					<h3><AlertTriangle size={18} /> Revisa esto primero</h3>
+					{urgent.map((u) => <button key={u.b.id} type="button" onClick={() => onOpen(u.b.id)}><b>{dayLabel(u.b.dateISO)} · {u.b.name || "(sin nombre)"}</b><small>{u.b.activityLabel}: {u.why}</small></button>)}
+				</div>
+			)}
 			<div className={s.ckModes}>
 				<button type="button" className={`${s.ckMode} ${view === "salidas" ? s.ckBigOn : ""}`} aria-pressed={view === "salidas"} onClick={() => setView("salidas")}><Ship size={22} /><b>Salidas</b></button>
 				<button type="button" className={`${s.ckMode} ${view === "equipo" ? s.ckBigOn : ""}`} aria-pressed={view === "equipo"} onClick={() => setView("equipo")}><Backpack size={22} /><b>Equipo por día</b></button>
@@ -251,18 +262,6 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 	const fields: Partial<Record<CheckItem["key"], React.ReactNode>> = {
 		captain: <Field aria-label={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} placeholder={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} value={b.captain} onCommit={(v) => apply({}, { captain: v })} />,
 		guide: <Field aria-label="Nombre del guía" placeholder="Nombre del guía" value={b.guide} onCommit={(v) => apply({}, { guide: v })} />,
-		time: (
-			<>
-				<Field aria-label="Hora de salida" type="time" value={c.time} onCommit={(v) => apply({ time: v })} />
-				<Field aria-label="Punto de encuentro" placeholder="Punto de encuentro" value={c.meet} onCommit={(v) => apply({ meet: v })} />
-			</>
-		),
-		contactSent: (
-			<>
-				<Field aria-label="Quién los recibe" placeholder="Quién los recibe" value={c.contactName || (c.mode === "tercero" ? b.captain : "")} onCommit={(v) => apply({ contactName: v })} />
-				<Field aria-label="Teléfono de quien los recibe" placeholder="Teléfono" inputMode="tel" value={c.contactPhone} onCommit={(v) => apply({ contactPhone: v })} />
-			</>
-		),
 	}
 
 	const settle = () => {
@@ -283,7 +282,7 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 			{i.state !== "ok" && <button type="button" className={s.ckBig} aria-pressed={i.state === "na"} onClick={() => apply({ marks: { [i.key]: i.state === "na" ? "" : "na" } })}><X size={18} /> {i.state === "na" ? "Sí aplica" : no}</button>}
 		</div>
 	)
-	const value: Partial<Record<CheckKey, string>> = { captain: b.captain, guide: b.guide, time: c.time }
+	const value: Partial<Record<CheckKey, string>> = { captain: b.captain, guide: b.guide }
 
 	const tile = (i: CheckItem) => {
 		const { icon: Icon, short } = META[i.key]
@@ -307,6 +306,7 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 
 	const client = item("clientPaid")!
 	const prov = item("providersPaid")!
+	const field = ({ label, ...x }: { label: string; type?: string; inputMode?: "tel"; value: string; onCommit: (v: string) => void }) => <label><small>{label}</small><Field aria-label={label} {...x} /></label>
 	const paid = pays.reduce((a, x) => a + (x.paid ? x.amount ?? 0 : 0), 0)
 	const clientKnown = cm.known && cm.pending + cm.collected > 0
 
@@ -329,6 +329,8 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 						<div className={s.ckTiles}>{g.keys.map(item).filter((i): i is CheckItem => !!i).map(tile)}</div>
 					</section>
 				))}
+
+				<CommsSection b={b} c={c} info={info} today={today} apply={apply} field={field} />
 
 				<h4 className={s.ckSec}><Banknote size={16} /> Dinero</h4>
 				<div className={`${s.ckMoney} ${client.state === "ok" ? s.ckMoneyOk : ""}`}>

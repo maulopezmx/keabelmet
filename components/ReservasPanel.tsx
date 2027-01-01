@@ -8,6 +8,7 @@ import PanelAnalisis from "./PanelAnalisis"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
 import PanelChecklist, { CheckPill, ChecklistModal, type SaveCheck } from "./PanelChecklist"
+import { TripStatus } from "./PanelComms"
 import { EMPTY_CHECK, checkItems, progress, type CheckItem, type Checklist } from "@/lib/checklist"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
@@ -410,7 +411,7 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail isOperator={(b) => checks[b.id]?.mode === "tercero"} iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} itemsOf={itemsOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail checkOf={(b) => checks[b.id] ?? EMPTY_CHECK} iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} itemsOf={itemsOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
@@ -571,8 +572,9 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 	)
 }
 
-function DayDetail({ isOperator, iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit, onAdd }: { isOperator: (b: Booking) => boolean; itemsOf: (b: Booking) => CheckItem[]; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function DayDetail({ checkOf, iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit, onAdd }: { checkOf: (b: Booking) => Checklist; itemsOf: (b: Booking) => CheckItem[]; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
+	const isOperator = (b: Booking) => checkOf(b).mode === "tercero"
 	return (
 		<aside className={s.detail}>
 			<div className={s.detailHead}>
@@ -613,6 +615,7 @@ function DayDetail({ isOperator, iso, list, groups, info, refundOf, itemsOf, onC
 							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
 							{refundOf(b) && <span className={s.refundTag}>↩ Stripe reembolsó {money(refundOf(b)!.amount)} de este pago ({fmtDay(refundOf(b)!.created)})</span>}
 						</button>
+						{b.status === "active" && <button type="button" className={s.ckKnowBtn} aria-label="Abrir checklist" onClick={() => onCheck(b.id)}><TripStatus items={itemsOf(b)} b={b} c={checkOf(b)} info={infoOf(b, info)} /></button>}
 						{b.status === "active" && <CheckPill p={progress(itemsOf(b))} items={itemsOf(b)} onClick={() => onCheck(b.id)} />}
 						</div>
 					))}

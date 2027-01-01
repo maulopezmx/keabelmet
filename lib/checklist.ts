@@ -9,9 +9,10 @@
 import { kv } from "./kv"
 import { collectedOf, pendingOf, saleOf } from "./finance-calc"
 import { gearItems, mergeGear, type GearCheck, type Mode } from "./gear"
-import { DIET_LABEL_ES, INFO_ACTIVITIES, hasMissingSizes, type ParticipantInfo } from "./participants"
+import { TELL_TEXT, crewState, hostOf, mergeComms, missingPlan, seatsTotal, tellState, type CommsCheck, type Tell, type TellKey } from "./comms"
+import { hasMissingSizes, type ParticipantInfo } from "./participants"
 
-export const CHECK_KEYS = ["operator", "gear", "captain", "guide", "time", "timeSent", "contactSent", "sizes", "sizesSent", "dietSent", "transport", "clientPaid", "providersPaid"] as const
+export const CHECK_KEYS = ["operator", "gear", "captain", "guide", "transport", "seats", "time", "clientKnows", "crewKnows", "sizes", "clientPaid", "providersPaid"] as const
 export type CheckKey = (typeof CHECK_KEYS)[number]
 export type Mark = "ok" | "na"
 
@@ -31,7 +32,7 @@ export interface ProviderPay {
 	paidAt?: string
 }
 
-export interface Checklist extends GearCheck {
+export interface Checklist extends GearCheck, CommsCheck {
 	marks: Partial<Record<CheckKey, Mark>>
 	/** HH:MM */
 	time: string
@@ -43,13 +44,15 @@ export interface Checklist extends GearCheck {
 }
 
 /** Lo que manda el panel: solo lo que cambió. Una marca vacía la quita. */
-export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "gear" | "updatedAt">> {
+export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "gear" | "tell" | "updatedAt">> {
+	/** null = quitar el aviso. */
+	tell?: Partial<Record<TellKey, Tell | null>>
 	/** Piezas listas; 0 lo desmarca. */
 	gear?: Record<string, number | "na">
 	marks?: Partial<Record<CheckKey, Mark | "">>
 }
 
-export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], vests: null, marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
+export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], vests: null, tell: {}, seats: [], marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
 
@@ -72,7 +75,7 @@ function cleanPay(raw: unknown, i: number): ProviderPay | null {
 /** Aplica solo lo que cambió, para que dos personas no se pisen. */
 export function mergeCheck(base: Checklist, input: unknown): Checklist {
 	const p = (input && typeof input === "object" ? input : {}) as Record<string, unknown>
-	const out: Checklist = { ...base, ...mergeGear(base, p), marks: { ...base.marks }, updatedAt: Date.now() }
+	const out: Checklist = { ...base, ...mergeGear(base, p), ...mergeComms(base, p), marks: { ...base.marks }, updatedAt: Date.now() }
 	if (p.marks && typeof p.marks === "object") {
 		for (const [k, v] of Object.entries(p.marks as Record<string, unknown>)) {
 			if (!(CHECK_KEYS as readonly string[]).includes(k)) continue
@@ -97,6 +100,7 @@ export interface CheckBooking {
 	dateISO: string
 	activity: string
 	name: string
+	phone?: string
 	people: number
 	paidFull: Cell
 	deposit: Cell
@@ -160,8 +164,6 @@ export function clientMoney(b: CheckBooking, all: CheckBooking[]): ClientMoney {
 	return { pending: 0, collected: 0, known: b.settled === "si", inPackage: false }
 }
 
-const NONE = /^(no|ninguna?|none|nada|-)$/i
-
 export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo | null, all: CheckBooking[]): CheckItem[] {
 	const out: CheckItem[] = []
 	const add = (key: CheckKey, label: string, auto: boolean, hint = "", money = false, owed = false) => {
@@ -178,21 +180,22 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 	if (operator) out[out.length - 1].short = "Operador"
 	// Con otro operador el guía ya viene incluido.
 	if (!operator || b.guide) add("guide", "Guía asignado", !!b.guide, b.guide)
-	add("time", "Horario puesto", !!c.time, [c.time, c.meet].filter(Boolean).join(" · "))
-	add("timeSent", "Horario y punto de encuentro enviados al cliente", false)
-	add("contactSent", operator ? "Le pasé al cliente el teléfono de quien lo recibe" : "Le pasé al cliente el teléfono de quien lo lleva", false, [c.contactName, c.contactPhone].filter(Boolean).join(" · "))
+	if (b.transport === "si" || c.mode === "contratado" || c.pays.some((p) => p.role === "transporte")) add("transport", "Transporte organizado", false)
+
+	const seats = seatsTotal(c)
+	// Con lugares anotados, lo que manda es que cuadren con la gente que va.
+	if (operator || seats) out.push({ key: "seats", label: "Lugares apartados", auto: true, hint: `${seats} de ${b.people}`, money: false, state: seats === b.people ? "ok" : "todo" })
+	const miss = missingPlan(b, c)
+	out.push({ key: "time", label: "Hora, lugar y quién recibe", auto: true, hint: miss.length ? `Falta: ${miss.join(", ")}` : [c.time, c.meet, hostOf(b, c)].join(" · "), money: false, state: miss.length ? "todo" : "ok" })
+	const client = tellState("client", b, c, info)
+	out.push({ key: "clientKnows", label: "El cliente ya sabe todo", auto: true, hint: TELL_TEXT[client], money: false, state: client === "ok" ? "ok" : "todo" })
+	const crew = crewState(b, c, info)
+	out.push({ key: "crewKnows", label: "Quien los recibe ya sabe todo", auto: true, hint: TELL_TEXT[crew], money: false, state: crew === "ok" ? "ok" : "todo" })
 
 	const ps = info?.participants ?? []
 	const missing = ps.filter(hasMissingSizes).length
 	const lack = Math.max(0, b.people - ps.length) + missing
 	add("sizes", "Tengo las tallas del grupo", ps.length > 0 && lack === 0, ps.length ? (lack ? `Faltan las de ${lack}` : "Las llenó el cliente") : "")
-	// Si el equipo es nuestro, no hay a quién pasarle las tallas.
-	if (!c.mode || operator) add("sizesSent", "Pasé las tallas al proveedor", false)
-	if (info || (INFO_ACTIVITIES as readonly string[]).includes(b.activity)) {
-		const care = ps.flatMap((p) => [p.diet && p.diet !== "todo" ? DIET_LABEL_ES[p.diet] : "", ...[p.allergies, p.limitation].filter((x) => x && !NONE.test(x))]).filter(Boolean)
-		add("dietSent", "Pasé alimentación, alergias y limitaciones", false, care.join("; "))
-	}
-	if (b.transport === "si" || c.mode === "contratado" || c.pays.some((p) => p.role === "transporte")) add("transport", "Transporte organizado", false)
 
 	const m = clientMoney(b, all)
 	add(
@@ -216,6 +219,9 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 	)
 	return out
 }
+
+/** La salida está lista aunque falte dinero por cobrar o pagar. */
+export const tripReady = (items: CheckItem[]) => !items.some((i) => !i.money && i.state === "todo")
 
 export function progress(items: CheckItem[]): { done: number; total: number; todo: CheckItem[] } {
 	const need = items.filter((i) => i.state !== "na")

@@ -21,7 +21,10 @@ Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = f
 - **Equipo por día** (pestaña Checklist): suma el equipo de las salidas de los próximos 14 días. Si en Inventario hay menos piezas en buen estado de las que se ocupan ese día, avisa "Hay N".
 - Si después se suma gente a la reserva, el equipo ya marcado vuelve a salir como pendiente.
 - **Se marca solo** lo que el panel ya sabe: capitán y guía escritos, horario puesto, tallas completas que llenó el cliente, saldo en ceros y proveedores pagados.
-- **Se marca a mano:** horario enviado al cliente, teléfono de quien lo lleva, tallas y alergias pasadas al proveedor, transporte. Lo que no haga falta se pone en "No aplica".
+- **Lugares apartados** (con otro operador): se anota cuántos y con quién. Si pasan de las personas de la reserva, pide confirmar y deja una alerta; si cambia la cantidad de gente, también avisa.
+- **¿Ya saben todo?** Un aviso para el cliente y uno por cada persona del equipo (operador, capitán, guía). Pasos: poner hora, lugar y quién recibe → copiar el mensaje → "Ya le avisé" → "Ya me confirmó". Solo queda en verde cuando confirma. Si después cambia la fecha, hora, lugar, gente o tallas, vuelve a pedir el aviso. El panel no manda mensajes.
+- **Salida lista:** aparece cuando la operación está completa, aunque falte dinero (eso se ve aparte).
+- **Revisa esto primero** (pestaña Checklist): lugares que no cuadran, y salidas de hoy o mañana donde alguien no ha confirmado.
 - **Cliente:** muestra cuánto falta. "Ya me pagó el resto" pone la reserva como liquidada.
 - **Proveedores:** un renglón por lugar con operador, lancha, capitán, guía, transporte, comida y bebidas u otro, con monto y si ya se pagó. Si no hay desglose, usa el **Costo** de la reserva. Si el desglose no coincide con el costo, un botón lo pasa a Finanzas.
 - **Pestaña Checklist:** próximas salidas en orden con lo que falta, y las que ya pasaron (últimos 60 días) con dinero pendiente.
@@ -70,6 +73,7 @@ Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = f
 |---|---|
 | `lib/bookings.ts` | Modelo, Redis, conversión de pagos de Stripe y sincronización |
 | `lib/bookings-excel.ts` | Importar y exportar el Excel con el formato del equipo |
+| `lib/comms.ts`, `components/PanelComms.tsx` | Avisos al cliente y al equipo, lugares apartados |
 | `lib/checklist.ts`, `components/PanelChecklist.tsx` | Checklist de cada reserva |
 | `lib/kv.ts` | Cliente REST de Upstash |
 | `lib/reservas-auth.ts` | Contraseña y cookie del panel |
