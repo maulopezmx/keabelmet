@@ -731,19 +731,23 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Eye and mouth of a whale shark near the surface in La Paz, Baja California Sur" },
 				kicker: "The ocean's most gentle giant",
-				heading: "Its real defining trait isn't its size. It's its calm.",
+				title: "Its real defining trait isn't its size. It's its calm.",
 				paragraphs: [
 					"Some animals inspire respect for their size. The whale shark does too. But a few seconds are enough to discover that what's impressive isn't how big it is, but how calm it is.",
 					"It swims slowly. It ignores our presence. And it continues on its way, feeding on plankton near the surface.",
-					{ lead: "We're not facing a predator. We're facing one of the most peaceful animals in the ocean." },
+					"We're not facing a predator. We're facing one of the most peaceful animals in the ocean.",
 					"For a few minutes we can keep it company, always respecting its space and the rules that make this encounter possible.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Aerial view of the whale shark with two swimmers at a respectful distance in La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Whale shark with its mouth open and its reflection on the surface, La Paz, Mexico", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "You don't have to touch something to remember it for a lifetime.",
 			},
 			{
@@ -778,6 +782,18 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Underwater",
+				title: "What you may see when you put your face in the water",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Front view of a whale shark with its mouth open below the surface in La Paz", caption: "Mouth wide open as it feeds" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Spots and lines along a whale shark's back, from head to tail, in La Paz", caption: "Its spots, from head to tail" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Whale shark feeding at the surface in an almost vertical position in La Paz", position: "50% 0%", caption: "Feeding almost vertically" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Tail of a whale shark as it swims toward the surface in La Paz", caption: "The quiet power of its tail" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Choose your departure",
@@ -791,6 +807,8 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Side view of a whale shark with its mouth open underwater in La Paz, Mexico", position: "72% 8%" },
+				photoTop: true,
 				heading: "We don't come to chase animals. We come to share the water with them.",
 				paragraphs: [
 					"When we enter the water, we're the ones who must adapt. We never block its path. We never swim in front of it. We never try to touch it.",
@@ -921,7 +939,8 @@ export const storyPagesEn: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silhouette of the whale shark seen from below against the surface light, a sense of calm and scale." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Full body of a whale shark swimming through blue water in La Paz, Mexico", position: "50% 25%" },
+				size: "sm",
 				quote: "You may arrive thinking about its size. But you'll probably leave remembering its calm.",
 				align: "bottom",
 			},

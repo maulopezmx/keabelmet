@@ -730,19 +730,23 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "拉巴斯水面附近鲸鲨的眼睛和嘴部特写" },
 				kicker: "海洋中最温和的巨兽",
-				heading: "它真正的特点不是体型,而是它的从容。",
+				title: "它真正的特点不是体型,而是它的从容。",
 				paragraphs: [
 					"有些动物因体型而令人心生敬畏,鲸鲨也是如此。但只需几秒钟,你就会发现真正令人印象深刻的不是它有多大,而是它有多平静。",
 					"它缓慢地游动,无视我们的存在,继续在水面附近以浮游生物为食。",
-					{ lead: "我们面对的不是捕食者,而是海洋中最平和的动物之一。" },
+					"我们面对的不是捕食者,而是海洋中最平和的动物之一。",
 					"在几分钟内,我们可以陪伴它,始终尊重它的空间以及使这次相遇得以实现的规则。",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "鲸鲨与两名保持安全距离的游泳者的航拍，拉巴斯" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "拉巴斯张开大嘴的鲸鲨与它在水面上的倒影", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "不必触摸某样东西,才能铭记它一生。",
 			},
 			{
@@ -777,6 +781,18 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "水下世界",
+				title: "把脸埋进水里，你可能会看到",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "拉巴斯水面下张开大嘴的鲸鲨正面", caption: "进食时张开的大嘴" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "拉巴斯鲸鲨背部从头到尾的斑点与线条", caption: "从头到尾的斑点" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "拉巴斯鲸鲨以近乎垂直的姿势在水面进食", position: "50% 0%", caption: "近乎垂直地进食" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "拉巴斯鲸鲨游向水面时的尾巴", caption: "尾巴沉静的力量" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "选择你的时段",
@@ -790,6 +806,8 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "拉巴斯水下张嘴的鲸鲨侧面", position: "72% 8%" },
+				photoTop: true,
 				heading: "在这里,我们不是来追逐动物的,我们是来与它们共享水域的。",
 				paragraphs: [
 					"当我们下水时,是我们必须去适应。我们绝不会阻挡它的路线,绝不会游在它前面,绝不会试图触摸它。",
@@ -920,7 +938,8 @@ export const storyPagesZh: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "从下方逆光拍摄鲸鲨在水面附近的剪影，营造平静与规模感。" },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "在拉巴斯蓝色海水中游动的鲸鲨全身", position: "50% 25%" },
+				size: "sm",
 				quote: "你可能带着对它体型的想象而来,但很可能会带着对它从容的回忆离开。",
 				align: "bottom",
 			},

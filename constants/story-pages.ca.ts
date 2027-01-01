@@ -460,19 +460,23 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Ull i boca d'un tauró balena a prop de la superfície a La Paz, Baixa Califòrnia Sud" },
 				kicker: "El gegant més noble de l'oceà",
-				heading: "La seva veritable característica no és la seva mida. És la seva tranquil·litat.",
+				title: "La seva veritable característica no és la seva mida. És la seva tranquil·litat.",
 				paragraphs: [
 					"Hi ha animals que inspiren respecte per la seva mida. El tauró balena també ho fa. Però n'hi ha prou amb uns segons per descobrir que el que impressiona no és com de gran és, sinó com de tranquil és.",
 					"Neda lentament. Ignora la nostra presència. I continua el seu camí mentre s'alimenta de plàncton a prop de la superfície.",
-					{ lead: "No estem davant d'un depredador. Estem davant d'un dels animals més pacífics que habiten l'oceà." },
+					"No estem davant d'un depredador. Estem davant d'un dels animals més pacífics que habiten l'oceà.",
 					"Durant uns minuts podrem acompanyar-lo, sempre respectant el seu espai i les regles que fan possible aquesta trobada.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Vista aèria del tauró balena amb dos nedadors a distància respectuosa a La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Tauró balena amb la boca oberta i el seu reflex a la superfície, a La Paz", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "No cal tocar una cosa per recordar-la tota la vida.",
 			},
 			{
@@ -507,6 +511,18 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Sota l'aigua",
+				title: "El que pots veure quan poses la cara a l'aigua",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Tauró balena de cara amb la boca oberta sota la superfície, a La Paz", caption: "La boca oberta mentre s'alimenta" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Taques i línies al llom d'un tauró balena, del cap a la cua, a La Paz", caption: "Les seves taques, del cap a la cua" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Tauró balena alimentant-se a la superfície en posició gairebé vertical a La Paz", position: "50% 0%", caption: "Menjant gairebé en vertical" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Cua d'un tauró balena mentre neda cap a la superfície a La Paz", caption: "La força tranquil·la de la cua" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Tria el teu horari",
@@ -520,6 +536,8 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Tauró balena de perfil amb la boca oberta sota l'aigua a La Paz", position: "72% 8%" },
+				photoTop: true,
 				heading: "Aquí no venim a perseguir animals. Venim a compartir l'aigua amb ells.",
 				paragraphs: [
 					"Quan entrem a l'aigua som nosaltres qui ens hem d'adaptar. Mai bloquegem el seu camí. Mai nedem davant seu. Mai intentem tocar-lo.",
@@ -650,7 +668,8 @@ export const storyPagesCa: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silueta del tauró balena vist des de baix contra la llum de la superfície, sensació de calma i escala." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Tauró balena de cos sencer nedant en el blau de La Paz", position: "50% 25%" },
+				size: "sm",
 				quote: "Potser arribes pensant en la seva mida. Però probablement te'n vagis recordant la seva tranquil·litat.",
 				align: "bottom",
 			},

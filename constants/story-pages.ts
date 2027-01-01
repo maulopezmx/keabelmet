@@ -836,19 +836,23 @@ export const storyPages: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Ojo y boca de un tiburón ballena junto a la superficie en La Paz, Baja California Sur" },
 				kicker: "El gigante más noble del océano",
-				heading: "Su verdadera característica no es su tamaño. Es su tranquilidad.",
+				title: "Su verdadera característica no es su tamaño. Es su tranquilidad.",
 				paragraphs: [
 					"Hay animales que inspiran respeto por su tamaño. El tiburón ballena también lo hace. Pero bastan unos segundos para descubrir que lo que impresiona no es lo grande que es, sino lo tranquilo que es.",
 					"Nada lentamente. Ignora nuestra presencia. Y continúa su camino mientras se alimenta de plancton cerca de la superficie.",
-					{ lead: "No estamos frente a un depredador. Estamos frente a uno de los animales más pacíficos que habitan el océano." },
+					"No estamos frente a un depredador. Estamos frente a uno de los animales más pacíficos que habitan el océano.",
 					"Durante unos minutos podremos acompañarlo, siempre respetando su espacio y las reglas que hacen posible este encuentro.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Vista aérea del tiburón ballena con dos nadadores a distancia respetuosa en La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Tiburón ballena con la boca abierta y su reflejo en la superficie, en La Paz", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "No hace falta tocar algo para recordarlo toda la vida.",
 			},
 			{
@@ -883,6 +887,18 @@ export const storyPages: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Bajo el agua",
+				title: "Lo que puedes ver al meter la cara al agua",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Tiburón ballena visto de frente con la boca abierta bajo la superficie, en La Paz", caption: "La boca abierta mientras se alimenta" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Lunares y líneas en el lomo de un tiburón ballena, de la cabeza a la cola, en La Paz", caption: "Sus lunares, de la cabeza a la cola" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Tiburón ballena en posición casi vertical alimentándose en la superficie, en La Paz", position: "50% 0%", caption: "Comiendo casi en vertical" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Cola de un tiburón ballena mientras nada hacia la superficie en La Paz", caption: "La fuerza tranquila de su cola" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Elige tu horario",
@@ -896,6 +912,8 @@ export const storyPages: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Tiburón ballena de perfil con la boca abierta bajo el agua en La Paz", position: "72% 8%" },
+				photoTop: true,
 				heading: "Aquí no venimos a perseguir animales. Venimos a compartir el agua con ellos.",
 				paragraphs: [
 					"Cuando entramos al agua somos nosotros quienes debemos adaptarnos. Nunca bloqueamos su camino. Nunca nadamos delante de él. Nunca intentamos tocarlo.",
@@ -1026,7 +1044,8 @@ export const storyPages: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silueta del tiburón ballena visto desde abajo contra la luz de la superficie, sensación de calma y escala." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Tiburón ballena de cuerpo completo nadando en el azul de La Paz", position: "50% 25%" },
+				size: "sm",
 				quote: "Puede que llegues pensando en su tamaño. Pero probablemente te vayas recordando su tranquilidad.",
 				align: "bottom",
 			},

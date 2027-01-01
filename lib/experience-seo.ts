@@ -33,14 +33,17 @@ function storyFacts(slug: string, locale: Locale) {
 	const exp = getExperience(slug)
 	const prices: number[] = []
 	const faq: { q: string; a: string }[] = []
+	const photos: string[] = []
 	for (const b of story?.blocks ?? []) {
 		if (b.type === "pricing") for (const c of b.cards) if (typeof c.amountMxn === "number" && c.amountMxn > 0) prices.push(c.amountMxn)
+		// Fotos de la galería vertical: van junto con la portada en los datos para Google.
+		if (b.type === "gallery" && b.portrait) for (const m of b.items) if (m.src) photos.push(m.src)
 		if (b.type === "faq") for (const it of b.items) faq.push({ q: it.q, a: it.a.join(" ") })
 	}
 	const image = story?.hero.image || exp?.image
 	const fromMxn = prices.length ? Math.min(...prices) : exp?.fromMxn ?? undefined
 	const toMxn = prices.length ? Math.max(...prices) : fromMxn
-	return { image, fromMxn, toMxn, offerCount: prices.length, faq }
+	return { image, fromMxn, toMxn, offerCount: prices.length, faq, photos }
 }
 
 export function experienceMeta(slug: string, locale: Locale): Metadata {
@@ -53,7 +56,7 @@ export function experienceSchemas(slug: string, locale: Locale): object[] {
 	const cfg = EXPERIENCES[slug]
 	const seo = getPageSeo(cfg.key, locale)
 	const url = buildUrl(`/experiencias/${slug}`, locale)
-	const { image, fromMxn, toMxn, offerCount, faq } = storyFacts(slug, locale)
+	const { image, fromMxn, toMxn, offerCount, faq, photos } = storyFacts(slug, locale)
 	const trip = touristTripSchema(
 		{
 			name: seo.title,
@@ -65,6 +68,7 @@ export function experienceSchemas(slug: string, locale: Locale): object[] {
 		},
 		locale,
 	)
+	if (image && photos.length) (trip as Record<string, unknown>).image = [image, ...photos].map(abs)
 	// Varias opciones con precios distintos (p. ej. snorkel vs. buceo): rango completo.
 	if (offerCount > 1 && fromMxn !== undefined && toMxn !== undefined && toMxn > fromMxn) {
 		;(trip as Record<string, unknown>).offers = {

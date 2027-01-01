@@ -731,19 +731,23 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Œil et bouche d'un requin-baleine près de la surface à La Paz, Basse-Californie du Sud" },
 				kicker: "Le géant le plus noble de l'océan",
-				heading: "Sa véritable caractéristique n'est pas sa taille. C'est sa tranquillité.",
+				title: "Sa véritable caractéristique n'est pas sa taille. C'est sa tranquillité.",
 				paragraphs: [
 					"Certains animaux inspirent le respect par leur taille. Le requin-baleine aussi. Mais il suffit de quelques secondes pour découvrir que ce qui impressionne vraiment n'est pas sa taille, mais son calme.",
 					"Il nage lentement. Il ignore notre présence. Et il poursuit son chemin en se nourrissant de plancton près de la surface.",
-					{ lead: "Nous ne sommes pas face à un prédateur. Nous sommes face à l'un des animaux les plus pacifiques qui peuplent l'océan." },
+					"Nous ne sommes pas face à un prédateur. Nous sommes face à l'un des animaux les plus pacifiques qui peuplent l'océan.",
 					"Pendant quelques minutes, nous pourrons l'accompagner, toujours en respectant son espace et les règles qui rendent cette rencontre possible.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Vue aérienne du requin-baleine avec deux nageurs à distance respectueuse à La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Requin-baleine la bouche ouverte et son reflet à la surface, à La Paz", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "Il n'est pas nécessaire de toucher quelque chose pour s'en souvenir toute sa vie.",
 			},
 			{
@@ -778,6 +782,18 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Sous l'eau",
+				title: "Ce que vous pouvez voir en mettant la tête sous l'eau",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Requin-baleine de face, la bouche ouverte sous la surface à La Paz", caption: "La bouche grande ouverte pour se nourrir" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Taches et lignes sur le dos d'un requin-baleine, de la tête à la queue, à La Paz", caption: "Ses taches, de la tête à la queue" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Requin-baleine se nourrissant en surface en position presque verticale à La Paz", position: "50% 0%", caption: "Il se nourrit presque à la verticale" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Queue d'un requin-baleine nageant vers la surface à La Paz", caption: "La force tranquille de sa queue" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Choisissez votre horaire",
@@ -791,6 +807,8 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Requin-baleine de profil, la bouche ouverte sous l'eau à La Paz", position: "72% 8%" },
+				photoTop: true,
 				heading: "Ici, on ne vient pas poursuivre les animaux. On vient partager l'eau avec eux.",
 				paragraphs: [
 					"Quand nous entrons dans l'eau, c'est nous qui devons nous adapter. Nous ne bloquons jamais son chemin. Nous ne nageons jamais devant lui. Nous n'essayons jamais de le toucher.",
@@ -921,7 +939,8 @@ export const storyPagesFr: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silhouette du requin-baleine vue d'en dessous à contre-jour de la surface, sensation de calme et d'échelle." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Requin-baleine en entier nageant dans le bleu à La Paz", position: "50% 25%" },
+				size: "sm",
 				quote: "Vous arriverez peut-être en pensant à sa taille. Mais vous repartirez probablement en vous souvenant de sa tranquillité.",
 				align: "bottom",
 			},
