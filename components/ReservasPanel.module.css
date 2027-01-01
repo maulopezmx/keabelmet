@@ -393,3 +393,7 @@
   .ckKpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ckTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (max-width: 350px) {
+  .ckTiles, .ckModes3, .ckAdd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ckModes { grid-template-columns: minmax(0, 1fr); }
+}
