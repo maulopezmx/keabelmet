@@ -11,7 +11,7 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 
 ## Checklist por reserva
 
-Cada reserva tiene su checklist. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
+Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = falta, gris = no aplica); al tocarlo se abren sus datos. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
 
 - **Se marca solo** lo que el panel ya sabe: capitán y guía escritos, horario puesto, tallas completas que llenó el cliente, saldo en ceros y proveedores pagados.
 - **Se marca a mano:** horario enviado al cliente, teléfono de quien lo lleva, tallas y alergias pasadas al proveedor, transporte. Lo que no haga falta se pone en "No aplica".

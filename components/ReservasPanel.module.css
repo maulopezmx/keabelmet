@@ -277,32 +277,83 @@
 /* Checklist por reserva */
 .itemWrap { margin-bottom: 10px; }
 .itemWrap .item { margin-bottom: 4px; }
-.ckPill { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 1px solid var(--coral); background: transparent; color: var(--sand); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 0.8rem; cursor: pointer; }
-.ckPill:hover { background: rgba(244, 239, 228, 0.06); }
-.ckPill b { white-space: nowrap; color: var(--coral); }
-.ckPill span { color: var(--sand-dim); }
-.ckDone { border-color: var(--teal-dim); }
-.ckDone b { color: var(--teal); }
-.ckHead { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
-.ckHead h3 { margin: 0; font-size: 1.1rem; text-transform: none; letter-spacing: 0; }
-.ckSec { margin: 16px 0 6px; font-size: 0.8rem; color: var(--sand-dim); text-transform: uppercase; letter-spacing: 0.08em; }
-.ckItem { border-bottom: 1px solid var(--line); padding: 8px 0; display: flex; flex-direction: column; gap: 8px; }
-.ckLine { display: flex; align-items: center; gap: 10px; }
-.ckLine label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; font-size: 0.92rem; }
-.ckLine input[type="checkbox"], .ckPay input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--teal); }
-.ckLine small { display: block; color: var(--sand-dim); font-size: 0.8rem; overflow-wrap: anywhere; }
-.ckNa label { opacity: 0.5; text-decoration: line-through; }
-.ckFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: 30px; }
-.ckPay { display: grid; grid-template-columns: 160px minmax(0, 1fr) 90px 170px 16px; gap: 8px; align-items: center; padding: 6px 0; }
-.ckPay label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
-.ckMoney { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--ink); font-size: 0.9rem; }
-.ckCard { border: 1px solid var(--line); border-radius: 12px; background: var(--ink-2); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-.ckCardTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.92rem; }
-.ckList { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
-.ckOwe { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--coral); }
+.ckPill { display: flex; gap: 10px; align-items: center; text-align: left; border: 0; background: transparent; color: var(--sand); border-radius: 10px; padding: 4px; font: inherit; cursor: pointer; }
+.ckPill:hover { background: rgba(244, 239, 228, 0.08); }
+.ckRing { display: inline-grid; place-items: center; flex: none; border-radius: 50%; }
+.ckRing > span { display: grid; place-items: center; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; background: var(--ink); color: var(--sand); font-size: 0.72rem; font-weight: 700; }
+.ckRing svg { color: var(--teal); }
+.ckDots { display: flex; flex-wrap: wrap; gap: 5px; }
+.ckDot, .ckDotOk { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; border: 1.5px dashed var(--coral); color: var(--coral); }
+.ckDotOk { border: 1.5px solid var(--teal); background: var(--teal); color: var(--ink); }
+.ckList { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ckCard { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); color: var(--sand); font: inherit; cursor: pointer; }
+.ckCard:hover { border-color: var(--teal); }
+.ckPhoto { position: relative; display: block; width: 100%; height: 150px; overflow: hidden; }
+.ckPhoto img { object-fit: cover; }
+.ckPhoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 18, 28, 0.3), rgba(6, 18, 28, 0.05) 40%, rgba(6, 18, 28, 0.88)); }
+.ckPhoto > span { z-index: 1; }
+.ckPhoto > .ckRing { position: absolute; right: 12px; bottom: 12px; }
+.ckDate { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(6, 18, 28, 0.78); font-size: 0.8rem; font-weight: 600; }
+.ckWho { position: absolute; left: 14px; right: 84px; bottom: 12px; display: flex; flex-direction: column; line-height: 1.3; }
+.ckWho b { font-size: 1.1rem; overflow-wrap: anywhere; }
+.ckWho > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.82rem; }
+.ckBody { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 14px; }
+.ckOwe { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.ckOwe > span { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--ink); }
+.ckOwe svg { grid-row: span 2; color: var(--coral); }
+.ckOwe small { color: var(--sand-dim); font-size: 0.74rem; }
+.ckKpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ckKpi { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--ink-2); border-radius: 14px; padding: 12px; min-width: 0; }
+.ckKpi > span { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: rgba(40, 194, 160, 0.16); color: var(--teal); }
+.ckKpi b { display: block; font-size: 1.15rem; line-height: 1.2; }
+.ckKpi small { color: var(--sand-dim); font-size: 0.78rem; }
+.ckModal { padding-top: 0; overflow: hidden; }
+.ckCover { width: auto; height: 190px; margin: 0 -18px; }
+.ckCover .ckWho b { font-size: 1.35rem; }
+.ckClose { position: absolute; z-index: 2; right: 12px; top: 12px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(6, 18, 28, 0.78); color: var(--sand); cursor: pointer; }
+.ckSec { display: flex; align-items: center; gap: 7px; margin: 20px 0 10px; font-size: 0.92rem; text-transform: none; letter-spacing: 0; }
+.ckSec svg { color: var(--teal); }
+.ckTiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px; }
+.ckTile { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 14px 6px 12px; border: 1.5px dashed rgba(244, 239, 228, 0.3); border-radius: 16px; background: var(--ink); color: var(--sand); font: inherit; text-align: center; cursor: pointer; }
+.ckTile b { font-size: 0.82rem; line-height: 1.2; }
+.ckTile small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; color: var(--teal); }
+.ckIcon { position: relative; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 122, 89, 0.15); color: var(--coral); }
+.ckIcon i { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--sand); color: var(--ink); }
+.ckTileOk { border: 1.5px solid var(--teal-dim); background: rgba(40, 194, 160, 0.1); }
+.ckTileOk .ckIcon, .ckMoneyOk .ckIcon { background: var(--teal); color: var(--ink); }
+.ckTileNa { opacity: 0.45; }
+.ckTileNa .ckIcon { background: rgba(244, 239, 228, 0.1); color: var(--sand-dim); }
+.ckTileOn { border: 1.5px solid var(--sand); opacity: 1; }
+.ckOpen { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: var(--ink); border: 1px solid var(--line); }
+.ckOpen p { margin: 0; font-size: 0.92rem; }
+.ckOpen .input { padding: 12px; font-size: 1rem; }
+.ckBtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.ckBig, .ckPaid { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--ink-2); color: var(--sand); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.ckBig:hover, .ckPaid:hover { border-color: var(--teal); }
+.ckBigOn { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.ckMoney { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink); }
+.ckMoneyOk { border-color: var(--teal-dim); }
+.ckMoneyTop { display: flex; align-items: center; gap: 12px; }
+.ckMoneyTop small { display: block; color: var(--sand-dim); font-size: 0.82rem; }
+.ckMoneyTop b { font-size: 1.45rem; line-height: 1.2; }
+.ckBar { display: block; height: 10px; overflow: hidden; border-radius: 999px; background: rgba(255, 122, 89, 0.35); }
+.ckBar > span { display: block; height: 100%; border-radius: 999px; background: var(--teal); }
+.ckPay { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 12px; background: var(--ink-2); }
+.ckPayTop { display: flex; align-items: center; gap: 8px; }
+.ckPayWho { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 4px; border: 0; background: none; color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckPayWho svg { flex: none; color: var(--teal); }
+.ckPayWho span { min-width: 0; }
+.ckPayWho b { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; }
+.ckPayWho small { color: var(--sand-dim); font-size: 0.8rem; }
+.ckPaid { min-height: 40px; font-size: 0.82rem; }
+.ckFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ckAdd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ckAdd button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1.5px dashed var(--line); border-radius: 12px; background: none; color: var(--sand); font: inherit; cursor: pointer; }
+.ckAdd button:hover { border-color: var(--teal); }
+.ckAdd small { display: flex; align-items: center; gap: 3px; font-size: 0.76rem; }
 @media (max-width: 600px) {
   .tabs { max-width: 100%; overflow-x: auto; margin-left: 0; }
   .ckList { grid-template-columns: minmax(0, 1fr); }
-  .ckFields { padding-left: 0; }
-  .ckPay { grid-template-columns: 1fr 1fr; border-bottom: 1px dashed var(--line); }
+  .ckKpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ckTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

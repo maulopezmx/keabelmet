@@ -1,6 +1,8 @@
 "use client"
 
+import Image from "next/image"
 import { useRef, useState } from "react"
+import { Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, User, Users, Wallet, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import {
 	EMPTY_CHECK,
@@ -14,6 +16,7 @@ import {
 	providerDebt,
 	type CheckBooking,
 	type CheckItem,
+	type CheckKey,
 	type CheckPatch,
 	type Checklist,
 	type PayRole,
@@ -30,14 +33,74 @@ const money = (n: number) => `$${n.toLocaleString("en-US")}`
 const dayLabel = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
 const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
 
-export function CheckPill({ p, detail, onClick }: { p: ReturnType<typeof progress>; detail?: boolean; onClick: () => void }) {
-	const done = p.todo.length === 0
+/** Icono y nombre corto de cada cosa. */
+const META: Record<CheckKey, { icon: LucideIcon; short: string }> = {
+	captain: { icon: Ship, short: "Capitán" },
+	guide: { icon: Compass, short: "Guía" },
+	time: { icon: Clock, short: "Horario" },
+	transport: { icon: Car, short: "Transporte" },
+	timeSent: { icon: MapPin, short: "Hora y lugar" },
+	contactSent: { icon: Phone, short: "Contacto" },
+	sizes: { icon: Ruler, short: "Tallas" },
+	sizesSent: { icon: Shirt, short: "Pasar tallas" },
+	dietSent: { icon: Salad, short: "Comida y alergias" },
+	clientPaid: { icon: HandCoins, short: "Cliente pagó" },
+	providersPaid: { icon: Wallet, short: "Proveedores pagados" },
+}
+const ROLE_ICON: Record<PayRole, LucideIcon> = { capitan: User, guia: Compass, lancha: Ship, otro: Package }
+const GROUPS: { title: string; icon: LucideIcon; keys: CheckKey[] }[] = [
+	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "time", "transport"] },
+	{ title: "Avisar al cliente", icon: Send, keys: ["timeSent", "contactSent"] },
+	{ title: "Equipo y comida", icon: Shirt, keys: ["sizes", "sizesSent", "dietSent"] },
+]
+
+/** Fotos reales que ya usa la web. */
+const PHOTO: Record<string, string> = {
+	"safari-la-ventana": "/images/orca-la-ventana-hero.jpeg",
+	"safari-bahia-magdalena": "/images/sardine-run/marlin-rayado-sardine-run.jpg",
+	"tiburon-ballena": "/tiburon-ballena-cuerpo-completo.jpg",
+	"tour-espiritu-santo": "/lobo-marino-espiritu-hero.jpg",
+	"tour-ballena-gris": "/ballena-gris-spyhop-drone.jpg",
+	"buceo-la-paz": "/buceo-espiritu-santo-lobo-buzo.jpg",
+	"buceo-cabo-pulmo": "/cabo-pulmo-cardumen-buzo.jpg",
+	"scuba-discovery": "/scuba-discovery-glide.jpg",
+	"certificacion-open-water": "/buceo-la-paz-buzo.jpg",
+}
+const photoOf = (b: Booking) => PHOTO[b.activity] ?? "/espiritu-santo-aerea.jpg"
+
+function Ring({ p, size = 46 }: { p: ReturnType<typeof progress>; size?: number }) {
+	const pct = p.total ? Math.round((p.done / p.total) * 100) : 100
 	return (
-		<button type="button" className={`${s.ckPill} ${done ? s.ckDone : ""}`} onClick={onClick}>
-			<b>{done ? "✓ Todo listo" : `☑ ${p.done} de ${p.total}`}</b>
-			{detail && !done && <span>Falta: {p.todo.slice(0, 2).map((i) => i.label.toLowerCase()).join("; ")}{p.todo.length > 2 ? ` y ${p.todo.length - 2} más` : ""}</span>}
+		<span className={s.ckRing} style={{ width: size, height: size, background: `conic-gradient(var(--teal) ${pct}%, rgba(244, 239, 228, 0.22) 0)` }} role="img" aria-label={`${p.done} de ${p.total} listos`}>
+			<span>{p.todo.length ? `${p.done}/${p.total}` : <Check size={size / 2} />}</span>
+		</span>
+	)
+}
+
+/** Un icono por cada cosa: lleno = listo, contorno = falta. */
+function Dots({ items }: { items: CheckItem[] }) {
+	return (
+		<span className={s.ckDots}>
+			{items.filter((i) => i.state !== "na").map((i) => {
+				const Icon = META[i.key].icon
+				const text = `${META[i.key].short}: ${i.state === "ok" ? "listo" : "falta"}`
+				return <span key={i.key} className={i.state === "ok" ? s.ckDotOk : s.ckDot} role="img" aria-label={text} title={text}><Icon size={15} /></span>
+			})}
+		</span>
+	)
+}
+
+export function CheckPill({ p, items, onClick }: { p: ReturnType<typeof progress>; items?: CheckItem[]; onClick: () => void }) {
+	return (
+		<button type="button" className={s.ckPill} onClick={onClick} aria-label={`Abrir checklist, ${p.done} de ${p.total} listos`}>
+			<Ring p={p} size={34} />
+			{items && <Dots items={items} />}
 		</button>
 	)
+}
+
+function Bar({ value, total }: { value: number; total: number }) {
+	return <span className={s.ckBar}><span style={{ width: `${total > 0 ? Math.min(100, (value / total) * 100) : 0}%` }} /></span>
 }
 
 /** Pestaña: próximas salidas con lo que falta, y las pasadas con dinero pendiente. */
@@ -46,8 +109,8 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 	const active = bookings.filter((b) => b.status === "active")
 	const rows = active.map((b) => {
 		const c = checks[b.id] ?? EMPTY_CHECK
-		const p = progress(checkItems(b, c, infoOf(b), bookings))
-		return { b, c, p, client: pendingOf(b), prov: providerDebt(b, c) }
+		const items = checkItems(b, c, infoOf(b), bookings)
+		return { b, c, items, p: progress(items), client: pendingOf(b), prov: providerDebt(b, c) }
 	})
 	const next = rows.filter((r) => r.b.dateISO >= today)
 	// En las pasadas solo cuenta a proveedores lo que se anotó en el checklist (el historial del Excel no dice si ya se pagó).
@@ -60,29 +123,35 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 	const sum = (k: "client" | "prov") => [...next, ...past].reduce((a, r) => a + r[k], 0)
 
 	const card = (r: (typeof rows)[number], onlyMoney = false) => (
-		<div key={r.b.id} className={s.ckCard}>
-			<div className={s.ckCardTop}>
-				<b>{r.b.name || "(sin nombre)"}</b>
-				<span>{dayLabel(r.b.dateISO)}{r.c.time ? ` · ${r.c.time}` : ""}</span>
-			</div>
-			<span className={s.muted}>{r.b.activityLabel} · {r.b.people} pers.{r.b.captain ? ` · ${r.b.captain}` : ""}</span>
-			{(r.client > 0 || r.prov > 0) && (
-				<div className={s.ckOwe}>
-					{r.client > 0 && <span>Te deben {money(r.client)}</span>}
-					{r.prov > 0 && <span>Debes a proveedores {money(r.prov)}</span>}
-				</div>
-			)}
-			{onlyMoney ? <button className={s.btn} onClick={() => onOpen(r.b.id)}>Abrir checklist</button> : <CheckPill p={r.p} detail onClick={() => onOpen(r.b.id)} />}
-		</div>
+		<button key={r.b.id} type="button" className={s.ckCard} onClick={() => onOpen(r.b.id)}>
+			<span className={s.ckPhoto}>
+				<Image src={photoOf(r.b)} alt="" fill sizes="(max-width: 600px) 100vw, 400px" />
+				<span className={s.ckDate}><CalendarDays size={14} /> {dayLabel(r.b.dateISO)}{r.c.time ? ` · ${r.c.time}` : ""}</span>
+				{!onlyMoney && <Ring p={r.p} size={52} />}
+				<span className={s.ckWho}><b>{r.b.name || "(sin nombre)"}</b><span>{r.b.activityLabel} · <Users size={14} /> {r.b.people}</span></span>
+			</span>
+			<span className={s.ckBody}>
+				{!onlyMoney && <Dots items={r.items} />}
+				{(r.client > 0 || r.prov > 0) && (
+					<span className={s.ckOwe}>
+						{r.client > 0 && <span><HandCoins size={18} /><small>Te deben</small><b>{money(r.client)}</b></span>}
+						{r.prov > 0 && <span><Wallet size={18} /><small>Debes</small><b>{money(r.prov)}</b></span>}
+					</span>
+				)}
+			</span>
+		</button>
+	)
+	const kpi = (Icon: LucideIcon, label: string, value: React.ReactNode) => (
+		<div className={s.ckKpi}><span><Icon size={22} /></span><div><b>{value}</b><small>{label}</small></div></div>
 	)
 
 	return (
 		<div className={s.fin}>
-			<div className={s.kpis}>
-				<div className={s.kpi}><span className={s.muted}>Próximas reservas</span><b>{next.length}</b></div>
-				<div className={s.kpi}><span className={s.muted}>Con algo pendiente</span><b>{next.filter((r) => r.p.todo.length > 0).length}</b></div>
-				<div className={s.kpi}><span className={s.muted}>Te deben los clientes</span><b>{money(sum("client"))}</b></div>
-				<div className={s.kpi}><span className={s.muted}>Debes a proveedores</span><b>{money(sum("prov"))}</b></div>
+			<div className={s.ckKpis}>
+				{kpi(CalendarDays, "Próximas", next.length)}
+				{kpi(ListChecks, "Con pendientes", next.filter((r) => r.p.todo.length > 0).length)}
+				{kpi(HandCoins, "Te deben", money(sum("client")))}
+				{kpi(Wallet, "Debes", money(sum("prov")))}
 			</div>
 			<div className={s.detailHead}>
 				<h3 className={s.h3}>Próximas salidas</h3>
@@ -91,7 +160,7 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 			{shown.length ? <div className={s.ckList}>{shown.map((r) => card(r))}</div> : <p className={s.muted}>{next.length ? "Todo listo en las próximas salidas." : "No hay próximas reservas."}</p>}
 			{past.length > 0 && (
 				<>
-					<h3 className={s.h3}>Ya pasaron y falta dinero (últimos 60 días)</h3>
+					<h3 className={s.h3}>Ya pasaron y falta dinero</h3>
 					<div className={s.ckList}>{past.map((r) => card(r, true))}</div>
 				</>
 			)}
@@ -124,6 +193,8 @@ export function ChecklistModal({ booking, check, info, all, today, onSave, onClo
 	const [b, setB] = useState(booking)
 	const [status, setStatus] = useState<"" | "saving" | "saved" | "error">("")
 	const [error, setError] = useState("")
+	const [open, setOpen] = useState<CheckKey | null>(null)
+	const [openPay, setOpenPay] = useState<string | null>(null)
 	const queue = useRef<Promise<void>>(Promise.resolve())
 	const waiting = useRef(0)
 	const failed = useRef(false)
@@ -155,7 +226,11 @@ export function ChecklistModal({ booking, check, info, all, today, onSave, onClo
 	const debt = providerDebt(b, c)
 	const setPays = (list: ProviderPay[]) => apply({ pays: list })
 	const editPay = (id: string, patch: Partial<ProviderPay>) => setPays(pays.map((x) => (x.id === id ? { ...x, ...patch } : x)))
-	const addPay = (role: PayRole) => setPays([...pays, { id: `p${Date.now().toString(36)}`, role, name: role === "capitan" ? b.captain : role === "guia" ? b.guide : "", amount: null, paid: false }])
+	function addPay(role: PayRole) {
+		const id = `p${Date.now().toString(36)}`
+		setPays([...pays, { id, role, name: role === "capitan" ? b.captain : role === "guia" ? b.guide : "", amount: null, paid: false }])
+		setOpenPay(id)
+	}
 
 	const fields: Partial<Record<CheckItem["key"], React.ReactNode>> = {
 		captain: <Field aria-label="Nombre del capitán o proveedor" placeholder="Nombre del capitán o proveedor" value={b.captain} onCommit={(v) => apply({}, { captain: v })} />,
@@ -185,66 +260,106 @@ export function ChecklistModal({ booking, check, info, all, today, onSave, onClo
 	}
 	const locked = (i: CheckItem) => i.key === "clientPaid" && cm.pending > 0
 
-	const line = (i: CheckItem) => (
-		<div key={i.key} className={`${s.ckItem} ${i.state === "na" ? s.ckNa : ""}`}>
-			<div className={s.ckLine}>
-				<label>
-					<input type="checkbox" checked={i.state === "ok"} disabled={i.auto || i.state === "na" || (locked(i) && cm.inPackage)} onChange={(e) => toggle(i, e.target.checked)} />
-					<span>{i.label}{i.hint && <small>{i.hint}</small>}</span>
-				</label>
-				{!i.auto && i.state !== "ok" && !locked(i) && (
-					<button type="button" className={s.linkBtn} onClick={() => apply({ marks: { [i.key]: i.state === "na" ? "" : "na" } })}>{i.state === "na" ? "Sí aplica" : "No aplica"}</button>
-				)}
-			</div>
-			{fields[i.key] && i.state !== "na" && <div className={s.ckFields}>{fields[i.key]}</div>}
+	const item = (k: CheckKey) => items.find((i) => i.key === k)
+	const buttons = (i: CheckItem, yes: string, no: string) => !i.auto && !locked(i) && (
+		<div className={s.ckBtns}>
+			<button type="button" className={`${s.ckBig} ${i.state === "ok" ? s.ckBigOn : ""}`} aria-pressed={i.state === "ok"} onClick={() => toggle(i, i.state !== "ok")}><Check size={18} /> {yes}</button>
+			{i.state !== "ok" && <button type="button" className={s.ckBig} aria-pressed={i.state === "na"} onClick={() => apply({ marks: { [i.key]: i.state === "na" ? "" : "na" } })}><X size={18} /> {i.state === "na" ? "Sí aplica" : no}</button>}
 		</div>
 	)
+	const value: Partial<Record<CheckKey, string>> = { captain: b.captain, guide: b.guide, time: c.time }
+
+	const tile = (i: CheckItem) => {
+		const { icon: Icon, short } = META[i.key]
+		const on = open === i.key
+		return [
+			<button key={i.key} type="button" className={`${s.ckTile} ${i.state === "ok" ? s.ckTileOk : i.state === "na" ? s.ckTileNa : ""} ${on ? s.ckTileOn : ""}`} aria-expanded={on} aria-label={`${i.label}: ${i.state === "ok" ? "listo" : i.state === "na" ? "no aplica" : "falta"}`} onClick={() => setOpen(on ? null : i.key)}>
+				<span className={s.ckIcon}><Icon size={26} />{i.state === "ok" && <i><Check size={13} strokeWidth={4} /></i>}</span>
+				<b>{short}</b>
+				{value[i.key] && <small>{value[i.key]}</small>}
+			</button>,
+			on && (
+				<div key={`${i.key}-open`} className={s.ckOpen}>
+					<p>{i.label}</p>
+					{i.hint && !value[i.key] && <p className={s.muted}>{i.hint}</p>}
+					{i.state !== "na" && fields[i.key]}
+					{buttons(i, "Listo", "No aplica")}
+				</div>
+			),
+		]
+	}
+
+	const client = item("clientPaid")!
+	const prov = item("providersPaid")!
+	const paid = pays.reduce((a, x) => a + (x.paid ? x.amount ?? 0 : 0), 0)
+	const clientKnown = cm.known && cm.pending + cm.collected > 0
 
 	return (
 		<div className={s.modalBg} onClick={onClose}>
-			<div className={s.modal} role="dialog" aria-label={`Checklist de ${b.name}`} onClick={(e) => e.stopPropagation()}>
-				<div className={s.ckHead}>
-					<div className={s.ckCardTop}><h3>{b.name || "(sin nombre)"}</h3><b className={p.todo.length ? "" : s.pUp}>{p.todo.length ? `${p.done} de ${p.total} listos` : "✓ Todo listo"}</b></div>
-					<span className={s.muted}>{dayLabel(b.dateISO)} · {b.activityLabel} · {b.people} pers.{b.phone ? ` · ${b.phone}` : ""}</span>
+			<div className={`${s.modal} ${s.ckModal}`} role="dialog" aria-label={`Checklist de ${b.name}`} onClick={(e) => e.stopPropagation()}>
+				<div className={`${s.ckPhoto} ${s.ckCover}`}>
+					<Image src={photoOf(b)} alt="" fill sizes="640px" />
+					<span className={s.ckDate}><CalendarDays size={14} /> {dayLabel(b.dateISO)}{c.time ? ` · ${c.time}` : ""}</span>
+					<button type="button" className={s.ckClose} aria-label="Cerrar" onClick={onClose}><X size={20} /></button>
+					<span className={s.ckWho}><b>{b.name || "(sin nombre)"}</b><span>{b.activityLabel} · <Users size={14} /> {b.people}</span></span>
+					<Ring p={p} size={64} />
 				</div>
 
-				<h4 className={s.ckSec}>Logística</h4>
-				{items.filter((i) => !i.money).map(line)}
-
-				<h4 className={s.ckSec}>Lo que te paga el cliente</h4>
-				{line(items.find((i) => i.key === "clientPaid")!)}
-				{cm.pending > 0 && !cm.inPackage && (
-					<div className={s.ckMoney}>
-						<span>Pagado {money(cm.collected)} · <b className={s.bad}>falta {money(cm.pending)}</b></span>
-						<button type="button" className={s.btn} onClick={settle}>Ya me pagó el resto</button>
-					</div>
-				)}
-				{cm.pending > 0 && cm.inPackage && <p className={s.muted}>El saldo está anotado en otra actividad del mismo paquete. Márcalo como pagado ahí.</p>}
-
-				<h4 className={s.ckSec}>Lo que pagas tú</h4>
-				{line(items.find((i) => i.key === "providersPaid")!)}
-				{pays.map((x) => (
-					<div key={x.id} className={s.ckPay}>
-						<select aria-label="A quién le pagas" className={s.input} value={x.role} onChange={(e) => editPay(x.id, { role: e.target.value as PayRole })}>
-							{PAY_ROLES.map((r) => <option key={r} value={r}>{PAY_ROLE_LABEL[r]}</option>)}
-						</select>
-						<Field aria-label="Nombre" placeholder="Nombre" value={x.name} onCommit={(v) => editPay(x.id, { name: v })} />
-						<Field aria-label="Monto" placeholder="$" inputMode="decimal" value={x.amount === null ? "" : String(x.amount)} onCommit={(v) => { const n = Number(v.replace(/[$,\s]/g, "")); editPay(x.id, { amount: v && Number.isFinite(n) ? n : null }) }} />
-						<label><input type="checkbox" checked={x.paid} onChange={(e) => editPay(x.id, { paid: e.target.checked, paidAt: e.target.checked ? today : undefined })} />{x.paid && x.paidAt ? `Pagado ${dayLabel(x.paidAt)}` : "Pagado"}</label>
-						{c.pays.length > 0 && <button type="button" className={s.linkBtn} aria-label="Quitar pago" onClick={() => setPays(pays.filter((q) => q.id !== x.id))}>✕</button>}
-					</div>
+				{GROUPS.map((g) => (
+					<section key={g.title}>
+						<h4 className={s.ckSec}><g.icon size={16} /> {g.title}</h4>
+						<div className={s.ckTiles}>{g.keys.map(item).filter((i): i is CheckItem => !!i).map(tile)}</div>
+					</section>
 				))}
-				<div className={s.row}>
-					{PAY_ROLES.map((r) => <button key={r} type="button" className={s.btn} onClick={() => addPay(r)}>+ {PAY_ROLE_LABEL[r]}</button>)}
-				</div>
-				{(paySum > 0 || typeof b.cost === "number") && (
-					<div className={s.ckMoney} style={{ marginTop: 10 }}>
-						<span>Total {money(paySum)} · {debt ? <b className={s.bad}>debes {money(debt)}</b> : "no debes nada"}</span>
-						{paySum > 0 && paySum !== b.cost && (
-							<span className={s.muted}>En Finanzas el costo es {typeof b.cost === "number" ? money(b.cost) : "sin anotar"}. <button type="button" className={s.linkBtn} onClick={() => apply({}, { cost: paySum })}>Poner {money(paySum)}</button></span>
-						)}
+
+				<h4 className={s.ckSec}><Banknote size={16} /> Dinero</h4>
+				<div className={`${s.ckMoney} ${client.state === "ok" ? s.ckMoneyOk : ""}`}>
+					<div className={s.ckMoneyTop}>
+						<span className={s.ckIcon}><HandCoins size={26} /></span>
+						<div><small>{client.state === "ok" ? "El cliente ya pagó" : cm.pending > 0 ? "El cliente te debe" : "Pago del cliente"}</small><b>{cm.pending > 0 ? money(cm.pending) : clientKnown ? money(cm.collected) : client.state === "ok" ? "Listo" : client.state === "na" ? "No aplica" : "Sin anotar"}</b></div>
 					</div>
-				)}
+					{clientKnown && <><Bar value={cm.collected} total={cm.collected + cm.pending} /><small className={s.muted}>{money(cm.collected)} de {money(cm.collected + cm.pending)}{cm.inPackage ? " · paquete completo" : ""}</small></>}
+					{cm.pending > 0 && !cm.inPackage && <button type="button" className={s.ckBig} onClick={settle}><Check size={18} /> Ya me pagó el resto</button>}
+					{cm.pending > 0 && cm.inPackage && <small className={s.muted}>Márcalo como pagado en la otra actividad del paquete.</small>}
+					{buttons(client, "Ya pagó", "No aplica")}
+				</div>
+
+				<div className={`${s.ckMoney} ${prov.state === "ok" ? s.ckMoneyOk : ""}`}>
+					<div className={s.ckMoneyTop}>
+						<span className={s.ckIcon}><Wallet size={26} /></span>
+						<div><small>{prov.state === "ok" ? "Proveedores pagados" : debt ? "Tú debes" : "Pago a proveedores"}</small><b>{debt ? money(debt) : paySum ? money(paySum) : prov.state === "ok" ? "Listo" : prov.state === "na" ? "No aplica" : "Sin anotar"}</b></div>
+					</div>
+					{paySum > 0 && <><Bar value={paid} total={paySum} /><small className={s.muted}>{money(paid)} de {money(paySum)}</small></>}
+					{pays.map((x) => {
+						const Icon = ROLE_ICON[x.role]
+						const on = openPay === x.id
+						return (
+							<div key={x.id} className={s.ckPay}>
+								<div className={s.ckPayTop}>
+									<button type="button" className={s.ckPayWho} aria-expanded={on} onClick={() => setOpenPay(on ? null : x.id)}><Icon size={22} /><span><b>{x.name || PAY_ROLE_LABEL[x.role]}</b><small>{x.amount === null ? "Toca para poner el monto" : money(x.amount)}</small></span></button>
+									<button type="button" className={`${s.ckPaid} ${x.paid ? s.ckBigOn : ""}`} aria-pressed={x.paid} onClick={() => editPay(x.id, { paid: !x.paid, paidAt: x.paid ? undefined : today })}><Check size={16} /> {x.paid ? (x.paidAt ? `Pagado ${dayLabel(x.paidAt)}` : "Pagado") : "Ya pagué"}</button>
+								</div>
+								{on && (
+									<div className={s.ckFields}>
+										<select aria-label="A quién le pagas" className={s.input} value={x.role} onChange={(e) => editPay(x.id, { role: e.target.value as PayRole })}>
+											{PAY_ROLES.map((r) => <option key={r} value={r}>{PAY_ROLE_LABEL[r]}</option>)}
+										</select>
+										<Field aria-label="Nombre" placeholder="Nombre" value={x.name} onCommit={(v) => editPay(x.id, { name: v })} />
+										<Field aria-label="Monto" placeholder="$ Monto" inputMode="decimal" value={x.amount === null ? "" : String(x.amount)} onCommit={(v) => { const n = Number(v.replace(/[$,\s]/g, "")); editPay(x.id, { amount: v && Number.isFinite(n) ? n : null }) }} />
+										{c.pays.length > 0 && <button type="button" className={s.btn} onClick={() => setPays(pays.filter((q) => q.id !== x.id))}>Quitar</button>}
+									</div>
+								)}
+							</div>
+						)
+					})}
+					<div className={s.ckAdd}>
+						{PAY_ROLES.map((r) => { const Icon = ROLE_ICON[r]; return <button key={r} type="button" aria-label={`Agregar pago: ${PAY_ROLE_LABEL[r]}`} onClick={() => addPay(r)}><Icon size={20} /><small><Plus size={11} strokeWidth={4} /> {r === "otro" ? "Otro" : PAY_ROLE_LABEL[r]}</small></button> })}
+					</div>
+					{paySum > 0 && paySum !== b.cost && (
+						<small className={s.muted}>En Finanzas el costo es {typeof b.cost === "number" ? money(b.cost) : "sin anotar"}. <button type="button" className={s.linkBtn} onClick={() => apply({}, { cost: paySum })}>Poner {money(paySum)}</button></small>
+					)}
+					{(pays.length === 0 || prov.state === "na") && buttons(prov, "Ya pagué", "No aplica")}
+				</div>
 
 				{status === "error" && <p className={s.error}>No se guardó el último cambio: {error}. Cierra y vuelve a abrir para ver lo que sí quedó.</p>}
 				<div className={s.modalFoot}>

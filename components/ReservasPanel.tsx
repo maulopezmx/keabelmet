@@ -8,7 +8,7 @@ import PanelAnalisis from "./PanelAnalisis"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
 import PanelChecklist, { CheckPill, ChecklistModal, type SaveCheck } from "./PanelChecklist"
-import { EMPTY_CHECK, checkItems, progress, type Checklist } from "@/lib/checklist"
+import { EMPTY_CHECK, checkItems, progress, type CheckItem, type Checklist } from "@/lib/checklist"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
 import { DEFAULT_FIN, collectedOf, pendingOf, saleOf, type Expense, type FinSettings, type InventoryItem, type StripeFee } from "@/lib/finance-calc"
 import type { StripeRefund } from "@/lib/stripe-fees"
@@ -244,7 +244,7 @@ export default function ReservasPanel() {
 		setState((st) => st && { ...st, bookings: st.bookings?.map((b) => (b.id === id ? j.booking : b)), checks: { ...st.checks, [id]: j.check } })
 	}
 	const checks = state?.checks ?? {}
-	const progressOf = (b: Booking) => progress(checkItems(b, checks[b.id] ?? EMPTY_CHECK, infoOf(b, state?.participantInfo), all))
+	const itemsOf = (b: Booking) => checkItems(b, checks[b.id] ?? EMPTY_CHECK, infoOf(b, state?.participantInfo), all)
 	const checking = checkId ? all.find((b) => b.id === checkId) ?? null : null
 
 	async function remove(b: Booking) {
@@ -410,7 +410,7 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} progressOf={progressOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} itemsOf={itemsOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
@@ -439,7 +439,7 @@ export default function ReservasPanel() {
 										<td>{b.transport}</td>
 										<td>{typeof b.cost === "number" ? money(b.cost) : ""}</td>
 										<td>{typeof b.cost === "number" ? money(saleOf(b) - b.cost) : ""}</td>
-										<td onClick={(e) => e.stopPropagation()}>{b.status === "active" && <CheckPill p={progressOf(b)} onClick={() => setCheckId(b.id)} />}</td>
+										<td onClick={(e) => e.stopPropagation()}>{b.status === "active" && <CheckPill p={progress(itemsOf(b))} onClick={() => setCheckId(b.id)} />}</td>
 									</tr>
 								)),
 							)}
@@ -571,7 +571,7 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 	)
 }
 
-function DayDetail({ iso, list, groups, info, refundOf, progressOf, onCheck, onEdit, onAdd }: { progressOf: (b: Booking) => ReturnType<typeof progress>; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function DayDetail({ iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit, onAdd }: { itemsOf: (b: Booking) => CheckItem[]; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
 	return (
 		<aside className={s.detail}>
@@ -612,7 +612,7 @@ function DayDetail({ iso, list, groups, info, refundOf, progressOf, onCheck, onE
 							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
 							{refundOf(b) && <span className={s.refundTag}>↩ Stripe reembolsó {money(refundOf(b)!.amount)} de este pago ({fmtDay(refundOf(b)!.created)})</span>}
 						</button>
-						{b.status === "active" && <CheckPill p={progressOf(b)} detail onClick={() => onCheck(b.id)} />}
+						{b.status === "active" && <CheckPill p={progress(itemsOf(b))} items={itemsOf(b)} onClick={() => onCheck(b.id)} />}
 						</div>
 					))}
 				</div>
