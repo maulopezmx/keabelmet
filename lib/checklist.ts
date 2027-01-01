@@ -8,9 +8,10 @@
  */
 import { kv } from "./kv"
 import { collectedOf, pendingOf, saleOf } from "./finance-calc"
+import { gearItems, mergeGear, type GearCheck } from "./gear"
 import { DIET_LABEL_ES, INFO_ACTIVITIES, hasMissingSizes, type ParticipantInfo } from "./participants"
 
-export const CHECK_KEYS = ["captain", "guide", "time", "timeSent", "contactSent", "sizes", "sizesSent", "dietSent", "transport", "clientPaid", "providersPaid"] as const
+export const CHECK_KEYS = ["operator", "gear", "captain", "guide", "time", "timeSent", "contactSent", "sizes", "sizesSent", "dietSent", "transport", "clientPaid", "providersPaid"] as const
 export type CheckKey = (typeof CHECK_KEYS)[number]
 export type Mark = "ok" | "na"
 
@@ -28,7 +29,7 @@ export interface ProviderPay {
 	paidAt?: string
 }
 
-export interface Checklist {
+export interface Checklist extends GearCheck {
 	marks: Partial<Record<CheckKey, Mark>>
 	/** HH:MM */
 	time: string
@@ -40,11 +41,13 @@ export interface Checklist {
 }
 
 /** Lo que manda el panel: solo lo que cambió. Una marca vacía la quita. */
-export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "updatedAt">> {
+export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "gear" | "updatedAt">> {
+	/** Piezas listas; 0 lo desmarca. */
+	gear?: Record<string, number | "na">
 	marks?: Partial<Record<CheckKey, Mark | "">>
 }
 
-export const EMPTY_CHECK: Checklist = { marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
+export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
 
@@ -67,7 +70,7 @@ function cleanPay(raw: unknown, i: number): ProviderPay | null {
 /** Aplica solo lo que cambió, para que dos personas no se pisen. */
 export function mergeCheck(base: Checklist, input: unknown): Checklist {
 	const p = (input && typeof input === "object" ? input : {}) as Record<string, unknown>
-	const out: Checklist = { ...base, marks: { ...base.marks }, updatedAt: Date.now() }
+	const out: Checklist = { ...base, ...mergeGear(base, p), marks: { ...base.marks }, updatedAt: Date.now() }
 	if (p.marks && typeof p.marks === "object") {
 		for (const [k, v] of Object.entries(p.marks as Record<string, unknown>)) {
 			if (!(CHECK_KEYS as readonly string[]).includes(k)) continue
@@ -154,6 +157,10 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 		const mark = owed && c.marks[key] === "ok" ? undefined : c.marks[key]
 		out.push({ key, label, auto, hint, money, state: auto || mark === "ok" ? "ok" : mark === "na" ? "na" : "todo" })
 	}
+	out.push({ key: "operator", label: "Quién va", auto: true, hint: c.mode ? "" : "Falta elegir", money: false, state: c.mode ? "ok" : "todo" })
+	const gear = gearItems(b, c, info).filter((g) => g.state !== "na")
+	const left = gear.filter((g) => g.state === "todo").length
+	out.push({ key: "gear", label: "Equipo listo", auto: true, hint: left ? `Faltan ${left}` : "", money: false, state: !c.mode || left ? "todo" : gear.length ? "ok" : "na" })
 	add("captain", "Capitán o proveedor asignado", !!b.captain, b.captain)
 	add("guide", "Guía asignado", !!b.guide, b.guide)
 	add("time", "Horario puesto", !!c.time, [c.time, c.meet].filter(Boolean).join(" · "))
@@ -164,7 +171,8 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 	const missing = ps.filter(hasMissingSizes).length
 	const lack = Math.max(0, b.people - ps.length) + missing
 	add("sizes", "Tengo las tallas del grupo", ps.length > 0 && lack === 0, ps.length ? (lack ? `Faltan las de ${lack}` : "Las llenó el cliente") : "")
-	add("sizesSent", "Pasé las tallas al proveedor", false)
+	// Si vamos nosotros, no hay a quién pasarle las tallas.
+	if (c.mode !== "nosotros") add("sizesSent", "Pasé las tallas al proveedor", false)
 	if (info || (INFO_ACTIVITIES as readonly string[]).includes(b.activity)) {
 		const care = ps.flatMap((p) => [p.diet && p.diet !== "todo" ? DIET_LABEL_ES[p.diet] : "", ...[p.allergies, p.limitation].filter((x) => x && !NONE.test(x))]).filter(Boolean)
 		add("dietSent", "Pasé alimentación, alergias y limitaciones", false, care.join("; "))

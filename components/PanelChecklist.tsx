@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRef, useState } from "react"
-import { Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, User, Users, Wallet, X, type LucideIcon } from "lucide-react"
+import { Backpack, Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, User, UserCheck, Users, Wallet, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import {
 	EMPTY_CHECK,
@@ -22,7 +22,8 @@ import {
 	type PayRole,
 	type ProviderPay,
 } from "@/lib/checklist"
-import { pendingOf } from "@/lib/finance-calc"
+import { GearDays, GearSection } from "./PanelGear"
+import { pendingOf, type InventoryItem } from "@/lib/finance-calc"
 import type { ParticipantInfo } from "@/lib/participants"
 
 type Booking = CheckBooking & { activityLabel: string; phone: string }
@@ -35,6 +36,8 @@ const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00
 
 /** Icono y nombre corto de cada cosa. */
 const META: Record<CheckKey, { icon: LucideIcon; short: string }> = {
+	operator: { icon: UserCheck, short: "Quién va" },
+	gear: { icon: Backpack, short: "Equipo" },
 	captain: { icon: Ship, short: "Capitán" },
 	guide: { icon: Compass, short: "Guía" },
 	time: { icon: Clock, short: "Horario" },
@@ -51,7 +54,7 @@ const ROLE_ICON: Record<PayRole, LucideIcon> = { capitan: User, guia: Compass, l
 const GROUPS: { title: string; icon: LucideIcon; keys: CheckKey[] }[] = [
 	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "time", "transport"] },
 	{ title: "Avisar al cliente", icon: Send, keys: ["timeSent", "contactSent"] },
-	{ title: "Equipo y comida", icon: Shirt, keys: ["sizes", "sizesSent", "dietSent"] },
+	{ title: "Tallas y comida", icon: Shirt, keys: ["sizes", "sizesSent", "dietSent"] },
 ]
 
 /** Fotos reales que ya usa la web. */
@@ -104,7 +107,8 @@ function Bar({ value, total }: { value: number; total: number }) {
 }
 
 /** Pestaña: próximas salidas con lo que falta, y las pasadas con dinero pendiente. */
-export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen }: { bookings: Booking[]; checks: Record<string, Checklist>; infoOf: (b: Booking) => ParticipantInfo | null; today: string; onOpen: (id: string) => void }) {
+export default function PanelChecklist({ bookings, checks, infoOf, today, inventory, onSave, onOpen }: { bookings: Booking[]; checks: Record<string, Checklist>; infoOf: (b: Booking) => ParticipantInfo | null; today: string; inventory: InventoryItem[]; onSave: SaveCheck; onOpen: (id: string) => void }) {
+	const [view, setView] = useState<"salidas" | "equipo">("salidas")
 	const [onlyTodo, setOnlyTodo] = useState(true)
 	const active = bookings.filter((b) => b.status === "active")
 	const rows = active.map((b) => {
@@ -121,6 +125,8 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 		.reverse()
 	const shown = next.filter((r) => !onlyTodo || r.p.todo.length > 0)
 	const sum = (k: "client" | "prov") => [...next, ...past].reduce((a, r) => a + r[k], 0)
+
+	const soon = next.filter((r) => r.b.dateISO <= addDays(today, 14))
 
 	const card = (r: (typeof rows)[number], onlyMoney = false) => (
 		<button key={r.b.id} type="button" className={s.ckCard} onClick={() => onOpen(r.b.id)}>
@@ -153,6 +159,12 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 				{kpi(HandCoins, "Te deben", money(sum("client")))}
 				{kpi(Wallet, "Debes", money(sum("prov")))}
 			</div>
+			<div className={s.ckModes}>
+				<button type="button" className={`${s.ckMode} ${view === "salidas" ? s.ckBigOn : ""}`} aria-pressed={view === "salidas"} onClick={() => setView("salidas")}><Ship size={22} /><b>Salidas</b></button>
+				<button type="button" className={`${s.ckMode} ${view === "equipo" ? s.ckBigOn : ""}`} aria-pressed={view === "equipo"} onClick={() => setView("equipo")}><Backpack size={22} /><b>Equipo por día</b></button>
+			</div>
+			{view === "equipo" && (soon.length ? <GearDays rows={soon.map((r) => ({ ...r.b, c: r.c, info: infoOf(r.b) }))} inventory={inventory} onSave={(id, p) => onSave(id, p)} dayLabel={dayLabel} /> : <p className={s.muted}>No hay salidas en los próximos 14 días.</p>)}
+			{view === "salidas" && <>
 			<div className={s.detailHead}>
 				<h3 className={s.h3}>Próximas salidas</h3>
 				<label className={s.muted}><input type="checkbox" checked={onlyTodo} onChange={(e) => setOnlyTodo(e.target.checked)} /> Solo con pendientes</label>
@@ -164,6 +176,7 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, onOpen
 					<div className={s.ckList}>{past.map((r) => card(r, true))}</div>
 				</>
 			)}
+			</>}
 		</div>
 	)
 }
@@ -188,7 +201,7 @@ function Field({ value, onCommit, ...rest }: { value: string; onCommit: (v: stri
 	)
 }
 
-export function ChecklistModal({ booking, check, info, all, today, onSave, onClose, onEdit }: { booking: Booking; check: Checklist; info: ParticipantInfo | null; all: Booking[]; today: string; onSave: SaveCheck; onClose: () => void; onEdit: () => void }) {
+export function ChecklistModal({ booking, check, info, all, today, inventory, onSave, onClose, onEdit }: { booking: Booking; check: Checklist; info: ParticipantInfo | null; all: Booking[]; today: string; inventory: InventoryItem[]; onSave: SaveCheck; onClose: () => void; onEdit: () => void }) {
 	const [c, setC] = useState(check)
 	const [b, setB] = useState(booking)
 	const [status, setStatus] = useState<"" | "saving" | "saved" | "error">("")
@@ -304,6 +317,8 @@ export function ChecklistModal({ booking, check, info, all, today, onSave, onClo
 					<span className={s.ckWho}><b>{b.name || "(sin nombre)"}</b><span>{b.activityLabel} · <Users size={14} /> {b.people}</span></span>
 					<Ring p={p} size={64} />
 				</div>
+
+				<GearSection booking={b} c={c} info={info} inventory={inventory} apply={apply} />
 
 				{GROUPS.map((g) => (
 					<section key={g.title}>

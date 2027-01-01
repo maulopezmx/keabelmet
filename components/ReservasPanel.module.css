@@ -331,6 +331,27 @@
 .ckBig, .ckPaid { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--ink-2); color: var(--sand); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
 .ckBig:hover, .ckPaid:hover { border-color: var(--teal); }
 .ckBigOn { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.ckModes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ckMode { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--ink); color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckMode:hover { border-color: var(--teal); }
+.ckMode svg { flex: none; }
+.ckMode b { display: block; font-size: 0.95rem; }
+.ckMode small { font-size: 0.78rem; }
+.ckMode.ckBigOn { background: var(--teal); color: var(--ink); }
+.ckGear { position: relative; display: grid; min-width: 0; }
+.ckGear em { font-style: normal; font-size: 1.15rem; color: var(--teal); }
+.ckNote { font-size: 0.76rem; line-height: 1.3; color: var(--sand-dim); overflow-wrap: anywhere; }
+.ckShort { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--coral); color: var(--ink); font-size: 0.74rem; font-weight: 700; }
+.ckSkip { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--sand-dim); cursor: pointer; }
+.ckExtra { display: grid; grid-template-columns: 1fr 52px; gap: 8px; margin-top: 10px; }
+.ckAll { width: 100%; margin-top: 10px; }
+.ckDays { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ckDay { display: grid; gap: 12px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); }
+.ckDay h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.05rem; }
+.ckDay h4 > span { margin-left: auto; color: var(--coral); }
+.ckDay h4 > .ckDayOk { color: var(--teal); }
+.ckAsk { display: grid; gap: 8px; }
+.ckAsk p { margin: 0; font-size: 0.9rem; }
 .ckMoney { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink); }
 .ckMoneyOk { border-color: var(--teal-dim); }
 .ckMoneyTop { display: flex; align-items: center; gap: 12px; }

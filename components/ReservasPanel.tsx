@@ -350,7 +350,7 @@ export default function ReservasPanel() {
 			{tab === "gan" && <PanelGanancias bookings={all} expenses={state.expenses ?? []} stripeFees={state.stripeFees ?? {}} />}
 			{tab === "an" && <PanelAnalisis bookings={all} expenses={state.expenses ?? []} stripeFees={state.stripeFees ?? {}} />}
 			{tab === "ia" && <PanelRadarIA />}
-			{tab === "check" && <PanelChecklist bookings={all} checks={checks} infoOf={(b) => infoOf(b as Booking, state.participantInfo)} today={t0.iso} onOpen={setCheckId} />}
+			{tab === "check" && <PanelChecklist bookings={all} checks={checks} infoOf={(b) => infoOf(b as Booking, state.participantInfo)} today={t0.iso} inventory={state.inventory ?? []} onSave={saveCheck} onOpen={setCheckId} />}
 			{tab === "inv" && <PanelInventario items={state.inventory ?? []} post={post} reload={() => load()} />}
 
 			{tab === "res" && (<>
@@ -449,7 +449,7 @@ export default function ReservasPanel() {
 			)}
 			</>)}
 
-			{checking && <ChecklistModal key={checking.id} booking={checking} check={checks[checking.id] ?? EMPTY_CHECK} info={infoOf(checking, state.participantInfo)} all={all} today={t0.iso} onSave={saveCheck} onClose={() => setCheckId(null)} onEdit={() => { setEdit(checking); setCheckId(null) }} />}
+			{checking && <ChecklistModal key={checking.id} booking={checking} check={checks[checking.id] ?? EMPTY_CHECK} info={infoOf(checking, state.participantInfo)} all={all} today={t0.iso} inventory={state.inventory ?? []} onSave={saveCheck} onClose={() => setCheckId(null)} onEdit={() => { setEdit(checking); setCheckId(null) }} />}
 			{edit && <Editor booking={edit} info={infoOf(edit, state.participantInfo)} activities={activities} busy={busy} onSave={save} onDelete={remove} onClose={() => setEdit(null)} />}
 		</main>
 	)
