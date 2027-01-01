@@ -207,14 +207,14 @@ const ID = /^[a-z0-9-]{1,40}$/
 
 export function mergeGear(base: GearCheck, p: Record<string, unknown>): GearCheck {
 	const out: GearCheck = { mode: base.mode, gear: { ...base.gear }, extras: base.extras, vests: base.vests }
-	// Llevar el chaleco y pedírselo al proveedor son cosas distintas: al cambiar quién va, se vuelve a revisar.
-	if (out.mode !== base.mode) for (const k of ["chaleconino", "chaleconada"]) delete out.gear[k]
 	if ("vests" in p) {
 		const v = p.vests as Partial<Vests> | null
 		const n = (x: unknown) => Math.min(50, Math.max(0, Math.round(Number(x)) || 0))
 		out.vests = v && typeof v === "object" ? { kids: n(v.kids), noSwim: n(v.noSwim) } : null
 	}
 	if ("mode" in p) out.mode = (MODES as readonly unknown[]).includes(p.mode) ? (p.mode as Mode) : ""
+	// Llevar el chaleco y pedírselo al proveedor son cosas distintas: al cambiar quién va, se vuelve a revisar.
+	if (out.mode !== base.mode) for (const k of ["chaleconino", "chaleconada"]) delete out.gear[k]
 	if (Array.isArray(p.extras))
 		out.extras = p.extras
 			.slice(0, 20)
