@@ -730,19 +730,23 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Occhio e bocca di uno squalo balena vicino alla superficie a La Paz, Bassa California del Sud" },
 				kicker: "Il gigante più gentile dell'oceano",
-				heading: "Ciò che lo definisce davvero non è la sua taglia. È la sua calma.",
+				title: "Ciò che lo definisce davvero non è la sua taglia. È la sua calma.",
 				paragraphs: [
 					"Alcuni animali ispirano rispetto per le loro dimensioni. Anche lo squalo balena. Ma bastano pochi secondi per scoprire che ciò che impressiona non è quanto è grande, ma quanto è calmo.",
 					"Nuota lento. Ignora la nostra presenza. E continua per la sua strada, nutrendosi di plancton vicino alla superficie.",
-					{ lead: "Non siamo davanti a un predatore. Siamo davanti a uno degli animali più pacifici dell'oceano." },
+					"Non siamo davanti a un predatore. Siamo davanti a uno degli animali più pacifici dell'oceano.",
 					"Per qualche minuto possiamo fargli compagnia, sempre rispettando il suo spazio e le regole che rendono possibile questo incontro.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Vista aerea dello squalo balena con due nuotatori a distanza rispettosa a La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Squalo balena con la bocca aperta e il suo riflesso in superficie, a La Paz", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "Non serve toccare qualcosa per ricordarlo tutta la vita.",
 			},
 			{
@@ -777,6 +781,18 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Sott'acqua",
+				title: "Quello che puoi vedere mettendo il viso in acqua",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Squalo balena visto di fronte con la bocca aperta sotto la superficie, a La Paz", caption: "La bocca aperta mentre si nutre" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Macchie e linee sul dorso di uno squalo balena, dalla testa alla coda, a La Paz", caption: "Le sue macchie, dalla testa alla coda" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Squalo balena che si nutre in superficie in posizione quasi verticale a La Paz", position: "50% 0%", caption: "Mentre mangia quasi in verticale" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Coda di uno squalo balena che nuota verso la superficie a La Paz", caption: "La forza tranquilla della coda" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Scegli la tua partenza",
@@ -790,6 +806,8 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Squalo balena di profilo con la bocca aperta sott'acqua a La Paz", position: "72% 8%" },
+				photoTop: true,
 				heading: "Non veniamo a inseguire gli animali. Veniamo a condividere l'acqua con loro.",
 				paragraphs: [
 					"Quando entriamo in acqua, siamo noi a doverci adattare. Non gli blocchiamo mai la strada. Non nuotiamo mai davanti a lui. Non cerchiamo mai di toccarlo.",
@@ -920,7 +938,8 @@ export const storyPagesIt: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silhouette dello squalo balena vista dal basso contro la luce della superficie, sensazione di calma e di scala." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Squalo balena a corpo intero che nuota nel blu di La Paz", position: "50% 25%" },
+				size: "sm",
 				quote: "Forse arrivi pensando alla sua taglia. Ma probabilmente te ne vai ricordando la sua calma.",
 				align: "bottom",
 			},
