@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { AlertTriangle, Check, Clock, Copy, Mail, MapPin, MessageCircle, Minus, Phone, Plus, Ship, Ticket, Trash2, User, UserCheck, Users, type LucideIcon } from "lucide-react"
+import { AlertTriangle, BookUser, Check, Clock, Copy, Mail, Map as MapIcon, MapPin, MessageCircle, Minus, Phone, Plus, Ship, Ticket, Trash2, User, UserCheck, Users, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
-import { TELL_TEXT, VIAS, VIA_LABEL, clientMessage, crewMessage, crewOf, crewState, hostOf, missingPlan, seatsTotal, sigOf, tellState, type TellKey, type TellState, type Via } from "@/lib/comms"
+import { PLACES, SLOTS, TELL_TEXT, VIAS, VIA_LABEL, clientMessage, crewMessage, crewOf, crewState, hostOf, hour, isMapsUrl, mapOf, missingPlan, seatsTotal, sigOf, tellState, type Contact, type TellKey, type TellState, type Via } from "@/lib/comms"
 import { tripReady, type CheckBooking, type CheckItem, type Checklist, type CheckPatch } from "@/lib/checklist"
 import type { ParticipantInfo } from "@/lib/participants"
 
@@ -139,11 +139,39 @@ function SeatsCard({ b, c, today, apply }: { b: Booking; c: Checklist; today: st
 	)
 }
 
+/** Opciones guardadas: se toca una y se llena sola. Se abre si el dato falta. */
+function Saved({ title, open, items }: { title: string; open: boolean; items: { key: string; label: string; note?: string; on: boolean; pick: () => void }[] }) {
+	const [shown, setShown] = useState(open)
+	const [was, setWas] = useState(open)
+	if (was !== open) {
+		setWas(open)
+		setShown(open)
+	}
+	if (!items.length) return null
+	return (
+		<div className={s.ckSaved}>
+			<button type="button" className={s.ckSavedT} aria-expanded={shown} onClick={() => setShown(!shown)}><BookUser size={16} /> {title} {shown ? "▴" : "▾"}</button>
+			{shown && <div>{items.map((i) => <button key={i.key} type="button" className={i.on ? s.ckBigOn : ""} aria-pressed={i.on} onClick={i.pick}><b>{i.label}</b>{i.note && <small>{i.note}</small>}</button>)}</div>}
+		</div>
+	)
+}
+
+/** Contactos que ya recibieron gente. */
+export function SavedContacts({ contacts, current, open, onPick }: { contacts: Contact[]; current: string; open: boolean; onPick: (c: Contact) => void }) {
+	const same = (n: string) => n.trim().toLowerCase() === current.trim().toLowerCase()
+	const list = [...contacts.filter((x) => same(x.name)), ...contacts.filter((x) => !same(x.name))]
+	return <Saved title="Contactos ya usados" open={open} items={list.map((x) => ({ key: x.name, label: x.name, note: x.phone || "Sin teléfono", on: same(x.name), pick: () => onPick(x) }))} />
+}
+
 /** Dentro de la reserva: datos de la salida, lugares y los dos avisos. */
-export function CommsSection({ b, c, info, today, apply, field }: { b: Booking; c: Checklist; info: ParticipantInfo | null; today: string; apply: (p: CheckPatch) => void; field: (props: { label: string; type?: string; inputMode?: "tel"; value: string; onCommit: (v: string) => void }) => React.ReactNode }) {
+export function CommsSection({ b, c, info, today, contacts, apply, field }: { b: Booking; contacts: Contact[]; c: Checklist; info: ParticipantInfo | null; today: string; apply: (p: CheckPatch) => void; field: (props: { label: string; type?: string; inputMode?: "tel"; value: string; onCommit: (v: string) => void }) => React.ReactNode }) {
 	const miss = missingPlan(b, c)
 	const blocked = miss.length ? `Primero pon: ${miss.join(", ")}.` : ""
 	const crew = crewOf(b, c)
+	const map = mapOf(c)
+	const mine = (a: string[]) => a.includes(b.activity)
+	const places = [...PLACES].sort((x, y) => Number(mine(y.activities)) - Number(mine(x.activities)))
+	const late = !!c.checkin && !!c.time && c.checkin > c.time
 	const row = (Icon: LucideIcon, el: React.ReactNode) => <div className={s.ckRow}><Icon size={20} />{el}</div>
 	return (
 		<>
@@ -153,10 +181,17 @@ export function CommsSection({ b, c, info, today, apply, field }: { b: Booking; 
 			<h4 className={s.ckSec}><MapPin size={16} /> Hora, lugar y quién recibe</h4>
 			<p className={s.ckHelp}>Con estos datos se arman solos los mensajes de abajo.</p>
 			<div className={s.ckRows}>
-				{row(Clock, field({ label: "Hora de salida", type: "time", value: c.time, onCommit: (v) => apply({ time: v }) }))}
-				{row(MapPin, field({ label: "¿Dónde se ven?", value: c.meet, onCommit: (v) => apply({ meet: v }) }))}
+				<Saved title="Horarios de este tour" open={!c.checkin && !c.time} items={(SLOTS[b.activity] ?? []).map((x) => ({ key: x.time, label: `Salida ${hour(x.time)}`, note: `Check-in ${hour(x.checkin)}`, on: c.time === x.time && c.checkin === x.checkin, pick: () => apply(x) }))} />
+				{row(Clock, field({ label: "Hora de check-in (a la que debe llegar)", type: "time", value: c.checkin, onCommit: (v) => apply({ checkin: v }) }))}
+				{row(Ship, field({ label: "Hora de salida", type: "time", value: c.time, onCommit: (v) => apply({ time: v }) }))}
+				{late && <small className={s.ckBlocked}>El check-in quedó después de la salida. Revisa las horas.</small>}
+				{row(MapPin, field({ label: "¿Dónde se ven?", value: c.meet, onCommit: (v) => apply({ meet: v, meetMap: "" }) }))}
+				<Saved title="Lugares guardados" open={!c.meet} items={places.map((p) => ({ key: p.name, label: p.name, on: map === p.map, pick: () => apply({ meet: p.name, meetMap: "" }) }))} />
+				{c.meet && map && <a className={s.ckMap} href={map} target="_blank" rel="noopener noreferrer"><MapIcon size={18} /> El mensaje lleva este mapa. Tócalo para revisarlo</a>}
+				{c.meet && (!map || c.meetMap) && row(MapIcon, field({ label: "Link de Google Maps (pégalo aquí)", value: c.meetMap, onCommit: (v) => (v && !isMapsUrl(v) ? alert("Ese no parece un link de Google Maps. Abre el lugar en Maps, toca Compartir y copia el link.") : apply({ meetMap: v })) }))}
 				{row(User, field({ label: "¿A quién busca el cliente?", value: hostOf(b, c), onCommit: (v) => apply({ contactName: v }) }))}
 				{row(Phone, field({ label: "Teléfono de quien recibe", inputMode: "tel", value: c.contactPhone, onCommit: (v) => apply({ contactPhone: v }) }))}
+				<SavedContacts contacts={contacts} current={hostOf(b, c)} open={!hostOf(b, c) || !c.contactPhone} onPick={(x) => apply({ contactName: x.name, contactPhone: x.phone })} />
 			</div>
 
 			</section>

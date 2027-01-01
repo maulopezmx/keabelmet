@@ -34,6 +34,7 @@ export interface CommsCheck {
 }
 
 interface Trip {
+	id?: string
 	dateISO: string
 	activity: string
 	activityLabel?: string
@@ -45,10 +46,65 @@ interface Trip {
 }
 interface Plan extends CommsCheck {
 	mode: Mode | ""
+	/** HH:MM en que el cliente debe llegar. */
+	checkin: string
+	/** HH:MM en que sale la lancha. */
 	time: string
 	meet: string
+	/** Link de Google Maps, si el lugar no es uno de los guardados. */
+	meetMap: string
 	contactName: string
 	contactPhone: string
+}
+
+const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim()
+
+/** Puntos de encuentro con su link de Google Maps (los mismos que da el bot de WhatsApp y el mapa de la web). */
+export const PLACES: { name: string; map: string; match: RegExp; activities: string[] }[] = [
+	{ name: "Muelle Fiscal de La Paz", map: "https://maps.app.goo.gl/ex5V4otnxuHrmBoS8", match: /muelle fiscal/, activities: ["tiburon-ballena", "tour-espiritu-santo", "buceo-la-paz"] },
+	{ name: "Keabelmet, Playa Central de La Ventana", map: "https://maps.app.goo.gl/AjvKqzfBKo7giciP7", match: /playa central|keabelmet/, activities: ["safari-la-ventana"] },
+	{ name: "Muelle de Puerto Chale", map: "https://maps.app.goo.gl/ADNBeyhR2y5XhcYn9", match: /puerto chale/, activities: ["tour-ballena-gris", "safari-bahia-magdalena"] },
+	{ name: "Walmart de La Paz", map: "https://maps.app.goo.gl/xMKtK5cbjtqusPnQA", match: /walmart/, activities: ["tour-ballena-gris", "safari-bahia-magdalena"] },
+	{ name: "Cabo Pulmo Watersports", map: "https://maps.app.goo.gl/314ckegQdjZ3Dnd2A", match: /cabo pulmo/, activities: ["buceo-cabo-pulmo"] },
+	{ name: "Playa El Saltito", map: "https://maps.app.goo.gl/F1KgENP73mRCSkDu8", match: /saltito/, activities: ["scuba-discovery", "certificacion-open-water"] },
+]
+
+const MAPS_URL = /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8})[/?][^\s]*$/
+export const isMapsUrl = (x: string) => x.length <= 500 && MAPS_URL.test(x)
+
+/** Link del lugar: el que se pegó a mano o el del punto guardado. */
+export const mapOf = (c: { meet: string; meetMap: string }) => c.meetMap || PLACES.find((p) => p.match.test(norm(c.meet)))?.map || ""
+/** "muelle fiscal" a secas sale con su nombre completo; si trae más detalle, se respeta. */
+const placeName = (meet: string) => (norm(meet) === "muelle fiscal" ? PLACES[0].name : meet)
+
+/** Horarios fijos que también da el bot (lib/whatsapp/agent.ts): si cambian, cambiar los dos. */
+export const SLOTS: Record<string, { checkin: string; time: string }[]> = {
+	"tiburon-ballena": [{ checkin: "07:00", time: "08:00" }, { checkin: "10:00", time: "11:00" }, { checkin: "12:00", time: "13:00" }],
+	"safari-la-ventana": [{ checkin: "07:45", time: "08:00" }],
+}
+
+export const hour = (hhmm: string, lang: "es" | "en" = "es") => {
+	const [h, m] = hhmm.split(":").map(Number)
+	return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${lang === "es" ? (h < 12 ? "a. m." : "p. m.") : h < 12 ? "AM" : "PM"}`
+}
+
+export interface Contact {
+	name: string
+	phone: string
+}
+/** Quienes ya recibieron gente, el más reciente primero. De cada nombre queda su último teléfono. */
+export function contactsOf(bookings: Trip[], checks: Record<string, Plan & { updatedAt: number }>): Contact[] {
+	const rows = bookings
+		.flatMap((b) => (b.id && checks[b.id] ? [{ name: hostOf(b, checks[b.id]).trim(), phone: checks[b.id].contactPhone, at: checks[b.id].updatedAt }] : []))
+		.filter((r) => r.name)
+		.sort((a, b) => b.at - a.at)
+	const out = new Map<string, Contact>()
+	for (const r of rows) {
+		const old = out.get(norm(r.name))
+		if (!old) out.set(norm(r.name), { name: r.name, phone: r.phone })
+		else if (!old.phone) old.phone = r.phone
+	}
+	return [...out.values()].slice(0, 12)
 }
 
 /** Quién recibe al cliente; si no se escribió, el operador o el guía. */
@@ -56,7 +112,7 @@ export const hostOf = (b: Trip, c: Plan) => c.contactName || (c.mode === "tercer
 
 /** Datos que el cliente necesita y todavía no están puestos. */
 export function missingPlan(b: Trip, c: Plan): string[] {
-	return [!c.time && "hora", !c.meet && "lugar", !hostOf(b, c) && "quién los recibe"].filter((x): x is string => !!x)
+	return [!c.checkin && "hora de check-in", !c.time && "hora de salida", !c.meet && "lugar", !hostOf(b, c) && "quién los recibe"].filter((x): x is string => !!x)
 }
 
 /** Personas del equipo que tienen que saber de esta reserva. */
@@ -74,7 +130,8 @@ const hash = (v: unknown) => {
 }
 
 export function sigOf(key: TellKey, b: Trip, c: Plan, info: ParticipantInfo | null): string {
-	const plan = [b.dateISO, c.time, c.meet]
+	// Lo nuevo solo cuenta si se llenó, para no invalidar avisos que ya se dieron.
+	const plan = [b.dateISO, c.time, c.meet, ...(c.checkin ? [`in ${c.checkin}`] : []), ...(c.meetMap && key === "client" ? [c.meetMap] : [])]
 	if (key === "client") return hash([...plan, hostOf(b, c), c.contactPhone])
 	const ps = (info?.participants ?? []).map((p) => [p.name, p.age, p.wetsuit, p.heightCm, p.fin, p.finSystem, p.diet, p.allergies, p.limitation])
 	return hash([...plan, b[key === "captain" ? "captain" : "guide"], b.activity, b.name, b.people, b.phone ?? "", ps])
@@ -103,6 +160,18 @@ export const seatsTotal = (c: CommsCheck) => c.seats.reduce((a, x) => a + x.n, 0
 // ── Mensajes para copiar ───────────────────────────────────────────────────
 
 const longDate = (iso: string, lang: "es" | "en") => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "es" ? "es-MX" : "en-US", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })
+const TOUR_EN: Record<string, string> = {
+	"safari-la-ventana": "Ocean Safari, La Ventana",
+	"safari-bahia-magdalena": "Sardine Run, Magdalena Bay",
+	"tiburon-ballena": "Whale Shark Swim",
+	"tour-espiritu-santo": "Espíritu Santo Island",
+	"tour-ballena-gris": "Gray Whale Watching",
+	"buceo-la-paz": "Scuba Diving, La Paz",
+	"buceo-cabo-pulmo": "Scuba Diving, Cabo Pulmo",
+	"scuba-discovery": "Scuba Discovery",
+	"certificacion-open-water": "Open Water Certification",
+}
+const tourName = (b: Trip, lang: "es" | "en") => (lang === "en" && TOUR_EN[b.activity]) || (b.activityLabel ?? b.activity).replace("Tiburon", "Tiburón")
 const NONE = /^(no|ninguna?|none|nada|-)$/i
 
 export function clientMessage(b: Trip, c: Plan, lang: "es" | "en"): string {
@@ -112,10 +181,12 @@ export function clientMessage(b: Trip, c: Plan, lang: "es" | "en"): string {
 	return [
 		es ? `Hola${first ? ` ${first}` : ""}, estos son los datos de tu salida con Keabelmet:` : `Hi${first ? ` ${first}` : ""}, here are the details for your trip with Keabelmet:`,
 		"",
-		`🌊 ${b.activityLabel ?? b.activity}`,
+		`🌊 ${tourName(b, lang)}`,
 		`📅 ${longDate(b.dateISO, lang)}`,
-		`⏰ ${c.time}`,
-		`📍 ${c.meet}`,
+		...(c.checkin ? [`🕐 ${es ? "Check-in (hora de llegar)" : "Check-in (please arrive by)"}: ${hour(c.checkin, lang)}`] : []),
+		`⛵ ${es ? "Salida" : "Departure"}: ${hour(c.time, lang)}`,
+		`📍 ${placeName(c.meet)}`,
+		...(mapOf(c) ? [`🗺️ ${mapOf(c)}`] : []),
 		`👤 ${es ? "Te recibe" : "You will meet"}: ${host}`,
 		`👥 ${b.people} ${es ? (b.people === 1 ? "persona" : "personas") : b.people === 1 ? "person" : "people"}`,
 		"",
@@ -138,15 +209,16 @@ export function crewMessage(b: Trip, c: Plan, info: ParticipantInfo | null, name
 	return [
 		`Hola ${name}, te paso los datos de la reserva:`,
 		"",
-		`🌊 ${b.activityLabel ?? b.activity}`,
+		`🌊 ${tourName(b, "es")}`,
 		`📅 ${longDate(b.dateISO, "es")}`,
-		`⏰ ${c.time}`,
-		`📍 ${c.meet}`,
+		...(c.checkin ? [`🕐 Check-in: ${hour(c.checkin)}`] : []),
+		`⛵ Salida: ${hour(c.time)}`,
+		`📍 ${placeName(c.meet)}`,
 		`👥 ${b.people} ${b.people === 1 ? "persona" : "personas"} en total`,
 		`👤 Cliente: ${[b.name, b.phone].filter(Boolean).join(" · ")}`,
 		...(people.length ? ["", ...people] : []),
 		"",
-		`¿Me confirmas que son ${b.people} ${b.people === 1 ? "lugar" : "lugares"}, por favor?`,
+		`¿Me confirmas que ${b.people === 1 ? "es" : "son"} ${b.people} ${b.people === 1 ? "lugar" : "lugares"}, por favor?`,
 	].join("\n")
 }
 

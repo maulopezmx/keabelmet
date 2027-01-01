@@ -9,7 +9,7 @@
 import { kv } from "./kv"
 import { collectedOf, pendingOf, saleOf } from "./finance-calc"
 import { gearItems, mergeGear, type GearCheck, type Mode } from "./gear"
-import { TELL_TEXT, crewState, hostOf, mergeComms, missingPlan, seatsTotal, tellState, type CommsCheck, type Tell, type TellKey } from "./comms"
+import { TELL_TEXT, crewState, hostOf, isMapsUrl, mergeComms, missingPlan, seatsTotal, tellState, type CommsCheck, type Tell, type TellKey } from "./comms"
 import { hasMissingSizes, type ParticipantInfo } from "./participants"
 
 export const CHECK_KEYS = ["operator", "gear", "captain", "guide", "transport", "seats", "time", "clientKnows", "crewKnows", "sizes", "clientPaid", "providersPaid"] as const
@@ -35,8 +35,10 @@ export interface ProviderPay {
 export interface Checklist extends GearCheck, CommsCheck {
 	marks: Partial<Record<CheckKey, Mark>>
 	/** HH:MM */
+	checkin: string
 	time: string
 	meet: string
+	meetMap: string
 	contactName: string
 	contactPhone: string
 	pays: ProviderPay[]
@@ -52,7 +54,7 @@ export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "gear" | "
 	marks?: Partial<Record<CheckKey, Mark | "">>
 }
 
-export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], vests: null, tell: {}, seats: [], marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
+export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], vests: null, tell: {}, seats: [], marks: {}, checkin: "", time: "", meet: "", meetMap: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
 
@@ -83,7 +85,8 @@ export function mergeCheck(base: Checklist, input: unknown): Checklist {
 			else delete out.marks[k as CheckKey]
 		}
 	}
-	if ("time" in p) out.time = /^([01]\d|2[0-3]):[0-5]\d$/.test(str(p.time, 5)) ? str(p.time, 5) : ""
+	for (const k of ["checkin", "time"] as const) if (k in p) out[k] = /^([01]\d|2[0-3]):[0-5]\d$/.test(str(p[k], 5)) ? str(p[k], 5) : ""
+	if ("meetMap" in p) out.meetMap = isMapsUrl(str(p.meetMap, 501)) ? str(p.meetMap, 501) : ""
 	if ("meet" in p) out.meet = str(p.meet, 200)
 	if ("contactName" in p) out.contactName = str(p.contactName, 80)
 	if ("contactPhone" in p) out.contactPhone = str(p.contactPhone, 40)
@@ -186,7 +189,7 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 	// Con lugares anotados, lo que manda es que cuadren con la gente que va.
 	if (operator || seats) out.push({ key: "seats", label: "Lugares apartados", auto: true, hint: `${seats} de ${b.people}`, money: false, state: seats === b.people ? "ok" : "todo" })
 	const miss = missingPlan(b, c)
-	out.push({ key: "time", label: "Hora, lugar y quién recibe", auto: true, hint: miss.length ? `Falta: ${miss.join(", ")}` : [c.time, c.meet, hostOf(b, c)].join(" · "), money: false, state: miss.length ? "todo" : "ok" })
+	out.push({ key: "time", label: "Hora, lugar y quién recibe", auto: true, hint: miss.length ? `Falta: ${miss.join(", ")}` : [c.checkin, c.time, c.meet, hostOf(b, c)].join(" · "), money: false, state: miss.length ? "todo" : "ok" })
 	const client = tellState("client", b, c, info)
 	out.push({ key: "clientKnows", label: "El cliente ya sabe todo", auto: true, hint: TELL_TEXT[client], money: false, state: client === "ok" ? "ok" : "todo" })
 	const crew = crewState(b, c, info)
