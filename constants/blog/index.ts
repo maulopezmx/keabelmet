@@ -226,6 +226,15 @@ import { pezLoroMarDeCortes } from "./posts/pez-loro-mar-de-cortes"
 import { ballenaGrisVsBallenaAzul } from "./posts/ballena-gris-vs-ballena-azul"
 import { pelicanoPardoBcs } from "./posts/pelicano-pardo-bcs"
 import { tiburonSedosoBcs } from "./posts/tiburon-sedoso-bcs"
+import { estrellaCoronaDeEspinas } from "./posts/estrella-corona-de-espinas"
+import { pezLunaGolfoDeCalifornia } from "./posts/pez-luna-golfo-de-california"
+import { tiburonZorroBcs } from "./posts/tiburon-zorro-bcs"
+import { tiburonBlancoBcs } from "./posts/tiburon-blanco-bcs"
+import { tiburonMakoBcs } from "./posts/tiburon-mako-bcs"
+import { langostillaRojaBcs } from "./posts/langostilla-roja-bcs"
+import { tiburonAzulBcs } from "./posts/tiburon-azul-bcs"
+import { pezEspadaBcs } from "./posts/pez-espada-bcs"
+import { falsaOrcaBcs } from "./posts/falsa-orca-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -458,6 +467,15 @@ const basePosts: BlogPost[] = [
 	ballenaGrisVsBallenaAzul,
 	pelicanoPardoBcs,
 	tiburonSedosoBcs,
+	estrellaCoronaDeEspinas,
+	pezLunaGolfoDeCalifornia,
+	tiburonZorroBcs,
+	tiburonBlancoBcs,
+	tiburonMakoBcs,
+	langostillaRojaBcs,
+	tiburonAzulBcs,
+	pezEspadaBcs,
+	falsaOrcaBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */

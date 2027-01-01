@@ -3,11 +3,13 @@
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
 import { groupUnitPrice } from "@/lib/group-pricing"
 import { useEffect, useMemo, useState, type FormEvent } from "react"
-import { Elements, PaymentElement, LinkAuthenticationElement, useStripe, useElements } from "@stripe/react-stripe-js"
+import { Elements, PaymentElement, LinkAuthenticationElement } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
 import { dateNote, getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
-import { formatMxn } from "@/lib/reservation"
+import { folioFromPaymentIntent, formatMxn } from "@/lib/reservation"
+import { checkPayment, clearPending, isPaid, paymentCopy, savePending, useConfirmPayment, useResumePayment } from "@/lib/payment-check"
+import PaymentResumeNotice from "@/components/PaymentResumeNotice"
 import type { BookableActivity } from "@/lib/bookable-activities"
 import { computePackageDiscount } from "@/lib/packages"
 import { useCart } from "@/contexts/CartContext"
@@ -18,6 +20,12 @@ const DEPOSIT_RATE = 0.2
 /** Igual que lib/deposit.ts: el anticipo solo se ofrece con 3 o más actividades. */
 const DEPOSIT_MIN_ITEMS = 3
 const MAX_ITEMS = 6
+const PENDING_KEY = "cart"
+/** Lo que hace falta para enseñar la confirmación si el cliente sale y regresa. */
+interface PendingCart {
+	paidMode: "full" | "deposit"
+	totals: { subtotal: number; discount: number; total: number; deposit: number; remaining: number }
+}
 
 function stripeLocale(locale: string): StripeElementLocale {
 	if (locale === "es" || locale === "en" || locale === "fr" || locale === "zh" || locale === "de" || locale === "it") return locale
@@ -124,6 +132,32 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 		}
 	}, [addedFromLink, cartReady, cart, activities, add])
 
+	function finishPayment() {
+		clearPending(PENDING_KEY)
+		clearCart()
+		setStep("result")
+	}
+
+	// Regresó de autorizar en su banco, o recargó la página después de pagar.
+	const resume = useResumePayment<PendingCart>({
+		storageKey: PENDING_KEY,
+		maxDays: 1,
+		ready: cartReady,
+		onPaid: ({ cs, id, amountMxn, data, params }) => {
+			setClientSecret(cs)
+			setFolio(folioFromPaymentIntent(id))
+			setPaidMode(data?.paidMode ?? (params.get("modo") === "deposit" ? "deposit" : "full"))
+			// Sin el detalle guardado (regresó en otro navegador) solo enseñamos lo que Stripe confirma: lo pagado.
+			setTotals(data?.totals ?? { subtotal: 0, discount: 0, total: 0, deposit: amountMxn, remaining: 0 })
+			finishPayment()
+		},
+	})
+
+	// La confirmación es más corta que el formulario: sin esto la pantalla se queda en el pie de página.
+	useEffect(() => {
+		if (step === "result") window.scrollTo({ top: 0, behavior: "instant" })
+	}, [step])
+
 	function addActivity(a: BookableActivity) {
 		if (cart.length >= MAX_ITEMS) return
 		add({ slug: a.slug, title: a.title, cardName: a.cardName, unitAmountMxn: a.unitAmountMxn, image: a.image, dateISO: "", people: 1 })
@@ -141,6 +175,12 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 		setErr(null)
 		setBusy(true)
 		try {
+			// Volvió del formulario de tarjeta: antes de crear otro cobro, ver si el anterior ya entró.
+			if (clientSecret) {
+				const prev = await checkPayment(clientSecret, 2)
+				if (isPaid(prev)) return finishPayment()
+				if (prev.status === "unknown") return setErr(paymentCopy(locale).unknown)
+			}
 			const res = await fetch("/api/create-deposit-intent", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
@@ -153,8 +193,11 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 			if (!res.ok) throw new Error(data.error || "init")
 			setClientSecret(data.clientSecret)
 			setFolio(data.folio)
-			setPaidMode(data.payMode === "deposit" ? "deposit" : "full")
-			setTotals({ subtotal: data.subtotalMxn ?? subtotal, discount: data.discountMxn ?? discount, total: data.totalMxn ?? total, deposit: data.depositMxn ?? deposit, remaining: data.remainingMxn ?? remaining })
+			const mode = data.payMode === "deposit" ? "deposit" : "full"
+			const sums = { subtotal: data.subtotalMxn ?? subtotal, discount: data.discountMxn ?? discount, total: data.totalMxn ?? total, deposit: data.depositMxn ?? deposit, remaining: data.remainingMxn ?? remaining }
+			setPaidMode(mode)
+			setTotals(sums)
+			savePending<PendingCart>(PENDING_KEY, data.clientSecret, { paidMode: mode, totals: sums })
 			setStep("pay")
 		} catch (e2) {
 			setErr(e2 instanceof Error && e2.message !== "init" ? t.errGeneric : t.errGeneric)
@@ -175,8 +218,12 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 			}
 		: undefined
 
+	if (resume.state === "checking" || resume.state === "unknown") {
+		return <PaymentResumeNotice state={resume.state} locale={locale} onRetry={resume.retry} />
+	}
+
 	if (step === "result") {
-		const fullPaid = paidMode === "full" || totals.remaining <= 0
+		const fullPaid = paidMode === "full"
 		return (
 			<div className="dep-result">
 				<ParticipantInfoPrompt clientSecret={clientSecret} locale={locale} />
@@ -191,9 +238,9 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 							<div className="dep-sum-row dep-sum-disc"><span>🎁 {t.discount}</span><strong>−{formatMxn(totals.discount)} MXN</strong></div>
 						</>
 					)}
-					<div className="dep-sum-row"><span>{t.total}</span><strong>{formatMxn(totals.total)} MXN</strong></div>
+					{totals.total > 0 && <div className="dep-sum-row"><span>{t.total}</span><strong>{formatMxn(totals.total)} MXN</strong></div>}
 					<div className="dep-sum-row dep-sum-paid"><span>{fullPaid ? t.paidFull : t.deposit}</span><strong>{formatMxn(totals.deposit)} MXN</strong></div>
-					{!fullPaid && <div className="dep-sum-row"><span>{t.remaining}</span><strong>{formatMxn(totals.remaining)} MXN</strong></div>}
+					{!fullPaid && totals.remaining > 0 && <div className="dep-sum-row"><span>{t.remaining}</span><strong>{formatMxn(totals.remaining)} MXN</strong></div>}
 				</div>
 				{!fullPaid && <p className="dep-note">💵 {t.payNote}</p>}
 				<p className="dep-email-sent">📧 {t.emailSent}</p>
@@ -209,7 +256,7 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 					<div className="dep-pay-amount"><span>{paidMode === "deposit" ? t.deposit : t.dueToday}</span><strong>{formatMxn(totals.deposit)} MXN</strong></div>
 				</div>
 				<Elements stripe={getStripeClient()} options={options}>
-					<DepositPaymentForm locale={locale} full={paidMode !== "deposit"} emailDefault={email} returnUrl={`${window.location.origin}/${locale}/arma-tu-reserva`} onDone={() => { clearCart(); setStep("result") }} />
+					<DepositPaymentForm clientSecret={clientSecret} locale={locale} full={paidMode !== "deposit"} emailDefault={email} returnUrl={`${window.location.origin}/${locale}/arma-tu-reserva?modo=${paidMode}`} onDone={finishPayment} />
 				</Elements>
 			</div>
 		)
@@ -348,7 +395,7 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 							<label className="res-field"><span>{t.name}</span><input type="text" value={name} placeholder={t.namePh} onChange={(e) => setName(e.target.value)} /></label>
 							<label className="res-field"><span>{t.email}</span><input type="email" value={email} placeholder="tu@correo.com" onChange={(e) => setEmail(e.target.value)} /></label>
 							<label className="res-field"><span>{t.phone}</span><input type="tel" value={phone} placeholder={t.phonePh} onChange={(e) => setPhone(e.target.value)} /></label>
-							{err && <p className="checkout-error">⚠️ {err}</p>}
+							{(err || resume.state === "unpaid") && <p className="checkout-error">⚠️ {err ?? paymentCopy(locale).notPaid}</p>}
 							<button type="submit" className="btn btn-teal dep-pay-btn" disabled={busy}>{busy ? t.processing : `${payMode === "deposit" ? t.payBtn : t.payFullBtn} · ${formatMxn(deposit)} MXN`}</button>
 						</form>
 					)}
@@ -358,31 +405,17 @@ export default function DepositBuilder({ locale = "es", activities }: { locale?:
 	)
 }
 
-function DepositPaymentForm({ locale, full, emailDefault, returnUrl, onDone }: { locale: string; full: boolean; emailDefault: string; returnUrl: string; onDone: () => void }) {
+function DepositPaymentForm({ clientSecret, locale, full, emailDefault, returnUrl, onDone }: { clientSecret: string; locale: string; full: boolean; emailDefault: string; returnUrl: string; onDone: () => void }) {
 	const t = copy[locale] ?? copy.es
-	const stripe = useStripe()
-	const elements = useElements()
 	const [email, setEmail] = useState(emailDefault)
-	const [submitting, setSubmitting] = useState(false)
-	const [message, setMessage] = useState<string | null>(null)
-
-	async function handleSubmit(e: FormEvent) {
-		e.preventDefault()
-		if (!stripe || !elements) return
-		setSubmitting(true)
-		setMessage(null)
-		const { error, paymentIntent } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: returnUrl, receipt_email: email || undefined } })
-		setSubmitting(false)
-		if (error) { setMessage(error.message ?? "error"); return }
-		if (paymentIntent && (paymentIntent.status === "succeeded" || paymentIntent.status === "processing")) onDone()
-	}
+	const { submit, submitting, message, ready, checkLabel } = useConfirmPayment({ clientSecret, returnUrl, email, locale, onDone })
 
 	return (
-		<form onSubmit={handleSubmit} className="checkout-form">
+		<form onSubmit={submit} className="checkout-form">
 			<LinkAuthenticationElement options={{ defaultValues: { email: emailDefault } }} onChange={(e) => setEmail(e.value.email)} />
 			<PaymentElement options={{ layout: "tabs" }} />
 			{message && <p className="checkout-error">⚠️ {message}</p>}
-			<button type="submit" className="btn btn-teal checkout-submit" disabled={!stripe || submitting}>{submitting ? t.processing : full ? t.payFull : t.pay}</button>
+			<button type="submit" className="btn btn-teal checkout-submit" disabled={!ready || submitting}>{submitting ? t.processing : checkLabel ?? (full ? t.payFull : t.pay)}</button>
 			<p className="checkout-secure">🔒 {t.secure}</p>
 		</form>
 	)

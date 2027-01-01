@@ -45,12 +45,14 @@ Cada reserva tiene su checklist. Se abre desde la pestaña **Checklist**, la fic
   - Deal personalizado: un renglón con el título y las líneas del deal en notas. Ahí hay que ajustar fechas y personas a mano.
 - **Efectivo, WhatsApp, amigos:** "+ Nueva reserva".
 - **Cambios de fecha, personas o capitán:** se editan en el panel. La revisión de Stripe nunca sobrescribe lo editado, solo agrega pagos nuevos.
+- **Recordatorios por correo:** salen solos 7 y 1 día antes al cliente (y 7, 2 y 1 al equipo), uno por actividad, para tours sueltos, carrito y links. Usan la fecha y el correo del panel: si mueves una reserva, el aviso sale con la fecha nueva; si la cancelas, no sale. Las reservas capturadas a mano no los reciben.
 - **Cancelar:** una reserva de la página se marca como cancelada (no reembolsa nada en Stripe); una manual se borra.
 
 ## Configuración (una sola vez)
 
 1. **Base de datos:** si ya conectaste Upstash para el bot de WhatsApp, no hay que hacer nada. Si no: Vercel → Storage → Marketplace → Upstash for Redis → conectar al proyecto → redeploy.
 2. **Contraseña:** es `DEAL_ADMIN_KEY`, la misma de /arma-deal. Para una distinta, define `RESERVAS_PANEL_KEY` en Vercel.
+   - Acceso sin pantalla de entrada (para Claude): la API acepta `Authorization: Bearer <llave>`. La llave es `RESERVAS_API_KEY` si está definida en Vercel; si no, la misma contraseña del panel. Para cortar el acceso, define o cambia `RESERVAS_API_KEY`.
 3. **Importar el Excel:** entra al panel e importa el Excel de actividades.
    - Los pagos de la página anteriores a la última vez que guardaste el archivo se toman del Excel; los posteriores entran desde Stripe.
    - Volver a importar reemplaza solo lo importado antes.

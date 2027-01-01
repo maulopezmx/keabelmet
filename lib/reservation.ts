@@ -64,9 +64,9 @@ function reservationLines(r: { folio: string; expeditionName: string; cardName: 
 	const t = labels[L] ?? labels.es
 	return [
 		`${t.folio}: ${r.folio}`,
-		`${t.tour}: ${r.expeditionName} — ${r.cardName}`,
+		`${t.tour}: ${[r.expeditionName, r.cardName].filter(Boolean).join(" — ")}`,
 		`${t.fecha}: ${fecha}`,
-		`${t.personas}: ${r.people}`,
+		...(r.people > 0 ? [`${t.personas}: ${r.people}`] : []),
 		`${t.total}: ${formatMxn(r.totalMxn)} MXN`,
 	].join("\n")
 }

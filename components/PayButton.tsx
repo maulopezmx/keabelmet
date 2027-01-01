@@ -1,18 +1,17 @@
 "use client"
 
-import { useEffect, useMemo, useState, type FormEvent } from "react"
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react"
 import { createPortal } from "react-dom"
 import {
 	Elements,
 	PaymentElement,
 	LinkAuthenticationElement,
-	useStripe,
-	useElements,
 } from "@stripe/react-stripe-js"
 import type { StripeElementLocale, StripeElementsOptions } from "@stripe/stripe-js"
 import { getStripeClient } from "@/lib/stripe-client"
-import { dateNote, getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
+import { dateIssue, dateNote, getSeason, seasonLabel, isDateInSeason } from "@/lib/expedition-seasons"
 import { formatMxn } from "@/lib/reservation"
+import { checkPayment, clearPending, isPaid, loadPending, paymentCopy, savePending, useConfirmPayment, type PaidStatus } from "@/lib/payment-check"
 import { rideAddonAvailable, rideAddonMxn, rideRoute, rideUnitLabel, RIDE_NOT_INCLUDED } from "@/lib/ride-addon"
 import { groupUnitPrice, smallGroupRule } from "@/lib/group-pricing"
 import Voucher from "@/components/Voucher"
@@ -206,17 +205,49 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 		return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev }
 	}, [onClose])
 
+	const pendingKey = `tour:${slug}`
+	const modalRef = useRef<HTMLDivElement>(null)
+
+	function finishPayment(status: PaidStatus) {
+		clearPending(pendingKey)
+		setResultStatus(status)
+		setStep("result")
+	}
+
+	// La confirmación es más corta que el formulario: que se vea desde arriba.
+	useEffect(() => {
+		if (step !== "result" || !modalRef.current) return
+		modalRef.current.scrollTop = 0
+		modalRef.current.scrollIntoView({ block: "start", behavior: "instant" })
+	}, [step])
+
 	async function submitDetails(e: FormEvent) {
 		e.preventDefault()
 		if (!dateISO) return setErr(t.errDate)
 		if (dateISO <= new Date().toISOString().slice(0, 10)) return setErr(t.errPast)
-		if (!isDateInSeason(slug, dateISO)) return setErr(dateNote(slug, locale) || t.errSeason)
+		if (!isDateInSeason(slug, dateISO)) return setErr(dateIssue(slug, locale, dateISO) || t.errSeason)
 		if (name.trim().length < 2) return setErr(t.errName)
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr(t.errEmail)
 		if (phone.trim().length < 7) return setErr(t.errPhone)
 		setErr(null)
 		setBusy(true)
 		try {
+			// Antes de crear otro cobro, ver si ya entró el que había empezado: al volver a editar sus datos,
+			// o si cerró la ventana y está repitiendo la misma reserva.
+			const saved = loadPending<Reservation>(pendingKey, 1)
+			const same = saved && saved.data.dateISO === dateISO && saved.data.people === people && saved.data.email === email.trim() ? saved : null
+			const prevSecret = clientSecret ?? same?.cs
+			if (prevSecret) {
+				const prev = await checkPayment(prevSecret, 2)
+				if (isPaid(prev)) {
+					if (!clientSecret && same) {
+						setClientSecret(same.cs)
+						setReservation(same.data)
+					}
+					return finishPayment(prev.status)
+				}
+				if (prev.status === "unknown") return setErr(paymentCopy(locale).unknown)
+			}
 			const res = await fetch("/api/create-payment-intent", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
@@ -228,8 +259,10 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 			})
 			const data = await res.json()
 			if (!res.ok) throw new Error(data.error || "init")
+			const booked: Reservation = { dateISO, people, quantity, totalMxn: data.totalMxn ?? totalMxn, name: name.trim(), email: email.trim(), phone: phone.trim(), folio: data.folio, paymentIntentId: data.paymentIntentId }
+			savePending(pendingKey, data.clientSecret, booked)
 			setClientSecret(data.clientSecret)
-			setReservation({ dateISO, people, quantity, totalMxn: data.totalMxn ?? totalMxn, name: name.trim(), email: email.trim(), phone: phone.trim(), folio: data.folio, paymentIntentId: data.paymentIntentId })
+			setReservation(booked)
 			setStep("pay")
 		} catch {
 			setErr(t.errGeneric)
@@ -263,7 +296,7 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 
 	const modal = (
 		<div className="checkout-overlay" onMouseDown={onClose}>
-			<div className={`checkout-modal${image ? " has-hero" : ""}`} onMouseDown={(e) => e.stopPropagation()}>
+			<div ref={modalRef} className={`checkout-modal${image ? " has-hero" : ""}`} onMouseDown={(e) => e.stopPropagation()}>
 				{image && <img src={image} alt={expeditionName} className="checkout-hero" />}
 				<button type="button" className="checkout-close" onClick={onClose} aria-label={t.close}>×</button>
 
@@ -353,11 +386,13 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 				{step === "pay" && clientSecret && options && reservation && (
 					<Elements stripe={getStripeClient()} options={options}>
 						<PaymentForm
+							clientSecret={clientSecret}
 							locale={locale}
 							emailDefault={reservation.email}
 							returnUrl={`${window.location.origin}/${locale}/reserva/${reservation.paymentIntentId}`}
 							onBack={() => setStep("details")}
-							onDone={(status) => { setResultStatus(status); setStep("result") }}
+							onDone={finishPayment}
+							onPending={() => finishPayment("processing")}
 						/>
 					</Elements>
 				)}
@@ -379,38 +414,19 @@ function CheckoutModal({ slug, expeditionName, cardName, unitAmountMxn, perPerso
 	return createPortal(modal, document.body)
 }
 
-function PaymentForm({ locale, emailDefault, returnUrl, onBack, onDone }: { locale: string; emailDefault: string; returnUrl: string; onBack: () => void; onDone: (status: "succeeded" | "processing") => void }) {
+function PaymentForm({ clientSecret, locale, emailDefault, returnUrl, onBack, onDone, onPending }: { clientSecret: string; locale: string; emailDefault: string; returnUrl: string; onBack: () => void; onDone: (status: PaidStatus) => void; onPending: () => void }) {
 	const t = copy[locale] ?? copy.es
-	const stripe = useStripe()
-	const elements = useElements()
 	const [email, setEmail] = useState(emailDefault)
-	const [submitting, setSubmitting] = useState(false)
-	const [message, setMessage] = useState<string | null>(null)
-
-	async function handleSubmit(e: FormEvent) {
-		e.preventDefault()
-		if (!stripe || !elements) return
-		setSubmitting(true)
-		setMessage(null)
-		const { error, paymentIntent } = await stripe.confirmPayment({
-			elements,
-			redirect: "if_required",
-			confirmParams: { return_url: returnUrl, receipt_email: email || undefined },
-		})
-		setSubmitting(false)
-		if (error) { setMessage(error.message ?? "error"); return }
-		if (paymentIntent?.status === "succeeded") onDone("succeeded")
-		else if (paymentIntent) onDone("processing")
-	}
+	const { submit, submitting, message, ready, checkLabel } = useConfirmPayment({ clientSecret, returnUrl, email, locale, onDone, onPending })
 
 	return (
-		<form onSubmit={handleSubmit} className="checkout-form">
+		<form onSubmit={submit} className="checkout-form">
 			<button type="button" className="checkout-back" onClick={onBack}>{t.editDetails}</button>
 			<LinkAuthenticationElement options={{ defaultValues: { email: emailDefault } }} onChange={(e) => setEmail(e.value.email)} />
 			<PaymentElement options={{ layout: "tabs" }} />
 			{message && <p className="checkout-error">⚠️ {message}</p>}
-			<button type="submit" className="btn btn-teal checkout-submit" disabled={!stripe || submitting}>
-				{submitting ? t.processing : t.pay}
+			<button type="submit" className="btn btn-teal checkout-submit" disabled={!ready || submitting}>
+				{submitting ? t.processing : checkLabel ?? t.pay}
 			</button>
 			<p className="checkout-secure">🔒 {t.secure}</p>
 		</form>

@@ -3,6 +3,7 @@ import { isValidLocale, defaultLocale } from "@/lib/i18n"
 import { getStripe } from "@/lib/stripe"
 import { folioFromPaymentIntent } from "@/lib/reservation"
 import { getActivityDetails } from "@/lib/activity-details"
+import { getBooking } from "@/lib/bookings"
 import { Suspense } from "react"
 import Voucher, { type VoucherData } from "@/components/Voucher"
 import ParticipantInfoFromUrl from "@/components/ParticipantInfoFromUrl"
@@ -34,11 +35,13 @@ export default async function ReservaPage({ params }: { params: Promise<{ locale
 		if ((pi.status === "succeeded" || pi.status === "processing") && m.slug) {
 			const vLocale = isValidLocale(m.locale) ? m.locale : locale
 			const details = getActivityDetails(m.slug, vLocale, m.cardName || undefined)
+			// Si la reserva se movió en el panel, el voucher muestra la fecha nueva.
+			const booking = await getBooking(`${pi.id}#0`).catch(() => null)
 			voucher = {
 				folio: folioFromPaymentIntent(pi.id),
 				expeditionName: m.expeditionName || m.slug,
 				cardName: m.cardName || "",
-				dateISO: m.dateISO || "",
+				dateISO: booking?.dateISO || m.dateISO || "",
 				people: Number(m.people) || 1,
 				totalMxn: Number(m.totalMxn) || Math.round((pi.amount || 0) / 100),
 				locale: vLocale,

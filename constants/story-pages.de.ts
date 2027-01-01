@@ -730,19 +730,23 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				],
 			},
 			{
-				type: "prose",
+				type: "mediaSplit",
+				portrait: true,
+				media: { src: "/tiburon-ballena-ojo-de-cerca.jpg", alt: "Auge und Maul eines Walhais nahe der Oberfläche in La Paz, Baja California Sur" },
 				kicker: "Der sanfteste Riese des Ozeans",
-				heading: "Was ihn wirklich ausmacht, ist nicht seine Größe. Es ist seine Ruhe.",
+				title: "Was ihn wirklich ausmacht, ist nicht seine Größe. Es ist seine Ruhe.",
 				paragraphs: [
 					"Manche Tiere flößen wegen ihrer Größe Respekt ein. Der Walhai auch. Aber nach ein paar Sekunden merkst du, dass das Beeindruckende nicht ist, wie groß er ist, sondern wie ruhig.",
 					"Er schwimmt langsam. Er beachtet uns nicht. Und er zieht weiter, während er nahe der Oberfläche Plankton frisst.",
-					{ lead: "Wir stehen keinem Raubtier gegenüber. Wir stehen einem der friedlichsten Tiere des Ozeans gegenüber." },
+					"Wir stehen keinem Raubtier gegenüber. Wir stehen einem der friedlichsten Tiere des Ozeans gegenüber.",
 					"Ein paar Minuten lang dürfen wir ihn begleiten, immer mit Respekt vor seinem Raum und den Regeln, die diese Begegnung möglich machen.",
 				],
 			},
 			{
 				type: "mediaBanner",
-				media: { src: "/tiburon-ballena-drone.jpg", alt: "Luftaufnahme des Walhais mit zwei Schwimmern in respektvollem Abstand in La Paz" },
+				media: { src: "/tiburon-ballena-boca-abierta-reflejo.jpg", alt: "Walhai mit offenem Maul und seiner Spiegelung an der Oberfläche in La Paz", position: "50% 45%" },
+				align: "bottom",
+				size: "sm",
 				quote: "Man muss etwas nicht berühren, um sich ein Leben lang daran zu erinnern.",
 			},
 			{
@@ -777,6 +781,18 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 				],
 			},
 			{
+				type: "gallery",
+				portrait: true,
+				kicker: "Unter Wasser",
+				title: "Was du sehen kannst, wenn du das Gesicht ins Wasser hältst",
+				items: [
+					{ src: "/tiburon-ballena-boca-abierta-superficie.jpg", alt: "Walhai von vorn mit offenem Maul unter der Oberfläche in La Paz", caption: "Das offene Maul beim Fressen" },
+					{ src: "/tiburon-ballena-lunares-cabeza-a-cola.jpg", alt: "Punkte und Linien auf dem Rücken eines Walhais, vom Kopf bis zum Schwanz, in La Paz", caption: "Seine Punkte, vom Kopf bis zum Schwanz" },
+					{ src: "/tiburon-ballena-alimentandose-vertical.jpg", alt: "Walhai frisst fast senkrecht an der Oberfläche in La Paz", position: "50% 0%", caption: "Fressen in fast senkrechter Haltung" },
+					{ src: "/tiburon-ballena-aleta-caudal.jpg", alt: "Schwanz eines Walhais, der zur Oberfläche schwimmt, in La Paz", caption: "Die ruhige Kraft seines Schwanzes" },
+				],
+			},
+			{
 				type: "seasons",
 				ink2: true,
 				kicker: "Wähle deine Abfahrt",
@@ -790,6 +806,8 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 			},
 			{
 				type: "callout",
+				bg: { src: "/tiburon-ballena-boca-abierta-perfil.jpg", alt: "Walhai im Profil mit offenem Maul unter Wasser in La Paz", position: "72% 8%" },
+				photoTop: true,
 				heading: "Wir kommen nicht, um Tiere zu verfolgen. Wir kommen, um das Wasser mit ihnen zu teilen.",
 				paragraphs: [
 					"Wenn wir ins Wasser gehen, sind wir diejenigen, die sich anpassen müssen. Wir versperren ihm nie den Weg. Wir schwimmen nie vor ihm. Wir versuchen nie, ihn zu berühren.",
@@ -920,7 +938,8 @@ export const storyPagesDe: Record<string, StoryPageData> = {
 			},
 			{
 				type: "mediaBanner",
-				media: { suggest: "Silhouette des Walhais von unten gegen das Licht der Oberfläche, ein Gefühl von Ruhe und Größe." },
+				media: { src: "/tiburon-ballena-cuerpo-completo.jpg", alt: "Ganzer Walhai im blauen Wasser von La Paz", position: "50% 25%" },
+				size: "sm",
 				quote: "Vielleicht kommst du und denkst an seine Größe. Aber wahrscheinlich gehst du und erinnerst dich an seine Ruhe.",
 				align: "bottom",
 			},

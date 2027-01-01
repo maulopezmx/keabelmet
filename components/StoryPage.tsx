@@ -125,7 +125,7 @@ export interface StoryHero {
 export type Block =
   | { type: "quickfacts"; items: { value: string; label: string }[] }
   | { type: "prose"; id?: string; kicker?: string; heading?: string; paragraphs: (string | { lead: string })[]; ink2?: boolean }
-  | { type: "callout"; heading: string; paragraphs: string[]; ink2?: boolean; /** Foto de fondo detrás del recuadro. */ bg?: Media }
+  | { type: "callout"; heading: string; paragraphs: string[]; ink2?: boolean; /** Foto de fondo detrás del recuadro. */ bg?: Media; /** En celular, la foto va completa arriba del texto en vez de quedar tapada. */ photoTop?: boolean }
   | { type: "timeline"; id?: string; kicker?: string; title?: string; note?: string; ink2?: boolean; items: { time?: string; title: string; paragraphs: string[]; media?: Media }[] }
   | { type: "seasons"; kicker?: string; title?: string; intro?: string; ink2?: boolean; items: { name: string; text: string }[] }
   | { type: "faunaCalendar"; kicker?: string; title?: string; intro?: string; ink2?: boolean }
@@ -133,9 +133,9 @@ export type Block =
   | { type: "mediaBanner"; media: Media; quote?: string; sub?: string; align?: "bottom"; /** Texto más chico para que se vea la foto (md: un poco; sm: bastante). */ size?: "sm" | "md" }
   /** Galería deslizable de fotos a lo ancho; el texto va arriba, fuera de las fotos. */
   | { type: "carousel"; ink2?: boolean; kicker?: string; quote?: string; items: { src: string; alt: string; caption?: string }[] }
-  | { type: "mediaSplit"; media: Media; reverse?: boolean; ink2?: boolean; kicker?: string; title: string; paragraphs: string[] }
+  | { type: "mediaSplit"; media: Media; /** Foto vertical: se muestra completa, más alta. */ portrait?: boolean; reverse?: boolean; ink2?: boolean; kicker?: string; title: string; paragraphs: string[] }
   | { type: "video"; ink2?: boolean; kicker?: string; title?: string; media: Media }
-  | { type: "gallery"; ink2?: boolean; kicker?: string; title?: string; cols?: 3 | 4; items: Media[] }
+  | { type: "gallery"; ink2?: boolean; kicker?: string; title?: string; cols?: 3 | 4; /** Fotos verticales (3:4); en celular van de dos en dos. */ portrait?: boolean; items: Media[] }
   | { type: "encounters"; kicker?: string; title?: string; intro?: string; ink2?: boolean; items: { title: string; text: string; media: Media }[] }
   | { type: "checklist"; kicker?: string; title?: string; ink2?: boolean; /** media: foto opcional arriba de cada recuadro. */ good: { title: string; items: string[]; media?: Media }; bad: { title: string; items: string[]; media?: Media } }
   | { type: "details"; kicker?: string; title?: string; ink2?: boolean; items: { title: string; text: string }[] }
@@ -307,7 +307,7 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
 
           case "callout":
             return (
-              <section key={i} className={sec(b.ink2, b.bg?.src ? "sp-callout-bg" : "", !b.bg?.src)}>
+              <section key={i} className={sec(b.ink2, b.bg?.src ? `sp-callout-bg${b.photoTop ? " photo-top" : ""}` : "", !b.bg?.src)}>
                 {b.bg?.src && <MediaSlot media={b.bg} className="callout-bg" />}
                 <div className="sp-callout">
                   <h3>{b.heading}</h3>
@@ -658,7 +658,7 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
           case "mediaSplit":
             return (
               <section key={i} className={b.ink2 ? "sp-ink2" : undefined}>
-                <div className={`media-split${b.reverse ? " rev" : ""}`}>
+                <div className={`media-split${b.reverse ? " rev" : ""}${b.portrait ? " portrait" : ""}`}>
                   <div className="ms-media"><MediaSlot media={b.media} /></div>
                   <div className="ms-text">
                     {b.kicker && <span className="kicker">{b.kicker}</span>}
@@ -693,7 +693,7 @@ export default function StoryPage({ data, locale = defaultLocale, slug }: { data
                     {b.title && <h2>{b.title}</h2>}
                   </div>
                 )}
-                <div className={`media-gallery g${b.cols ?? 4}`}>
+                <div className={`media-gallery g${b.cols ?? 4}${b.portrait ? " portrait" : ""}`}>
                   {b.items.map((m, j) => <MediaSlot key={j} media={m} />)}
                 </div>
               </section>
