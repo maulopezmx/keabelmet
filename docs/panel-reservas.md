@@ -26,6 +26,8 @@ Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = f
 - **Lugares apartados** (con otro operador): se anota cuántos y con quién. Si pasan de las personas de la reserva, pide confirmar y deja una alerta; si cambia la cantidad de gente, también avisa.
 - **¿Ya saben todo?** Un aviso para el cliente y uno por cada persona del equipo (operador, capitán, guía). Pasos: poner hora, lugar y quién recibe → copiar el mensaje → "Ya le avisé" → "Ya me confirmó". Solo queda en verde cuando confirma. Si después cambia la fecha, hora, lugar, gente o tallas, vuelve a pedir el aviso. El panel no manda mensajes.
 - **Salida lista:** aparece cuando la operación está completa, aunque falte dinero (eso se ve aparte).
+- **Horas, lugar y contacto:** se piden check-in y salida por separado. Los lugares guardados llevan su Google Maps (`PLACES` en `lib/comms.ts`); para otro lugar se pega el link. Los horarios fijos (`SLOTS`) son los mismos que da el bot: si cambian, cambiar los dos.
+- **Contactos ya usados:** salen solos de las reservas anteriores, con el último teléfono de cada nombre.
 - **Revisa esto primero** (pestaña Checklist): lugares que no cuadran, y salidas de hoy o mañana donde alguien no ha confirmado.
 - **Cliente:** muestra cuánto falta. "Ya me pagó el resto" pone la reserva como liquidada.
 - **Proveedores:** un renglón por lugar con operador, lancha, capitán, guía, transporte, comida y bebidas u otro, con monto y si ya se pagó. Si no hay desglose, usa el **Costo** de la reserva. Si el desglose no coincide con el costo, un botón lo pasa a Finanzas.

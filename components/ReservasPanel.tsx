@@ -8,6 +8,7 @@ import PanelAnalisis from "./PanelAnalisis"
 import PanelInventario from "./PanelInventario"
 import PanelRadarIA from "./PanelRadarIA"
 import PanelChecklist, { CheckPill, ChecklistModal, type SaveCheck } from "./PanelChecklist"
+import { contactsOf } from "@/lib/comms"
 import { TripStatus } from "./PanelComms"
 import { EMPTY_CHECK, checkItems, progress, type CheckItem, type Checklist } from "@/lib/checklist"
 import { DIET_LABEL_ES, SEX_LABEL_ES, SHOE_LABEL, WETSUIT_MX, finToMx, hasMissingSizes, infoRef, type ParticipantInfo } from "@/lib/participants"
@@ -450,7 +451,7 @@ export default function ReservasPanel() {
 			)}
 			</>)}
 
-			{checking && <ChecklistModal key={checking.id} booking={checking} check={checks[checking.id] ?? EMPTY_CHECK} info={infoOf(checking, state.participantInfo)} all={all} today={t0.iso} inventory={state.inventory ?? []} onSave={saveCheck} onClose={() => setCheckId(null)} onEdit={() => { setEdit(checking); setCheckId(null) }} />}
+			{checking && <ChecklistModal key={checking.id} booking={checking} check={checks[checking.id] ?? EMPTY_CHECK} info={infoOf(checking, state.participantInfo)} all={all} today={t0.iso} inventory={state.inventory ?? []} contacts={contactsOf(all, checks)} onSave={saveCheck} onClose={() => setCheckId(null)} onEdit={() => { setEdit(checking); setCheckId(null) }} />}
 			{edit && <Editor booking={edit} info={infoOf(edit, state.participantInfo)} activities={activities} busy={busy} onSave={save} onDelete={remove} onClose={() => setEdit(null)} />}
 		</main>
 	)

@@ -23,7 +23,8 @@ import {
 	type PayRole,
 	type ProviderPay,
 } from "@/lib/checklist"
-import { CommsSection, TripStatus, seatsAlert } from "./PanelComms"
+import { CommsSection, SavedContacts, TripStatus, seatsAlert } from "./PanelComms"
+import type { Contact } from "@/lib/comms"
 import { GearDays, GearSection, ModeSection } from "./PanelGear"
 import { pendingOf, type InventoryItem } from "@/lib/finance-calc"
 import type { ParticipantInfo } from "@/lib/participants"
@@ -74,7 +75,7 @@ const NEXT: Record<CheckKey, string> = {
 	transport: "Organiza el transporte",
 	sizes: "Consigue las tallas del grupo",
 	seats: "Revisa los lugares apartados",
-	time: "Pon hora, lugar y quién recibe",
+	time: "Pon horas, lugar y quién recibe",
 	clientKnows: "Avísale al cliente y espera su confirmación",
 	crewKnows: "Avísale a quien los recibe y espera su confirmación",
 	gear: "Prepara el equipo",
@@ -263,7 +264,7 @@ function Field({ value, onCommit, ...rest }: { value: string; onCommit: (v: stri
 	)
 }
 
-export function ChecklistModal({ booking, check, info, all, today, inventory, onSave, onClose, onEdit }: { booking: Booking; check: Checklist; info: ParticipantInfo | null; all: Booking[]; today: string; inventory: InventoryItem[]; onSave: SaveCheck; onClose: () => void; onEdit: () => void }) {
+export function ChecklistModal({ booking, check, info, all, today, inventory, contacts, onSave, onClose, onEdit }: { booking: Booking; check: Checklist; info: ParticipantInfo | null; all: Booking[]; today: string; inventory: InventoryItem[]; contacts: Contact[]; onSave: SaveCheck; onClose: () => void; onEdit: () => void }) {
 	const [c, setC] = useState(check)
 	const [b, setB] = useState(booking)
 	const [status, setStatus] = useState<"" | "saving" | "saved" | "error">("")
@@ -309,7 +310,7 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 	}
 
 	const fields: Partial<Record<CheckItem["key"], React.ReactNode>> = {
-		captain: <Field aria-label={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} placeholder={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} value={b.captain} onCommit={(v) => apply({}, { captain: v })} />,
+		captain: <><Field aria-label={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} placeholder={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} value={b.captain} onCommit={(v) => apply({}, { captain: v })} /><SavedContacts contacts={contacts} current={b.captain} open={!b.captain} onPick={(x) => apply(c.contactName || c.contactPhone ? {} : { contactPhone: x.phone }, { captain: x.name })} /></>,
 		guide: <Field aria-label="Nombre del guía" placeholder="Nombre del guía" value={b.guide} onCommit={(v) => apply({}, { guide: v })} />,
 	}
 
@@ -393,7 +394,7 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 					</section>
 				))}
 
-				<CommsSection b={b} c={c} info={info} today={today} apply={apply} field={field} />
+				<CommsSection contacts={contacts} b={b} c={c} info={info} today={today} apply={apply} field={field} />
 
 				<GearSection booking={b} c={c} info={info} inventory={inventory} apply={apply} />
 
