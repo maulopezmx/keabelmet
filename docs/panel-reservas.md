@@ -34,6 +34,7 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
   - Deal personalizado: un renglón con el título y las líneas del deal en notas. Ahí hay que ajustar fechas y personas a mano.
 - **Efectivo, WhatsApp, amigos:** "+ Nueva reserva".
 - **Cambios de fecha, personas o capitán:** se editan en el panel. La revisión de Stripe nunca sobrescribe lo editado, solo agrega pagos nuevos.
+- **Recordatorios por correo:** salen solos 7 y 1 día antes al cliente (y 7, 2 y 1 al equipo), uno por actividad, para tours sueltos, carrito y links. Usan la fecha y el correo del panel: si mueves una reserva, el aviso sale con la fecha nueva; si la cancelas, no sale. Las reservas capturadas a mano no los reciben.
 - **Cancelar:** una reserva de la página se marca como cancelada (no reembolsa nada en Stripe); una manual se borra.
 
 ## Configuración (una sola vez)
