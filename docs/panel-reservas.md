@@ -11,6 +11,8 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 
 ## Checklist por reserva
 
+Pensado para que lo use alguien nuevo: los pasos van numerados, "Sigue esto" lleva a lo que falta y la pestaña tiene una guía ("¿Cómo se usa?").
+
 Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = falta, gris = no aplica); al tocarlo se abren sus datos. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
 
 - **¿Quién va?** Tres opciones (la lista de equipo de cada tour está en `lib/gear.ts`):

@@ -74,13 +74,25 @@ function VestAsk({ c, info, people, apply }: { c: Checklist; info: ParticipantIn
 	return (
 		<>
 			<h4 id="ck-chalecos" className={s.ckSec}><LifeBuoy size={16} /> ¿Quién necesita chaleco especial?</h4>
+			<p className={s.ckHelp}>Pregúntale al cliente si van niños o alguien que no sabe nadar.</p>
 			<div className={s.ckModes}>{step("kids", Baby, "Niños")}{step("noSwim", LifeBuoy, "No saben nadar")}</div>
 			{!c.vests && <button type="button" className={`${s.ckBig} ${s.ckAll}`} onClick={() => apply({ vests: v })}><Check size={18} /> {v.kids ? "Ya pregunté, está bien así" : "Ya pregunté, nadie"}</button>}
 		</>
 	)
 }
 
-/** Dentro de la reserva: quién va y qué equipo hay que llevar. */
+/** Paso 1: quién va. */
+export function ModeSection({ c, apply }: { c: Checklist; apply: (p: CheckPatch) => void }) {
+	return (
+		<section id="ck-quien">
+			<h4 className={s.ckSec}><UserCheck size={16} /> ¿Quién va?</h4>
+			<p className={s.ckHelp}>Empieza por aquí. Lo demás cambia según lo que elijas.</p>
+			<ModePick mode={c.mode} onPick={(mode) => apply({ mode })} />
+		</section>
+	)
+}
+
+/** Dentro de la reserva: chalecos y qué equipo hay que llevar. */
 export function GearSection({ booking, c, info, inventory, apply }: { booking: { activity: string; people: number }; c: Checklist; info: ParticipantInfo | null; inventory: InventoryItem[]; apply: (p: CheckPatch) => void }) {
 	const [extra, setExtra] = useState("")
 	const items = gearItems(booking, c, info)
@@ -92,13 +104,12 @@ export function GearSection({ booking, c, info, inventory, apply }: { booking: {
 		setExtra("")
 	}
 	return (
-		<>
-			<h4 className={s.ckSec}><UserCheck size={16} /> ¿Quién va?</h4>
-			<ModePick mode={c.mode} onPick={(mode) => apply({ mode })} />
+		<section id="ck-equipo">
 			{c.mode && asksVests(booking.activity) && <VestAsk c={c} info={info} people={Math.max(1, booking.people)} apply={apply} />}
 			{c.mode && (
 				<>
 					<h4 className={s.ckSec}><Backpack size={16} /> {c.mode !== "tercero" ? `Equipo para llevar · ${items.filter((i) => i.state === "ok").length}/${items.filter((i) => i.state !== "na").length}` : "¿Llevamos algo nosotros?"}</h4>
+					<p className={s.ckHelp}>{c.mode !== "tercero" ? "Toca cada cosa cuando ya esté lista. Si algo no hace falta, quítalo con la ✕." : "El operador pone el equipo. Anota aquí solo si vamos a mandar algo extra."}</p>
 					{items.length > 0 && <GearTiles items={items} inventory={inventory} onToggle={(i) => i.ask ? document.getElementById("ck-chalecos")?.scrollIntoView({ behavior: "smooth", block: "center" }) : apply({ gear: { [i.key]: i.state === "todo" ? i.qty : 0 } })} onSkip={(i) => (i.extra ? apply({ extras: c.extras.filter((x) => x.id !== i.key) }) : apply({ gear: { [i.key]: "na" } }))} />}
 					<div className={s.ckExtra}>
 						<input className={s.input} aria-label="Agregar otra cosa" placeholder="Agregar otra cosa" value={extra} maxLength={60} onChange={(e) => setExtra(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
@@ -107,7 +118,7 @@ export function GearSection({ booking, c, info, inventory, apply }: { booking: {
 					{left.length > 1 && <button type="button" className={`${s.ckBig} ${s.ckAll}`} onClick={() => apply({ gear: Object.fromEntries(left.map((i) => [i.key, i.qty])) })}><Check size={18} /> Todo el equipo listo</button>}
 				</>
 			)}
-		</>
+		</section>
 	)
 }
 

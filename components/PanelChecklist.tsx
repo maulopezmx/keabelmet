@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRef, useState } from "react"
-import { Backpack, Banknote, CalendarDays, Car, Check, AlertTriangle, Compass, HandCoins, ListChecks, MapPin, MessageCircle, Package, Plus, Ruler, Send, Ship, Ticket, User, UserCheck, Users, Utensils, Wallet, X, type LucideIcon } from "lucide-react"
+import { Backpack, Banknote, CalendarDays, Car, Check, AlertTriangle, ArrowRight, CircleHelp, Compass, HandCoins, ListChecks, MapPin, MessageCircle, Package, Plus, Ruler, Send, Ship, Ticket, User, UserCheck, Users, Utensils, Wallet, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import {
 	EMPTY_CHECK,
@@ -24,7 +24,7 @@ import {
 	type ProviderPay,
 } from "@/lib/checklist"
 import { CommsSection, TripStatus, seatsAlert } from "./PanelComms"
-import { GearDays, GearSection } from "./PanelGear"
+import { GearDays, GearSection, ModeSection } from "./PanelGear"
 import { pendingOf, type InventoryItem } from "@/lib/finance-calc"
 import type { ParticipantInfo } from "@/lib/participants"
 
@@ -54,8 +54,56 @@ const META: Record<CheckKey, { icon: LucideIcon; short: string }> = {
 const ROLE_ICON: Record<PayRole, LucideIcon> = { lugar: Ticket, lancha: Ship, capitan: User, guia: Compass, transporte: Car, comida: Utensils, otro: Package }
 const ROLE_SHORT: Record<PayRole, string> = { ...PAY_ROLE_LABEL, lugar: "Su lugar", comida: "Comida", otro: "Otro" }
 const GROUPS: { title: string; icon: LucideIcon; keys: CheckKey[] }[] = [
-	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "transport", "sizes"] },
+	{ title: "Quién se encarga", icon: Ship, keys: ["captain", "guide", "transport", "sizes"] },
 ]
+
+/** El orden de los pasos dentro de la reserva, y qué hacer en cada uno. */
+const STEPS: { id: string; keys: CheckKey[] }[] = [
+	{ id: "ck-quien", keys: ["operator"] },
+	{ id: "ck-encargados", keys: ["captain", "guide", "transport", "sizes"] },
+	{ id: "ck-lugares", keys: ["seats"] },
+	{ id: "ck-datos", keys: ["time"] },
+	{ id: "ck-avisos", keys: ["clientKnows", "crewKnows"] },
+	{ id: "ck-equipo", keys: ["gear"] },
+	{ id: "ck-dinero", keys: ["clientPaid", "providersPaid"] },
+]
+const NEXT: Record<CheckKey, string> = {
+	operator: "Elige quién va",
+	captain: "Escribe quién los lleva o los recibe",
+	guide: "Escribe quién es el guía",
+	transport: "Organiza el transporte",
+	sizes: "Consigue las tallas del grupo",
+	seats: "Revisa los lugares apartados",
+	time: "Pon hora, lugar y quién recibe",
+	clientKnows: "Avísale al cliente y espera su confirmación",
+	crewKnows: "Avísale a quien los recibe y espera su confirmación",
+	gear: "Prepara el equipo",
+	clientPaid: "Revisa el pago del cliente",
+	providersPaid: "Revisa el pago a proveedores",
+}
+
+/** Guía corta para quien usa el panel por primera vez. */
+function HowTo() {
+	const step = (Icon: LucideIcon, title: string, text: string) => <li><span><Icon size={22} /></span><div><b>{title}</b><small>{text}</small></div></li>
+	return (
+		<details className={s.ckHow}>
+			<summary><CircleHelp size={20} /> ¿Cómo se usa?</summary>
+			<p>Cada tarjeta es una reserva. La meta es que todas digan <b>“Salida lista”</b> antes del día del tour.</p>
+			<div className={s.ckLegend}>
+				<span><i className={s.ckDotOk}><Check size={15} /></i> Listo</span>
+				<span><i className={s.ckDot}><Ship size={15} /></i> Falta</span>
+			</div>
+			<ol>
+				{step(AlertTriangle, "Empieza por “Revisa esto primero”", "Ahí sale lo urgente: salidas de hoy o mañana, y lugares que no cuadran.")}
+				{step(ListChecks, "Abre la reserva", "Arriba dice “Sigue esto”. Tócalo y te lleva al paso que falta.")}
+				{step(MessageCircle, "Avisa a los dos", "Al cliente y a quien lo recibe. El panel arma el mensaje y tú lo mandas.")}
+				{step(Check, "Marca cuando te confirmen", "Si no han contestado, todavía no está listo.")}
+				{step(Backpack, "Prepara el equipo", "En “Equipo por día” ves la suma de todo lo que hay que llevar.")}
+			</ol>
+			<p>Todo se guarda solo. Si cambias la hora, el lugar o la gente, el panel te pide avisar otra vez.</p>
+		</details>
+	)
+}
 
 /** Fotos reales que ya usa la web. */
 const PHOTO: Record<string, string> = {
@@ -166,6 +214,7 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, invent
 				{kpi(HandCoins, "Te deben", money(sum("client")))}
 				{kpi(Wallet, "Debes", money(sum("prov")))}
 			</div>
+			<HowTo />
 			{urgent.length > 0 && (
 				<div className={s.ckUrgent}>
 					<h3><AlertTriangle size={18} /> Revisa esto primero</h3>
@@ -306,6 +355,13 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 
 	const client = item("clientPaid")!
 	const prov = item("providersPaid")!
+	const follow = STEPS.flatMap((x) => x.keys).map(item).find((i) => i?.state === "todo")
+	function goTo(i: CheckItem) {
+		const id = STEPS.find((x) => x.keys.includes(i.key))!.id
+		if (id === "ck-encargados") setOpen(i.key)
+		// Espera a que se abra el paso para llegar al lugar correcto.
+		setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50)
+	}
 	const field = ({ label, ...x }: { label: string; type?: string; inputMode?: "tel"; value: string; onCommit: (v: string) => void }) => <label><small>{label}</small><Field aria-label={label} {...x} /></label>
 	const paid = pays.reduce((a, x) => a + (x.paid ? x.amount ?? 0 : 0), 0)
 	const clientKnown = cm.known && cm.pending + cm.collected > 0
@@ -321,18 +377,28 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 					<Ring p={p} size={64} />
 				</div>
 
-				<GearSection booking={b} c={c} info={info} inventory={inventory} apply={apply} />
+				{follow ? (
+					<button type="button" className={s.ckNext} onClick={() => goTo(follow)}><ArrowRight size={22} /><span><small>Sigue esto</small><b>{NEXT[follow.key]}</b></span></button>
+				) : (
+					<span className={`${s.ckReady} ${s.ckNextDone}`}><Check size={20} strokeWidth={3} /> Ya no falta nada en esta reserva</span>
+				)}
+
+				<ModeSection c={c} apply={apply} />
 
 				{GROUPS.map((g) => (
-					<section key={g.title}>
+					<section key={g.title} id="ck-encargados">
 						<h4 className={s.ckSec}><g.icon size={16} /> {g.title}</h4>
+						<p className={s.ckHelp}>Toca cada icono para escribir el nombre o marcarlo listo.</p>
 						<div className={s.ckTiles}>{g.keys.map(item).filter((i): i is CheckItem => !!i).map(tile)}</div>
 					</section>
 				))}
 
 				<CommsSection b={b} c={c} info={info} today={today} apply={apply} field={field} />
 
-				<h4 className={s.ckSec}><Banknote size={16} /> Dinero</h4>
+				<GearSection booking={b} c={c} info={info} inventory={inventory} apply={apply} />
+
+				<h4 id="ck-dinero" className={s.ckSec}><Banknote size={16} /> Dinero</h4>
+				<p className={s.ckHelp}>Arriba, lo que nos debe el cliente. Abajo, lo que nosotros pagamos.</p>
 				<div className={`${s.ckMoney} ${client.state === "ok" ? s.ckMoneyOk : ""}`}>
 					<div className={s.ckMoneyTop}>
 						<span className={s.ckIcon}><HandCoins size={26} /></span>

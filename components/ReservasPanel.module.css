@@ -423,6 +423,27 @@
 .ckSeatAdd { display: grid; grid-template-columns: 44px 30px 44px 1fr; align-items: center; gap: 8px; }
 .ckSeatAdd output { text-align: center; font-size: 1.3rem; font-weight: 700; }
 .ckSeatAdd > button:not(.ckBig) { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--ink-2); color: var(--sand); cursor: pointer; }
+.ckModal { counter-reset: paso; }
+.ckModal .ckSec { counter-increment: paso; scroll-margin-top: 12px; margin-bottom: 4px; }
+.ckModal .ckSec::before { content: counter(paso); display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: var(--ink); font-size: 0.86rem; font-weight: 700; }
+.ckModal .ckSec > svg { display: none; }
+.ckHelp { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.4; color: var(--sand-dim); }
+.ckNext { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 14px; border: 1.5px solid var(--coral); border-radius: 16px; background: rgba(255, 122, 89, 0.12); color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckNext svg { flex: none; color: var(--coral); }
+.ckNext small { display: block; font-size: 0.78rem; color: var(--coral); font-weight: 700; }
+.ckNext b { font-size: 0.98rem; }
+.ckNextDone { margin-top: 14px; }
+.ckHow { padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); }
+.ckHow summary { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.ckHow summary svg, .ckHow li svg { color: var(--teal); }
+.ckHow p { margin: 12px 0; font-size: 0.9rem; line-height: 1.5; }
+.ckHow ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ckHow li { display: flex; align-items: center; gap: 12px; }
+.ckHow li > span { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: rgba(40, 194, 160, 0.16); }
+.ckHow li b { display: block; font-size: 0.92rem; }
+.ckHow li small { color: var(--sand-dim); font-size: 0.84rem; }
+.ckLegend { display: flex; gap: 18px; margin-bottom: 14px; font-size: 0.88rem; }
+.ckLegend span { display: flex; align-items: center; gap: 7px; }
 .ckAddT { display: flex; align-items: center; gap: 5px; font-size: 0.86rem; }
 .ckAdd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .ckAdd button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1.5px dashed var(--line); border-radius: 12px; background: none; color: var(--sand); font: inherit; cursor: pointer; }

@@ -64,7 +64,7 @@ function TellCard({ k, title, sub, icon: Icon, state, c, sig, blocked, messages,
 				<span className={`${s.ckIcon} ${cls(state)}`}><Icon size={26} /></span>
 				<div><small>{sub}</small><b className={s.ckTellName}>{title}</b><span className={`${s.ckTellState} ${cls(state)}`}>{state === "ok" && <Check size={15} strokeWidth={3} />} {TELL_TEXT[state]}</span></div>
 			</div>
-			{t && <small className={s.muted}>{t.via === "yo" ? "Lo llevas tú" : `Aviso: ${VIA_LABEL[t.via]}, el ${day(t.at)}`}</small>}
+			{t && <small className={s.muted}>{t.via === "yo" ? "Lo lleva quien marcó esta reserva" : `Aviso: ${VIA_LABEL[t.via]}, el ${day(t.at)}`}</small>}
 			{waiting && blocked && <small className={s.ckBlocked}>{blocked}</small>}
 			{waiting && !blocked && (
 				<>
@@ -78,7 +78,7 @@ function TellCard({ k, title, sub, icon: Icon, state, c, sig, blocked, messages,
 			{waiting && (!blocked || k !== "client") && !(pick && !blocked) && (
 				<div className={s.ckBtns}>
 					{!blocked && <button type="button" className={`${s.ckBig} ${s.ckBigOn}`} onClick={() => setPick(true)}><Check size={18} /> Ya le avisé</button>}
-					{k !== "client" && <button type="button" className={s.ckBig} onClick={() => tell("yo")}><UserCheck size={18} /> Soy yo</button>}
+					{k !== "client" && <button type="button" className={s.ckBig} onClick={() => tell("yo")}><UserCheck size={18} /> Soy yo, ya sé</button>}
 				</div>
 			)}
 			{waiting && pick && !blocked && (
@@ -147,9 +147,11 @@ export function CommsSection({ b, c, info, today, apply, field }: { b: Booking; 
 	const row = (Icon: LucideIcon, el: React.ReactNode) => <div className={s.ckRow}><Icon size={20} />{el}</div>
 	return (
 		<>
-			{(c.mode === "tercero" || !c.mode || c.seats.length > 0) && (<><h4 className={s.ckSec}><Ticket size={16} /> Lugares</h4><SeatsCard b={b} c={c} today={today} apply={apply} /></>)}
+			{(c.mode === "tercero" || !c.mode || c.seats.length > 0) && (<section id="ck-lugares"><h4 className={s.ckSec}><Ticket size={16} /> Lugares apartados</h4><p className={s.ckHelp}>Anótalos en cuanto los apartes con el operador. Así nadie los aparta dos veces.</p><SeatsCard b={b} c={c} today={today} apply={apply} /></section>)}
 
+			<section id="ck-datos">
 			<h4 className={s.ckSec}><MapPin size={16} /> Hora, lugar y quién recibe</h4>
+			<p className={s.ckHelp}>Con estos datos se arman solos los mensajes de abajo.</p>
 			<div className={s.ckRows}>
 				{row(Clock, field({ label: "Hora de salida", type: "time", value: c.time, onCommit: (v) => apply({ time: v }) }))}
 				{row(MapPin, field({ label: "¿Dónde se ven?", value: c.meet, onCommit: (v) => apply({ meet: v }) }))}
@@ -157,12 +159,16 @@ export function CommsSection({ b, c, info, today, apply, field }: { b: Booking; 
 				{row(Phone, field({ label: "Teléfono de quien recibe", inputMode: "tel", value: c.contactPhone, onCommit: (v) => apply({ contactPhone: v }) }))}
 			</div>
 
+			</section>
+			<section id="ck-avisos">
 			<h4 className={s.ckSec}><MessageCircle size={16} /> ¿Ya saben todo?</h4>
+			<p className={s.ckHelp}>Copia el mensaje y mándalo tú: el panel no lo envía. Marca “Ya me confirmó” solo cuando te contesten.</p>
 			<TellCard k="client" icon={User} sub="El cliente" title={b.name || "(sin nombre)"} state={tellState("client", b, c, info)} c={c} sig={sigOf("client", b, c, info)} blocked={blocked} phone={b.phone} messages={[{ label: "Copiar mensaje", text: clientMessage(b, c, "es") }, { label: "En inglés", text: clientMessage(b, c, "en") }]} today={today} apply={apply} />
 			{crew.map((p) => (
 				<TellCard key={p.key} k={p.key} icon={Ship} sub={p.role} title={p.name} state={tellState(p.key, b, c, info)} c={c} sig={sigOf(p.key, b, c, info)} blocked={blocked} phone={p.name === hostOf(b, c) ? c.contactPhone : ""} messages={[{ label: "Copiar mensaje", text: crewMessage(b, c, info, p.name) }]} today={today} apply={apply} />
 			))}
-			{!crew.length && <div className={s.ckTell}><div className={s.ckMoneyTop}><span className={s.ckIcon}><Ship size={26} /></span><div><small>Quien los recibe</small><b className={s.ckTellName}>Sin asignar</b><span className={s.ckTellState}>Ponlo arriba, en “Preparar la salida”</span></div></div></div>}
+			{!crew.length && <div className={s.ckTell}><div className={s.ckMoneyTop}><span className={s.ckIcon}><Ship size={26} /></span><div><small>Quien los recibe</small><b className={s.ckTellName}>Sin asignar</b><span className={s.ckTellState}>Ponlo arriba, en “Quién se encarga”</span></div></div></div>}
+			</section>
 		</>
 	)
 }
