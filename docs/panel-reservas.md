@@ -9,6 +9,29 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 - **Lista:** las mismas columnas del Excel (pago completo, anticipo, liquidado, por liquidar, guía, capitán, transporte).
 - **Descargar Excel:** el mismo formato del archivo del equipo, 3 meses a partir del mes que estás viendo.
 
+## Checklist por reserva
+
+Pensado para que lo use alguien nuevo: los pasos van numerados, "Sigue esto" lleva a lo que falta y la pestaña tiene una guía ("¿Cómo se usa?").
+
+Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = falta, gris = no aplica); al tocarlo se abren sus datos. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
+
+- **¿Quién va?** Tres opciones (la lista de equipo de cada tour está en `lib/gear.ts`):
+  - *Vamos nosotros:* conseguimos todo y uno de nosotros guía y transporta. Abre la lista de equipo.
+  - *Alguien los lleva:* conseguimos todo, pero pagamos guía y transporte. Abre la misma lista.
+  - *Otro operador:* todo incluido, pagamos su lugar (y a veces transporte). No pide equipo ni guía.
+- **Chalecos en safaris** (La Ventana y Sardine Run): pregunta cuántos niños y cuántos no saben nadar. Los niños de 12 años o menos del formulario se cuentan solos. Si van con otro operador, recuerda pedírselos. En los demás tours la lancha siempre trae.
+- **Equipo por día** (pestaña Checklist): suma el equipo de las salidas de los próximos 14 días. Si en Inventario hay menos piezas en buen estado de las que se ocupan ese día, avisa "Hay N".
+- Si después se suma gente a la reserva, el equipo ya marcado vuelve a salir como pendiente.
+- **Se marca solo** lo que el panel ya sabe: capitán y guía escritos, horario puesto, tallas completas que llenó el cliente, saldo en ceros y proveedores pagados.
+- **Lugares apartados** (con otro operador): se anota cuántos y con quién. Si pasan de las personas de la reserva, pide confirmar y deja una alerta; si cambia la cantidad de gente, también avisa.
+- **¿Ya saben todo?** Un aviso para el cliente y uno por cada persona del equipo (operador, capitán, guía). Pasos: poner hora, lugar y quién recibe → copiar el mensaje → "Ya le avisé" → "Ya me confirmó". Solo queda en verde cuando confirma. Si después cambia la fecha, hora, lugar, gente o tallas, vuelve a pedir el aviso. El panel no manda mensajes.
+- **Salida lista:** aparece cuando la operación está completa, aunque falte dinero (eso se ve aparte).
+- **Revisa esto primero** (pestaña Checklist): lugares que no cuadran, y salidas de hoy o mañana donde alguien no ha confirmado.
+- **Cliente:** muestra cuánto falta. "Ya me pagó el resto" pone la reserva como liquidada.
+- **Proveedores:** un renglón por lugar con operador, lancha, capitán, guía, transporte, comida y bebidas u otro, con monto y si ya se pagó. Si no hay desglose, usa el **Costo** de la reserva. Si el desglose no coincide con el costo, un botón lo pasa a Finanzas.
+- **Pestaña Checklist:** próximas salidas en orden con lo que falta, y las que ya pasaron (últimos 60 días) con dinero pendiente.
+- Al reimportar el Excel, el checklist sigue a su reserva por actividad, nombre y fecha. Si hay dos iguales no adivina y ese checklist queda en blanco.
+
 ## Finanzas e inventario
 
 - **Costo por reserva:** cada reserva lleva **Costo** (lo que se le paga al proveedor o capitán). La lista muestra costo y utilidad.
@@ -52,6 +75,8 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 |---|---|
 | `lib/bookings.ts` | Modelo, Redis, conversión de pagos de Stripe y sincronización |
 | `lib/bookings-excel.ts` | Importar y exportar el Excel con el formato del equipo |
+| `lib/comms.ts`, `components/PanelComms.tsx` | Avisos al cliente y al equipo, lugares apartados |
+| `lib/checklist.ts`, `components/PanelChecklist.tsx` | Checklist de cada reserva |
 | `lib/kv.ts` | Cliente REST de Upstash |
 | `lib/reservas-auth.ts` | Contraseña y cookie del panel |
 | `app/api/reservas/*` | API del panel (lista y edición, importar, descargar Excel) |

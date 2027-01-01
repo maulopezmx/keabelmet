@@ -12,6 +12,7 @@
  *   bk:pis      hash  paymentIntentId -> "1" (ya registrado; idempotencia)
  *   bk:since    unix (segundos): pagos de Stripe anteriores ya venían en el Excel importado
  *   bk:synced   unix (segundos) de la última revisión de Stripe
+ *   bk:check    hash  id de reserva -> JSON del checklist (lib/checklist.ts)
  */
 import crypto from "node:crypto"
 import type Stripe from "stripe"
@@ -22,6 +23,7 @@ import { unchunkToken, verifyDeal, computeDealTotals } from "@/lib/deal"
 import { folioFromPaymentIntent } from "@/lib/reservation"
 import { optionLabel } from "@/lib/bookable-activities"
 import { splitDeal, spread } from "@/lib/deal-split"
+import { moveChecks } from "@/lib/checklist"
 
 export { kvConfigured }
 
@@ -426,7 +428,8 @@ export async function getSince(): Promise<number> {
 /** Reemplaza lo importado antes de ese mismo tipo de Excel (no toca reservas web ni manuales). */
 export async function replaceImported(list: Booking[], source: "excel" | "presupuesto" = "excel"): Promise<void> {
 	const current = await listBookings()
-	const old = current.filter((b) => b.source === source).map((b) => b.id)
-	if (old.length) await kv("HDEL", "bk", ...old)
+	const old = current.filter((b) => b.source === source)
+	if (old.length) await kv("HDEL", "bk", ...old.map((b) => b.id))
 	await saveBookings(list)
+	await moveChecks(old, list)
 }
