@@ -333,6 +333,10 @@
 .ckBigOn { background: var(--teal); border-color: var(--teal); color: var(--ink); }
 .ckModes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ckMode { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--ink); color: var(--sand); font: inherit; text-align: left; cursor: pointer; }
+.ckModes3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ckModeCol { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 12px 6px; text-align: center; }
+.ckModeCol b { font-size: 0.86rem; line-height: 1.2; }
+.ckModeCol small { display: block; margin-top: 4px; line-height: 1.25; }
 .ckMode:hover { border-color: var(--teal); }
 .ckMode svg { flex: none; }
 .ckMode b { display: block; font-size: 0.95rem; }
@@ -376,10 +380,13 @@
 .ckPayWho small { color: var(--sand-dim); font-size: 0.8rem; }
 .ckPaid { min-height: 40px; font-size: 0.82rem; }
 .ckFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ckAddT { display: flex; align-items: center; gap: 5px; font-size: 0.86rem; }
 .ckAdd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .ckAdd button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1.5px dashed var(--line); border-radius: 12px; background: none; color: var(--sand); font: inherit; cursor: pointer; }
+.ckAdd .ckUsual { border-color: var(--coral); }
+.ckAdd .ckUsual svg { color: var(--coral); }
 .ckAdd button:hover { border-color: var(--teal); }
-.ckAdd small { display: flex; align-items: center; gap: 3px; font-size: 0.76rem; }
+.ckAdd small { display: flex; align-items: center; gap: 3px; font-size: 0.72rem; }
 @media (max-width: 600px) {
   .tabs { max-width: 100%; overflow-x: auto; margin-left: 0; }
   .ckList { grid-template-columns: minmax(0, 1fr); }

@@ -8,16 +8,18 @@
  */
 import { kv } from "./kv"
 import { collectedOf, pendingOf, saleOf } from "./finance-calc"
-import { gearItems, mergeGear, type GearCheck } from "./gear"
+import { gearItems, mergeGear, type GearCheck, type Mode } from "./gear"
 import { DIET_LABEL_ES, INFO_ACTIVITIES, hasMissingSizes, type ParticipantInfo } from "./participants"
 
 export const CHECK_KEYS = ["operator", "gear", "captain", "guide", "time", "timeSent", "contactSent", "sizes", "sizesSent", "dietSent", "transport", "clientPaid", "providersPaid"] as const
 export type CheckKey = (typeof CHECK_KEYS)[number]
 export type Mark = "ok" | "na"
 
-export const PAY_ROLES = ["capitan", "guia", "lancha", "otro"] as const
+export const PAY_ROLES = ["lugar", "lancha", "capitan", "guia", "transporte", "comida", "otro"] as const
 export type PayRole = (typeof PAY_ROLES)[number]
-export const PAY_ROLE_LABEL: Record<PayRole, string> = { capitan: "Capitán", guia: "Guía", lancha: "Lancha", otro: "Otro proveedor" }
+export const PAY_ROLE_LABEL: Record<PayRole, string> = { lugar: "Lugar con operador", lancha: "Lancha", capitan: "Capitán", guia: "Guía", transporte: "Transporte", comida: "Comida y bebidas", otro: "Otro proveedor" }
+/** Lo que normalmente se paga en cada forma de operar. Solo es recordatorio. */
+export const USUAL_PAYS: Record<Mode, PayRole[]> = { nosotros: ["lancha", "comida"], contratado: ["lancha", "guia", "transporte", "comida"], tercero: ["lugar"] }
 
 export interface ProviderPay {
 	id: string
@@ -110,6 +112,8 @@ export interface CheckBooking {
 export interface CheckItem {
 	key: CheckKey
 	label: string
+	/** Nombre corto, si cambia según quién opera. */
+	short?: string
 	state: "ok" | "todo" | "na"
 	/** Se marca solo con los datos: no se puede desmarcar a mano. */
 	auto: boolean
@@ -123,7 +127,15 @@ const piOf = (b: CheckBooking) => b.piId || (b.id.startsWith("pi_") ? b.id.split
 /** Renglones de pago; si no hay desglose pero la reserva tiene costo, ese costo es lo que se debe. */
 export function paysOf(b: CheckBooking, c: Checklist): ProviderPay[] {
 	if (c.pays.length) return c.pays
-	return typeof b.cost === "number" && b.cost > 0 ? [{ id: "costo", role: "otro", name: b.captain, amount: b.cost, paid: false }] : []
+	return typeof b.cost === "number" && b.cost > 0 ? [{ id: "costo", role: c.mode === "tercero" ? "lugar" : "otro", name: b.captain, amount: b.cost, paid: false }] : []
+}
+
+/** Pagos habituales que todavía no se anotan en esta reserva. */
+export function missingPays(b: CheckBooking, c: Checklist): PayRole[] {
+	if (!c.mode || c.marks.providersPaid) return []
+	const usual = c.mode === "tercero" && b.transport === "si" ? [...USUAL_PAYS.tercero, "transporte" as const] : USUAL_PAYS[c.mode]
+	const have = paysOf(b, c).map((p) => p.role)
+	return usual.filter((r) => !have.includes(r) && !(r === "lancha" && have.includes("capitan")))
 }
 
 /** Lo que falta por pagarle a proveedores. */
@@ -161,23 +173,26 @@ export function checkItems(b: CheckBooking, c: Checklist, info: ParticipantInfo 
 	const gear = gearItems(b, c, info).filter((g) => g.state !== "na")
 	const left = gear.filter((g) => g.state === "todo").length
 	out.push({ key: "gear", label: "Equipo listo", auto: true, hint: left ? `Faltan ${left}` : "", money: false, state: !c.mode || left ? "todo" : gear.length ? "ok" : "na" })
-	add("captain", "Capitán o proveedor asignado", !!b.captain, b.captain)
-	add("guide", "Guía asignado", !!b.guide, b.guide)
+	const operator = c.mode === "tercero"
+	add("captain", operator ? "Operador o contacto que los recibe" : "Capitán o proveedor asignado", !!b.captain, b.captain)
+	if (operator) out[out.length - 1].short = "Operador"
+	// Con otro operador el guía ya viene incluido.
+	if (!operator || b.guide) add("guide", "Guía asignado", !!b.guide, b.guide)
 	add("time", "Horario puesto", !!c.time, [c.time, c.meet].filter(Boolean).join(" · "))
 	add("timeSent", "Horario y punto de encuentro enviados al cliente", false)
-	add("contactSent", "Le pasé al cliente el teléfono de quien lo lleva", false, [c.contactName, c.contactPhone].filter(Boolean).join(" · "))
+	add("contactSent", operator ? "Le pasé al cliente el teléfono de quien lo recibe" : "Le pasé al cliente el teléfono de quien lo lleva", false, [c.contactName, c.contactPhone].filter(Boolean).join(" · "))
 
 	const ps = info?.participants ?? []
 	const missing = ps.filter(hasMissingSizes).length
 	const lack = Math.max(0, b.people - ps.length) + missing
 	add("sizes", "Tengo las tallas del grupo", ps.length > 0 && lack === 0, ps.length ? (lack ? `Faltan las de ${lack}` : "Las llenó el cliente") : "")
-	// Si vamos nosotros, no hay a quién pasarle las tallas.
-	if (c.mode !== "nosotros") add("sizesSent", "Pasé las tallas al proveedor", false)
+	// Si el equipo es nuestro, no hay a quién pasarle las tallas.
+	if (!c.mode || operator) add("sizesSent", "Pasé las tallas al proveedor", false)
 	if (info || (INFO_ACTIVITIES as readonly string[]).includes(b.activity)) {
 		const care = ps.flatMap((p) => [p.diet && p.diet !== "todo" ? DIET_LABEL_ES[p.diet] : "", ...[p.allergies, p.limitation].filter((x) => x && !NONE.test(x))]).filter(Boolean)
 		add("dietSent", "Pasé alimentación, alergias y limitaciones", false, care.join("; "))
 	}
-	if (b.transport === "si") add("transport", "Transporte organizado", false)
+	if (b.transport === "si" || c.mode === "contratado" || c.pays.some((p) => p.role === "transporte")) add("transport", "Transporte organizado", false)
 
 	const m = clientMoney(b, all)
 	add(

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { AlertTriangle, Anchor, Apple, AudioLines, Backpack, Baby, BookOpen, BriefcaseMedical, CalendarDays, Camera, Check, Cookie, CupSoda, Cylinder, Drone, Footprints, Glasses, HeartPulse, LifeBuoy, Minus, Package, Plus, Ruler, Sandwich, Shirt, Table, Umbrella, UserCheck, Video, Waves, Users, Utensils, Weight, Wind, X, type LucideIcon } from "lucide-react"
+import { AlertTriangle, Anchor, Apple, AudioLines, Backpack, Baby, BookOpen, BriefcaseMedical, CalendarDays, Camera, Car, Check, Cookie, CupSoda, Cylinder, Drone, Footprints, Glasses, HeartPulse, LifeBuoy, Minus, Package, Plus, Ruler, Sandwich, Shirt, Table, Ticket, Umbrella, UserCheck, Video, Waves, Utensils, Weight, Wind, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import { GROUPS, asksVests, dayGear, gearItems, groupOf, stockOf, vestsOf, type GearItem, type GearKey, type Mode, type Vests } from "@/lib/gear"
 import type { Checklist, CheckPatch } from "@/lib/checklist"
@@ -14,14 +14,14 @@ const ICON: Record<GearKey, LucideIcon> = {
 }
 const iconOf = (key: string) => (ICON as Record<string, LucideIcon>)[key] ?? Package
 
-/** Dos botones grandes: vamos nosotros o va un tercero. */
+/** Tres botones: lo llevamos nosotros, contratamos a alguien o van con otro operador. */
 export function ModePick({ mode, onPick, small }: { mode: Mode | ""; onPick: (m: Mode | "") => void; small?: boolean }) {
 	const opt = (m: Mode, Icon: LucideIcon, label: string, note: string) => (
-		<button type="button" className={`${s.ckMode} ${mode === m ? s.ckBigOn : ""}`} aria-pressed={mode === m} onClick={() => onPick(mode === m ? "" : m)}>
+		<button type="button" className={`${s.ckMode} ${s.ckModeCol} ${mode === m ? s.ckBigOn : ""}`} aria-pressed={mode === m} onClick={() => onPick(mode === m ? "" : m)}>
 			<Icon size={small ? 20 : 30} /><span><b>{label}</b>{!small && <small>{note}</small>}</span>
 		</button>
 	)
-	return <div className={s.ckModes}>{opt("nosotros", UserCheck, "Vamos nosotros", "Preparamos el equipo")}{opt("tercero", Users, "Va un tercero", "Él pone el equipo")}</div>
+	return <div className={s.ckModes3}>{opt("nosotros", UserCheck, "Vamos nosotros", "Guiamos y llevamos")}{opt("contratado", Car, "Alguien los lleva", "Pagamos guía y transporte")}{opt("tercero", Ticket, "Otro operador", "Todo incluido, pagamos su lugar")}</div>
 }
 
 type TilesProps = { items: GearItem[]; inventory: InventoryItem[]; onToggle: (i: GearItem) => void; onSkip?: (i: GearItem) => void }
@@ -98,7 +98,7 @@ export function GearSection({ booking, c, info, inventory, apply }: { booking: {
 			{c.mode && asksVests(booking.activity) && <VestAsk c={c} info={info} people={Math.max(1, booking.people)} apply={apply} />}
 			{c.mode && (
 				<>
-					<h4 className={s.ckSec}><Backpack size={16} /> {c.mode === "nosotros" ? `Equipo para llevar · ${items.filter((i) => i.state === "ok").length}/${items.filter((i) => i.state !== "na").length}` : "¿Llevamos algo nosotros?"}</h4>
+					<h4 className={s.ckSec}><Backpack size={16} /> {c.mode !== "tercero" ? `Equipo para llevar · ${items.filter((i) => i.state === "ok").length}/${items.filter((i) => i.state !== "na").length}` : "¿Llevamos algo nosotros?"}</h4>
 					{items.length > 0 && <GearTiles items={items} inventory={inventory} onToggle={(i) => i.ask ? document.getElementById("ck-chalecos")?.scrollIntoView({ behavior: "smooth", block: "center" }) : apply({ gear: { [i.key]: i.state === "todo" ? i.qty : 0 } })} onSkip={(i) => (i.extra ? apply({ extras: c.extras.filter((x) => x.id !== i.key) }) : apply({ gear: { [i.key]: "na" } }))} />}
 					<div className={s.ckExtra}>
 						<input className={s.input} aria-label="Agregar otra cosa" placeholder="Agregar otra cosa" value={extra} maxLength={60} onChange={(e) => setExtra(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
@@ -159,7 +159,7 @@ export function GearDays({ rows, inventory, onSave, onOpen, dayLabel }: { rows: 
 								}}
 							/>
 						)}
-						{!gear.length && !open.length && <p className={s.muted}>Va un tercero: no hay equipo que preparar.</p>}
+						{!gear.length && !open.length && <p className={s.muted}>Van con otro operador: no hay equipo que preparar.</p>}
 					</section>
 				)
 			})}

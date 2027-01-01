@@ -5,8 +5,13 @@
 import { WETSUIT_MX, type ParticipantInfo } from "./participants"
 import type { InventoryItem } from "./finance-calc"
 
-/** Quién opera la salida. */
-export const MODES = ["nosotros", "tercero"] as const
+/**
+ * Quién opera la salida:
+ * - nosotros: conseguimos todo y uno de nosotros guía y transporta.
+ * - contratado: conseguimos todo, pero pagamos guía y transporte.
+ * - tercero: los acomodamos con otro operador; todo incluido, pagamos su lugar.
+ */
+export const MODES = ["nosotros", "contratado", "tercero"] as const
 export type Mode = (typeof MODES)[number]
 
 export const GROUPS = ["Para los clientes", "Guía y seguridad", "Comida y playa", "Fotos y video"] as const
@@ -139,7 +144,7 @@ function sizesText(key: string, people: number, info: ParticipantInfo | null): s
 	return [...count(known), lack > 0 ? `${lack} sin talla` : ""].filter(Boolean).join(", ")
 }
 
-/** Lo que hay que llevar. Si va un tercero, solo lo que se agregó a mano. */
+/** Lo que hay que llevar. Si van con otro operador, solo lo que se agregó a mano. */
 export function gearItems(b: { activity: string; people: number }, c: GearCheck, info: ParticipantInfo | null): GearItem[] {
 	const state = (key: string, qty: number): GearItem["state"] => {
 		const v = c.gear[key]
@@ -152,15 +157,15 @@ export function gearItems(b: { activity: string; people: number }, c: GearCheck,
 		const detail = key === "tanque" && !TANKS[b.activity] ? "por inmersión" : sizesText(key, people, info) || def.note || ""
 		return { key, label: def.label, qty, detail, state: state(key, qty), extra: false }
 	}
-	const base = c.mode !== "nosotros" ? [] : (LISTS[b.activity] ?? OTHER).map((key) => make(key, defOf(key)!.each ? people * (key === "tanque" ? TANKS[b.activity] ?? 1 : 1) : 1))
+	const base = !c.mode || c.mode === "tercero" ? [] : (LISTS[b.activity] ?? OTHER).map((key) => make(key, defOf(key)!.each ? people * (key === "tanque" ? TANKS[b.activity] ?? 1 : 1) : 1))
 	if (c.mode && asksVests(b.activity)) {
 		const v = vestsOf(c, info)
 		const vests: GearItem[] = []
 		if (!c.vests) vests.push({ ...make("chaleco", 1), state: "todo", ask: true })
 		if (v.kids) vests.push(make("chaleconino", v.kids))
 		if (v.noSwim) vests.push(make("chaleconada", v.noSwim))
-		// Si va un tercero, se le piden a él.
-		base.unshift(...vests.map((i) => (c.mode === "tercero" && !i.ask ? { ...i, detail: [i.detail, "Pedir al proveedor"].filter(Boolean).join(". ") } : i)))
+		// Si van con otro operador, se le piden a él.
+		base.unshift(...vests.map((i) => (c.mode === "tercero" && !i.ask ? { ...i, detail: [i.detail, "Pedir al operador"].filter(Boolean).join(". ") } : i)))
 	}
 	return [...base, ...c.extras.map((x) => ({ key: x.id, label: x.label, qty: 1, detail: "", state: state(x.id, 1), extra: true }))]
 }
@@ -213,8 +218,8 @@ export function mergeGear(base: GearCheck, p: Record<string, unknown>): GearChec
 		out.vests = v && typeof v === "object" ? { kids: n(v.kids), noSwim: n(v.noSwim) } : null
 	}
 	if ("mode" in p) out.mode = (MODES as readonly unknown[]).includes(p.mode) ? (p.mode as Mode) : ""
-	// Llevar el chaleco y pedírselo al proveedor son cosas distintas: al cambiar quién va, se vuelve a revisar.
-	if (out.mode !== base.mode) for (const k of ["chaleconino", "chaleconada"]) delete out.gear[k]
+	// Llevar el chaleco y pedírselo al operador son cosas distintas: al cambiar quién va, se vuelve a revisar.
+	if ((out.mode === "tercero") !== (base.mode === "tercero")) for (const k of ["chaleconino", "chaleconada"]) delete out.gear[k]
 	if (Array.isArray(p.extras))
 		out.extras = p.extras
 			.slice(0, 20)

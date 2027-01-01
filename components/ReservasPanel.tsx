@@ -410,7 +410,7 @@ export default function ReservasPanel() {
 							)
 						})}
 					</div>
-					<DayDetail iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} itemsOf={itemsOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
+					<DayDetail isOperator={(b) => checks[b.id]?.mode === "tercero"} iso={day} list={dayList} groups={byActivity(dayList)} info={state.participantInfo ?? {}} refundOf={refundOf} itemsOf={itemsOf} onCheck={setCheckId} onEdit={setEdit} onAdd={() => setEdit({ ...EMPTY, dateISO: day })} />
 				</div>
 			) : (
 				<div className={s.tableWrap}>
@@ -571,7 +571,7 @@ function InfoTable({ info }: { info: ParticipantInfo }) {
 	)
 }
 
-function DayDetail({ iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit, onAdd }: { itemsOf: (b: Booking) => CheckItem[]; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
+function DayDetail({ isOperator, iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit, onAdd }: { isOperator: (b: Booking) => boolean; itemsOf: (b: Booking) => CheckItem[]; onCheck: (id: string) => void; iso: string; list: Booking[]; groups: Group[]; info: Record<string, ParticipantInfo>; refundOf: (b: Booking) => StripeRefund | null; onEdit: (b: Booking) => void; onAdd: () => void }) {
 	const [yy, mm, dd] = iso.split("-").map(Number)
 	return (
 		<aside className={s.detail}>
@@ -589,7 +589,8 @@ function DayDetail({ iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit
 							{g.max ? ` · ${g.trips} ${g.trips === 1 ? "salida" : "salidas"} (máx ${g.max}) · ${g.free === 0 ? "lleno" : `quedan ${g.free} lugares`}` : ""}
 						</span>
 						{g.offSeason && <span className={s.warn}>Fuera de temporada</span>}
-						{captains(g.items) && <span className={s.muted}>Capitán: {captains(g.items)}</span>}
+						{captains(g.items.filter((b) => !isOperator(b))) && <span className={s.muted}>Capitán: {captains(g.items.filter((b) => !isOperator(b)))}</span>}
+						{captains(g.items.filter(isOperator)) && <span className={s.muted}>Operador: {captains(g.items.filter(isOperator))}</span>}
 						{transportCount(g.items) > 0 && <span className={s.muted}>Transporte: {transportCount(g.items)} reserva(s)</span>}
 					</div>
 					{g.items.map((b) => (
@@ -606,7 +607,7 @@ function DayDetail({ iso, list, groups, info, refundOf, itemsOf, onCheck, onEdit
 							</span>
 							{(b.captain || b.guide || b.transport || b.notes) && (
 								<span className={s.muted}>
-									{[b.captain && `Capitán ${b.captain}`, b.guide && `Guía ${b.guide}`, b.transport === "si" && "Transporte", b.notes].filter(Boolean).join(" · ")}
+									{[b.captain && `${isOperator(b) ? "Operador" : "Capitán"} ${b.captain}`, b.guide && `Guía ${b.guide}`, b.transport === "si" && "Transporte", b.notes].filter(Boolean).join(" · ")}
 								</span>
 							)}
 							{infoOf(b, info) && <span className={s.muted}>{infoSummary(infoOf(b, info)!)}</span>}
@@ -676,7 +677,7 @@ function Editor({ booking, info, activities, busy, onSave, onDelete, onClose }: 
 					<label>Costo (lo que pagas al proveedor)<input className={s.input} inputMode="decimal" value={b.cost === null || b.cost === undefined ? "" : String(b.cost)} onChange={(e) => set("cost", e.target.value)} /></label>
 					<label>Utilidad<input className={s.input} disabled value={b.cost === null || b.cost === undefined || b.cost === ("" as unknown) ? "" : money(saleOf(b) - (Number(b.cost) || 0))} /></label>
 					<label>Guía<input className={s.input} value={b.guide} onChange={(e) => set("guide", e.target.value)} /></label>
-					<label>Capitán<input className={s.input} value={b.captain} onChange={(e) => set("captain", e.target.value)} /></label>
+					<label>Capitán / operador<input className={s.input} value={b.captain} onChange={(e) => set("captain", e.target.value)} /></label>
 					<label>Transporte
 						<select className={s.input} value={b.transport} onChange={(e) => set("transport", e.target.value)}>
 							<option value="">—</option>

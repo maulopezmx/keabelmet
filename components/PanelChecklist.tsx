@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRef, useState } from "react"
-import { Backpack, Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, User, UserCheck, Users, Wallet, X, type LucideIcon } from "lucide-react"
+import { Backpack, Banknote, CalendarDays, Car, Check, Clock, Compass, HandCoins, ListChecks, MapPin, Package, Phone, Plus, Ruler, Salad, Send, Ship, Shirt, Ticket, User, UserCheck, Users, Utensils, Wallet, X, type LucideIcon } from "lucide-react"
 import s from "./ReservasPanel.module.css"
 import {
 	EMPTY_CHECK,
@@ -11,6 +11,7 @@ import {
 	checkItems,
 	clientMoney,
 	mergeCheck,
+	missingPays,
 	paysOf,
 	progress,
 	providerDebt,
@@ -50,7 +51,8 @@ const META: Record<CheckKey, { icon: LucideIcon; short: string }> = {
 	clientPaid: { icon: HandCoins, short: "Cliente pagó" },
 	providersPaid: { icon: Wallet, short: "Proveedores pagados" },
 }
-const ROLE_ICON: Record<PayRole, LucideIcon> = { capitan: User, guia: Compass, lancha: Ship, otro: Package }
+const ROLE_ICON: Record<PayRole, LucideIcon> = { lugar: Ticket, lancha: Ship, capitan: User, guia: Compass, transporte: Car, comida: Utensils, otro: Package }
+const ROLE_SHORT: Record<PayRole, string> = { ...PAY_ROLE_LABEL, lugar: "Su lugar", comida: "Comida", otro: "Otro" }
 const GROUPS: { title: string; icon: LucideIcon; keys: CheckKey[] }[] = [
 	{ title: "Preparar la salida", icon: Ship, keys: ["captain", "guide", "time", "transport"] },
 	{ title: "Avisar al cliente", icon: Send, keys: ["timeSent", "contactSent"] },
@@ -86,7 +88,7 @@ function Dots({ items }: { items: CheckItem[] }) {
 		<span className={s.ckDots}>
 			{items.filter((i) => i.state !== "na").map((i) => {
 				const Icon = META[i.key].icon
-				const text = `${META[i.key].short}: ${i.state === "ok" ? "listo" : "falta"}`
+				const text = `${i.short ?? META[i.key].short}: ${i.state === "ok" ? "listo" : "falta"}`
 				return <span key={i.key} className={i.state === "ok" ? s.ckDotOk : s.ckDot} role="img" aria-label={text} title={text}><Icon size={15} /></span>
 			})}
 		</span>
@@ -237,16 +239,17 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 	const pays = paysOf(b, c)
 	const paySum = pays.reduce((a, x) => a + (x.amount ?? 0), 0)
 	const debt = providerDebt(b, c)
+	const usual = missingPays(b, c)
 	const setPays = (list: ProviderPay[]) => apply({ pays: list })
 	const editPay = (id: string, patch: Partial<ProviderPay>) => setPays(pays.map((x) => (x.id === id ? { ...x, ...patch } : x)))
 	function addPay(role: PayRole) {
 		const id = `p${Date.now().toString(36)}`
-		setPays([...pays, { id, role, name: role === "capitan" ? b.captain : role === "guia" ? b.guide : "", amount: null, paid: false }])
+		setPays([...pays, { id, role, name: role === "capitan" || role === "lugar" ? b.captain : role === "guia" ? b.guide : "", amount: null, paid: false }])
 		setOpenPay(id)
 	}
 
 	const fields: Partial<Record<CheckItem["key"], React.ReactNode>> = {
-		captain: <Field aria-label="Nombre del capitán o proveedor" placeholder="Nombre del capitán o proveedor" value={b.captain} onCommit={(v) => apply({}, { captain: v })} />,
+		captain: <Field aria-label={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} placeholder={c.mode === "tercero" ? "Operador o contacto" : "Nombre del capitán o proveedor"} value={b.captain} onCommit={(v) => apply({}, { captain: v })} />,
 		guide: <Field aria-label="Nombre del guía" placeholder="Nombre del guía" value={b.guide} onCommit={(v) => apply({}, { guide: v })} />,
 		time: (
 			<>
@@ -256,8 +259,8 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 		),
 		contactSent: (
 			<>
-				<Field aria-label="Quién los lleva" placeholder="Quién los lleva" value={c.contactName} onCommit={(v) => apply({ contactName: v })} />
-				<Field aria-label="Teléfono de quien los lleva" placeholder="Teléfono" inputMode="tel" value={c.contactPhone} onCommit={(v) => apply({ contactPhone: v })} />
+				<Field aria-label="Quién los recibe" placeholder="Quién los recibe" value={c.contactName || (c.mode === "tercero" ? b.captain : "")} onCommit={(v) => apply({ contactName: v })} />
+				<Field aria-label="Teléfono de quien los recibe" placeholder="Teléfono" inputMode="tel" value={c.contactPhone} onCommit={(v) => apply({ contactPhone: v })} />
 			</>
 		),
 	}
@@ -288,7 +291,7 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 		return [
 			<button key={i.key} type="button" className={`${s.ckTile} ${i.state === "ok" ? s.ckTileOk : i.state === "na" ? s.ckTileNa : ""} ${on ? s.ckTileOn : ""}`} aria-expanded={on} aria-label={`${i.label}: ${i.state === "ok" ? "listo" : i.state === "na" ? "no aplica" : "falta"}`} onClick={() => setOpen(on ? null : i.key)}>
 				<span className={s.ckIcon}><Icon size={26} />{i.state === "ok" && <i><Check size={13} strokeWidth={4} /></i>}</span>
-				<b>{short}</b>
+				<b>{i.short ?? short}</b>
 				{value[i.key] && <small>{value[i.key]}</small>}
 			</button>,
 			on && (
@@ -367,8 +370,10 @@ export function ChecklistModal({ booking, check, info, all, today, inventory, on
 							</div>
 						)
 					})}
+					{usual.length > 0 && <small className={s.muted}>Falta anotar, si aplica: {usual.map((r) => PAY_ROLE_LABEL[r].toLowerCase()).join(", ")}.</small>}
+					<b className={s.ckAddT}><Plus size={15} strokeWidth={3} /> Agregar pago</b>
 					<div className={s.ckAdd}>
-						{PAY_ROLES.map((r) => { const Icon = ROLE_ICON[r]; return <button key={r} type="button" aria-label={`Agregar pago: ${PAY_ROLE_LABEL[r]}`} onClick={() => addPay(r)}><Icon size={20} /><small><Plus size={11} strokeWidth={4} /> {r === "otro" ? "Otro" : PAY_ROLE_LABEL[r]}</small></button> })}
+						{PAY_ROLES.map((r) => { const Icon = ROLE_ICON[r]; return <button key={r} type="button" className={usual.includes(r) ? s.ckUsual : ""} aria-label={`Agregar pago: ${PAY_ROLE_LABEL[r]}`} onClick={() => addPay(r)}><Icon size={20} /><small>{ROLE_SHORT[r]}</small></button> })}
 					</div>
 					{paySum > 0 && paySum !== b.cost && (
 						<small className={s.muted}>En Finanzas el costo es {typeof b.cost === "number" ? money(b.cost) : "sin anotar"}. <button type="button" className={s.linkBtn} onClick={() => apply({}, { cost: paySum })}>Poner {money(paySum)}</button></small>
