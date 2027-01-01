@@ -235,6 +235,9 @@ import { langostillaRojaBcs } from "./posts/langostilla-roja-bcs"
 import { tiburonAzulBcs } from "./posts/tiburon-azul-bcs"
 import { pezEspadaBcs } from "./posts/pez-espada-bcs"
 import { falsaOrcaBcs } from "./posts/falsa-orca-bcs"
+import { pezGuitarraBcs } from "./posts/pez-guitarra-bcs"
+import { fragataMagnificaBcs } from "./posts/fragata-magnifica-bcs"
+import { tiburonGataBcs } from "./posts/tiburon-gata-bcs"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -476,6 +479,9 @@ const basePosts: BlogPost[] = [
 	tiburonAzulBcs,
 	pezEspadaBcs,
 	falsaOrcaBcs,
+	pezGuitarraBcs,
+	fragataMagnificaBcs,
+	tiburonGataBcs,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
