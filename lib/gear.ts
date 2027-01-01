@@ -1,7 +1,6 @@
 /**
  * Equipo que hay que preparar para cada salida cuando vamos nosotros.
- * La lista base sale de lo que la web dice que incluye cada tour, más lo básico
- * de seguridad. Para cambiarla, edita LISTS.
+ * Listas confirmadas por Mau (1 ene 2027). Para cambiarlas, edita LISTS.
  */
 import { WETSUIT_MX, type ParticipantInfo } from "./participants"
 import type { InventoryItem } from "./finance-calc"
@@ -10,51 +9,95 @@ import type { InventoryItem } from "./finance-calc"
 export const MODES = ["nosotros", "tercero"] as const
 export type Mode = (typeof MODES)[number]
 
+export const GROUPS = ["Para los clientes", "Guía y seguridad", "Comida y playa", "Fotos y video"] as const
+type Group = 0 | 1 | 2 | 3
+
 interface GearDef {
 	label: string
+	group: Group
 	/** Una pieza por persona; si no, una por salida. */
-	each: boolean
+	each?: boolean
+	/** Pendiente que se hace una sola vez al día, aunque haya varias salidas. */
+	once?: boolean
+	note?: string
 	/** Cómo reconocerlo en la pestaña Inventario. */
 	stock?: RegExp
 }
 
 export const GEAR = {
-	visor: { label: "Visor y snorkel", each: true, stock: /visor|mascara/ },
-	aletas: { label: "Aletas", each: true, stock: /aleta/ },
-	neopreno: { label: "Neopreno", each: true, stock: /neopreno|wetsuit/ },
-	chaleco: { label: "Chaleco salvavidas", each: true, stock: /salvavidas/ },
-	tanque: { label: "Tanques", each: true, stock: /tanque/ },
-	bcd: { label: "Chaleco de buceo", each: true, stock: /\bbcd\b|chaleco.*buceo/ },
-	regulador: { label: "Regulador", each: true, stock: /regulador/ },
-	plomos: { label: "Plomos", each: true },
-	guia: { label: "Equipo del guía", each: false },
-	boya: { label: "Boya", each: false },
-	oxigeno: { label: "Oxígeno", each: false },
-	botiquin: { label: "Botiquín", each: false },
-	agua: { label: "Hielera y bebidas", each: false },
-	comida: { label: "Comida", each: false },
-	playa: { label: "Equipo de playa", each: false },
-	camara: { label: "Cámara", each: false },
+	visor: { label: "Visor y snorkel", group: 0, each: true, stock: /visor|mascara/ },
+	aletas: { label: "Aletas", group: 0, each: true, stock: /aleta/ },
+	neopreno: { label: "Neopreno", group: 0, each: true, stock: /neopreno|wetsuit/ },
+	renta: { label: "Checar neoprenos", group: 0, once: true, note: "Rentar las tallas que falten" },
+	chaleco: { label: "Chalecos especiales", group: 0, once: true, note: "Falta preguntar" },
+	chaleconino: { label: "Chaleco de niño", group: 0, each: true, stock: /chaleco.*(nin|infantil)/ },
+	chaleconada: { label: "Chaleco", group: 0, each: true, note: "Para quien no sabe nadar" },
+	tanque: { label: "Tanques", group: 0, each: true, stock: /tanque/ },
+	bcd: { label: "Chaleco de buceo", group: 0, each: true, stock: /\bbcd\b|chaleco.*buceo/ },
+	regulador: { label: "Regulador", group: 0, each: true, stock: /regulador/ },
+	plomos: { label: "Plomos", group: 0, each: true },
+	guiasnorkel: { label: "Visor y aletas del guía", group: 1 },
+	guiabuceo: { label: "Equipo de buceo del guía", group: 1 },
+	boya: { label: "Boya", group: 1 },
+	hidrofono: { label: "Hidrófono", group: 1 },
+	didactico: { label: "Material didáctico", group: 1 },
+	botiquin: { label: "Botiquín", group: 1, note: "¿Lo trae la lancha?" },
+	oxigeno: { label: "Oxígeno", group: 1 },
+	agua: { label: "Hielera y bebidas", group: 2 },
+	comida: { label: "Comida", group: 2 },
+	snacks: { label: "Snacks", group: 2, note: "Para el camino" },
+	fruta: { label: "Fruta", group: 2, note: "Comprar en La Paz" },
+	barritas: { label: "Barritas", group: 2, note: "Comprar en La Paz" },
+	sombrilla: { label: "Sombrilla", group: 2 },
+	mesa: { label: "Mesa", group: 2 },
+	toallas: { label: "Toallas", group: 2, each: true },
+	gopro: { label: "GoPro", group: 3, note: "Cargada" },
+	camara: { label: "Cámara", group: 3, note: "Cargada" },
+	dron: { label: "Dron", group: 3, note: "Cargado" },
 } satisfies Record<string, GearDef>
 export type GearKey = keyof typeof GEAR
+const defOf = (key: string): GearDef | undefined => (GEAR as Record<string, GearDef>)[key]
+export const groupOf = (key: string): string => GROUPS[defOf(key)?.group ?? 1]
 
-const SNORKEL: GearKey[] = ["visor", "aletas", "neopreno", "chaleco", "guia", "botiquin", "agua"]
-const DIVE: GearKey[] = ["visor", "aletas", "neopreno", "tanque", "bcd", "regulador", "plomos", "guia", "boya", "oxigeno", "botiquin", "agua"]
+const PHOTO: GearKey[] = ["gopro", "camara", "dron"]
+const TEACH: GearKey[] = ["hidrofono", "didactico", "botiquin"]
+const GUIDE: GearKey[] = ["guiasnorkel", "boya", ...TEACH]
+const SUIT: GearKey[] = ["neopreno", "renta"]
+const DIVE: GearKey[] = ["visor", "aletas", ...SUIT, "tanque", "bcd", "regulador", "plomos", "guiabuceo", "boya", ...TEACH, "oxigeno", "agua"]
 const LISTS: Record<string, GearKey[]> = {
-	"safari-la-ventana": [...SNORKEL, "comida", "playa", "camara"],
-	"safari-bahia-magdalena": [...SNORKEL, "comida", "camara"],
-	"tiburon-ballena": [...SNORKEL, "camara"],
-	"tour-espiritu-santo": [...SNORKEL, "comida", "camara"],
+	"safari-la-ventana": ["visor", "aletas", ...SUIT, ...GUIDE, "agua", "comida", "sombrilla", "mesa", "toallas", ...PHOTO],
+	// Burritos, agua y bebidas los dan allá.
+	"safari-bahia-magdalena": ["visor", "aletas", ...SUIT, ...GUIDE, "fruta", "barritas", ...PHOTO],
+	"tiburon-ballena": ["visor", "aletas", ...SUIT, ...GUIDE, "agua", ...PHOTO],
+	"tour-espiritu-santo": ["visor", "aletas", ...GUIDE, "agua", "comida", ...PHOTO],
 	// La ballena gris se ve desde la lancha y la comida es en Puerto Chale.
-	"tour-ballena-gris": ["chaleco", "botiquin", "agua", "camara"],
-	"buceo-la-paz": [...DIVE, "comida", "camara"],
-	"buceo-cabo-pulmo": [...DIVE, "comida", "camara"],
-	"scuba-discovery": [...DIVE, "camara"],
+	"tour-ballena-gris": [...TEACH, "agua", "snacks", ...PHOTO],
+	"buceo-la-paz": [...DIVE, "comida", ...PHOTO],
+	"buceo-cabo-pulmo": [...DIVE, "comida", ...PHOTO],
+	"scuba-discovery": [...DIVE, ...PHOTO],
 	"certificacion-open-water": DIVE,
 }
-const OTHER: GearKey[] = ["chaleco", "botiquin", "agua", "camara"]
+const OTHER: GearKey[] = [...TEACH, "agua", ...PHOTO]
 /** Tanques por persona (dos inmersiones); en lo demás, uno por inmersión. */
 const TANKS: Record<string, number> = { "buceo-la-paz": 2, "buceo-cabo-pulmo": 2 }
+
+/**
+ * En los safaris hay que saber si van niños o alguien que no nada, para llevar
+ * (o pedirle al proveedor) su chaleco. En los demás tours la lancha siempre trae.
+ */
+const ASK_VESTS = ["safari-la-ventana", "safari-bahia-magdalena"]
+export const asksVests = (activity: string) => ASK_VESTS.includes(activity)
+
+export interface Vests {
+	kids: number
+	noSwim: number
+}
+
+/** Lo que se contestó; nunca menos niños de los que el cliente puso en su formulario. */
+export function vestsOf(c: GearCheck, info: ParticipantInfo | null): Vests {
+	const kids = (info?.participants ?? []).filter((p) => (p.age !== null ? p.age <= 12 : p.wetsuit === "nino")).length
+	return { kids: Math.max(c.vests?.kids ?? 0, kids), noSwim: c.vests?.noSwim ?? 0 }
+}
 
 export interface GearExtra {
 	id: string
@@ -65,6 +108,8 @@ export interface GearCheck {
 	/** Cuántas piezas ya están listas, o "na" si no hace falta. */
 	gear: Record<string, number | "na">
 	extras: GearExtra[]
+	/** null = todavía no se pregunta. */
+	vests: Vests | null
 }
 export interface GearItem {
 	key: string
@@ -74,6 +119,8 @@ export interface GearItem {
 	detail: string
 	state: "ok" | "todo" | "na"
 	extra: boolean
+	/** Es una pregunta sin contestar: no se puede palomear. */
+	ask?: boolean
 }
 
 const count = (list: string[]) => {
@@ -100,11 +147,21 @@ export function gearItems(b: { activity: string; people: number }, c: GearCheck,
 		return v === "na" ? "na" : typeof v === "number" && v >= qty ? "ok" : "todo"
 	}
 	const people = Math.max(1, b.people)
-	const base = c.mode !== "nosotros" ? [] : (LISTS[b.activity] ?? OTHER).map((key) => {
-		const qty = GEAR[key].each ? people * (key === "tanque" ? TANKS[b.activity] ?? 1 : 1) : 1
-		const detail = key === "tanque" && !TANKS[b.activity] ? "por inmersión" : sizesText(key, people, info)
-		return { key: key as string, label: GEAR[key].label, qty, detail, state: state(key, qty), extra: false }
-	})
+	const make = (key: GearKey, qty: number): GearItem => {
+		const def = defOf(key)!
+		const detail = key === "tanque" && !TANKS[b.activity] ? "por inmersión" : sizesText(key, people, info) || def.note || ""
+		return { key, label: def.label, qty, detail, state: state(key, qty), extra: false }
+	}
+	const base = c.mode !== "nosotros" ? [] : (LISTS[b.activity] ?? OTHER).map((key) => make(key, defOf(key)!.each ? people * (key === "tanque" ? TANKS[b.activity] ?? 1 : 1) : 1))
+	if (c.mode && asksVests(b.activity)) {
+		const v = vestsOf(c, info)
+		const vests: GearItem[] = []
+		if (!c.vests) vests.push({ ...make("chaleco", 1), state: "todo", ask: true })
+		if (v.kids) vests.push(make("chaleconino", v.kids))
+		if (v.noSwim) vests.push(make("chaleconada", v.noSwim))
+		// Si va un tercero, se le piden a él.
+		base.unshift(...vests.map((i) => (c.mode === "tercero" && !i.ask ? { ...i, detail: [i.detail, "Pedir al proveedor"].filter(Boolean).join(". ") } : i)))
+	}
 	return [...base, ...c.extras.map((x) => ({ key: x.id, label: x.label, qty: 1, detail: "", state: state(x.id, 1), extra: true }))]
 }
 
@@ -121,22 +178,23 @@ export function dayGear(rows: { id: string; activity: string; items: GearItem[] 
 			if (i.state === "na") continue
 			const k = i.extra ? `x:${i.label.trim().toLowerCase()}` : i.key
 			const d = out.get(k) ?? { ...i, key: k, qty: 0, state: "ok" as const, parts: [], acts: new Set<string>(), details: [] }
-			const shared = !i.extra && !GEAR[i.key as GearKey].each
-			if (!shared || !d.acts.has(r.activity)) d.qty += i.qty
+			const def = i.extra ? undefined : defOf(i.key)
+			if (def?.once) d.qty = 1
+			else if (!def || def.each || !d.acts.has(r.activity)) d.qty += i.qty
 			d.acts.add(r.activity)
 			if (i.detail && !d.details.includes(i.detail)) d.details.push(i.detail)
 			if (i.state === "todo") d.state = "todo"
 			d.parts.push({ id: r.id, key: i.key, qty: i.qty })
 			out.set(k, d)
 		}
-	return [...out.values()].map(({ acts: _a, details, ...d }) => ({ ...d, detail: details.join(" + ") }))
+	return [...out.values()].sort((a, b) => GROUPS.indexOf(groupOf(a.key) as (typeof GROUPS)[number]) - GROUPS.indexOf(groupOf(b.key) as (typeof GROUPS)[number])).map(({ acts: _a, details, ...d }) => ({ ...d, detail: details.join(" + ") }))
 }
 
 const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 
 /** Cuántas piezas en buen estado hay en Inventario; null si no está anotado. */
 export function stockOf(key: string, inventory: InventoryItem[]): number | null {
-	const def: GearDef | undefined = (GEAR as Record<string, GearDef>)[key]
+	const def = defOf(key)
 	if (!def?.stock) return null
 	const hits = inventory.filter((i) => i.qty !== null && def.stock!.test(norm(i.item)))
 	if (!hits.length) return null
@@ -148,7 +206,14 @@ export function stockOf(key: string, inventory: InventoryItem[]): number | null 
 const ID = /^[a-z0-9-]{1,40}$/
 
 export function mergeGear(base: GearCheck, p: Record<string, unknown>): GearCheck {
-	const out: GearCheck = { mode: base.mode, gear: { ...base.gear }, extras: base.extras }
+	const out: GearCheck = { mode: base.mode, gear: { ...base.gear }, extras: base.extras, vests: base.vests }
+	// Llevar el chaleco y pedírselo al proveedor son cosas distintas: al cambiar quién va, se vuelve a revisar.
+	if (out.mode !== base.mode) for (const k of ["chaleconino", "chaleconada"]) delete out.gear[k]
+	if ("vests" in p) {
+		const v = p.vests as Partial<Vests> | null
+		const n = (x: unknown) => Math.min(50, Math.max(0, Math.round(Number(x)) || 0))
+		out.vests = v && typeof v === "object" ? { kids: n(v.kids), noSwim: n(v.noSwim) } : null
+	}
 	if ("mode" in p) out.mode = (MODES as readonly unknown[]).includes(p.mode) ? (p.mode as Mode) : ""
 	if (Array.isArray(p.extras))
 		out.extras = p.extras

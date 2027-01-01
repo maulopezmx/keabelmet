@@ -163,7 +163,7 @@ export default function PanelChecklist({ bookings, checks, infoOf, today, invent
 				<button type="button" className={`${s.ckMode} ${view === "salidas" ? s.ckBigOn : ""}`} aria-pressed={view === "salidas"} onClick={() => setView("salidas")}><Ship size={22} /><b>Salidas</b></button>
 				<button type="button" className={`${s.ckMode} ${view === "equipo" ? s.ckBigOn : ""}`} aria-pressed={view === "equipo"} onClick={() => setView("equipo")}><Backpack size={22} /><b>Equipo por día</b></button>
 			</div>
-			{view === "equipo" && (soon.length ? <GearDays rows={soon.map((r) => ({ ...r.b, c: r.c, info: infoOf(r.b) }))} inventory={inventory} onSave={(id, p) => onSave(id, p)} dayLabel={dayLabel} /> : <p className={s.muted}>No hay salidas en los próximos 14 días.</p>)}
+			{view === "equipo" && (soon.length ? <GearDays rows={soon.map((r) => ({ ...r.b, c: r.c, info: infoOf(r.b) }))} inventory={inventory} onSave={(id, p) => onSave(id, p)} onOpen={onOpen} dayLabel={dayLabel} /> : <p className={s.muted}>No hay salidas en los próximos 14 días.</p>)}
 			{view === "salidas" && <>
 			<div className={s.detailHead}>
 				<h3 className={s.h3}>Próximas salidas</h3>

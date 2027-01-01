@@ -343,6 +343,14 @@
 .ckNote { font-size: 0.76rem; line-height: 1.3; color: var(--sand-dim); overflow-wrap: anywhere; }
 .ckShort { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--coral); color: var(--ink); font-size: 0.74rem; font-weight: 700; }
 .ckSkip { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--sand-dim); cursor: pointer; }
+.ckGroup { margin: 12px 0 8px; font-size: 0.82rem; font-weight: 600; color: var(--sand-dim); }
+.ckStep { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink); text-align: center; }
+.ckStep > svg { color: var(--teal); }
+.ckStep b { font-size: 0.85rem; }
+.ckStep span { display: flex; align-items: center; gap: 8px; }
+.ckStep output { min-width: 26px; font-size: 1.3rem; font-weight: 700; }
+.ckStep button { display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--ink-2); color: var(--sand); cursor: pointer; }
+.ckStep button:disabled { opacity: 0.35; cursor: default; }
 .ckExtra { display: grid; grid-template-columns: 1fr 52px; gap: 8px; margin-top: 10px; }
 .ckAll { width: 100%; margin-top: 10px; }
 .ckDays { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }

@@ -47,7 +47,7 @@ export interface CheckPatch extends Partial<Omit<Checklist, "marks" | "gear" | "
 	marks?: Partial<Record<CheckKey, Mark | "">>
 }
 
-export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
+export const EMPTY_CHECK: Checklist = { mode: "", gear: {}, extras: [], vests: null, marks: {}, time: "", meet: "", contactName: "", contactPhone: "", pays: [], updatedAt: 0 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
 

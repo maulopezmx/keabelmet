@@ -14,6 +14,7 @@ Sirve para ver disponibilidad, cupos y logística de todas las reservas:
 Cada reserva tiene su checklist, con un icono por paso (verde = listo, coral = falta, gris = no aplica); al tocarlo se abren sus datos. Se abre desde la pestaña **Checklist**, la ficha del día o la lista, y se guarda solo.
 
 - **¿Quién va?** "Vamos nosotros" abre el equipo para llevar (cantidad por persona y tallas que llenó el cliente); "Va un tercero" lo deja en "No aplica", salvo lo que se agregue a mano. La lista de cada tour está en `lib/gear.ts`.
+- **Chalecos en safaris** (La Ventana y Sardine Run): pregunta cuántos niños y cuántos no saben nadar. Los niños de 12 años o menos del formulario se cuentan solos. Si va un tercero, recuerda pedírselos. En los demás tours la lancha siempre trae.
 - **Equipo por día** (pestaña Checklist): suma el equipo de las salidas de los próximos 14 días. Si en Inventario hay menos piezas en buen estado de las que se ocupan ese día, avisa "Hay N".
 - Si después se suma gente a la reserva, el equipo ya marcado vuelve a salir como pendiente.
 - **Se marca solo** lo que el panel ya sabe: capitán y guía escritos, horario puesto, tallas completas que llenó el cliente, saldo en ceros y proveedores pagados.
