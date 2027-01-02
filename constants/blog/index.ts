@@ -238,6 +238,9 @@ import { falsaOrcaBcs } from "./posts/falsa-orca-bcs"
 import { pezGuitarraBcs } from "./posts/pez-guitarra-bcs"
 import { fragataMagnificaBcs } from "./posts/fragata-magnifica-bcs"
 import { tiburonGataBcs } from "./posts/tiburon-gata-bcs"
+import { pezAngelReyYPezAngelDeCortes } from "./posts/pez-angel-rey-y-pez-angel-de-cortes"
+import { ballenaMinkeGolfoDeCalifornia } from "./posts/ballena-minke-golfo-de-california"
+import { pezEscorpionYPezPiedraGolfoDeCalifornia } from "./posts/pez-escorpion-y-pez-piedra-golfo-de-california"
 
 /**
  * Todos los artículos del blog. Cada artículo vive en su propio archivo en
@@ -482,6 +485,9 @@ const basePosts: BlogPost[] = [
 	pezGuitarraBcs,
 	fragataMagnificaBcs,
 	tiburonGataBcs,
+	pezAngelReyYPezAngelDeCortes,
+	ballenaMinkeGolfoDeCalifornia,
+	pezEscorpionYPezPiedraGolfoDeCalifornia,
 ]
 
 /** Artículos con sus traducciones (fr, de, it, ca) ya adjuntas cuando existen. */
